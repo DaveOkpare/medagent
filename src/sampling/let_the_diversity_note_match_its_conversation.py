@@ -139,7 +139,12 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # already were, so the census rose by three and not by five.
 # And one more for PT000115, whose physiotherapy for a surgical recovery stood eleven months
 # before the first operation in her chart and became the low-vision support her albinism asks for.
-NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 19
+# And one more for PT000185, whose antepartum haemorrhage -- a topic the profile table only ever
+# samples onto a record reading as pregnant, which hers does against two of its own negative
+# pregnancy tests -- became the primary dysmenorrhoea her last visit diagnoses. The name is part of
+# the key, so her note redrew, and what it says is how a sixteen-year-old talks, which the name of
+# the conversation does not change.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 20
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:

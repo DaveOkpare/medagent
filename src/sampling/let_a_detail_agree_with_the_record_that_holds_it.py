@@ -101,6 +101,16 @@ AS_A_HEADER_IS_SETTLED: Dict[str, Tuple[AsAHeaderIsSettled, ...]] = {
                            AS_A_PRIOR_PREGNANCY_IS_RECORDED, AS_A_PREGNANCY_IS_CARRIED_NOW),
         AsAHeaderIsSettled("PT000622", "pregnancy_status",
                            AS_A_PRIOR_PREGNANCY_IS_RECORDED, AS_A_PREGNANCY_IS_CARRIED_NOW),
+        # PT000185's field reported a prior pregnancy that her own record denies twice: her visit a
+        # month ago records her as sexually inactive and never pregnant, and that visit and the one
+        # three months before each hold a negative urine pregnancy test, the second excluding
+        # pregnancy in as many words. The field was there to ground an antepartum-haemorrhage
+        # segment, whose profile carries `Requirement.PREGNANCY_EXPOSED` -- so until
+        # `let_a_segment_describe_a_conversation_the_record_allows` re-pointed that segment onto
+        # the primary dysmenorrhoea her own last visit diagnoses, no honest value of this field
+        # passed `condition_fit_issues`. It does now, and the field can say what her notes say.
+        AsAHeaderIsSettled("PT000185", "pregnancy_status",
+                           AS_A_PRIOR_PREGNANCY_IS_RECORDED, "No current or prior pregnancy"),
         # A seven-year-old whose two admissions are cholera and bacillary dysentery, with no
         # psychiatric condition anywhere in his record and no psychiatric visit to engage with.
         AsAHeaderIsSettled("PT000740", "sociocultural.stigma_sensitivity",

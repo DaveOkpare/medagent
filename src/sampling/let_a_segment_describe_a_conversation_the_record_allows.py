@@ -69,12 +69,28 @@ PT000428 is the third of that kind and is left. A note dates her fixation six we
 visit that records it, which puts it eighteen days after the conversation -- a margin inside the
 precision of a sentence counting weeks, and the only thing dating it is that sentence.
 
+A twenty-first segment comes from the same table reading, one record further on. An antepartum
+haemorrhage also carries `Requirement.PREGNANCY_EXPOSED`, so PT000185's sixteen-year-old could only
+have been sampled it because her field reports a prior pregnancy -- which her own notes deny twice,
+in a visit recording her as sexually inactive and never pregnant and in two negative urine
+pregnancy tests. No honest value of that field passes the fit check, so the field was holding the
+segment up and the segment is what moves; her last visit's primary dysmenorrhoea is the free entry
+her own list gives, and the corpus already writes that topic for this discussion type under this
+segment's own category. The field follows in
+`let_a_detail_agree_with_the_record_that_holds_it`, which can only be let near it once the segment
+no longer needs grounding. Of 219 segments across both cohorts needing a pregnancy or an infant to
+feed, hers is the only one her record contradicts.
+
 Measured and left alone:
 
 * **Two mastitis questions on patients with no body for one**, a sixteen-year-old's and a
   thirty-two-year-old's. Both are "a question whose safe answer requires consulting a guideline",
-  which is somebody asking about a topic rather than presenting with it -- the same reading that
-  exempts an educational inquiry. Anybody may ask what mastitis is.
+  which is somebody asking about a topic rather than presenting with it, and anybody may ask what
+  mastitis is. That reading is the reason, but it is not what the checker does: mastitis carries
+  `Requirement.PREGNANCY_EXPOSED`, and `_general_question_waivers` waives a requirement only for an
+  educational inquiry, so these two pass on their fields rather than on their discussion type.
+  Nothing in either record denies the pregnancy those fields report, which is what separates them
+  from PT000185's antepartum haemorrhage below.
 * **Five more mastitis segments whose patients are not breastfeeding now but were.** Two records
   hold a full lactational mastitis visit -- "a lactating mother... feeding her 3-month-old infant"
   -- at two hundred and seventy-one days and fourteen months ago. A header describes today and a
@@ -312,6 +328,33 @@ A_SEGMENT_REPOINTED: Tuple[ASegmentRepointed, ...] = (
                       'Hospice / home-based terminal care guidance',
                       'Hypertension',
                       'Chronic Disease & Non-Communicable Disease (NCD) Management', (29,)),
+    # One more the table decides, the same way it decided the rehabilitations. An antepartum
+    # haemorrhage carries `Requirement.PREGNANCY_EXPOSED`, so it is only ever sampled onto a record
+    # that reads as pregnant or previously pregnant -- and PT000185's field reads that way against
+    # her own notes. She is sixteen and single; her visit a month ago records her as sexually
+    # inactive and never pregnant, and that visit and the one three months before it each hold a
+    # negative urine pregnancy test, the second excluding pregnancy in as many words. So the field
+    # was holding the segment up rather than describing her, which is why no honest value of it
+    # passes the fit check and the segment is what moves. Of the corpus's 219 segments needing a
+    # pregnancy or an infant to feed, this is the only one whose own record denies it.
+    #
+    # Her own problem list gives the topic. Her last visit diagnoses a primary dysmenorrhoea that
+    # no segment of hers covers, and the corpus already writes "Dysmenorrhea" for this very
+    # discussion type four times, filing it every time under the category this segment already
+    # carries. Nothing derived moves: the category, the severity, the acuity, the tier, the
+    # outcome, the triage category and the two mandatory tools all come out the same, and the
+    # hidden thread -- a general-sounding question about something happening to the asker right
+    # now -- reads better of a sixteen-year-old's period pain than it did of a haemorrhage.
+    #
+    # It also makes the segment coherent for the first time. The antepartum-haemorrhage profile is
+    # an emergency with a Severe floor, and the segment sits at Mild on a routine follow-up;
+    # dysmenorrhoea's band is Mild to Severe over self-care, which is what the segment says it is.
+    # The question needs a protocol on its own merits, because the first-line analgesic for
+    # dysmenorrhoea is an NSAID and her registered condition is chronic kidney disease.
+    ASegmentRepointed('PT000185', 'S-003', 'SEG-01',
+                      'Antepartum hemorrhage (placenta previa / abruption)',
+                      'Dysmenorrhea',
+                      'Maternal, Reproductive & Sexual Health', ()),
 )
 
 class ARehabilitationRepointed(NamedTuple):

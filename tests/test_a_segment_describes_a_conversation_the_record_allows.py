@@ -93,7 +93,23 @@ def test_the_segment_now_names_the_topic_the_record_carries(seeds, row):
     assert tuple(segment["linked_emr_event_indices"]) == row.links
 
 
-@pytest.mark.parametrize("row", A_SEGMENT_REPOINTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
+# A re-point that cites a visit is answerable to that visit and to the problem list behind it. One
+# does not cite a visit: a question whose safe answer needs a guideline links nothing, so there is
+# no cited visit to carry its topic, and the record grounds it by diagnosing the condition rather
+# than by registering it. The two kinds are checked apart so that neither test is loosened for the
+# rows it was written for.
+A_REPOINT_THAT_CITES_A_VISIT = tuple(row for row in A_SEGMENT_REPOINTED if row.links)
+A_REPOINT_THAT_CITES_NONE = tuple(row for row in A_SEGMENT_REPOINTED if not row.links)
+
+
+def test_the_two_kinds_of_repoint_account_for_every_row():
+    assert len(A_REPOINT_THAT_CITES_A_VISIT) + len(A_REPOINT_THAT_CITES_NONE) == len(
+        A_SEGMENT_REPOINTED)
+    assert A_REPOINT_THAT_CITES_A_VISIT, "the cited-visit rows are what the next two tests pin"
+
+
+@pytest.mark.parametrize("row", A_REPOINT_THAT_CITES_A_VISIT,
+                         ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
 def test_the_new_topic_is_one_the_cited_visit_carries(charts, row):
     """A re-point lands on something the chart actually found, not a likelier-sounding guess.
 
@@ -111,11 +127,29 @@ def test_the_new_topic_is_one_the_cited_visit_carries(charts, row):
         f"{row.instead!r} not in {named}"
 
 
-@pytest.mark.parametrize("row", A_SEGMENT_REPOINTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
+@pytest.mark.parametrize("row", A_REPOINT_THAT_CITES_A_VISIT,
+                         ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
 def test_the_new_topic_is_one_the_problem_list_carries(records, row):
-    """Every target is an entry on the patient's own list, not a diagnosis read off one visit."""
+    """Every cited target is an entry on the patient's own list, not a diagnosis read off a visit."""
     assert any(same_condition(row.instead, one)
                for one in records[row.mrn].get("medical_conditions") or ())
+
+
+@pytest.mark.parametrize("row", A_REPOINT_THAT_CITES_NONE,
+                         ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
+def test_an_uncited_repoint_names_a_condition_its_own_chart_diagnoses(charts, row):
+    """A question cites no visit, so its own chart has to be where the topic comes from."""
+    diagnosed = [d.get("name", "") for v in charts[row.mrn]
+                 for d in (v.get("metadata") or {}).get("diagnoses") or [] if d.get("name")]
+    assert any(same_condition(row.instead, one) for one in diagnosed), \
+        f"{row.instead!r} not among {diagnosed}"
+
+
+@pytest.mark.parametrize("row", A_REPOINT_THAT_CITES_NONE,
+                         ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
+def test_an_uncited_repoint_keeps_citing_nothing(seeds, row):
+    """It linked no visit before and must link none after, having none it could reach."""
+    assert the_held_segment(seeds, row)["linked_emr_event_indices"] == []
 
 
 @pytest.mark.parametrize("row", A_SEGMENT_REPOINTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
