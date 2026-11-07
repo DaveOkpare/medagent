@@ -29,7 +29,10 @@ THE_RECORDS = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-
                for cohort, files in COHORT_FILES.items()}
 THE_CONVERSATIONS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
                      for cohort, files in COHORT_FILES.items()}
-A_BRIEF_QUOTING_A_RECAP = 5269
+# Four fewer again: `let_a_visit_the_record_cannot_place_be_dropped` took out the ten day visits
+# dated inside a stay that no day was free for, and four conversations cited the only visit
+# their record held for what they discussed, so each went with its visit.
+A_BRIEF_QUOTING_A_RECAP = 5265
 A_RECORD_WORTH_TRUSTING = 1900
 
 

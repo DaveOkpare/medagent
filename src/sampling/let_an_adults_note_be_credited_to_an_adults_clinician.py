@@ -79,7 +79,10 @@ A_YEAR_OF = {"year": 1.0, "month": 1 / 12, "week": 1 / 52, "day": 1 / 365.25}
 AN_OFFSET = re.compile(r"-?(\d+(?:\.\d+)?)\s*(year|month|week|day)s?")
 
 # What the census above found, so that a test can hold the corpus to it.
-VISITS_A_PAEDIATRIC_CADRE_AUTHORED = 369
+# Two fewer since: PT000481's visits 2 and 3, a newborn's diaper dermatitis and feeding
+# difficulty dated inside the admission still running, were dropped by
+# `let_a_visit_the_record_cannot_place_be_dropped`, and a paediatric cadre authored both.
+VISITS_A_PAEDIATRIC_CADRE_AUTHORED = 367
 OF_THOSE_WHOSE_PATIENT_WAS_AN_ADULT = 53
 OF_THOSE_BETWEEN_FIFTEEN_AND_EIGHTEEN = 8
 AUTHOR_ROLES_OUTSIDE_THE_DOCTOR_ENUM = 3503

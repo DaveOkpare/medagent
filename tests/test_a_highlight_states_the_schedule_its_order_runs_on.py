@@ -198,6 +198,10 @@ ADDED_BY_THE_BURN_RESUSCITATION = 21
 # corpus's 6,673 timelines holding highlights already mix a class phrase with a named dose, so
 # those twenty-three join a pattern the corpus keeps rather than starting one.
 ADDED_BY_THE_HYPEROSMOLAR_REHYDRATION = 30 + 2 * 23
+# And nine went when `let_a_visit_the_record_cannot_place_be_dropped` took out the ten day
+# visits dated inside a stay that no day was free for; nine of the ten had an order to
+# quote.
+TAKEN_BY_THE_VISITS_THAT_COULD_NOT_BE_PLACED = 9
 
 
 def test_the_corpus_holds_the_highlights_the_docstring_counted():
@@ -207,7 +211,8 @@ def test_the_corpus_holds_the_highlights_the_docstring_counted():
     assert counted == (MEDICATION_HIGHLIGHTS - WITHDRAWN_SINCE_THE_CENSUS
                        + ADDED_BY_THE_CHOLERA_RESUSCITATION
                        + ADDED_BY_THE_BURN_RESUSCITATION
-                       + ADDED_BY_THE_HYPEROSMOLAR_REHYDRATION)
+                       + ADDED_BY_THE_HYPEROSMOLAR_REHYDRATION
+                       - TAKEN_BY_THE_VISITS_THAT_COULD_NOT_BE_PLACED)
 
 
 def test_no_medication_highlight_denies_the_order_it_quotes():

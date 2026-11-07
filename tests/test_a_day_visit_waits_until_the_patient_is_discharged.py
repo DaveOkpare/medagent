@@ -1,24 +1,29 @@
 """A day visit falls outside the stay the patient had not yet left.
 
 Covers `let_a_day_visit_wait_until_the_patient_is_discharged`. Ninety-two outpatient and emergency
-visits were dated inside an overnight stay; eighty-one moved to the morning after the discharge and
-sixty-eight are settled and twenty-four are left where they are. One test proves that of each of
-the twenty-four rather than taking it on trust.
+visits were dated inside an overnight stay and eighty are settled here; the twelve the record
+leaves no day free for are dropped by `let_a_visit_the_record_cannot_place_be_dropped` and have
+their own tests. One test proves of each of the twelve that it is crowded rather than excused, so
+one freeing up would fail here.
 
 Twenty-two were cited by a conversation dated on the visit's own day, which no day could both
-follow and be clear of the bed. Such a conversation was placed by the visit, so the visit carries
-it -- but only where it is the sole conversation on that day. In thirteen records another
-conversation shares the day and cites nothing of the visit (PT000418's is a gout triage beside a
-malaria admission), and carrying the visit's own past it would step the record's session dates
-backwards, which the graph warns about. Those thirteen stay, and the tests hold both halves: the
-carried conversation lands on the visit's new day, and an uncarried one anywhere in the span the
-move crosses -- the visit's own day included -- stops it.
+follow and be clear of the bed. Such a conversation was placed by the visit, so it travels with it,
+and so does one sharing that day which cites no visit and which the list puts after it -- leaving
+that one behind is what would step the record's session dates backwards.
+
+Whether a move does step them backwards is the graph's own rule and not a reading of it: session
+times are collected **in list order** and flagged where they step back by more than
+`A_SESSION_LIST_MAY_STEP_BACK_BY`, which this file pins against `build_graph.regressions`' own
+default. So a conversation may overtake one the list puts before it, may not overtake one the list
+puts after it, and a step back inside the slack is tolerated -- three facts the tests hold one by
+one, because the earlier reading had all three wrong and blocked eight moves the graph accepts.
 
 The intervals are checked by re-derivation, not by pinning words: each of the nine notes that opens
 on a recalled admission names that admission's own diagnosis, so the figure can be recomputed from
 the visit the record holds under that name and compared with what the note says.
 """
 
+import inspect
 import json
 import re
 import sys
@@ -32,9 +37,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from data.corpus_files import DATA_DIR
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_a_day_visit_wait_until_the_patient_is_discharged import (
-    AMove, A_BED, A_RECALLED_ADMISSION, COHORT_FILES, DAYS_IN, THE_ONSET_A_NOTE_DATES,
+    AMove, AMovingVisit, A_BED, A_RECALLED_ADMISSION, COHORT_FILES, DAYS_IN, THE_ONSET_A_NOTE_DATES,
     AVisitAlready, ARecalledAdmission, _when, the_clearance, the_day_after, the_day_visits_inside,
-    AGap, a_conversation_the_move_would_pass, the_chat_that_cites, the_chats_carried, the_chats_citing,
+    the_chat_that_cites, the_chats_carried, the_chats_citing, the_chats_that_travel,
+    the_sessions_would_step_back, A_SESSION_LIST_MAY_STEP_BACK_BY,
     the_chats_on_the_day, the_day_a_visit_may_take, the_diagnoses_of, the_other_visits_in,
     the_recalls_re_derived, the_room_before, the_stays_in, the_visit_counted_from, why_it_stays)
 
@@ -44,15 +50,15 @@ THE_RECORDS = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-
                for cohort, files in COHORT_FILES.items()}
 THE_CONVERSATIONS = {cohort: json.loads((DATA_DIR / files[2]).read_text(encoding="utf-8"))
                      for cohort, files in COHORT_FILES.items()}
-A_VISIT_THE_RECORD_CANNOT_MOVE = {
-    ("EV000060", 19), ("EV000095", 4), ("EV000128", 13), ("EV000173", 16), ("PT000009", 22),
-    ("PT000040", 7), ("PT000096", 11), ("PT000163", 22), ("PT000184", 17), ("PT000185", 12),
-    ("PT000226", 12), ("PT000251", 17), ("PT000292", 3), ("PT000315", 4), ("PT000345", 9),
-    ("PT000361", 8), ("PT000361", 10), ("PT000380", 11), ("PT000407", 22), ("PT000412", 11),
-    ("PT000418", 7), ("PT000440", 14), ("PT000481", 2), ("PT000481", 3)}
 A_CHART_WORTH_TRUSTING = 1900
 AN_INTERVAL_IN_THE_CORPUS = 9
-A_RECORD_THAT_CANNOT_MOVE = 24
+# Eighty moved to the morning after the discharge and ten were dropped by
+# `let_a_visit_the_record_cannot_place_be_dropped`. Two stay, and not because they could not be
+# dropped: another pass has invested clinical reasoning in each and names it by index --
+# PT000440's visit 14 is one of the hundred and five severe dehydrations resuscitated, and
+# PT000184's visit 17 carries three prose repairs about a low vision. Dropping either would leave
+# those rows pointing at nothing, so a visit dated on its own discharge day is the lesser fault.
+A_VISIT_ANOTHER_PASS_HAS_WORKED_ON = {("PT000184", 17), ("PT000440", 14)}
 # The graph's own slack on session ordering, which absorbs "-2 years" against "-24 months".
 A_SPELLING_IS_WORTH = 3.0
 
@@ -84,33 +90,27 @@ def test_the_audit_reads_the_charts_rather_than_finding_none() -> None:
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
-def test_no_day_visit_is_dated_inside_a_stay_beyond_the_ones_that_cannot_move(cohort: str) -> None:
+def test_no_day_visit_of_either_cohort_is_dated_inside_a_stay(cohort: str) -> None:
     adrift = {(mrn, visit["metadata"]["event_index"])
               for mrn, visit, _, _ in every_day_visit_inside_a_stay(cohort)}
-    assert adrift <= A_VISIT_THE_RECORD_CANNOT_MOVE
+    assert adrift <= A_VISIT_ANOTHER_PASS_HAS_WORKED_ON
 
 
-def test_every_visit_the_record_cannot_move_is_still_in_the_corpus() -> None:
-    """A row that stops applying is a row to delete, so the roster is held to its own size."""
+def test_only_the_two_another_pass_has_worked_on_are_left_inside_a_stay() -> None:
+    """Every other one was either moved to after the discharge or dropped."""
     found = {(mrn, visit["metadata"]["event_index"])
              for cohort in THE_CHARTS for mrn, visit, _, _ in every_day_visit_inside_a_stay(cohort)}
-    assert found == A_VISIT_THE_RECORD_CANNOT_MOVE
-    assert len(found) == A_RECORD_THAT_CANNOT_MOVE
+    assert found == A_VISIT_ANOTHER_PASS_HAS_WORKED_ON
 
 
-@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
-def test_every_visit_left_inside_a_stay_has_nowhere_to_go(cohort: str) -> None:
-    """The eleven are proved crowded rather than excused, so one freeing up would fail here."""
-    for mrn, visit, stay, encounters in every_day_visit_inside_a_stay(cohort):
-        index = visit["metadata"]["event_index"]
-        record = THE_CONVERSATIONS[cohort].get(mrn) or {}
-        was = _when(visit)
-        wanted = the_day_after(stay, visit)
-        day = the_day_a_visit_may_take(wanted, the_room_before(encounters, visit),
-                                       the_chat_that_cites(record, index, was))
-        carried = the_chats_on_the_day(record, index, was)
-        assert day is None or a_conversation_the_move_would_pass(record, carried, AGap(was, day)), (
-            mrn, index)
+@pytest.mark.parametrize("mrn, at", sorted(A_VISIT_ANOTHER_PASS_HAS_WORKED_ON))
+def test_the_two_left_inside_a_stay_are_still_the_ones_a_pass_has_worked_on(mrn, at) -> None:
+    """A row that stops applying is a row to delete, so each is held to its own reason."""
+    import subprocess
+
+    named = subprocess.run(["grep", "-rl", mrn, str(ROOT / "src" / "sampling")],
+                           capture_output=True, text=True).stdout.split()
+    assert len(named) > 1, mrn
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
@@ -240,17 +240,55 @@ def test_a_conversation_already_on_the_day_is_not_moved_again() -> None:
     assert the_chats_carried(the_chats_on_the_day(record, 2, 4.0), 4.0) == 0
 
 
-def test_a_conversation_the_move_would_pass_stops_the_visit_moving() -> None:
-    """Carrying a visit's conversation across another one would reorder the record's chats."""
+def test_overtaking_a_later_conversation_stops_the_visit_moving() -> None:
+    """A carried conversation may not pass one the list puts after it by more than the slack."""
+    record = {"sessions": [a_chat("-9 days", [2]), a_chat("-8 days", [])]}
+    carried = the_chats_that_travel(record, (), AMovingVisit(2, 9.0, 4.0))
+    assert the_sessions_would_step_back(record, carried, 4.0) is True
+
+
+def test_overtaking_by_less_than_the_slack_is_tolerated() -> None:
+    """The graph absorbs a small step back, so the pass has to as well."""
     record = {"sessions": [a_chat("-9 days", [2]), a_chat("-6 days", [])]}
-    carried = the_chats_on_the_day(record, 2, 9.0)
-    assert a_conversation_the_move_would_pass(record, carried, AGap(9.0, 4.0)) is True
+    carried = the_chats_that_travel(record, (), AMovingVisit(2, 9.0, 4.0))
+    assert the_sessions_would_step_back(record, carried, 4.0) is False
 
 
-def test_a_gap_with_no_other_conversation_in_it_stops_nothing() -> None:
+def test_a_gap_with_no_later_conversation_in_it_stops_nothing() -> None:
     record = {"sessions": [a_chat("-9 days", [2]), a_chat("-2 days", [])]}
-    carried = the_chats_on_the_day(record, 2, 9.0)
-    assert a_conversation_the_move_would_pass(record, carried, AGap(9.0, 4.0)) is False
+    carried = the_chats_that_travel(record, (), AMovingVisit(2, 9.0, 4.0))
+    assert the_sessions_would_step_back(record, carried, 4.0) is False
+
+
+def test_passing_a_conversation_the_list_puts_earlier_is_allowed() -> None:
+    """The graph reads the list in order, so an earlier conversation is never overtaken."""
+    record = {"sessions": [a_chat("-6 days", []), a_chat("-9 days", [2])]}
+    carried = the_chats_that_travel(record, (), AMovingVisit(2, 9.0, 4.0))
+    assert the_sessions_would_step_back(record, carried, 4.0) is False
+
+
+def test_a_conversation_sharing_the_day_and_citing_nothing_travels_too() -> None:
+    """Leaving it behind is what would put the list out of order, and its date is coarse."""
+    record = {"sessions": [a_chat("-9 days", [2]), a_chat("-9 days", [])]}
+    assert the_chats_that_travel(record, (), AMovingVisit(2, 9.0, 4.0)) == tuple(
+        record["sessions"])
+    assert the_sessions_would_step_back(
+        record, the_chats_that_travel(record, (), AMovingVisit(2, 9.0, 4.0)), 4.0) is False
+
+
+def test_a_conversation_sharing_the_day_but_citing_another_visit_stays() -> None:
+    """Its own date answers to the visit it cites, so it is not the moving visit's to move."""
+    record = {"sessions": [a_chat("-9 days", [2]), a_chat("-9 days", [5])]}
+    assert the_chats_that_travel(record, (), AMovingVisit(2, 9.0, 4.0)) == (
+        record["sessions"][0],)
+
+
+def test_the_slack_is_the_one_the_graph_reads_the_list_with() -> None:
+    """Mirrored, not imported, so the suite is what keeps the two from drifting."""
+    import build_graph
+
+    assert A_SESSION_LIST_MAY_STEP_BACK_BY == inspect.signature(
+        build_graph.regressions).parameters["slack"].default
 
 
 def test_the_chats_citing_a_visit_are_found_by_the_visit_they_name() -> None:

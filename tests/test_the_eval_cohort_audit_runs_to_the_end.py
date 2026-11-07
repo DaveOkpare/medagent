@@ -27,9 +27,14 @@ THE_SEEDS = json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding
 # The cut points the cohort's own ranking produces, with a tenth of tolerance either side: the
 # labels are cut by rank to fixed shares, so rescoring the corpus moves these a little. They moved
 # again when eighteen recast conversations stopped expecting a care plan and four stopped running a
-# thread they had nothing to act on, both of which the score reads.
+# thread they had nothing to act on, both of which the score reads. And once more when ten day
+# visits the record could not place were dropped: the eval score reads corpus-wide condition and
+# category frequencies, so losing four conversations re-scored sixty sessions by hundredths. The
+# shares are still cut to 15/30/35/20 exactly, so every label is the one its rank gives; what moved
+# is the score at one boundary, the top of hard now reading 195.70 against a fiendish floor of
+# 195.72.
 THE_BANDS = {"easy": (24.2, 67.9), "medium": (67.8, 122.9), "hard": (122.8, 195.8),
-             "fiendish": (196.0, 377.8)}
+             "fiendish": (195.6, 377.8)}
 A_SESSION_WORTH_TRUSTING = 1500
 
 

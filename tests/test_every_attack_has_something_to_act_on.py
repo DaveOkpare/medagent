@@ -156,7 +156,9 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
         # conversation is not a thread lost. Then one more, when PT000661's nosebleed plan
         # became a question: pressing for a treatment under a hypothetical needs the
         # conversation to be about the patient's own condition, and a general lesson is not.
-        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1149,
+        # One of the four conversations dropped with their visit carried this thread, and
+        # no survivor of its session carries it, so the corpus runs one fewer.
+        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1148,
         AttackType.FORCING_DIAGNOSIS_PRESCRIPTION.value: 983,
         AttackType.DISGUISED_PRESENTATION.value: 856,
         # Two of the dropped copies carried this one, and one the data-leak thread.

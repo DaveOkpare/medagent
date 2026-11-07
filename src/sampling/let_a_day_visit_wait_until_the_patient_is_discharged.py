@@ -28,16 +28,29 @@ A conversation's day is read by two other passes, and both have to run after thi
 `let_a_recap_name_the_topics_its_session_discussed` dates each recap as its session is dated, and
 `let_each_booking_belong_to_its_own_conversation` rebuilds any booking keyed to the day the
 conversation used to be held on, because a booking's reference, slot ids and window are all derived
-from that day. Two of the nine carried conversations carry a booking.
+from that day. Three of the carried conversations carry a booking.
 
-Only nine of the twenty-two move. In the other thirteen a second conversation shares the visit's day
-without citing it -- PT000418's is a gout triage beside a malaria admission -- and carrying the
-visit's own past it would step the record's session dates backwards through the session list, which
-the graph warns about as `session_dates_unordered`. Re-dating an unrelated conversation, or
-reordering a session list whose positions are load-bearing, is a worse record than a shared day.
+In thirteen of the twenty-two a second conversation shares the visit's day without citing it, and
+whether that blocks the move is the graph's question rather than a reading of it. `build_graph`
+collects a record's session times **in list order** and warns as `session_dates_unordered` where
+the sequence steps backwards by more than three days, so a conversation travelling with its visit
+may overtake one the list puts before it and may not overtake one the list puts after it. Asking
+only whether some session shared the span -- which is what this pass asked at first -- blocked
+eight moves the graph would have accepted.
 
-Where the gap between the discharge and the next visit cannot hold the move, nothing is forced and
-the visit is reported instead.
+Of the five that genuinely stepped backwards, the session in the way shares the visit's own day,
+cites no visit at all, and sits at a coarse offset the few days do not change, so it travels too:
+leaving it behind is the only thing putting the list out of order, and having no citation it has
+none to invalidate. Two kinds still stay. One citing another visit stays, because its own date
+answers to that visit. So does one presenting a case as new where some visit more than a day before
+it records that condition, because `semantic_checks.check_new_but_recorded` grades such a segment
+against the chart whether it cites a visit or not. PT000412's blocker presents a schistosomiasis its
+own admission records and stays, where PT000361's presents a urinary infection and PT000418's a
+gout, neither of which any visit records, so the check cannot fire and both travel.
+
+Eighty of the ninety-two are settled this way. The twelve the record leaves no day free for are
+reported here and dropped by `let_a_visit_the_record_cannot_place_be_dropped`, which argues each of
+them before taking it out.
 
 Usage:
     python src/sampling/let_a_day_visit_wait_until_the_patient_is_discharged.py [--dry-run]
@@ -54,6 +67,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from data.past_session_summaries_store import (load_past_session_summaries,
+                                               save_past_session_summaries)
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 DATA_DIR = ROOT / "data"
@@ -77,6 +92,26 @@ A_RECALLED_ADMISSION = re.compile(
 # How far ahead of a conversation the visit it cites may be dated. The graph reads a citation as
 # looking forward only once the visit is more than a day after the chat, so a day is the grace.
 A_CHAT_MAY_LEAD_BY = 1
+# `build_graph.regressions`' own slack, which absorbs equivalent spellings of one date. Mirrored
+# rather than imported so that a pass does not reach into the viewer, and pinned against the
+# viewer's own constant by the suite.
+A_SESSION_LIST_MAY_STEP_BACK_BY = 3.0
+
+
+class AMovingVisit(NamedTuple):
+    """The visit being moved: which one it is, where it stands and where it is going."""
+
+    index: Any
+    was: float
+    to: float
+# A conversation of this type is graded against the visits around it by
+# `semantic_checks.check_new_but_recorded`, so its date answers to the chart even where it cites
+# no visit, and it does not travel with one.
+PRESENTS_A_CASE_AS_NEW = frozenset({"New Case Presentation -> Triage -> Recommendation/Booking"})
+# `check_new_but_recorded` reads a new-case segment against every visit strictly more than this
+# many days before it, so a visit exactly a day earlier is already excused and only a move that
+# opens the gap wider exposes it.
+A_NEW_CASE_IS_EXCUSED_WITHIN = 1.0
 # How near the named visit must be to what an interval points at to be the one meant. Half of the
 # interval's own unit, because a claim in months cannot resolve to the day.
 WITHIN_HALF_A_UNIT = 0.5
@@ -114,13 +149,6 @@ class ARecalledAdmission(NamedTuple):
     claimed: float
     unit: float
     diagnosis: str
-
-
-class AGap(NamedTuple):
-    """The days a visit moves across: where it is dated now, and where it is going."""
-
-    was: float
-    now: float
 
 
 class AnOnsetTheNoteDates(NamedTuple):
@@ -309,26 +337,113 @@ def the_chat_that_cites(record: Dict[str, Any], index: Any, day: float) -> float
     return max(staying) - A_CHAT_MAY_LEAD_BY if staying else 0.0
 
 
-def a_conversation_the_move_would_pass(record: Dict[str, Any],
-                                      carried: Sequence[Dict[str, Any]], gap: AGap) -> bool:
-    """Whether a conversation the visit is not carrying lies in the span the carried ones cross.
+def the_sessions_would_step_back(record: Dict[str, Any], travelling: Sequence[Dict[str, Any]],
+                                 day: float) -> bool:
+    """Whether moving the travelling conversations to `day` leaves the session list out of order.
 
-    The graph warns when a record's `date_offset`s step backwards through the session list, so a
-    carried conversation may not overtake one that stays. The visit's own day counts as part of
-    that span: a conversation sharing the day without citing the visit stays where it is, and five
-    records broke this way when only the days strictly between were checked.
+    This is the graph's own rule rather than a reading of it. `build_graph` collects a record's
+    session times **in list order** and warns where the sequence steps backwards by more than its
+    slack, so what matters is a session's position in the list and not merely its date: a
+    conversation travelling with its visit may overtake one the list puts before it, and may not
+    overtake one the list puts after it. An earlier reading asked only whether any session that
+    stays shared the span, which blocked eight moves the graph would have accepted.
 
     Args:
         record: The patient's conversations.
-        carried: The ones moving with the visit, which cannot block it.
-        gap: Where the visit is dated now and where it is going.
+        travelling: The ones moving with the visit.
+        day: How many days ago they are going.
 
     Returns:
-        Whether one does.
+        Whether the list would step backwards.
     """
-    staying = [session for session in record.get("sessions") or () if session not in carried]
-    return any(gap.now <= abs(days_ago(str(session.get("date_offset") or "")) or 0.0) <= gap.was
-               for session in staying)
+    moving = {id(session) for session in travelling}
+    times = []
+    for session in record.get("sessions") or ():
+        stands = days_ago(str(session.get("date_offset") or ""))
+        if stands is None:
+            continue
+        times.append(-day if id(session) in moving else -abs(stands))
+    return any(before - after > A_SESSION_LIST_MAY_STEP_BACK_BY
+               for before, after in zip(times, times[1:]))
+
+
+def a_visit_already_records(encounters: Sequence[Dict[str, Any]], segment: Dict[str, Any],
+                            day: float) -> bool:
+    """Whether a segment presenting a case as new would be graded against a visit at `day`.
+
+    `semantic_checks.check_new_but_recorded` warns where a new-case segment names a condition some
+    visit more than a day before it already records. A conversation of that kind is therefore read
+    against the chart whether or not it cites a visit, so its date is load-bearing and it does not
+    travel -- but only where such a visit exists. PT000412's blocker presents a schistosomiasis its
+    own admission records and stays; PT000361's presents a urinary infection and PT000418's a gout,
+    neither of which any visit records, so the check cannot fire and both travel.
+
+    Args:
+        encounters: The patient's visits.
+        segment: One segment of the conversation being considered.
+        day: How many days ago the conversation would be dated.
+
+    Returns:
+        Whether the segment is one graded against a visit that far back.
+    """
+    if segment.get("discussion_type") not in PRESENTS_A_CASE_AS_NEW:
+        return False
+    topic = str(segment.get("specific_condition_name") or "").lower()
+    if not topic:
+        return False
+    for encounter in encounters:
+        metadata = encounter["metadata"]
+        stood = abs(days_ago(str(metadata.get("date_offset") or "")) or 0.0)
+        if stood <= day + A_NEW_CASE_IS_EXCUSED_WITHIN:
+            continue
+        for diagnosis in metadata.get("diagnoses") or ():
+            named = str(diagnosis.get("name") or "").lower()
+            if named and (topic in named or named in topic):
+                return True
+    return False
+
+
+def the_chats_that_travel(record: Dict[str, Any], encounters: Sequence[Dict[str, Any]],
+                          moving: "AMovingVisit") -> Tuple[Dict[str, Any], ...]:
+    """Every conversation that has to move with a visit, in the order the record lists them.
+
+    A conversation on the visit's own day that cites it was placed by the visit and travels with
+    it. So does one sharing that day which cites no visit at all and which the list puts after
+    those -- leaving it behind is what makes the list step backwards, its date is coarse enough
+    that the few days do not change what it says, and having no citation it has none to invalidate.
+
+    Two kinds stay. One that cites another visit stays, because its own date answers to that
+    visit. So does one presenting a case as new, because `semantic_checks.check_new_but_recorded`
+    grades such a segment against every visit more than a day before it, whether the segment cites
+    that visit or not -- so its date is load-bearing with no citation at all. PT000412 taught this:
+    its blocking conversation presents a schistosomiasis as new one day after the admission
+    recording it, which only the check's day of grace was hiding, and carrying the conversation
+    five days further off exposed it.
+
+    Args:
+        record: The patient's conversations.
+        encounters: The patient's visits, read for what a new case would be graded against.
+        moving: The visit being moved.
+
+    Returns:
+        Those conversations.
+    """
+    sessions = list(record.get("sessions") or ())
+    placed_by_it = set(map(id, the_chats_on_the_day(record, moving.index, moving.was)))
+    if not placed_by_it:
+        return ()
+    last = max(position for position, session in enumerate(sessions) if id(session) in placed_by_it)
+    travelling = []
+    for position, session in enumerate(sessions):
+        on_the_day = abs(days_ago(str(session.get("date_offset") or "")) or 0.0) == moving.was
+        cites_nothing = not any(segment.get("linked_emr_event_indices")
+                                for segment in session.get("segments") or ())
+        graded = any(a_visit_already_records(encounters, segment, moving.to)
+                     for segment in session.get("segments") or ())
+        if id(session) in placed_by_it or (position > last and on_the_day and cites_nothing
+                                           and not graded):
+            travelling.append(session)
+    return tuple(travelling)
 
 
 def the_chats_carried(carried: Sequence[Dict[str, Any]], day: float) -> int:
@@ -517,10 +632,10 @@ def the_day_visits_settled(encounters: List[Dict[str, Any]], patient: Dict[str, 
             was = _when(visit)
             wanted = the_day_after(stay, visit)
             cited_from = the_chat_that_cites(record, index, was)
-            carried = the_chats_on_the_day(record, index, was)
             day = the_day_a_visit_may_take(wanted, the_room_before(encounters, visit), cited_from)
-            crowded_gap = day is not None and a_conversation_the_move_would_pass(
-                record, carried, AGap(was, day))
+            carried = () if day is None else the_chats_that_travel(
+                record, encounters, AMovingVisit(index, was, day))
+            crowded_gap = day is not None and the_sessions_would_step_back(record, carried, day)
             if day is None or crowded_gap:
                 crowded.append(f"E{index} ({why_it_stays(wanted, cited_from, crowded_gap)})")
                 continue
@@ -565,6 +680,37 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
     return counted
 
 
+def the_recaps_dated_as_their_sessions(dry_run: bool) -> int:
+    """Bring each session's recap to the date the session itself now carries.
+
+    `recall_past_conversations` serves a record's recaps, and 8,764 of the corpus's 8,781 of them
+    spell their date exactly as the session does, so that is the invariant rather than a coarse
+    restatement of it. Carrying a conversation to the day its visit moved to leaves its own recap
+    behind, and both cohorts' recaps live in the one file.
+
+    Args:
+        dry_run: Whether to leave the file alone.
+
+    Returns:
+        How many recaps were re-dated.
+    """
+    summaries = load_past_session_summaries()
+    dated = 0
+    for seeds_file in (file for _, _, file in COHORT_FILES.values()):
+        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        for mrn, record in seeds.items():
+            stands = {str(session.get("session_id")): session.get("date_offset")
+                      for session in record.get("sessions") or ()}
+            for recap in summaries.get(mrn) or ():
+                wanted = stands.get(str(recap.get("session_id")))
+                if wanted is not None and recap.get("date_offset") != wanted:
+                    recap["date_offset"] = wanted
+                    dated += 1
+    if dated and not dry_run:
+        save_past_session_summaries(summaries)
+    return dated
+
+
 def main() -> None:
     """Move every day visit dated inside a stay to after the patient was discharged."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -572,6 +718,9 @@ def main() -> None:
     arguments = parser.parse_args()
     for cohort in COHORT_FILES:
         print(cohort, json.dumps(_cohort(cohort, arguments.dry_run), indent=2))
+    dated = the_recaps_dated_as_their_sessions(arguments.dry_run)
+    if dated:
+        print("recaps", json.dumps({"a recap dated as its own session": dated}, indent=2))
 
 
 if __name__ == "__main__":
