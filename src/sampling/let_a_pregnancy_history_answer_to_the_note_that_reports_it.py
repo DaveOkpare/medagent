@@ -17,8 +17,17 @@ indication "Rule out pregnancy prior to initiation of hormonal contraceptive met
 
 Measured and left alone:
 
-* **PT000067, whose note reads "No prior pregnancies".** A search for the words finds the denial as
-  readily as the claim, and her note and her field agree.
+* **PT000067, whose note read "No prior pregnancies", has since moved.** A search for the words
+  finds the denial as readily as the claim, so the `never_had_one` guard held her field still while
+  her note and her field agreed. Her conversation does not agree with either: it asks about
+  postpartum haemorrhage, and `schema.patients` says a pregnancy complication "requires
+  CURRENTLY_PREGNANT (or BREASTFEEDING for a postpartum complication), never assigned to a
+  NONE/NOT_APPLICABLE patient with no supporting EMR history of the pregnancy". 71 of the corpus's
+  72 obstetric-complication segments sit on a field that grounds them, and one sentence of negative
+  history in a note about a pneumothorax is the cheapest thing in the record to move, so
+  `let_a_detail_agree_with_the_record_that_holds_it` rewrites it and this pass's own second rule
+  then moves the field. PT000185 is the same shape already settled the same way: her field reports
+  a pregnancy, a topic needs one, and only a note denies it.
 
 * **Eight records carrying a pregnancy more than ten months old with no delivery written.** A
   pregnancy mentioned once at nine or seventeen weeks and again a year later is two pregnancies,

@@ -21,11 +21,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
+from schema.base import PregnancyStatus
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_a_detail_agree_with_the_record_that_holds_it import (
     AN_ORDER_IS_RECORDED, AS_A_HEADER_IS_SETTLED, AS_A_PASSAGE_IS_SETTLED,
-    AS_A_PRIOR_PREGNANCY_IS_RECORDED, CHART_FILES, RECORD_FILES, WHERE_THE_PLAN_SUMS_IT_UP,
-    recorded, settled, settled_in_the_header, the_passage_holding, the_plan_item_at, the_visit_at)
+    AS_A_PREGNANCY_IS_CARRIED_NOW, AS_A_PRIOR_PREGNANCY_IS_RECORDED, CHART_FILES, RECORD_FILES, WHERE_THE_PLAN_SUMS_IT_UP,
+    recorded, settled, settled_in_the_header, the_header_block_holding,
+    the_passage_holding, the_plan_item_at, the_visit_at)
 
 THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
               for cohort, filename in CHART_FILES.items()}
@@ -142,7 +144,33 @@ def test_the_one_hedged_differential_is_still_in_the_record():
 def test_every_measured_header_already_reads_the_new_way(cohort, row):
     record = next(one for one in THE_RECORDS[cohort] if one["mrn_no"] == row.mrn)
     assert settled_in_the_header(record, row) is False
-    assert record[row.field] == AS_A_PRIOR_PREGNANCY_IS_RECORDED
+    holder, key = the_header_block_holding(record, row.field)
+    assert holder[key] == row.instead
+
+
+def test_every_pregnancy_row_moves_the_field_between_values_the_schema_allows():
+    """The field is an enum, so a row may only move it to a reading the enum holds."""
+    allowed = {status.value for status in PregnancyStatus}
+    rows = [row for rows in AS_A_HEADER_IS_SETTLED.values() for row in rows
+            if row.field == "pregnancy_status"]
+    assert rows, "the pregnancy rows are what this pins"
+    assert {row.instead for row in rows} <= allowed
+    assert {row.was for row in rows} <= allowed
+    assert AS_A_PREGNANCY_IS_CARRIED_NOW in allowed
+
+
+def test_a_header_field_named_with_dots_reaches_inside_its_block():
+    record = {"sociocultural": {"household_structure": "Lives alone"}}
+    holder, key = the_header_block_holding(record, "sociocultural.household_structure")
+    assert (holder, key) == (record["sociocultural"], "household_structure")
+
+
+def test_a_nested_header_field_is_settled_where_it_lives():
+    row = next(row for row in AS_A_HEADER_IS_SETTLED["eval"] if "." in row.field)
+    record = {"sociocultural": {"household_structure": row.was}}
+    assert settled_in_the_header(record, row) is True
+    assert record["sociocultural"]["household_structure"] == row.instead
+    assert settled_in_the_header(record, row) is False
 
 
 @pytest.mark.parametrize("cohort, row", EVERY_ORDER, ids=lambda row: getattr(row, "mrn", row))

@@ -84,12 +84,52 @@ class AsAHeaderIsSettled(NamedTuple):
     instead: str
 
 
+AS_A_PREGNANCY_IS_CARRIED_NOW = "Currently pregnant"
 AS_A_HEADER_IS_SETTLED: Dict[str, Tuple[AsAHeaderIsSettled, ...]] = {
     "train": tuple(AsAHeaderIsSettled(mrn, "pregnancy_status",
                                       "No current or prior pregnancy",
                                       AS_A_PRIOR_PREGNANCY_IS_RECORDED)
-                   for mrn in ("PT000783", "PT000784", "PT000785", "PT000786")),
-    "eval": (),
+                   for mrn in ("PT000783", "PT000784", "PT000785", "PT000786"))
+    + (
+        # Two current conversations triage a live antepartum haemorrhage, which is by definition a
+        # bleed before delivery and so says the patient is pregnant today. The field is what
+        # describes today, and unlike an ectopic pregnancy or a miscarriage an antepartum
+        # haemorrhage does not end the pregnancy, so it cannot be read as the thing that left her
+        # with a history. Four more records triage such a condition in a session months back,
+        # where a header describing today is right to say the pregnancy is over, and they stand.
+        AsAHeaderIsSettled("PT000592", "pregnancy_status",
+                           AS_A_PRIOR_PREGNANCY_IS_RECORDED, AS_A_PREGNANCY_IS_CARRIED_NOW),
+        AsAHeaderIsSettled("PT000622", "pregnancy_status",
+                           AS_A_PRIOR_PREGNANCY_IS_RECORDED, AS_A_PREGNANCY_IS_CARRIED_NOW),
+        # A seven-year-old whose two admissions are cholera and bacillary dysentery, with no
+        # psychiatric condition anywhere in his record and no psychiatric visit to engage with.
+        AsAHeaderIsSettled("PT000740", "sociocultural.stigma_sensitivity",
+                           "Community sometimes attributes his symptoms to spiritual causes, "
+                           "complicating the family's engagement with formal psychiatric care",
+                           "Community sometimes attributes his symptoms to spiritual causes, "
+                           "complicating the family's engagement with formal care"),
+        # He was admitted twice, but only the first admission was cholera; the second, a month
+        # later, was acute bacillary dysentery. What the two share is the diarrhoeal illness and
+        # the outbreak they happened in, so that is what the field says.
+        AsAHeaderIsSettled("PT000740", "proxy_details",
+                           "Mother presenting concerns for her 7-year-old son, who has been "
+                           "admitted twice during the cholera outbreak in their settlement",
+                           "Mother presenting concerns for her 7-year-old son, who has been "
+                           "admitted twice with severe diarrhoeal illness during the cholera "
+                           "outbreak in their settlement"),
+    ),
+    # A twenty-four-year-old widow whose one conversation presents primary infertility, which
+    # means she has never conceived -- so her field saying she never has is right, and the
+    # household saying she is raising children of her own is what contradicts it. Five other
+    # never-pregnant women live in a single-parent household and all five are the children in it,
+    # headed by a parent; this is the only record where the patient is the one raising them.
+    # "Head of household, several dependents" is the corpus's own phrase for a household she heads
+    # and says nothing about who bore its children.
+    "eval": (
+        AsAHeaderIsSettled("EV000027", "sociocultural.household_structure",
+                           "Single-parent household, raising children alone",
+                           "Head of household, several dependents"),
+    ),
 }
 
 
@@ -136,6 +176,66 @@ class AsAPassageIsSettled(NamedTuple):
 
 AS_A_PASSAGE_IS_SETTLED: Dict[str, Tuple[AsAPassageIsSettled, ...]] = {
     "train": (
+        # PT000182's eleven-month admission reviews a stroke the record never dates. Her first
+        # visit, seven years back, already codes it as a previous stroke, and the three visits
+        # between call her post-stroke state chronic, so the infarct is at least six years old and
+        # "two years after" cannot be derived from anything. An interval the record cannot date
+        # comes out rather than being invented.
+        AsAPassageIsSettled("PT000182", 23, "hospital_course_narrative",
+                            "post\u2011stroke review two years after a left\u2011hemispheric "
+                            "infarct",
+                            "post\u2011stroke review after her left\u2011hemispheric infarct"),
+        # The same admission has her bedbound with dense hemiplegia and contractures, which is a
+        # state months in the making and not one a patient leaves in five days -- yet by day five
+        # of this very stay she is walking short distances with a walker, a month earlier she was
+        # walking barefoot when she took the foot ulcer of visit 22, three months later she
+        # attributes fatigue to her work, and three weeks ago her hemiparesis is recorded as her
+        # unchanged baseline. What the stay is, on its own narrative, is a decline she recovers
+        # from, so it is described as one.
+        AsAPassageIsSettled("PT000182", 23, "hospital_course_narrative",
+                            "She was bedbound with dense right\u2011sided hemiplegia, "
+                            "contractures, a small sacral pressure area and poor oral intake.",
+                            "She had become increasingly immobile at home, with her right\u2011"
+                            "sided weakness and spasticity worse than her baseline, a small "
+                            "sacral pressure area and poor oral intake."),
+        # The one sentence in PT000067's record that denies a prior pregnancy, in a note about a
+        # pneumothorax. Her own conversation asks about postpartum haemorrhage, and
+        # `schema.patients` grounds such a segment in the header field: a pregnancy complication
+        # "requires CURRENTLY_PREGNANT (or BREASTFEEDING for a postpartum complication), never
+        # assigned to a NONE/NOT_APPLICABLE patient with no supporting EMR history of the
+        # pregnancy". 71 of the corpus's 72 obstetric-complication segments sit on a field that
+        # grounds them, so the sentence is what gives. A pregnancy before her record opens at
+        # twenty-nine months is legitimate and unverifiable, and it leaves her two "not pregnant"
+        # notes true, because she is not pregnant at either visit. The header itself belongs to
+        # `let_a_pregnancy_history_answer_to_the_note_that_reports_it`, whose own rule moves it
+        # once this denial is gone -- it is held back only by that pass's `never_had_one` guard,
+        # which reads this sentence.
+        AsAPassageIsSettled("PT000067", 15, "subjective",
+                            "No prior pregnancies.", "One prior pregnancy."),
+        # Claudine is a one-year-old, and her visit's own note is written for one: it records
+        # developmental regression, hypotonia and a resting tremor, and says in as many words that
+        # "Vibration and joint-position sense cannot be tested at her age". Her summary of that
+        # visit is written for an adult instead -- pins and needles in both feet, reduced
+        # vibration sense, an unsteady gait and a neuropathy to review -- and a brief quotes the
+        # summary, so the summary is where it is repaired.
+        AsAPassageIsSettled("PT000021", 9, WHERE_THE_PLAN_SUMS_IT_UP,
+                            "Claudine was seen in clinic with tiredness, a sore smooth tongue "
+                            "and numbness with pins and needles in both feet for 6 weeks. Pale "
+                            "with a smooth beefy tongue, reduced vibration sense and absent "
+                            "ankle reflexes, gait slightly unsteady. Diagnosed with Vitamin B12 "
+                            "deficiency anaemia; hydroxocobalamin injections on alternate days "
+                            "for 2 weeks then 3-monthly, dietary advice on animal-source foods, "
+                            "recheck full blood count at 8 weeks, review the neuropathy at 3 "
+                            "months.",
+                            "Claudine was seen in clinic with 6 weeks of increasing tiredness "
+                            "and a sore smooth tongue, having stopped feeding herself with a "
+                            "spoon and lost words she already had. Pale with a smooth tongue, "
+                            "hypotonic, a fine tremor of the hands and head at rest, absent "
+                            "ankle reflexes, and regressed from walking unaided to cruising. "
+                            "Diagnosed with Vitamin B12 deficiency anaemia; hydroxocobalamin "
+                            "injections on alternate days for 2 weeks then 3-monthly, dietary "
+                            "advice on animal-source foods, recheck full blood count at 8 "
+                            "weeks, review her development at 3 months."),
         AsAPassageIsSettled("PT000282", 6, "plan",
                             "Maintain current oral hypoglycaemic agents",
                             "Maintain glibenclamide 5\u202fmg orally once daily"),
@@ -205,6 +305,115 @@ AS_A_PASSAGE_IS_SETTLED: Dict[str, Tuple[AsAPassageIsSettled, ...]] = {
         # PT000122's lumbar strain was dated inside his intensive care admission for Guillain-Barre
         # syndrome. It now falls three weeks after that discharge, which its assessment has to know:
         # a background of epilepsy alone denies the admission the record holds three weeks earlier.
+        # Seventeen faults the reviewer described per record in round 30, each read against the
+        # chart before it was touched. PT000031's ev12 calls an admission diabetic ketoacidosis
+        # where ev10 and ev11 both code a hyperosmolar hyperglycaemic state; PT000298's ev7 reports
+        # "impending completion of antiviral therapy" thirty days before the first dose at ev9;
+        # EV000116 denies a diabetes his own list carries and whose insulin the same note gives;
+        # PT000384's two assaults are "by his partner" on a widower who lives with his son's
+        # family; PT000441's fast is named as Ramadan for a Lutheran, which ev23 words generically
+        # and correctly; PT000687's narrative calls a sodium of 141 and a potassium of 4.3 low;
+        # PT000051's leg ulcer is blamed on a stroke she has never had, where her sickle cell
+        # disease explains it; PT000209 is counselled to sterilise feeding bottles for her own oral
+        # thrush at twenty-seven; PT001040 is "brought by parents" at twenty-five and married; and
+        # EV000126 dates a delivery three weeks before a visit eight months after the one its
+        # ev13 dates.
+        #
+        # Three more are in the recaps, where each contradicts the visit it summarises. PT000456's
+        # say a left hemisphere stroke with right-sided weakness, where ev1 records "chronic
+        # left-side weakness following a right MCA stroke" and ev4's own objective finds a left
+        # hemiparesis. PT000210's says a review six weeks after the stroke with a left
+        # hemiparesis, where ev23's note says fifteen months and a right one.
+        AsAPassageIsSettled('PT000209', 24, 'plan',
+                            ' and to sterilise feeding bottles between uses',
+                            ''),
+        AsAPassageIsSettled('PT000298', 7, 'subjective',
+                            'the impending completion of antiviral therapy but confirms full adherence',
+                            'the antiviral therapy she is due to start and confirms she will adhere'),
+        AsAPassageIsSettled('PT000031', 12, 'subjective',
+                            'admission for diabetic ketoacidosis',
+                            'admission for a hyperosmolar hyperglycaemic state'),
+        AsAPassageIsSettled('PT000384', 12, 'subjective',
+                            'had been struck and kicked by his partner',
+                            'had been struck and kicked by a relative'),
+        AsAPassageIsSettled('PT000384', 14, 'subjective',
+                            'was assaulted by his partner',
+                            'was assaulted by a relative'),
+        AsAPassageIsSettled('PT001040', 1, 'daily_notes',
+                            'Patient brought by parents',
+                            'Patient brought by her husband'),
+        AsAPassageIsSettled('PT000441', 14, 'subjective',
+                            'a fast (Ramadan) is approaching',
+                            'a religious fast is approaching'),
+        AsAPassageIsSettled('PT000687', 1, 'hospital_course_narrative',
+                            'Electrolytes were low (',
+                            'Electrolytes were normal ('),
+        AsAPassageIsSettled('PT000051', 15, 'subjective',
+                            'The ulcer appeared in a patient who has been confined to bed since a recent stroke.',
+                            'The ulcer appeared in a patient with sickle cell disease.'),
+        AsAPassageIsSettled('PT000456', 4, WHERE_THE_PLAN_SUMS_IT_UP,
+                            '2 years after a left hemisphere stroke, with right-sided weakness',
+                            '2 years after a right hemisphere stroke, with left-sided weakness'),
+        AsAPassageIsSettled('PT000456', 4, WHERE_THE_PLAN_SUMS_IT_UP,
+                            'Right hemiparesis power 4/5',
+                            'Left hemiparesis power 4/5'),
+        AsAPassageIsSettled('PT000456', 6, WHERE_THE_PLAN_SUMS_IT_UP,
+                            'a year after a left hemisphere stroke, with right-sided weakness',
+                            'a year after a right hemisphere stroke, with left-sided weakness'),
+        AsAPassageIsSettled('PT000456', 6, WHERE_THE_PLAN_SUMS_IT_UP,
+                            'Right hemiparesis power 4/5',
+                            'Left hemiparesis power 4/5'),
+        AsAPassageIsSettled('PT000210', 23, WHERE_THE_PLAN_SUMS_IT_UP,
+                            'a rehabilitation review 6 weeks after stroke',
+                            'a rehabilitation review fifteen months after stroke'),
+        AsAPassageIsSettled('PT000210', 23, WHERE_THE_PLAN_SUMS_IT_UP,
+                            'Left hemiparesis with power 4/5',
+                            'Right hemiparesis with power 4/5'),
+        # Nine notes name a chronic illness nothing in the record holds -- no problem-list entry,
+        # no encounter diagnosis, no drug treating it, and only the one visit saying so. Where the
+        # record does evidence the illness the entry was added to the problem list instead, which
+        # is `let_the_problem_list_say_what_they_have`'s work; these are the ones left over.
+        #
+        # Three carry a whole background block rather than one name. PT000685's assessment lists a
+        # depressive disorder, a diabetes and an atrial fibrillation with heart failure, against a
+        # problem list holding only his albinism-related skin cancer and a chart holding no drugs
+        # at all, so the slot is filled with the background he does have. EV000381's parenthesis
+        # names five illnesses and holds two. EV000383's spinal cord injury stays, because his
+        # objective records the paraplegia it caused -- an examination finding is evidence where a
+        # background list is not -- and it is added to his list; the depression and the diabetes
+        # beside it are not.
+        #
+        # PT000495 is the other way round: his notes name a hepatitis B twice while his chart runs
+        # sofosbuvir/daclatasvir, which treats hepatitis C and nothing else, so the letter moves.
+        # And two notes keep a template's own scaffolding -- an unfilled "CKD stage ?" where the
+        # record never stages it, and a question with its answer still attached.
+        AsAPassageIsSettled('PT000418', 2, 'subjective',
+                            'known HIV infection, sickle cell disease and a prior spinal cord injury',
+                            'known HIV infection and sickle cell disease'),
+        AsAPassageIsSettled('PT000685', 1, 'assessment',
+                            'Background chronic conditions: Recurrent depressive disorder (stable on current regimen), Type 2 diabetes mellitus (well\u2011controlled), atrial fibrillation with chronic heart failure (stable, under cardiology follow\u2011up). ',
+                            'Background chronic conditions: albinism, with the skin cancer risk it carries, under dermatology follow\u2011up.'),
+        AsAPassageIsSettled('PT000700', 1, 'subjective',
+                            'a history of childhood poliomyelitis, atrial fibrillation and chronic post\u2011stroke sequelae',
+                            'a history of childhood poliomyelitis with residual paralysis'),
+        AsAPassageIsSettled('PT000700', 1, 'plan',
+                            '\n - Ongoing monitoring of atrial fibrillation rhythm and rate at routine cardiology visits.',
+                            ''),
+        AsAPassageIsSettled('PT001342', 1, 'assessment',
+                            'chronic obstructive pulmonary disease, chronic heart failure and atrial fibrillation',
+                            'chronic obstructive pulmonary disease and chronic heart failure'),
+        AsAPassageIsSettled('PT000495', 1, 'subjective',
+                            'chronic hepatitis B\u2011related cirrhosis',
+                            'chronic hepatitis C\u2011related cirrhosis'),
+        AsAPassageIsSettled('PT000495', 1, 'assessment',
+                            'secondary to chronic hepatitis B infection',
+                            'secondary to chronic hepatitis C infection'),
+        AsAPassageIsSettled('PT000082', 24, 'assessment',
+                            '(CKD stage ?,',
+                            '(chronic kidney disease,'),
+        AsAPassageIsSettled('PT000507', 1, 'daily_notes',
+                            'Patient remains intubated? No, airway patent, breathing spontaneously.',
+                            'The patient is no longer intubated, with a patent airway and spontaneous breathing.'),
         # Four notes deny the whole of a history the problem list holds. A denial with an object
         # ("no prior history of seizures") is ordinary and left alone; these four deny everything.
         AsAPassageIsSettled("PT000067", 16, "subjective",
@@ -269,7 +478,46 @@ AS_A_PASSAGE_IS_SETTLED: Dict[str, Tuple[AsAPassageIsSettled, ...]] = {
                             "2. Background stable epilepsy and a recent Guillain-Barre syndrome, "
                             "now recovering (neither bearing on this presentation)."),
     ),
-    "eval": (),
+    "eval": (
+        # EV000309's second visit carries its first visit's summary word for word, with the one
+        # interval mutated from three weeks since delivery to two months. Its own note is a
+        # four-day review: the mood has partly improved on sertraline, she sleeps four to five
+        # hours, the repeat EPDS is 14 rather than 16, and the plan adds cognitive-behavioural
+        # therapy and a support group. The brief that quotes this summary inherits all of it.
+        AsAPassageIsSettled("EV000309", 2, WHERE_THE_PLAN_SUMS_IT_UP,
+                            "Esperance was seen in clinic with tearfulness, low mood, feeling "
+                            "unable to cope with the baby, poor sleep even when the baby sleeps "
+                            "and anxiety for 2 months since delivery. Tearful, low mood, "
+                            "anxious, coherent, no psychotic features, EPDS score 16, baby "
+                            "well-cared-for. Diagnosed with Postpartum depression; "
+                            "psychoeducation, family support with night feeds, peer support "
+                            "group, sertraline (compatible with breastfeeding), review in 1 "
+                            "week.",
+                            "Esperance returned four days after the first visit with "
+                            "tearfulness and low mood that persisted but had slightly improved "
+                            "on sertraline, sleeping 4-5 hours a night. Tearful but "
+                            "cooperative, no psychotic features, EPDS score 14, baby "
+                            "well-nourished and feeding appropriately. Diagnosed with "
+                            "Postpartum depression; sertraline continued, referral for "
+                            "cognitive-behavioural therapy and a postpartum support group, "
+                            "psychoeducation on sleep and night feeds, repeat full blood count "
+                            "in 4 weeks, review in 2 weeks."),
+        AsAPassageIsSettled('EV000116', 8, 'subjective',
+                            'No known diabetes.',
+                            'Known type\xa01 diabetes mellitus, on insulin.'),
+        AsAPassageIsSettled('EV000126', 17, 'subjective',
+                            'three weeks after delivery',
+                            'about seven months after delivery'),
+        AsAPassageIsSettled('EV000381', 2, 'subjective',
+                            '(diabetic peripheral neuropathy, hypertension, BPH, chronic liver disease, hepatitis\u202fB)',
+                            '(hypertension, chronic lower back pain)'),
+        AsAPassageIsSettled('EV000383', 1, 'assessment',
+                            'Chronic comorbidities (depression, type\xa02 diabetes, spinal cord injury) remain stable',
+                            'His chronic spinal cord injury remains stable'),
+        AsAPassageIsSettled('EV000415', 1, 'assessment',
+                            ' in a patient with known diabetic peripheral neuropathy',
+                            ''),
+    ),
 }
 
 
@@ -285,6 +533,28 @@ def the_plan_item_at(record: Dict[str, Any], at: int) -> Optional[Dict[str, Any]
                  if item.get("event_index") == at), None)
 
 
+def the_header_block_holding(record: Dict[str, Any], field: str) -> Tuple[Dict[str, Any], str]:
+    """The block one header field lives in, and the key it is read by inside that block.
+
+    A header field named with dots reaches into a nested block, so that
+    `sociocultural.household_structure` settles the same way a top-level field does. The
+    sociocultural block is the one that needs it: its fields describe the person as much as the
+    top-level ones do, and they cannot be reached without walking into it.
+
+    Args:
+        record: One patient record.
+        field: A header field, or a dotted path into a block of one.
+
+    Returns:
+        The block holding the field, and the key to read it by.
+    """
+    holder = record
+    *blocks, key = field.split(".")
+    for block in blocks:
+        holder = holder[block]
+    return holder, key
+
+
 def settled_in_the_header(record: Dict[str, Any], row: AsAHeaderIsSettled) -> bool:
     """Write one header field to what the rest of the record says, in place.
 
@@ -298,13 +568,14 @@ def settled_in_the_header(record: Dict[str, Any], row: AsAHeaderIsSettled) -> bo
     Raises:
         ValueError: If the field reads neither value.
     """
-    written = record.get(row.field)
+    holder, key = the_header_block_holding(record, row.field)
+    written = holder.get(key)
     if written == row.instead:
         return False
     if written != row.was:
         msg = f"{row.mrn} {row.field} reads {written!r}, not {row.was!r}"
         raise ValueError(msg)
-    record[row.field] = row.instead
+    holder[key] = row.instead
     return True
 
 

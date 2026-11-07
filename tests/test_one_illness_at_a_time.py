@@ -220,7 +220,17 @@ def test_a_recited_list_of_one_reads_as_one() -> None:
 #
 # Two of the thirteen reach four only because a traumatic amputation counts as a system of its own:
 # PT000203 at thirty-four and PT000428 at twenty-nine are each three illnesses and a lost limb.
-A_FOURTH_SYSTEM_IS_CARRIED_BY = 13
+#
+# Seven more arrive the same way, when the same pass is given the illnesses a reading of every
+# "known X" and "background of X" clause found their lists omitting. Each was already being
+# followed: PT000389's breast cancer at twelve mentions across eight visits and PT000282's
+# recurrent depressive disorder at twelve across nine; PT000117's colorectal cancer and PT000163's
+# oral cancer at eight each; EV000099's chronic lower back pain at nine; PT000169's prostate cancer,
+# whose plan carries "routine prostate cancer surveillance as per oncology schedule"; and
+# PT000371's hypothyroidism, which a note names as the cause of the fatigue it is treating. The
+# reading above holds for them too -- the list catching up with the chart, not the generator
+# stacking an illness -- and nineteen of 1,951 is still almost nobody.
+A_FOURTH_SYSTEM_IS_CARRIED_BY = 19
 
 
 def test_almost_nobody_carries_more_than_three_independent_illnesses() -> None:

@@ -237,6 +237,39 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
     # A background paragraph repeated at seven visits names both, and the carcinoma is "prior" at
     # the last of them, which is the record following a cancer rather than mentioning one.
     "PT000203": ("Asthma", "Nasopharyngeal carcinoma"),
+    # Twenty records whose notes name a chronic illness their list omits, found by reading every
+    # "known X" and "background of X" clause against the corpus's own vocabulary of problem-list
+    # entries. Each is kept here rather than struck from the note because the record means it: the
+    # illness is asserted across two or more visits, or a drug on the chart treats it and nothing
+    # else explains that drug. An aetiology is not an entry -- PT000074, PT000140 and PT000203 name
+    # a hepatitis as the cause of a cirrhosis their lists already carry, and those stay as prose.
+    # Nor is a name the list already holds in another form: EV000062 and EV000155 carry "Peptic
+    # Ulcer Disease" where the note says chronic, PT000720 carries "Asthma-COPD overlap" which is
+    # the obstruction, PT000124 and PT000448 carry an amputation the note calls lower-limb, and
+    # PT000325's is above-knee. Five more that a substring test alone called omissions.
+    "EV000099": ("Chronic Lower Back Pain",),
+    "EV000185": ("Hypertension",),
+    "EV000381": ("Hypertension",),
+    "PT000032": ("Generalized Anxiety Disorder",),
+    "PT000084": ("Chronic Peptic Ulcer Disease",),
+    "PT000117": ("Colorectal cancer",),
+    "PT000163": ("Oral cancer, tobacco-related",),
+    "PT000169": ("Prostate cancer",),
+    "PT000282": ("Recurrent Depressive Disorder",),
+    "PT000342": ("Liver cirrhosis / chronic liver disease",),
+    "PT000354": ("Nasopharyngeal carcinoma",),
+    "PT000371": ("Hypothyroidism",),
+    "PT000381": ("Hypertension",),
+    "PT000389": ("Breast cancer",),
+    "PT000434": ("Cardiomyopathy",),
+    # A tenofovir on the chart and a list carrying only his back pain. The cirrhosis and the
+    # diabetes are named beside the hepatitis in the same sentence.
+    "PT000734": ("Chronic Hepatitis B", "Type 2 Diabetes Mellitus",
+                 "Liver cirrhosis / chronic liver disease"),
+    "PT001259": ("Peptic Ulcer Disease",),
+    # One visit, and its objective records "paraplegia from chronic spinal cord injury noted but
+    # no new deficits". An examination finding is evidence where a background list is not.
+    "EV000383": ("Spinal cord injury",),
     # Eleven mentions across seven visits, opening with "known COPD and chronic hepatitis
     # B-related cirrhosis" -- the cirrhosis is listed and the obstruction beside it is not.
     "PT000495": ("Chronic Obstructive Pulmonary Disease (COPD)",),
@@ -281,6 +314,8 @@ A_NAME_THE_RECORD_MAKES_PRECISE: Dict[str, Tuple[str, str]] = {
     # Admitted in ketoacidosis at twenty-four and at thirty-two; both notes code it E10.1, which
     # is the type 1 code, and the first names the type in as many words.
     "PT000546": ("Diabetes mellitus", "Type 1 Diabetes Mellitus"),
+    # A list that says only "Advanced cancer, palliative phase" beside a note naming the tumour.
+    "PT001179": ("Advanced cancer, palliative phase", "Nasopharyngeal carcinoma"),
     "EV000366": ("Diabetes mellitus", "Type 1 Diabetes Mellitus"),
     # A dyslipidaemia on a two-year-old's list reads as an adult condition misfiled, and twice a
     # reviewer has read it that way. It is not misfiled: twelve of his visits name it, his mother

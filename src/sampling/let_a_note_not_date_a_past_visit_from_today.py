@@ -19,9 +19,11 @@ PT000062's would turn "last visit 7 weeks ago" into "yesterday", the yesterday o
 appointment -- and the previous visit of the same illness exists for only a handful. A clause with
 no figure states nothing false, and nothing is invented, which is the whole of the repair.
 
-Fifty further claims match neither the note's own offset nor any gap the record holds. Those are
-left: each needs the record read rather than a rule, and a figure that is merely unexplained is not
-a figure that is contradicted.
+Thirty-seven further claims match neither the note's own offset nor any gap the record holds, and
+those lose their figures too: the clause reads true without one, and no replacement is derivable
+for the same reason. What is left standing is legitimate rather than unchecked -- sixteen claims
+reach further back than the record's own first visit, which the chart cannot verify or deny, and
+thirteen sit in records with no earlier visit at all.
 
 Usage:
     python src/sampling/let_a_note_not_date_a_past_visit_from_today.py [--dry-run]
@@ -114,6 +116,31 @@ def it_restates_the_notes_own_offset(said: float, when: float, gaps: List[float]
     return near(said, when) and not any(near(said, gap) for gap in gaps)
 
 
+def it_matches_no_gap_the_record_holds(said: float, gaps: List[float]) -> bool:
+    """Whether a claim names an interval no gap between the record's own visits accounts for.
+
+    A figure that is merely unexplained is not one the record contradicts, so these were left alone
+    at first and are dropped now for the same reason the contradicted ones were: the clause reads
+    true without the figure, and no replacement is derivable, because the visit a note means by
+    "the last visit" is not decidable in a record whose patients carry many unrelated visits days
+    apart.
+
+    Two readings are legitimate and excluded. A record with nothing before this visit cannot be
+    contradicted by a claim about an earlier one, and a claim reaching further back than the
+    record's own first visit is unverifiable rather than wrong -- the chart does not go that far.
+
+    Args:
+        said: How many days back the claim places the visit it names.
+        gaps: How long before this visit each earlier visit of the record was.
+
+    Returns:
+        Whether the record accounts for the figure nowhere.
+    """
+    if not gaps or said > max(gaps):
+        return False
+    return not any(abs(said - gap) <= max(A_FEW_DAYS, gap * CLOSE_ENOUGH) for gap in gaps)
+
+
 def the_span_to_cut(said: "re.Match[str]", passage: str) -> Tuple[int, int]:
     """Where the interval sits in a passage, and how much of its clause goes with it.
 
@@ -150,7 +177,8 @@ def the_interval_dropped(passage: str, when: float, gaps: List[float]) -> Tuple[
         if A_DAY_NOUGHT_HEADING.search(looking_back):
             continue
         figure = float(said.group(2)) * DAYS_IN[said.group(3).lower()]
-        if not it_restates_the_notes_own_offset(figure, when, gaps):
+        if not (it_restates_the_notes_own_offset(figure, when, gaps)
+                or it_matches_no_gap_the_record_holds(figure, gaps)):
             continue
         start, end = the_span_to_cut(said, passage)
         passage = f"{passage[:start]}{passage[end:]}"
@@ -221,7 +249,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     if dropped and not dry_run:
         write(DATA_DIR / emr_file, emr)
         write(DATA_DIR / patients_file, patients)
-    return {"an interval counted from today rather than from the note": dropped} if dropped else {}
+    return {"an interval the record does not account for": dropped} if dropped else {}
 
 
 def main() -> None:

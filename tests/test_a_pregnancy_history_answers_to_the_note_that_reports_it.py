@@ -24,7 +24,7 @@ from sampling.let_a_pregnancy_history_answer_to_the_note_that_reports_it import 
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 # Her note reads "No prior pregnancies", so her field and her note agree.
-THE_RECORD_WHOSE_NOTE_DENIES_ONE = "PT000067"
+THE_RECORD_WHOSE_NOTE_DENIED_ONE = "PT000067"
 
 
 @pytest.fixture(scope="module")
@@ -86,9 +86,18 @@ def test_no_record_denies_a_prior_pregnancy_its_own_notes_report(charts, records
     assert off == [], off[:10]
 
 
-def test_the_record_whose_note_denies_a_prior_pregnancy_is_left_alone(records):
-    assert records[THE_RECORD_WHOSE_NOTE_DENIES_ONE]["pregnancy_status"] == (
-        DENIES_A_PRIOR_PREGNANCY)
+def test_the_record_whose_note_denied_a_prior_pregnancy_now_reports_one(records):
+    """Her conversation asks about a postpartum haemorrhage, which the field has to ground."""
+    assert records[THE_RECORD_WHOSE_NOTE_DENIED_ONE]["pregnancy_status"] == REPORTS_ONE
+
+
+def test_no_note_of_hers_still_denies_the_pregnancy_her_field_reports(charts):
+    assert never_had_one(charts[THE_RECORD_WHOSE_NOTE_DENIED_ONE]) is False
+
+
+def test_the_denial_guard_still_reads_a_denial_where_one_is_written():
+    """The guard is right in general; it was the sentence under it that was wrong."""
+    assert never_had_one([{"note": {"note": {"subjective": "No prior pregnancies."}}}]) is True
 
 
 def test_the_value_the_pass_writes_is_one_the_corpus_already_carries(records):

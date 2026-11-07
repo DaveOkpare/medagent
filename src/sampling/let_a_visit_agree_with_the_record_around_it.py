@@ -50,7 +50,7 @@ visit 1, which is the reason those panels are drawn, so the monitoring stays and
 
 PT000495's epilepsy is registered at visit 2, which presents a first seizure -- "no prior history of
 seizures" -- and starts the carbamazepine every later visit continues. Visit 1, six months earlier,
-opens "with known epilepsy, COPD and chronic hepatitis B-related cirrhosis" and calls the epilepsy
+opens "with known epilepsy, COPD and chronic hepatitis C-related cirrhosis" and calls the epilepsy
 stable, and prescribes no antiepileptic. The epilepsy goes from both clauses; the COPD stays,
 because ten places across her record describe it even though her problem list does not carry it.
 
@@ -501,10 +501,14 @@ AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
         "PT000494", 12, "subjective",
         "with known bipolar disorder, chronic kidney disease and type 2 diabetes",
         "with known bipolar disorder and type 2 diabetes"),
+    # The hepatitis is a C, not a B: the chart runs sofosbuvir/daclatasvir, which treats hepatitis C
+    # and nothing else, and `let_a_detail_agree_with_the_record_that_holds_it` moved the letter on
+    # that evidence. The epilepsy is still what this row is for; the letter travels with it so the
+    # sentence has one reading rather than two passes each asserting their own.
     AsThePassageReads(
         "PT000495", 1, "subjective",
-        "with known epilepsy, COPD and chronic hepatitis B‑related cirrhosis",
-        "with known COPD and chronic hepatitis B‑related cirrhosis"),
+        "with known epilepsy, COPD and chronic hepatitis C‑related cirrhosis",
+        "with known COPD and chronic hepatitis C‑related cirrhosis"),
     AsThePassageReads(
         "PT000495", 1, "assessment",
         "Co‑existent epilepsy and COPD are stable and do not contribute to the acute "

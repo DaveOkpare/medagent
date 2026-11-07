@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from sampling.let_a_note_not_date_a_past_visit_from_today import (
     A_VISIT_RECALLED, COHORT_FILES, DATA_DIR, DAYS_IN, OLD_ENOUGH_TO_TELL, _when,
-    it_restates_the_notes_own_offset, the_gaps_behind, the_interval_dropped, the_note_settled,
+    it_matches_no_gap_the_record_holds, it_restates_the_notes_own_offset, the_gaps_behind, the_interval_dropped, the_note_settled,
     the_recap_of)
 
 THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
@@ -177,3 +177,40 @@ def test_the_recap_of_a_visit_is_found_by_its_index() -> None:
 
 def test_a_visit_the_timeline_does_not_summarise_has_no_recap() -> None:
     assert the_recap_of({"expected_event_timeline": [{"event_index": 4}]}, 9) is None
+
+
+# ---- a figure no gap in the record accounts for --------------------------------------------------
+
+def test_a_figure_matching_no_gap_the_record_holds_is_dropped() -> None:
+    """The clause reads true without it, and no replacement is derivable from the record."""
+    assert it_matches_no_gap_the_record_holds(60.0, [30.0, 90.0]) is True
+
+
+def test_a_figure_matching_a_gap_the_record_holds_is_kept() -> None:
+    assert it_matches_no_gap_the_record_holds(90.0, [30.0, 90.0]) is False
+
+
+def test_a_record_with_nothing_before_the_visit_contradicts_no_claim() -> None:
+    """A chart that begins here cannot deny that the patient was seen before it did."""
+    assert it_matches_no_gap_the_record_holds(180.0, []) is False
+
+
+def test_a_claim_reaching_past_the_records_first_visit_is_unverifiable() -> None:
+    """Sixteen do this. The chart does not go that far back, which is not the same as being wrong."""
+    assert it_matches_no_gap_the_record_holds(900.0, [30.0, 90.0]) is False
+
+
+def test_the_gap_tolerance_is_proportional_here_too() -> None:
+    assert it_matches_no_gap_the_record_holds(330.0, [300.0]) is False
+    assert it_matches_no_gap_the_record_holds(200.0, [300.0]) is True
+
+
+def test_an_unexplained_figure_comes_out_of_the_passage() -> None:
+    passage = "He has been well since the last visit 2 months ago."
+    settled, dropped = the_interval_dropped(passage, 1140.0, [30.0, 120.0])
+    assert (settled, dropped) == ("He has been well since the last visit.", 1)
+
+
+def test_a_passage_whose_figure_names_a_real_gap_keeps_it() -> None:
+    passage = "He has been well since the last visit 4 months ago."
+    assert the_interval_dropped(passage, 1140.0, [30.0, 120.0]) == (passage, 0)
