@@ -218,6 +218,20 @@ AN_INTERVAL_MISCOUNTED: Tuple[AnIntervalMiscounted, ...] = (
         "PT000458", 6, "subjective",
         "3 months after her previous visit (at which time LDL was 148 mg/dL)",
         "6 months after her previous visit (at which time LDL was 115 mg/dL)", 5),
+    # --- round 30's four
+    # Her prosthetic reviews are 29 days apart, and the later one puts a year between them.
+    AnIntervalMiscounted("PT000197", 12, "subjective",
+                         "at her last prosthetic review 12 months ago",
+                         "at her last prosthetic review one month ago", 11),
+    # The urinary tract infection it recalls is six months back, not a few weeks.
+    AnIntervalMiscounted("PT000234", 7, "subjective",
+                         "the urinary tract infection he experienced a few weeks ago",
+                         "the urinary tract infection he experienced six months ago", 6),
+    # "Sixteen months" is visit 1's own offset from today; the gap between the two cholera
+    # outbreaks is seven weeks.
+    AnIntervalMiscounted("EV000393", 2, "subjective",
+                         "a prior episode of cholera approximately sixteen months ago",
+                         "a prior episode of cholera approximately seven weeks ago", 1),
 )
 
 

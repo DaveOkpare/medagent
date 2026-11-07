@@ -89,10 +89,19 @@ REPORTED_WHERE_IT_WAS_NOT_ARRANGED = (
     ReportedWhereItWasNotArranged("PT000434", 4, "wide local excision",
                                   "a discharge summary's hospital course records this admission"),
 )
-# The six it stays on, listed so a reader can see they were read and left: each patient's problem
+# The five it stays on, listed so a reader can see they were read and left: each patient's problem
 # list carries the cancer and the visit before the sentence is that cancer's own appointment.
 REPORTED_WHERE_IT_WAS_ARRANGED = (("PT000074", 10), ("PT000149", 16), ("PT000166", 3),
-                                  ("PT000248", 12), ("PT000257", 17), ("PT000489", 2))
+                                  ("PT000248", 12), ("PT000257", 17))
+# A sixth passed the test above and is refuted by what comes after it instead. Arranging an
+# operation at the previous visit is necessary but not sufficient: PT000489's visit 1 offers
+# "radical hysterectomy or chemoradiation" as alternatives, her disease is locally advanced with
+# parametrial extension, which is treated with chemoradiation rather than surgery, and her visit 7
+# readmits her six months after the claim with a bulky 5 cm cervical lesion and locally advanced
+# carcinoma. Applying that reading to all six leaves only this one: no later visit of the other
+# five describes live disease. `let_a_note_agree_with_the_history_its_record_keeps` carries the
+# sentence back to the referral the plan actually made.
+REPORTED_AND_THEN_REFUTED_BY_A_LATER_VISIT = (("PT000489", 2),)
 
 
 def the_sentence_for(operation: str) -> str:

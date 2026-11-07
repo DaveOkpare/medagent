@@ -23,7 +23,9 @@ AN_OPERATION = ("wide local excision", "radical hysterectomy", "radical cystecto
 # The note types whose fields hold an interval history. A day-by-day narrative does not.
 AN_INTERVAL_HISTORY_SITS_IN = "Outpatient SOAP Note (Fresh/Outpatient visits)"
 # Six left standing, four taken out: the whole class the generator's sentence reached.
-OPERATIONS_THE_CORPUS_REPORTS = 6
+# Five, since `let_a_note_agree_with_the_history_its_record_keeps` carried PT000489's claim back
+# to the referral its plan arranged: a later visit readmits her with the tumour still there.
+OPERATIONS_THE_CORPUS_REPORTS = 5
 
 
 @pytest.fixture(scope="module")
