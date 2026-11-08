@@ -102,7 +102,7 @@ def test_the_well_child_check_no_longer_calls_the_heart_unremarkable():
 
 
 def test_the_well_child_check_agrees_with_the_visit_beside_it():
-    """Its sibling visit grades the weight below the 3rd centile and the visit is the same day."""
+    """Its sibling visit reads the weight off the same chart, on the same day."""
     events = _cohort("train")["PT000064"]
     cardiology = the_visit_at(events, 3)
     routine = the_visit_at(events, 4)
@@ -113,7 +113,7 @@ def test_the_well_child_check_agrees_with_the_visit_beside_it():
         (routine.get("vitals") or {}).get("weight_kg"))
     whole = " ".join(passage for _, passage in _the_passages(routine))
     assert "without abnormal findings" not in whole
-    assert "3rd centile" in whole
+    assert "50th centile" in whole
 
 
 @pytest.mark.parametrize("mrn,words", [

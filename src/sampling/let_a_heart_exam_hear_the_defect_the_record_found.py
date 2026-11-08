@@ -24,8 +24,9 @@ defect. So the closure the referral arranged is recorded once, in the first note
 it, the way this corpus carries every other operation -- as reported history. That one sentence
 settles all seven notes.
 
-**PT000064** is diagnosed at visit 3 with a 6 mm defect, "early heart failure and failure to
-thrive", a grade 3/6 pansystolic murmur and 6 kg "below 3rd centile for age". Visit 4 is a
+**PT000064** is diagnosed at visit 3 with a 6 mm defect, early heart failure, a grade 3/6
+pansystolic murmur and hepatomegaly; `let_a_childs_growth_record_agree_with_its_chart` reads
+her weight off her own chart, where it is above the median rather than below the 3rd centile. Visit 4 is a
 well-child check **on the same day** -- both are dated three months ago -- and it calls the
 cardiovascular examination unremarkable, the weight "appropriate for her age", the visit "a
 general medical examination without abnormal findings", and denies breathlessness in an infant
@@ -85,7 +86,7 @@ A_HEART_EXAM_SETTLED: Tuple[AHeartExamSettled, ...] = (
                       "appropriate for her age. Growth parameters remain satisfactory. "
                       "Cardiovascular, respiratory, abdominal and neurological examinations were "
                       "unremarkable.",
-                      "Her weight was recorded at 6 kg, below the 3rd centile for her age, "
+                      "Her weight was recorded at 6 kg, above the 50th centile for her age, "
                       "and height at 52.3 cm. A grade 3/6 pansystolic murmur is audible at "
                       "the left sternal edge, as recorded at today's cardiology review; "
                       "respiratory, abdominal and neurological examinations were unremarkable."),
@@ -100,7 +101,7 @@ A_HEART_EXAM_SETTLED: Tuple[AHeartExamSettled, ...] = (
                       "alongside today’s cardiology review of her large ventricular septal "
                       "defect. The infant’s vital signs are stable, and since her previous "
                       "appointment two months ago no new concerns have arisen beyond the septal "
-                      "defect and the poor weight gain reviewed today."),
+                      "defect reviewed today."),
     AHeartExamSettled("PT000064", 4, "plan",
                       "as part of routine screening for a healthy infant",
                       "as part of routine screening"),

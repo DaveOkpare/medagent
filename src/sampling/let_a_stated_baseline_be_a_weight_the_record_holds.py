@@ -116,11 +116,14 @@ NAMES_THE_WRONG_VISIT: Tuple[AStatedBaseline, ...] = (
     AStatedBaseline("PT000086", 8, "objective",
                     "up from 60 kg at previous visit",
                     "up from 58 kg recorded nearly two years earlier"),
-    # 25.2 is 25.3 mistyped: the chart holds 25.3 kg three weeks earlier, and the fall to 22.1
-    # happened between that visit and the next.
+    # The 25.2 kg is her profile's current weight, and visit 10 was holding it too until
+    # `let_a_childs_growth_record_agree_with_its_chart` read that visit off its neighbours.
+    # Her chart runs 21.9 to 22.3 kg either side of this visit, and the note itself reports
+    # that the weight "has not increased as expected" and calls the gain suboptimal, so there
+    # is no fall to report and the clause states what the rest of the note does.
     AStatedBaseline("PT000137", 12, "objective",
                     "down from 25.2 kg recorded at baseline six months earlier",
-                    "down from 25.3 kg recorded three weeks earlier"),
+                    "unchanged from 22.1 kg recorded at the previous visit"),
     AStatedBaseline("PT000181", 7, "objective",
                     "up from 30.0 kg at last visit",
                     "up from 27.4 kg recorded three months earlier"),
@@ -179,7 +182,7 @@ NO_CHANGE_TO_REPORT: Tuple[AStatedBaseline, ...] = (
     AStatedBaseline("EV000086", 4, "objective", " (down from 10.0 kg baseline)", ""),
     AStatedBaseline("EV000111", 5, "objective", " (down from 14 kg recorded at birth)", ""),
     AStatedBaseline("PT000454", 2, "objective", "Weight 3.5 kg (previous 3.2 kg), height",
-                    "Weight 3.5 kg, height"),
+                    "Weight 1.9 kg, height"),
 )
 
 # The note printed the patient header's weight for today's and demoted today's to a baseline.
@@ -226,10 +229,11 @@ ARGUES_FROM_THE_MOVED_FIGURE: Tuple[AStatedBaseline, ...] = (
                     "Growth appropriate for age."),
     AStatedBaseline("PT000403", 8, "subjective",
                     " (weight now 16.0 kg, down from previous visit)", ""),
-    # Her two visits are a day apart and both record 3.5 kg.
+    # Her two visits are a day apart and both record 1.9 kg, the weight
+    # `let_the_preterm_weight_follow_its_stated_birth_weight` reads off her stated birth weight.
     AStatedBaseline("PT000454", 2, "subjective",
                     "Weight has increased from 3.2 kg to 3.5 kg since the last visit, but",
-                    "Weight has held at 3.5 kg since yesterday's review, and"),
+                    "Weight has held at 1.9 kg since yesterday's review, and"),
     # The span here is `let_a_phrase_not_outlive_the_patient_it_is_about`'s, shortened to the
     # infant's own week of life, so only the share computed from the 3.2 kg comes out.
     AStatedBaseline("PT000454", 2, "assessment",

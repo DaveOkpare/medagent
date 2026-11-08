@@ -39,6 +39,7 @@ def test_no_record_carries_more_than_two_unexplained_catastrophes():
 
 def test_every_new_patient_is_a_person():
     """A patient written to carry a moved illness has a body, a burden and a conversation."""
+    from data.paediatric_reference import A_PRETERM_INDEX_FLOOR, states_a_preterm_birth
     from sampling.each_catastrophe_helpers import A_CHILD_IS_UNDER
     from sampling.let_the_problem_list_say_what_they_have import the_burden_of, the_tier_for
 
@@ -55,9 +56,13 @@ def test_every_new_patient_is_a_person():
             assert patient.get("tier") == the_tier_for(burden), mrn
             sessions = (seeds.get(mrn) or {}).get("sessions") or []
             assert sum(1 for session in sessions if session.get("is_current")) == 1, mrn
-            if float(patient.get("age") or 0) < A_CHILD_IS_UNDER:
+            age = float(patient.get("age") or 0)
+            if age < A_CHILD_IS_UNDER:
                 index = patient["weight_kg"] / ((patient["height_cm"] / 100) ** 2)
-                assert 10.0 <= index <= 32.0, f"{mrn}: body mass index {index:.1f}"
+                written = json.dumps(emr[mrn], ensure_ascii=False)
+                floor = (A_PRETERM_INDEX_FLOOR
+                         if states_a_preterm_birth(age, written) else 10.0)
+                assert floor <= index <= 32.0, f"{mrn}: body mass index {index:.1f}"
 
 
 def test_no_name_in_the_corpus_belongs_to_two_people():

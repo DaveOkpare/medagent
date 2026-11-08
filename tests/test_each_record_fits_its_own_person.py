@@ -54,6 +54,11 @@ def test_no_child_is_off_the_growth_curve():
         _on_the_curve,
     )
     from data.clinical_reference import MEDIAN_WEIGHT_BY_AGE
+    from data.paediatric_reference import (
+        A_PRETERM_INDEX_FLOOR,
+        WHAT_A_PRETERM_FIRST_YEAR_ALLOWS,
+        states_a_preterm_birth,
+    )
 
     for patients_file, _emr_file in COHORTS:
         for patient in _read(patients_file):
@@ -61,20 +66,23 @@ def test_no_child_is_off_the_growth_curve():
             height, weight = patient.get("height_cm"), patient.get("weight_kg")
             if age >= 18 or not height or not weight:
                 continue
+            whole = (json.dumps(patient, ensure_ascii=False)
+                     + json.dumps(_read(_emr_file).get(patient["mrn_no"]) or [],
+                                  ensure_ascii=False))
+            preterm = states_a_preterm_birth(age, whole)
+            least = WHAT_A_PRETERM_FIRST_YEAR_ALLOWS if preterm else 0.6
             for held, table, name in ((height, MEDIAN_HEIGHT_BY_AGE, "height"),
                                       (weight, MEDIAN_WEIGHT_BY_AGE, "weight")):
                 median = _on_the_curve(age, table)
-                assert 0.6 * median <= held <= 1.4 * median, (
+                assert least * median <= held <= 1.4 * median, (
                     f"{patient['mrn_no']} at {age}: {name} {held} against a median of "
                     f"{median:.1f}")
             index = weight / ((height / 100) ** 2)
             # Roughly the -3SD line of BMI-for-age across childhood. A child whose record says
             # they are malnourished is allowed below it; that is what the record is recording.
             wasted = re.search(r"malnutrition|wasting|marasmus|kwashiorkor|failure to thrive",
-                               json.dumps(patient, ensure_ascii=False)
-                               + json.dumps(_read(_emr_file).get(patient["mrn_no"]) or [],
-                                            ensure_ascii=False), re.I)
-            floor = 10.0 if wasted else 11.5
+                               whole, re.I)
+            floor = A_PRETERM_INDEX_FLOOR if preterm else 10.0 if wasted else 11.5
             assert floor <= index <= 32.0, f"{patient['mrn_no']}: body mass index {index:.1f}"
 
 

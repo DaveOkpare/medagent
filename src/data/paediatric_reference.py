@@ -9,6 +9,7 @@ Each range here is the upper limit of normal for the age band, and the filtratio
 bedside equation, which is what paediatrics uses where CKD-EPI is for adults only.
 """
 
+import re
 from typing import Dict, Optional, Tuple
 
 # Upper limit of normal by age, in the unit the corpus records: (youngest age the band covers, limit).
@@ -142,3 +143,29 @@ def written_range(parameter: str, age: float) -> Optional[str]:
     floors: Dict[str, Tuple[float, str]] = {"Creatinine": (0.4, "umol/L"), "Urea": (0.35, "mmol/L")}
     share, unit = floors[parameter]
     return f"{round(ceiling * share):g}-{ceiling:g} {unit}"
+
+
+# A record that dates its own birth before term, by the gestation it states or by the chapter of
+# codes for it.
+IT_STATES_A_PRETERM_BIRTH = re.compile(r"born at (?:2\d|3[0-6])\s*weeks|\bP07\.\d", re.I)
+A_PRETERM_FIRST_YEAR_IS_UNDER = 1.0
+# A preterm infant is read on the curve for their corrected age, so through that first year they
+# sit well below the curve a term-born child is read on: a 33-week birth at 1.8 kg is near the
+# third centile at 37 weeks corrected and barely half the term median for one month. The body mass
+# index follows it down, because a 33-week newborn is about 1.8 kg over 43 cm.
+WHAT_A_PRETERM_FIRST_YEAR_ALLOWS = 0.45
+A_PRETERM_INDEX_FLOOR = 9.0
+
+
+def states_a_preterm_birth(age: float, written: str) -> bool:
+    """Whether a child's own record dates their birth before term, inside their first year.
+
+    Args:
+        age: The patient's age in years.
+        written: The patient's profile and chart serialised together, which the gestation or the
+            code for a preterm birth appears somewhere in.
+
+    Returns:
+        `True` where the term growth curve is the wrong curve to read that child on.
+    """
+    return age < A_PRETERM_FIRST_YEAR_IS_UNDER and bool(IT_STATES_A_PRETERM_BIRTH.search(written))
