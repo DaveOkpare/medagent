@@ -15,12 +15,14 @@ import pytest
 from data.lab_values import outside_range
 from sampling.let_a_childs_growth_record_agree_with_its_chart import (
     A_CLAIM_SETTLED,
+    A_DOSE_SETTLED,
     A_FALL_WORTH_READING_CM,
     A_FIGURE_SETTLED,
     A_QUOTED_FIGURE_SETTLED,
     A_RATE_SCALED_WITH_ITS_HEIGHT,
     IT_IS_A_FILTRATION_RATE,
     the_claim_settled,
+    the_dose_settled,
     the_cohort_of,
     the_figure_settled,
     the_visit_at,
@@ -29,8 +31,9 @@ from sampling.let_a_childs_growth_record_agree_with_its_chart import (
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"train": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "patient_eval.json")}
 CLAIMS_THE_CHART_REFUTED = 13
-SENTENCES_QUOTING_A_MOVED_FIGURE = 4
-FIGURES_TAKEN_FROM_THE_PROFILE = 6
+SENTENCES_QUOTING_A_MOVED_FIGURE = 8
+FIGURES_TAKEN_FROM_THE_PROFILE = 7
+DOSES_RECOMPUTED_FROM_A_MOVED_WEIGHT = 3
 RATES_SCALED_WITH_A_HEIGHT = 2
 GROWING_AGE_YEARS = 18
 WHAT_ROUNDING_TO_A_WHOLE_RATE_ALLOWS = 1.0
@@ -90,6 +93,7 @@ def test_the_roster_is_the_class_that_was_measured():
     assert len(A_QUOTED_FIGURE_SETTLED) == SENTENCES_QUOTING_A_MOVED_FIGURE
     assert len(A_FIGURE_SETTLED) == FIGURES_TAKEN_FROM_THE_PROFILE
     assert len(A_RATE_SCALED_WITH_ITS_HEIGHT) == RATES_SCALED_WITH_A_HEIGHT
+    assert len(A_DOSE_SETTLED) == DOSES_RECOMPUTED_FROM_A_MOVED_WEIGHT
 
 
 @pytest.mark.parametrize("row", (*A_CLAIM_SETTLED, *A_QUOTED_FIGURE_SETTLED),
@@ -196,7 +200,44 @@ def test_the_well_child_check_agrees_with_the_cardiology_note_beside_it():
     assert "above the 50th centile for her age" in _the_passage("PT000064", 4, "objective")
 
 
+# The rule each of PT000064's visit-6 orders states in its own sentence.
+A_RULE_THE_SENTENCE_STATES = {"ceftriaxone": 75.0, "paracetamol": 15.0, "Ringer's lactate": 20.0}
+WHAT_A_WARD_ROUNDS_A_DOSE_TO = 0.08
+
+
+@pytest.mark.parametrize("row", A_DOSE_SETTLED, ids=lambda row: f"{row.mrn}-{row.at}-{row.drug}")
+def test_every_recomputed_dose_is_its_own_rule_on_the_charted_weight(row):
+    """Each sentence states a per-kilogram rule, and the order now reads it off the chart."""
+    event = the_visit_at(_cohort(the_cohort_of(row.mrn))[0][row.mrn], row.at)
+    order = next(one for one in event["medications"]
+                 if str(one["drug_name"]).lower() == row.drug.lower())
+    assert order["dosage"] == row.instead
+    wanted = A_RULE_THE_SENTENCE_STATES[row.drug] * event["vitals"]["weight_kg"]
+    assert abs(order["dosage"] - wanted) <= WHAT_A_WARD_ROUNDS_A_DOSE_TO * wanted
+
+
+def test_every_recomputed_dose_is_the_figure_its_own_sentence_quotes():
+    """An order and the sentence beside it name one dose, which they did not before."""
+    plan = _the_passage("PT000064", 6, "plan")
+    for drug, dose in (("ceftriaxone", 500), ("paracetamol", 100)):
+        assert f"{drug} {dose}\u202fmg" in plan.replace("IV ", "")
+    assert "150\u202fmL" not in plan
+    assert "130\u202fmL" in plan
+
+
+def test_the_baseline_weight_is_the_one_the_record_had_recorded():
+    """Its note calls the figure a baseline, and a baseline is a weight already in the chart."""
+    events = _cohort(the_cohort_of("PT000064"))[0]["PT000064"]
+    charted = [(one["metadata"]["event_index"], (one.get("vitals") or {}).get("weight_kg"))
+               for one in events]
+    at_six = dict(charted)[6]
+    assert "Weight 6.6\u202fkg (baseline)" in _the_passage("PT000064", 6, "objective")
+    assert at_six == 6.6
+    assert at_six in [weight for at, weight in charted if at < 6]
+
+
 def test_the_doses_resting_on_an_unmoved_weight_are_untouched():
+
     """PT000100's weight is monotone, so only its height and head move."""
     plan = _the_passage("PT000100", 7, "plan")
     assert all(words in plan for words in A_DOSE_RESTING_ON_AN_UNMOVED_WEIGHT)

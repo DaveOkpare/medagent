@@ -164,13 +164,35 @@ A_FIGURE_SETTLED: Tuple[AFigureSettled, ...] = (
     AFigureSettled("PT000137", 10, "weight_kg", 25.3, 22.0),
     AFigureSettled("PT000320", 7, "height_cm", 79.4, 73.5),
     AFigureSettled("PT000064", 6, "height_cm", 59.0, 56.5),
+    AFigureSettled("PT000064", 6, "weight_kg", 7.8, 6.6),
+)
+
+
+class ADoseSettled(NamedTuple):
+    """One order recomputed from the weight its own visit now charts."""
+
+    mrn: str
+    at: int
+    drug: str
+    was: float
+    instead: float
+
+
+# 75 mg/kg, 15 mg/kg and 20 mL/kg of 6.6 kg, which is what each sentence states the rule as. The
+# antipyretic order already read 120 mg against a sentence saying 72, so the two were apart before
+# the weight moved.
+A_DOSE_SETTLED: Tuple[ADoseSettled, ...] = (
+    ADoseSettled("PT000064", 6, "ceftriaxone", 600.0, 500.0),
+    ADoseSettled("PT000064", 6, "paracetamol", 120.0, 100.0),
+    ADoseSettled("PT000064", 6, "Ringer's lactate", 150.0, 130.0),
 )
 
 # The sentences that quote a moved figure, settled with it.
 A_QUOTED_FIGURE_SETTLED: Tuple[AClaimSettled, ...] = (
+    # Its weight is monotone and feeds two doses, so the span stops short of naming it.
     AClaimSettled("PT000100", 7, "objective",
-                  "Weight 9.3 kg, height 82.5 cm, MUAC 13.0 cm, head circumference 48 cm.",
-                  "Weight 9.3 kg, height 79.3 cm, MUAC 13.0 cm, head circumference 45.8 cm."),
+                  "height 82.5 cm, MUAC 13.0 cm, head circumference 48 cm.",
+                  "height 79.3 cm, MUAC 13.0 cm, head circumference 45.8 cm."),
     AClaimSettled("PT000137", 10, "objective", "Weight 25.3 kg, height 131.9 cm.",
                   "Weight 22.0 kg, height 129.1 cm."),
     # Visit 12 cited visit 10's leaked weight as a baseline it had fallen from, by way of
@@ -179,10 +201,18 @@ A_QUOTED_FIGURE_SETTLED: Tuple[AClaimSettled, ...] = (
                   "down from 25.3 kg recorded three weeks earlier",
                   "unchanged from 22.1 kg recorded at the previous visit"),
     AClaimSettled("PT000064", 6, "objective",
-                  "Weight 7.8 kg (baseline), height 59 cm, MUAC 13.5 cm, head "
-                  "circumference 41 cm.",
-                  "Weight 7.8 kg (baseline), height 56.5 cm, MUAC 13.5 cm, head "
-                  "circumference 41 cm."),
+                  "height 59 cm, MUAC 13.5 cm", "height 56.5 cm, MUAC 13.5 cm"),
+    # Her note calls this figure a baseline, and her baseline is the 6.6 kg her last visit
+    # recorded; 7.8 kg is the profile's weight 42 days early, which no visit had yet measured.
+    AClaimSettled("PT000064", 6, "objective",
+                  "Weight 7.8 kg (baseline)", "Weight 6.6 kg (baseline)"),
+    AClaimSettled("PT000064", 6, "plan", "IV ceftriaxone 600 mg (75 mg/kg)",
+                  "IV ceftriaxone 500 mg (75 mg/kg)"),
+    AClaimSettled("PT000064", 6, "plan", "IV paracetamol 72 mg (15 mg/kg)",
+                  "IV paracetamol 100 mg (15 mg/kg)"),
+    AClaimSettled("PT000064", 6, "plan",
+                  "Ringer's lactate 150 mL (≈20 mL/kg)",
+                  "Ringer's lactate 130 mL (≈20 mL/kg)"),
 )
 
 # A filtration rate is Schwartz on the height beside it, so a moved height scales its rate.
@@ -275,6 +305,30 @@ def the_rate_settled(event: Dict[str, Any], was: int, instead: int) -> bool:
     return bool(scaled)
 
 
+def the_dose_settled(event: Dict[str, Any], row: ADoseSettled) -> bool:
+    """Recompute one order from the weight its own visit charts, in place.
+
+    Args:
+        event: The visit whose orders are rewritten in place.
+        row: The order as written and at the rule its own sentence states.
+
+    Returns:
+        Whether it was written, which is `False` once it already reads the new way.
+
+    Raises:
+        ValueError: If the visit no longer holds that order.
+    """
+    for order in event.get("medications") or ():
+        if str(order.get("drug_name", "")).lower() != row.drug.lower():
+            continue
+        if order.get("dosage") == row.instead:
+            return False
+        order["dosage"] = row.instead
+        return True
+    msg = f"No {row.drug} order in {row.mrn} visit {row.at}"
+    raise ValueError(msg)
+
+
 def _visit_for(chart: Dict[str, Any], mrn: str, at: int) -> Dict[str, Any]:
     """The visit a row names, which the chart must still hold.
 
@@ -300,11 +354,14 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     rates = sum(the_rate_settled(_visit_for(chart, mrn, at), was, instead)
                 for mrn, at, was, instead in A_RATE_SCALED_WITH_ITS_HEIGHT
                 if the_cohort_of(mrn) == cohort)
-    if (claims or figures or rates) and not dry_run:
+    doses = sum(the_dose_settled(_visit_for(chart, row.mrn, row.at), row)
+                for row in A_DOSE_SETTLED if the_cohort_of(row.mrn) == cohort)
+    if (claims or figures or rates or doses) and not dry_run:
         write(chart_path, chart)
     counted = {"a growth claim the chart refutes": claims,
                "a figure taken from the profile": figures,
-               "a rate scaled with its height": rates}
+               "a rate scaled with its height": rates,
+               "a dose recomputed from that weight": doses}
     return {name: count for name, count in counted.items() if count}
 
 

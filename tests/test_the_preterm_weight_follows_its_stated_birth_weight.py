@@ -13,6 +13,7 @@ import pytest
 
 from sampling.let_the_preterm_weight_follow_its_stated_birth_weight import (
     AS_CHARTED,
+    A_FIRST_VISIT_PLAN_SETTLED,
     A_NOTE_HIGHLIGHT_SETTLED,
     A_PASSAGE_SETTLED,
     A_SUMMARY_SETTLED,
@@ -33,6 +34,7 @@ DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"train": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "patient_eval.json")}
 VISITS_THE_WEIGHT_MOVED = 3
 SENTENCES_QUOTING_IT = 7
+PLAN_WORDS_A_FIRST_VISIT_CANNOT_USE = 3
 # What her note states she was born at, and the day of life each visit is dated to.
 BORN_WEIGHING_KG = 1.8
 A_VISIT_IS_DAYS_OLD = {1: 6, 2: 7, 3: 21}
@@ -78,6 +80,7 @@ def _figure_after(text, words):
 def test_the_roster_is_the_class_that_was_measured():
     assert len(A_WEIGHT_CHARTED) == VISITS_THE_WEIGHT_MOVED
     assert len(A_PASSAGE_SETTLED) == SENTENCES_QUOTING_IT
+    assert len(A_FIRST_VISIT_PLAN_SETTLED) == PLAN_WORDS_A_FIRST_VISIT_CANNOT_USE
 
 
 @pytest.mark.parametrize("at,weighs", A_WEIGHT_CHARTED, ids=lambda one: str(one))
@@ -291,3 +294,32 @@ def test_a_highlight_already_written_is_not_written_twice():
 def test_a_planned_visit_the_timeline_lacks_is_refused():
     with pytest.raises(ValueError):
         the_planned_visit_at({"expected_event_timeline": []}, 1)
+
+
+@pytest.mark.parametrize("row", A_FIRST_VISIT_PLAN_SETTLED, ids=lambda row: repr(row.was)[:28])
+def test_the_first_visit_commences_what_it_does_not_continue(row):
+    assert row.instead in _passage(row.at, row.field)
+    assert row.was not in _passage(row.at, row.field)
+
+
+def test_the_first_visit_no_longer_asks_for_what_it_has_just_started():
+    """Its own fourth item asked for both supplements "from 2 weeks of age"."""
+    plan = _passage(1, "plan")
+    assert "from 2\u202fweeks of age" not in plan
+    assert "Continue cholecalciferol" not in plan
+    assert "Continue ferrous sulfate" not in plan
+    for drug in ("cholecalciferol", "ferrous sulfate"):
+        assert f"Commence {drug}" in plan
+
+
+def test_the_second_visit_does_continue_them():
+    """It is a day later, so by then there is something to continue."""
+    plan = _passage(2, "plan")
+    assert "Continue cholecalciferol" in plan
+    assert "Continue ferrous sulfate" in plan
+
+
+def test_both_supplements_are_ordered_at_the_visit_that_commences_them():
+    events, _ = _hers()
+    ordered = {str(one["drug_name"]).lower() for one in the_visit_at(events, 1)["medications"]}
+    assert {"cholecalciferol", "ferrous sulfate"} <= ordered

@@ -110,6 +110,19 @@ AN_ANTIPYRETIC_AT_ITS_RULE = AnAntipyreticAtItsRule(at=3, drug="paracetamol", in
 A_HIGHLIGHT_QUOTING_IT = ("paracetamol 60 mg four times daily", "paracetamol 32 mg four times daily")
 
 
+# Visit 1 is her first, six days old, and its plan said "Continue" of two supplements nothing had
+# started, while its own fourth item asked for them "from 2 weeks of age" -- a generic line that
+# contradicted the two orders above it. The visit commences both, so the words say so and the
+# generic line states what it is really asking for, which is that they run through the first year.
+A_FIRST_VISIT_PLAN_SETTLED: Tuple[APassageSettled, ...] = (
+    APassageSettled(1, "plan", "2. Continue cholecalciferol", "2. Commence cholecalciferol"),
+    APassageSettled(1, "plan", "3. Continue ferrous sulfate", "3. Commence ferrous sulfate"),
+    APassageSettled(1, "plan",
+                    "ensure vitamin\u202fD and iron supplementation from 2\u202fweeks of age;",
+                    "continue vitamin\u202fD and iron supplementation through the first year;"),
+)
+
+
 class ABriefSettled(NamedTuple):
     """One sentence of the profile's own event timeline, which the segment briefs read verbatim."""
 
@@ -262,6 +275,9 @@ def the_chart_settled(chart: Dict[str, Any]) -> Dict[str, int]:
         "a sentence quoting that weight":
             sum(the_passage_settled(the_visit_at(events, row.at), row)
                 for row in A_PASSAGE_SETTLED),
+        "a first visit continuing what it starts":
+            sum(the_passage_settled(the_visit_at(events, row.at), row)
+                for row in A_FIRST_VISIT_PLAN_SETTLED),
         "a visit dated by the infant's age":
             int(the_date_settled(the_visit_at(events, A_VISIT_MISDATED))),
         "a dose computed from that weight":
