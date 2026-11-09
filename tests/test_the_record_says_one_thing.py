@@ -70,7 +70,8 @@ from sampling.let_the_highlight_quote_the_figure_the_panel_recorded import (
     A_HIGHLIGHT_CORRECTED, A_PANEL_CORRECTED, the_highlight_settled, the_note_quotes,
     the_prose_of, the_values_by_name, they_are_the_same_reading)
 from sampling.let_the_note_weigh_the_body_the_chart_weighed import (
-    A_MEASURED_WEIGHT, IT_IS_A_WEIGHT_THAT_CHANGED, IT_IS_THE_BABYS, THE_SAME_BODY_WITHIN_KG)
+    A_BLOCK_WRITTEN_ON_THE_DAY_WEIGHED, A_CHILDS_CASE_IN_AN_ADULT_RECORD, A_MEASURED_WEIGHT,
+    IT_IS_THE_BABYS, THE_SAME_BODY_WITHIN_KG, it_quotes_nobodys_weighing, the_body_weighed_at)
 from sampling.let_the_header_be_written_for_this_record import (
     A_FIRST_VISIT, A_MARRIAGE, MORE_THAN_ONE_CONVERSATION, NOBODY_IS_MARRIED_UNDER,
     THE_SCHEME_ENROLS_THEM_FREE_FROM, WHERE_THE_OLD_ARE_ENROLLED,
@@ -87,7 +88,6 @@ from sampling.let_the_pregnancy_status_follow_the_pregnancy_the_record_holds imp
     when_a_pregnancy_last_ended)
 from sampling.let_the_care_plan_stand_on_the_latest_review import the_review_it_should_stand_on
 from sampling.integrity_rules import NAMED_AS_A_SECOND_EPISODE, repeated_one_off_events
-from sampling.let_the_order_obey_the_record_it_sits_in import the_order_replaced
 from sampling.let_every_figure_be_one_the_chart_holds import (
     _the_field_corrected, it_is_a_reading_a_cuff_reports)
 from sampling.let_the_infusion_be_charted_at_its_rate import (
@@ -333,24 +333,52 @@ def test_a_treatment_dose_of_enoxaparin_rounds_to_a_syringe_that_exists():
     assert _dose_this_body_wants(rule, 66.6) == pytest.approx(70.0)
 
 
-def test_no_note_quotes_a_weight_its_own_chart_contradicts(cohorts):
-    """A weight a clinician measured is the one the encounter's vitals recorded."""
-    for patients, emr, _ in cohorts:
+def test_no_note_quotes_a_weight_no_day_of_the_record_weighed(cohorts):
+    """A weight a visit measures is the reading its own chart holds, or the one before it.
+
+    A stay's later days are weighed on days the chart holds no reading for, so this asks it of
+    the blocks a visit writes on the day it was weighed.
+    """
+    for _, emr, _ in cohorts:
         for mrn, encounters in emr.items():
+            if mrn in A_CHILDS_CASE_IN_AN_ADULT_RECORD:
+                continue
+            for encounter in encounters:
+                if not (encounter.get("vitals") or {}).get("weight_kg"):
+                    continue
+                weighed = the_body_weighed_at(tuple(encounters), encounter)
+                for field, written in (the_note_of(encounter)).items():
+                    if field not in A_BLOCK_WRITTEN_ON_THE_DAY_WEIGHED:
+                        continue
+                    for found in A_MEASURED_WEIGHT.finditer(written):
+                        assert not it_quotes_nobodys_weighing(written, found, weighed), (
+                            f"{mrn} {field}: note says {found.group('figure')} kg, chart says "
+                            f"{weighed.today_kg} and last weighed {weighed.at_the_last_weighing_kg}")
+
+
+def test_no_note_quotes_a_weight_no_day_of_the_stay_could_hold(cohorts):
+    """Wherever a note measures a weight, it is within ten kilograms of the body admitted.
+
+    Past that, no day of the stay could have taken the reading, whatever day the line describes.
+    """
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            if mrn in A_CHILDS_CASE_IN_AN_ADULT_RECORD:
+                continue
             for encounter in encounters:
                 stored = (encounter.get("vitals") or {}).get("weight_kg")
                 if not stored:
                     continue
+                weighed = the_body_weighed_at(tuple(encounters), encounter)
                 for field, written in (the_note_of(encounter)).items():
                     if not isinstance(written, str):
                         continue
                     for found in A_MEASURED_WEIGHT.finditer(written):
-                        around = written[max(0, found.start() - 60):found.end() + 20]
-                        if (IT_IS_A_WEIGHT_THAT_CHANGED.search(around)
-                                or IT_IS_THE_BABYS.search(around)):
+                        if not it_quotes_nobodys_weighing(written, found, weighed):
                             continue
-                        assert abs(float(found.group(2)) - stored) <= THE_SAME_BODY_WITHIN_KG, \
-                            f"{mrn} {field}: note says {found.group(2)} kg, chart says {stored}"
+                        assert abs(float(found.group("figure")) - stored) \
+                            <= THE_SAME_BODY_WITHIN_KG, \
+                            f"{mrn} {field}: note says {found.group('figure')} kg, chart {stored}"
 
 
 def test_no_adult_record_is_narrated_as_an_infant(cohorts):

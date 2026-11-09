@@ -13,6 +13,13 @@ exceptions: PT000893's arrival pulse is 73 at the vitals block and at the 00:00 
 appears nowhere in the record; PT000406's admission glucose is 6 mmol/L in two panels of the same
 visit, and 7.8 mmol/L at its last daily draw.
 
+A growth rate is read the same way. Two notes state a weight gain in grams per kilogram per day,
+and PT000454's 9 is suboptimal for a 33-week preterm while PT000388's 18 sits inside the 15-to-20
+band such a baby is aimed at -- and 1.8 kg at birth to 4.6 kg at seven weeks is that rate written
+out. So PT000454's "suboptimal growth" stands and PT000388's "slow" and "suboptimal" go, in the
+two blocks that say them. Every other grams-per-kilogram-per-day figure in the corpus is a protein
+intake and not a gain at all.
+
 Four readings are refused rather than repaired, because the word is sound:
 
 - A problem list's `Essential hypertension -- well controlled (BP 118/76 mmHg)` names a standing
@@ -194,6 +201,18 @@ AS_THE_FINDING_ANSWERS_TO_ITS_FIGURE: Dict[str, Tuple[AsTheFindingAnswers, ...]]
             "with a pulse of 93 bpm, a blood pressure of 120/73 mmHg and",
             "both figures are the arrival round's, and neither a pulse of 93 nor a pressure of"
             " 120/73 bears its word out"),
+        AsTheFindingAnswers(
+            "PT000388", 4, "subjective",
+            "is now 7 weeks old and has had slow weight gain",
+            "is now 7 weeks old and has been gaining weight steadily",
+            "18 g/kg/day is inside the 15-20 a preterm's growth is aimed at, and 1.8 kg at birth"
+            " to 4.6 kg at seven weeks is the catch-up that rate describes"),
+        AsTheFindingAnswers(
+            "PT000388", 4, "assessment",
+            "2. Suboptimal weight gain despite regular breastfeeding.",
+            "2. Appropriate catch-up weight gain on regular breastfeeding.",
+            "the same rate, named in the block that prints it; PT000454's 9 g/kg/day is the"
+            " comparison, and that record's suboptimal growth stands"),
         AsTheFindingAnswers(
             "PT000218", 15, "hospital_course_narrative",
             "and hypertensive (BP 128/78)",

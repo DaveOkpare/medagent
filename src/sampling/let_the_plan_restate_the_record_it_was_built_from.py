@@ -44,10 +44,16 @@ What is not read as a disagreement, and the census that says so:
                       is partial there rather than wrong.
     30 highlights     Name a drug the visit does not order at all, which is
                       `let_the_highlight_name_the_drug_the_visit_ordered`'s class and settled there.
-    7 highlights      State the same dose in another unit -- "glyceryl trinitrate 400 mcg" against
-                      an order of 0.4 mg -- or state a per-kilogram rule rather than a dose
-                      ("Activated charcoal 1 g/kg").
-    9,188 highlights  Already state the order's dose, and 5,025 are not a drug-and-dose line.
+    3 highlights      State a per-kilogram rule rather than a dose -- "Activated charcoal 1 g/kg",
+                      "Mannitol 0.5 g/kg IV bolus" -- which the order's own grams cannot be
+                      compared with, and which each note states beside the gram it comes to.
+    9,500 highlights  Already state the order's dose, and 5,025 are not a drug-and-dose line.
+
+Four of those nine thousand five hundred state it in another unit, which a unit mismatch used to
+leave undecided: "glyceryl trinitrate 400 mcg" against an order of 0.4 mg, "ceftriaxone 2 g"
+against 2000 mg. Reading both as an amount of one kind settles them, and it settled one the other
+way too -- PT000105's eleventh visit planned "amoxicillin/clavulanate 0.9 g" where the order and
+the note both hold 750 mg, which is 150 mg less and not a spelling of the same dose.
 
 A per-kilogram rule cannot stand in for the prose, and the corpus's own medians show why: pooled
 over adults and children they put 415 orders at more than three times the median for their drug,
@@ -128,6 +134,16 @@ A_SPACE_OR_A_HYPHEN_BY_ANOTHER_NAME = {" ": " ", "\u00a0": " ", "‑": "-"}
 A_THOUSAND_APART = re.compile(r"(?<=\d)(?=(?:\d{3})+$)")
 # The unit a note may write one dose in instead: an adult's gram for a thousand milligrams.
 A_LARGER_UNIT = {"mg": ("g", 1000.0), "mcg": ("mg", 1000.0), "\u00b5g": ("mg", 1000.0)}
+# What one of each unit is worth in the smallest of its own kind, so a plan writing "2 g" can be
+# read against an order holding 2000 mg. A unit with no family of its own -- IU, units, a puff, a
+# per-kilogram rate -- stands as its own kind and compares with nothing but itself, which is what
+# keeps "Activated charcoal 1 g/kg" from being read as a dose in grams.
+A_UNIT_IS_WORTH = {"g": ("mass", 1000.0), "mg": ("mass", 1.0), "mcg": ("mass", 0.001),
+                   "\u00b5g": ("mass", 0.001), "L": ("volume", 1000.0), "mL": ("volume", 1.0)}
+# What two amounts may differ by and still be the same dose, as a share of the larger. The figures
+# being compared have each been through a unit, so the slack is proportional: a thousandth of a
+# gram is a tenth of a milligram, and a thousandth of two grams is two.
+THE_SAME_AMOUNT_WITHIN = 0.001
 # A dose of some other drug between a name and a figure means the figure is not this drug's. A
 # rate is not such a dose: "15 mg/kg per dose (approximately 440 mg)" states one drug's own.
 A_DOSE_OF_ITS_OWN = re.compile(
@@ -185,8 +201,8 @@ A_DOSE_THE_SILENT_NOTE_LEAVES: Tuple[ADoseTheSilentNoteLeaves, ...] = (
 )
 
 
-class ASummaryFigureSettled(NamedTuple):
-    """One figure a planned visit's summary states, and the one its own chart holds."""
+class ASummaryPassageSettled(NamedTuple):
+    """One passage a planned visit's summary states, and the one its own record holds."""
 
     mrn: str
     at: int
@@ -194,32 +210,36 @@ class ASummaryFigureSettled(NamedTuple):
     instead: str
 
 
-A_SUMMARY_FIGURE_SETTLED: Tuple[ASummaryFigureSettled, ...] = (
-    ASummaryFigureSettled("PT001448", 1, "weight 51.6 kg", "weight 53.0 kg"),
-    ASummaryFigureSettled("PT001452", 1, "weight 61.6 kg", "weight 60.1 kg"),
+A_SUMMARY_PASSAGE_SETTLED: Tuple[ASummaryPassageSettled, ...] = (
+    ASummaryPassageSettled("PT001448", 1, "weight 51.6 kg", "weight 53.0 kg"),
+    ASummaryPassageSettled("PT001452", 1, "weight 61.6 kg", "weight 60.1 kg"),
     # Its index is computed from the weight beside it, so it moves onto the 21.4 the note gives.
     # PT001448's index already reads as its own note does, and is left.
-    ASummaryFigureSettled("PT001452", 1, "BMI 27.1", "BMI 21.4"),
+    ASummaryPassageSettled("PT001452", 1, "BMI 27.1", "BMI 21.4"),
     # Four summaries quote a weight 0.3 to 0.8 kg from the chart's. Three of their notes restate
     # the chart's whole row -- blood pressure, pulse, temperature, respiratory rate, saturation
     # and, for two, the stored height, all exact -- with the weight the one figure adrift, and
     # `let_the_note_weigh_the_body_the_chart_weighed` brings those three lines to the chart. The
     # fourth states no weight at all, so the chart is the only measurement there is.
-    ASummaryFigureSettled("PT000411", 7, "weight 70.0 kg", "weight 69.2 kg"),
-    ASummaryFigureSettled("PT000686", 1, "weight 52.3 kg", "weight 52.7 kg"),
-    ASummaryFigureSettled("EV000071", 4, "weight 59.2 kg", "weight 58.9 kg"),
-    ASummaryFigureSettled("EV000130", 14, "weight 64.2 kg", "weight 64.5 kg"),
+    ASummaryPassageSettled("PT000411", 7, "weight 70.0 kg", "weight 69.2 kg"),
+    ASummaryPassageSettled("PT000686", 1, "weight 52.3 kg", "weight 52.7 kg"),
+    ASummaryPassageSettled("EV000071", 4, "weight 59.2 kg", "weight 58.9 kg"),
+    ASummaryPassageSettled("EV000130", 14, "weight 64.2 kg", "weight 64.5 kg"),
     # PT000388's summary is PT000454's, which three records share word for word. Its own note
     # reads "born at 33 weeks gestation weighing 1.8 kg, is now 7 weeks old" and "Weight 4.6 kg
     # (gain 18 g/kg/day)" -- and 18 g/kg/day is right, being 2.8 kg over 49 days against the
     # 3.2 kg average of the interval -- so the premise stays and the age and the weight move onto
     # the figures the note gives. Its plan continues both supplements "until 1 year of age", which
     # a seven-week-old is inside, so the summary stops starting them at an age already passed.
-    ASummaryFigureSettled("PT000388", 4, "now 3 weeks old", "now 7 weeks old"),
-    ASummaryFigureSettled("PT000388", 4, "Weight 2.1 kg (gain 18 g/kg/day)",
+    ASummaryPassageSettled("PT000388", 4, "now 3 weeks old", "now 7 weeks old"),
+    ASummaryPassageSettled("PT000388", 4, "Weight 2.1 kg (gain 18 g/kg/day)",
                           "Weight 4.6 kg (gain 18 g/kg/day)"),
-    ASummaryFigureSettled("PT000388", 4, "vitamin D and iron from 2 weeks",
-                          "vitamin D and iron continued through the first year"),
+    ASummaryPassageSettled("PT000388", 4, "vitamin D and iron from 2 weeks",
+                           "vitamin D and iron continued through the first year"),
+    # And the same visit calls its own 18 g/kg/day slow, which is inside the band a 33-week
+    # preterm's growth is aimed at. `let_a_named_finding_answer_to_its_own_figure` owns the two
+    # note blocks that say it; this is the summary's copy of the word.
+    ASummaryPassageSettled("PT000388", 4, "with slow weight gain", "with steady weight gain"),
 )
 
 
@@ -242,6 +262,49 @@ def the_note_of(event: Dict[str, Any]) -> str:
     for typographic, plain in A_SPACE_OR_A_HYPHEN_BY_ANOTHER_NAME.items():
         written = written.replace(typographic, plain)
     return written
+
+
+class AnAmount(NamedTuple):
+    """One dose as a quantity, so two doses written in different units can be compared.
+
+    `in_the_smallest_unit` is milligrams for a mass and millilitres for a volume. A unit with no
+    family of its own keeps its own name as `kind` and its figure unconverted, which leaves it
+    comparable with itself and with nothing else.
+    """
+
+    kind: str
+    in_the_smallest_unit: float
+
+    def is_the_same_dose_as(self, other: "AnAmount") -> bool:
+        """Whether `other` is this dose written another way.
+
+        Args:
+            other: The amount to compare with.
+
+        Returns:
+            `True` if both are the same quantity of the same kind.
+        """
+        if self.kind != other.kind:
+            return False
+        largest = max(abs(self.in_the_smallest_unit), abs(other.in_the_smallest_unit))
+        return abs(self.in_the_smallest_unit - other.in_the_smallest_unit) <= max(
+            THE_SAME_FIGURE, largest * THE_SAME_AMOUNT_WITHIN)
+
+
+def the_amount_of(dose: float, unit: Optional[str]) -> Optional[AnAmount]:
+    """One dose as a quantity in the smallest unit of its own kind.
+
+    Args:
+        dose: The figure as written.
+        unit: The unit beside it, as the plan or the order spells it.
+
+    Returns:
+        The amount, or `None` where no unit was written at all.
+    """
+    if not unit:
+        return None
+    kind, worth = A_UNIT_IS_WORTH.get(unit, (unit, 1.0))
+    return AnAmount(kind, dose * worth)
 
 
 def how_a_note_may_write(dose: float, unit: str) -> List[Tuple[str, str]]:
@@ -320,9 +383,10 @@ def the_orders_named(event: Dict[str, Any], drug: str) -> List[Dict[str, Any]]:
 def the_dose_the_record_holds(event: Dict[str, Any], line: str) -> Optional[str]:
     """One medication highlight rewritten to the dose the visit's own record holds.
 
-    A highlight is left alone unless exactly one order names its drug, that order's dose differs
-    from the highlight's, both are written in the same unit, and the note states the order's
-    figure and not the highlight's.
+    A highlight is left alone unless exactly one order names its drug, that order's dose is a
+    different amount from the highlight's once both are read in one unit, and the note states the
+    order's figure and not the highlight's. The order's unit is the one the highlight is rewritten
+    in, because that is the unit the note writes the dose in too.
 
     Args:
         event: The visit the highlight describes.
@@ -336,19 +400,21 @@ def the_dose_the_record_holds(event: Dict[str, Any], line: str) -> Optional[str]
         return None
     same = the_orders_named(event, found.group("drug"))
     doses = [one["dosage"] for one in same if one.get("dosage") is not None]
-    if len(doses) != 1 or abs(doses[0] - float(found.group("dose"))) <= THE_SAME_FIGURE:
+    if len(doses) != 1:
         return None
-    if found.group("unit") != same[0].get("dosage_unit"):
+    ordered_in = same[0].get("dosage_unit")
+    planned, ordered = (the_amount_of(float(found.group("dose")), found.group("unit")),
+                        the_amount_of(doses[0], ordered_in))
+    if planned is None or ordered is None or planned.is_the_same_dose_as(ordered):
         return None
     written = the_note_of(event)
     if the_note_states(written, found.group("drug"), float(found.group("dose")),
                        found.group("unit")):
         return None
-    if not the_note_states(written, found.group("drug"), doses[0], found.group("unit")) \
+    if not the_note_states(written, found.group("drug"), doses[0], ordered_in) \
             and not a_hand_settles(event, found.group("drug")):
         return None
-    return (f"{found.group('drug')} {doses[0]:g} "
-            f"{found.group('unit')} {found.group('rest')}")
+    return f"{found.group('drug')} {doses[0]:g} {ordered_in} {found.group('rest')}"
 
 
 def the_highlights_settled(planned: Dict[str, Any], event: Dict[str, Any]) -> int:
@@ -372,7 +438,7 @@ def the_highlights_settled(planned: Dict[str, Any], event: Dict[str, Any]) -> in
     return settled
 
 
-def the_summary_settled(planned: Dict[str, Any], row: ASummaryFigureSettled) -> bool:
+def the_summary_settled(planned: Dict[str, Any], row: ASummaryPassageSettled) -> bool:
     """Write one figure of a planned visit's summary to the one its chart holds, in place.
 
     Args:
@@ -431,7 +497,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     doses = sum(the_highlights_settled(planned, event)
                 for planned, event in every_planned_visit(profiles, chart))
     figures = sum(the_summary_settled(the_planned_visit_of(profiles, row.mrn, row.at), row)
-                  for row in A_SUMMARY_FIGURE_SETTLED if the_cohort_of(row.mrn) == cohort)
+                  for row in A_SUMMARY_PASSAGE_SETTLED if the_cohort_of(row.mrn) == cohort)
     if (doses or figures) and not dry_run:
         write(profiles_path, profiles)
     counted = {"a highlight the chart has moved past": doses,

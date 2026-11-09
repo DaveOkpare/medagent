@@ -15,9 +15,11 @@ import pytest
 from sampling.let_the_plan_restate_the_record_it_was_built_from import (
     A_DOSE_THE_SILENT_NOTE_LEAVES,
     A_HIGHLIGHT,
-    A_SUMMARY_FIGURE_SETTLED,
+    A_SUMMARY_PASSAGE_SETTLED,
     COHORT_FILES,
+    THE_SAME_FIGURE,
     a_hand_settles,
+    the_amount_of,
     every_planned_visit,
     the_cohort_of,
     the_dose_the_record_holds,
@@ -30,12 +32,13 @@ from sampling.let_the_plan_restate_the_record_it_was_built_from import (
 )
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
-SUMMARY_FIGURES_SETTLED = 10
+SUMMARY_PASSAGES_SETTLED = 11
 A_DOSE_NO_NOTE_ARBITRATES = 16
 # Each left-alone class, pinned so it cannot grow unnoticed. Nothing is left that the note
-# settles and nothing that it leaves silent, so only the differing units remain.
+# settles and nothing that it leaves silent, so only the per-kilogram rules remain -- a rule in
+# grams per kilogram is not an amount the order's grams can be read against.
 THE_NOTE_STATES_NEITHER = 0
-THE_UNITS_DIFFER = 7
+IT_STATES_A_RULE_AND_NOT_A_DOSE = 3
 THE_NOTE_STATES_BOTH = 0
 # A highlight whose drug the visit orders more than once matches one of them every
 # time, so it is partial rather than wrong and never counts as a disagreement.
@@ -44,7 +47,6 @@ A_DRUG_ORDERED_MORE_THAN_ONCE = 393
 # detector read every one as a disagreement with the chart.
 A_SUMMARY_STATING_A_DIFFERENCE = (("PT000367", 22), ("PT000376", 20),
                                   ("PT000452", 2), ("PT000728", 1))
-THE_SAME_FIGURE = 0.01
 
 
 @functools.lru_cache(maxsize=None)
@@ -64,21 +66,29 @@ def _every_highlight():
 
 
 def _disagreeing():
-    """Each highlight whose dose differs from every order of its visit for that drug."""
+    """Each highlight stating a different amount from every order of its visit for that drug.
+
+    The comparison is of amounts and not of figures, so a plan writing "ceftriaxone 2 g" against
+    an order of 2000 mg is agreement and not a disagreement with an unreadable unit.
+    """
     for cohort, planned, event, line in _every_highlight():
         found = A_HIGHLIGHT.match(line)
         if not found:
             continue
         same = the_orders_named(event, found.group("drug"))
         doses = [one["dosage"] for one in same if one.get("dosage") is not None]
-        said = float(found.group("dose"))
-        if not doses or any(abs(said - one) <= THE_SAME_FIGURE for one in doses):
+        said = the_amount_of(float(found.group("dose")), found.group("unit"))
+        amounts = [the_amount_of(one["dosage"], one.get("dosage_unit")) for one in same
+                   if one.get("dosage") is not None]
+        if not doses or said is None:
             continue
-        yield cohort, planned, event, line, found, same, doses, said
+        if any(one is not None and said.is_the_same_dose_as(one) for one in amounts):
+            continue
+        yield cohort, planned, event, line, found, same, doses, float(found.group("dose"))
 
 
 def test_the_roster_is_the_class_the_record_settles():
-    assert len(A_SUMMARY_FIGURE_SETTLED) == SUMMARY_FIGURES_SETTLED
+    assert len(A_SUMMARY_PASSAGE_SETTLED) == SUMMARY_PASSAGES_SETTLED
     assert len(A_DOSE_THE_SILENT_NOTE_LEAVES) == A_DOSE_NO_NOTE_ARBITRATES
 
 
@@ -126,7 +136,7 @@ def test_a_hand_settles_reads_the_visit_and_the_drug():
                               "paracetamol")
 
 
-@pytest.mark.parametrize("row", A_SUMMARY_FIGURE_SETTLED, ids=lambda row: f"{row.mrn}-{row.was}")
+@pytest.mark.parametrize("row", A_SUMMARY_PASSAGE_SETTLED, ids=lambda row: f"{row.mrn}-{row.was}")
 def test_every_summary_figure_is_the_one_its_note_states(row):
     profiles, _ = _cohort(the_cohort_of(row.mrn))
     summary = the_planned_visit_of(profiles, row.mrn, row.at)["encounter_summary"]
@@ -134,7 +144,7 @@ def test_every_summary_figure_is_the_one_its_note_states(row):
     assert row.was not in summary
 
 
-@pytest.mark.parametrize("row", A_SUMMARY_FIGURE_SETTLED, ids=lambda row: f"{row.mrn}-{row.was}")
+@pytest.mark.parametrize("row", A_SUMMARY_PASSAGE_SETTLED, ids=lambda row: f"{row.mrn}-{row.was}")
 def test_every_moved_summary_figure_is_one_the_record_states(row):
     """The record is the arbiter, so what the summary takes has to be the note's or the chart's."""
     profiles, chart = _cohort(the_cohort_of(row.mrn))
@@ -159,19 +169,69 @@ def test_no_highlight_is_left_that_its_own_note_settles():
 
 
 def test_every_remaining_disagreement_is_one_of_the_classes_left_alone():
-    counted = {"neither": 0, "units": 0, "both": 0}
+    counted = {"neither": 0, "a rule": 0, "both": 0}
     for _, _, event, _, found, same, doses, said in _disagreeing():
-        if found.group("unit") != same[0].get("dosage_unit"):
-            counted["units"] += 1
+        planned = the_amount_of(float(found.group("dose")), found.group("unit"))
+        ordered = the_amount_of(doses[0], same[0].get("dosage_unit"))
+        if ordered is None or planned.kind != ordered.kind:
+            counted["a rule"] += 1
         else:
             written = the_note_of(event)
             has_order = the_note_states(written, found.group("drug"), doses[0],
-                                        found.group("unit"))
+                                        same[0].get("dosage_unit"))
             has_plan = the_note_states(written, found.group("drug"), said, found.group("unit"))
             assert not (has_order and not has_plan), (found.group("drug"), doses[0], said)
             counted["both" if has_order and has_plan else "neither"] += 1
-    assert counted == {"neither": THE_NOTE_STATES_NEITHER, "units": THE_UNITS_DIFFER,
+    assert counted == {"neither": THE_NOTE_STATES_NEITHER,
+                       "a rule": IT_STATES_A_RULE_AND_NOT_A_DOSE,
                        "both": THE_NOTE_STATES_BOTH}
+
+
+def test_a_dose_written_in_another_unit_is_the_same_dose():
+    """Reading both sides as an amount is what settled four highlights a unit mismatch skipped."""
+    for dose, unit, ordered, ordered_unit in ((400.0, "mcg", 0.4, "mg"), (2.0, "g", 2000.0, "mg"),
+                                              (1.0, "g", 1000.0, "mg"), (0.5, "L", 500.0, "mL")):
+        assert the_amount_of(dose, unit).is_the_same_dose_as(the_amount_of(ordered, ordered_unit))
+
+
+def test_a_dose_in_another_unit_that_is_not_the_same_amount_is_a_disagreement():
+    """PT000105's plan writes 0.9 g where the order and the note both hold 750 mg."""
+    assert not the_amount_of(0.9, "g").is_the_same_dose_as(the_amount_of(750.0, "mg"))
+
+
+def test_a_mass_is_not_a_volume_however_the_figures_compare():
+    """Milligrams and millilitres are each worth one of their own kind and nothing of the other."""
+    assert not the_amount_of(500.0, "mg").is_the_same_dose_as(the_amount_of(500.0, "mL"))
+
+
+def test_a_per_kilogram_rule_is_not_an_amount_in_the_unit_it_names():
+    """"Activated charcoal 1 g/kg" cannot be read against an order holding 17 g."""
+    assert not the_amount_of(1.0, "g/kg").is_the_same_dose_as(the_amount_of(17.0, "g"))
+    assert not the_amount_of(1.0, "g/kg").is_the_same_dose_as(the_amount_of(1.0, "g"))
+
+
+def test_a_unit_with_no_family_compares_with_itself():
+    """IU, units and a sachet have no ladder, so the figures are compared as they are written."""
+    assert the_amount_of(10000.0, "IU").is_the_same_dose_as(the_amount_of(10000.0, "IU"))
+    assert not the_amount_of(10000.0, "IU").is_the_same_dose_as(the_amount_of(5000.0, "IU"))
+
+
+def test_a_dose_with_no_unit_at_all_is_no_amount():
+    """An order holding a figure and no unit cannot be compared with anything."""
+    assert the_amount_of(500.0, None) is None
+    assert the_amount_of(500.0, "") is None
+
+
+def test_the_slack_between_two_amounts_is_proportional():
+    """A thousandth of a gram is a tenth of a milligram, and of two grams it is two."""
+    assert the_amount_of(2.0, "g").is_the_same_dose_as(the_amount_of(2001.0, "mg"))
+    assert not the_amount_of(2.0, "g").is_the_same_dose_as(the_amount_of(2010.0, "mg"))
+    # Below a gram the proportional slack is finer than printing a figure, so the absolute
+    # floor takes over: two milligrams a hundredth apart are the same printed dose.
+    assert the_amount_of(1.0, "mg").is_the_same_dose_as(the_amount_of(1.0 + THE_SAME_FIGURE / 2,
+                                                                     "mg"))
+    assert not the_amount_of(1.0, "mg").is_the_same_dose_as(the_amount_of(1.0 + THE_SAME_FIGURE * 2,
+                                                                         "mg"))
 
 
 def test_a_drug_the_visit_orders_twice_always_matches_one_of_them():
@@ -300,12 +360,12 @@ def test_the_schedule_the_plan_phrases_its_own_way_is_kept():
 
 
 def test_a_summary_already_written_is_not_written_twice():
-    row = A_SUMMARY_FIGURE_SETTLED[0]
+    row = A_SUMMARY_PASSAGE_SETTLED[0]
     assert the_summary_settled({"encounter_summary": row.instead}, row) is False
 
 
 def test_a_summary_whose_figure_is_gone_is_refused():
-    row = A_SUMMARY_FIGURE_SETTLED[0]
+    row = A_SUMMARY_PASSAGE_SETTLED[0]
     with pytest.raises(ValueError):
         the_summary_settled({"encounter_summary": "nothing of the sort"}, row)
 

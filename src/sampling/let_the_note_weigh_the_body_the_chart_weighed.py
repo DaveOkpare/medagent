@@ -7,14 +7,18 @@ template defaults -- "weight 78.0 kg" appears in twenty-three different records,
 "95.0" and "68.0" in most of the rest. So the prose is brought to the chart, not the other way
 round.
 
-Two of those lines are a transposition rather than a default. PT000880 reads "PR 66.2 bpm ...
+Three of those lines are a transposition rather than a default. PT000880 reads "PR 66.2 bpm ...
 weight 85.0 kg" where the chart holds a pulse of 85 and a weight of 66.2, and PT000898 reads
 "SpO2 64.8% ... weight 78.0 kg" against a saturation of 78 and a weight of 64.8: the two numbers
-were written into each other's slots, so both are put back.
+were written into each other's slots, so both are put back. EV000442 writes the weight into the
+saturation's slot without taking anything back -- "oxygen saturation 70.1% on room air. He weighed
+95.5 kg" on a chart that saturates at 97 % and weighs 70.1 kg -- so the saturation is returned by
+hand and the weight comes to the chart with the rest.
 
 A body mass index quoted beside a corrected weight is recomputed from the stored weight and
 height rather than left to describe the weight that has gone, and a dose justified by the old
-weight follows the new one.
+weight follows the new one. So does a rate: a vaccine's volume is fixed whatever the child weighs,
+so "0.5 mL IM, ~0.067 mL/kg" is arithmetic on a body of 7.46 kg, and the chart weighs 7.9.
 
 The height is the same fault from the other side. A hundred and twenty-one vitals lines quote a
 stature the encounter's own chart contradicts, by up to twenty-seven centimetres, and the figures
@@ -36,20 +40,52 @@ read as a statement of the patient's index: a target or a criterion ("maintain w
 measurement, and a BMI-for-age z-score, which is read against a growth chart and is not this
 number at all.
 
-Three vitals lines quote a weight the ten-kilogram rule above leaves alone, and give
-themselves away by what is written beside it. PT000686's visit 1, EV000071's visit 4 and
-EV000130's visit 14 each restate their own chart row -- blood pressure, pulse, temperature,
-respiratory rate and saturation, and for two of them the stored height, every figure exact -- with
-the weight 0.3 to 0.8 kg adrift and nothing else out. A line that is the chart written out holds
-the chart's weight too, which is the reading PT000199's visit 25 above already rests on: there the
-index in the same breath was what gave it away. These three are rostered rather than swept: the
-0.05-to-ten-kilogram band holds a hundred and nineteen more weights in an `objective` block, and
-whether a note may quote a weighing from another day is the question that tolerance exists to
-answer, so that band wants its own census before anything moves in it.
+Under ten kilograms the question is which day the note is quoting, and the answer is that a note
+quotes the weighing it was written beside: the one its own encounter recorded, or the one the
+record took most recently before it. A figure that is neither is quoting nobody, and a hundred and
+twenty-five of them were. Written to fewer decimals than the chart holds, the chart's figure is
+rounded to the precision the prose used, so "53 kg" states a chart of 53.0 and one of 52.7 alike.
 
-Two statures go the other way. A note that records a four-centimetre loss beside the figure is the
-measurement, and a chart still holding the height before it is the stale side, so for those two the
-chart comes to the prose.
+Which weights the chart answers for depends on the field. A visit written on one day -- its
+subjective, objective, assessment and plan -- is weighed once, and every weight in its prose
+answers to that reading: a hundred and two of them did not. A stay's narrative spans days the
+chart holds no weighing for, so there only the figure taken on arrival answers to it, and the
+twelve that were adrift are arrival paragraphs restating the admission vitals. Every later day of
+a stay keeps its own figure, because the five days PT000220's nineteenth visit walks down from
+66.1 to 64.5 kg are the diuresis it describes and not a drift; and three narratives are the other
+way, gaining what no day of them could -- PT000862 six and a half kilograms overnight beside "no
+new abdominal swelling", PT000056 five across five days of net negative fluid balance, PT000388
+forty per cent of an infant admitted in severe dehydration and more than the same record weighs
+her at two weeks and at three. Those three are brought back by hand to the arithmetic their own
+narratives state.
+
+Three refutations are worth naming, because each is a figure that reads like this fault and is
+not. A dialysis record writes two weights on purpose -- "weight 65.5 kg (pre-dialysis weight
+68.0 kg)", "target dry weight 74 kg" -- and the chart holds one of the pair, so the other is the
+session's companion figure and not a drift. A note comparing today with before writes the same
+shape: "weighs 55.2 kg ... a slight reduction from her baseline weight of 55.6 kg" quotes the
+chart first and its baseline second. And "born at 33 weeks gestation weighing 1.8 kg" is the
+weight the baby arrived at, which no later chart row contradicts. The words that mark a reference
+are read backwards from the figure alone, because a window reaching forward would exempt the
+reading itself: "Weight 70.0 kg (baseline 68 kg)" states today's weight first.
+
+Past tense carried forty-seven of these figures and was not spelled in the pattern at all. Ten of
+the forty-seven sat more than ten kilograms from the chart -- "He weighed 30.0 kg and measured
+175.7 cm", which is an index of 9.7 -- so the rule above had been reading two voices of three.
+
+Three vitals lines were found before the alignment rule was, and are rostered rather than swept.
+PT000686's visit 1, EV000071's visit 4 and EV000130's visit 14 each restate their own chart row --
+blood pressure, pulse, temperature, respiratory rate and saturation, and for two of them the
+stored height, every figure exact -- with the weight 0.3 to 0.8 kg adrift and nothing else out.
+A line that is the chart written out holds the chart's weight too, which is the reading PT000199's
+visit 25 above already rests on: there the index in the same breath was what gave it away.
+
+Two statures and one weight go the other way. A note that records a four-centimetre loss beside
+the figure is the measurement, and a chart still holding the height before it is the stale side,
+so for those two the chart comes to the prose. PT001435's second visit is the same reading: its
+subjective and its assessment both describe a gain of about two kilograms, its examination was
+brought to 68.3 kg to match, and the chart still repeats the 66.3 kg of six weeks before. The
+alignment rule above would otherwise read that gain as a drift and undo it.
 
 And one chart weighs the template rather than the body. PT000250 is weighed 92 and 95 kg at her
 first two recorded visits and exactly 65.0 kg at the eight that follow, while her biodata holds
@@ -70,8 +106,9 @@ import json
 import re
 import sys
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -82,18 +119,44 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 
 _GAP = r"[\s‑‐  ]*"
-# A weight the clinician measured, as opposed to one they watched change.
+# How this corpus joins the two halves of a compound: with a space, with a plain hyphen, or with
+# the non-breaking one it prefers in prose. "Post-dialysis" and "Post‑dialysis" are the same word.
+_WORDS_JOINED = r"[\s‑‐  -]*"
+# A weight the clinician measured, as opposed to one they watched change. Past tense is the
+# commonest voice these notes use -- "she weighed 78 kg" -- and it carried forty-seven template
+# figures, ten of them more than ten kilograms from the chart, until it was spelled here.
 A_MEASURED_WEIGHT = re.compile(
-    r"(?<![a-z])(weigh(?:s|t|ing)?" + _GAP + r"(?:was|of|:|\s)?" + _GAP + r")"
-    r"(\d+(?:\.\d+)?)(" + _GAP + r"kg)", re.IGNORECASE)
+    r"(?<![a-z])(?P<opening>weigh(?:s|t|ing|ed)?" + _GAP + r"(?:was|of|:|\s)?" + _GAP + r")"
+    r"(?P<figure>\d+(?:\.\d+)?)(?P<unit>" + _GAP + r"kg)", re.IGNORECASE)
 # A weight that rose or fell is a finding about the illness, not a measurement of the body.
 IT_IS_A_WEIGHT_THAT_CHANGED = re.compile(
     r"(loss|gain|lost|gained|rise|rises|increase|increases|drop|fell|down|up|↓|↑"
     r"|beyond|over|/day|per day|monitor)", re.IGNORECASE)
 # A birth weight belongs to the baby, not to the mother whose record holds it.
 IT_IS_THE_BABYS = re.compile(r"(infant|neonate|newborn|baby|delivered|Apgar|birth)", re.IGNORECASE)
-# How far prose may sit from the chart before it is quoting a different body.
+# What a figure beside a weight may be instead of the reading just taken: a dialysis target, a
+# dry or baseline weight the reading is compared with, the weight before a dialysis session or
+# after it, or the weight a baby was born at. The clause the words sit in owns the figure that
+# follows them, so this is read backwards from the figure alone: "Weight 70.0 kg (baseline 68 kg)"
+# states today's reading first and its reference second, and a window reaching forward would
+# exempt the reading itself.
+IT_IS_A_REFERENCE_WEIGHT = re.compile(
+    r"target|ideal|baseline|compar\w+|\bborn\b|gestation|previous|prior|usual"
+    r"|(?:dry|discharge|admission|birth)" + _WORDS_JOINED + r"weight"
+    r"|(?:pre|post)" + _WORDS_JOINED + r"dialysis", re.IGNORECASE)
+# Where a figure's own clause begins: at the nearest full stop, semicolon, bracket or line break.
+A_CLAUSE_OPENS_AT = re.compile(r"[.;(\n][^.;(\n]*$")
+# How far back a clause is read for the words that would make its figure somebody's reference.
+A_CLAUSE_REACHES_BACK = 60
+
+# How far prose may sit from the chart before it is quoting a different body at all. Past this a
+# figure is a template default whatever it is written beside, which is the reading the fifty lines
+# this pass began with rest on.
 THE_SAME_BODY_WITHIN_KG = 10.0
+# How closely a figure must sit to a weighing to be a quotation of it. A note writes fewer
+# decimals than the chart holds, so the chart's figure is rounded to the precision the prose used:
+# "53 kg" states a chart of 53.0 and a chart of 52.7 both, and "52.8" states neither.
+A_ROUNDED_FIGURE_IS_THE_SAME = 1e-9
 
 A_BODY_MASS_INDEX = re.compile(r"(BMI" + _GAP + r"(?:of" + _GAP + r")?≈?" + _GAP + r")(\d+(?:\.\d+)?)",
                                re.IGNORECASE)
@@ -144,6 +207,27 @@ IT_IS_READ_AGAINST_A_GROWTH_CHART = re.compile(
 THE_SAME_BODY_WITHIN_INDEX = 1.0
 
 
+# The note fields a visit writes on the day it was weighed, where the chart's row is that day's
+# reading and every weight in the prose answers to it.
+A_BLOCK_WRITTEN_ON_THE_DAY_WEIGHED = ("subjective", "objective", "assessment", "plan")
+# A stay's narrative spans days the chart holds no weighing for. The chart's weight is the one
+# taken on arrival, so the first figure in the narrative answers to it while every later one is
+# that day's own weighing -- the diuresis PT000220's five days walk down from 66.1 to 64.5 is the
+# record, not a drift. A discharge line is the last day by definition and is never the chart's.
+A_STAYS_NARRATIVE = ("hospital_course_narrative", "daily_notes")
+# Where a narrative stops describing the day the patient arrived. This corpus writes a literal
+# backslash and `n` between days rather than a line break, which leaves no word boundary before
+# "Day", so none is required here.
+A_LATER_DAY_OF_THE_STAY = re.compile(r"Day" + _GAP + r"[2-9]", re.IGNORECASE)
+
+# How long each unit of a `date_offset` lasts, for ordering a record's weighings. The offsets are
+# written in mixed units -- "-8 years", "-75 months", "-91 days" -- and three hundred and
+# seventy-eight records list their visits out of chronological order, so the dates are read
+# rather than the positions.
+DAYS_PER_UNIT = {"day": 1.0, "week": 7.0, "month": 30.44, "year": 365.25}
+A_DATE_OFFSET = re.compile(r"-?\s*(\d+(?:\.\d+)?)\s*([a-z]+)", re.IGNORECASE)
+
+
 # Records whose entire note is a paediatric case: excluded, and rewritten by hand.
 A_CHILDS_CASE_IN_AN_ADULT_RECORD = (
     "PT000782", "PT000982", "PT001096", "PT001209", "PT001421", "PT001428", "PT001429",
@@ -154,6 +238,11 @@ A_CHILDS_CASE_IN_AN_ADULT_RECORD = (
 AS_THE_VITAL_WAS_TRANSPOSED: Tuple[Tuple[str, int, str, str], ...] = (
     ("PT000880", 1, "PR 66.2 bpm", "PR 85 bpm"),
     ("PT000898", 1, "SpO2 64.8% on room air", "SpO2 78% on room air"),
+    # And one line writes the weight into the saturation's slot without taking anything back: the
+    # chart saturates at 97 % and weighs 70.1 kg, and the weight's own slot kept the template's
+    # 95.5, which the rule above brings to the chart once the saturation is its own figure again.
+    ("EV000442", 1, "oxygen saturation 70.1% on room air",
+     "oxygen saturation 97% on room air"),
 )
 
 # A dose whose own prose justifies it by a weight the chart contradicts. Aciclovir for suspected
@@ -163,14 +252,41 @@ AS_THE_DOSE_FOLLOWS_THE_BODY: Tuple[Tuple[str, int, str, str, float], ...] = (
      "IV acyclovir 630 mg every 8 hours (dose based on weight 63 kg)", 630.0),
 )
 
+# A fixed dose restated per kilogram of a body the chart weighs differently, as (patient, event,
+# written, instead). A vaccine's volume is the same whatever the child weighs, so the rate beside
+# it is arithmetic on the weight and follows it: PT000189's 0.5 mL over 7.9 kg is 0.063 mL/kg, and
+# PT000196's over 14.2 kg is 0.035. The 1.0 mL rabies dose in the same plan already reads 0.07,
+# which is what 14.2 kg gives, and the immunoglobulin's "300 IU = 20 IU/kg" is the rule the dose
+# was chosen by, so neither of those moves.
+AS_THE_RATE_FOLLOWS_THE_BODY: Tuple[Tuple[str, int, str, str], ...] = (
+    ("PT000189", 2, "Pentavalent (0.5 mL IM, ≈0.067 mL/kg)",
+     "Pentavalent (0.5 mL IM, ≈0.063 mL/kg)"),
+    ("PT000189", 2, "PCV10 (0.5 mL IM, ≈0.067 mL/kg)",
+     "PCV10 (0.5 mL IM, ≈0.063 mL/kg)"),
+    ("PT000189", 2, "weight‑adjusted volumes (0.5 mL ≈0.067 mL/kg)",
+     "weight‑adjusted volumes (0.5 mL ≈0.063 mL/kg)"),
+    ("PT000196", 15, "0.5 mL intramuscular single dose (≈0.03 mL/kg)",
+     "0.5 mL intramuscular single dose (≈0.035 mL/kg)"),
+)
+
 # Two stays where the admission weight is not the figure the later day wants. A nine-year-old
 # diuresed out of anasarca leaves lighter than she arrived, not sixteen kilograms heavier; and
 # four days of tuberculosis treatment move a weight by very little, in neither direction by ten
 # kilograms, so the day the note calls a rise is brought back to the body that was admitted.
+# A weight the note measured and the chart did not follow, as (patient, event, the weight the
+# chart should hold). PT001435's second visit describes a gain of about two kilograms in its
+# subjective and again in its assessment, and `let_a_record_answer_to_what_it_already_holds` wrote
+# 68.3 kg into the examination to match it; the chart still repeats the 66.3 kg of the visit six
+# weeks before. The note is the measurement here and the chart is the stale side, so the chart
+# records the gain the rest of the visit is about.
+AS_THE_BODY_GAINED_WEIGHT: Tuple[Tuple[str, int, float], ...] = (
+    ("PT001435", 2, 68.3),
+)
+
 # A height the note measured and the chart did not follow, as (patient, event, the height the
 # chart should hold). Both of these notes record a four-centimetre loss beside the figure, and the
 # chart still holds the height before it: the note is the measurement and the chart is the stale
-# side, which is the one place in this pass where the chart comes to the prose.
+# side, which is the other place in this pass where the chart comes to the prose.
 AS_THE_BODY_LOST_HEIGHT: Tuple[Tuple[str, int, float], ...] = (
     ("EV000194", 11, 149.7),
     ("PT000036", 7, 174.0),
@@ -208,6 +324,29 @@ AS_THE_STAY_CHANGED_THE_BODY: Tuple[Tuple[str, int, str, str], ...] = (
     # Six kilograms from the chart, which the ten-kilogram rule above leaves alone -- but the
     # index written in the same breath is computed from it, so the line gives itself away.
     ("PT000199", 25, "Weight: 85 kg", "Weight: 90.9 kg"),
+    # A cirrhotic stay that gains six and a half kilograms overnight and reports no new swelling
+    # for it. The chart weighs the admission at 61.6 kg and the course reads "continued clinical
+    # stability", so the two later days hold the small gain the Day 2 abdominal fullness accounts
+    # for rather than the template's sixty-eight.
+    ("PT000862", 2, "Abdominal girth measured 90 cm, weight 68.2 kg",
+     "Abdominal girth measured 90 cm, weight 62.2 kg"),
+    ("PT000862", 2, "No new abdominal swelling; weight 68.3 kg",
+     "No new abdominal swelling; weight 62.3 kg"),
+    # An infant admitted at 4.0 kg in severe dehydration and discharged five days later at 5.6 kg:
+    # a gain of forty per cent, and heavier than the 4.6 kg the same record weighs her at two and
+    # at three weeks afterwards. Replacing a ten-per-cent deficit is the whole gain available, so
+    # the three days walk back up to 4.4 kg and stay under the weight she is next measured at.
+    ("PT000388", 2, "weight 5.0 kg", "weight 4.2 kg"),
+    ("PT000388", 2, "weight 5.3 kg", "weight 4.3 kg"),
+    ("PT000388", 2, "weight 5.6 kg", "weight 4.4 kg"),
+    # Five days of net negative fluid balance that end five kilograms heavier than they began.
+    # The chart weighs this admission at 61.0 kg and the narrative's own arithmetic is a fall of
+    # four, so both copies of the pair come to the body that was admitted.
+    ("PT000056", 24, "weight 66 kg", "weight 57 kg"),
+    ("PT000056", 24, "Weight dropped from 70 kg on admission to 66 kg",
+     "Weight dropped from 61 kg on admission to 57 kg"),
+    # A discharge line still holding the weight the narrative beside it has already given up.
+    ("PT001168", 1, "afebrile, weight 45.4 kg", "afebrile, weight 55.4 kg"),
 )
 
 
@@ -241,36 +380,227 @@ def the_figure_written(value: float, as_written: str) -> str:
     return str(int(value))
 
 
-def the_weights_corrected(written: str, stored_kg: float, height_cm: Optional[float]) -> str:
-    """One note field with every measured weight brought to the stored one.
+@dataclass(frozen=True)
+class TheBodyTheChartWeighed:
+    """The weighings a note's figure may be quoting, and the height to read an index against.
+
+    A note states the weighing it was written beside, which is either the one its own encounter
+    recorded or the one the record took most recently before it. A figure that is neither is
+    quoting nobody.
+    """
+
+    today_kg: float
+    at_the_last_weighing_kg: Optional[float]
+    height_cm: Optional[float]
+
+    def is_a_weighing(self, figure: str) -> bool:
+        """Whether a figure as the prose writes it states one of these two weighings.
+
+        Args:
+            figure: The number as the note wrote it, whose precision is kept.
+
+        Returns:
+            `True` if it states either weighing.
+        """
+        places = len(figure.partition(".")[2])
+        quoted = float(figure)
+        return any(abs(quoted - round(weighed, places)) < A_ROUNDED_FIGURE_IS_THE_SAME
+                   for weighed in (self.today_kg, self.at_the_last_weighing_kg)
+                   if weighed is not None)
+
+
+def in_days(date_offset: Any) -> Optional[float]:
+    """One `date_offset` as a number of days before today, or `None` if it does not read as one.
+
+    Args:
+        date_offset: The offset as the metadata writes it, such as `-75 months`.
+
+    Returns:
+        The offset in days, negative for the past, as the field itself is written.
+    """
+    if not isinstance(date_offset, str):
+        return None
+    found = A_DATE_OFFSET.search(date_offset)
+    if not found:
+        return None
+    per_unit = DAYS_PER_UNIT.get(found.group(2).rstrip("s").lower())
+    if not per_unit:
+        return None
+    days = float(found.group(1)) * per_unit
+    return -days if found.group(0).lstrip().startswith("-") else days
+
+
+def when_each_weighing_was(events: Tuple[Dict[str, Any], ...]) -> List[Tuple[float, float]]:
+    """Every weighing of one record as (when it was taken, what it read).
+
+    A record with no readable date on a visit leaves that visit out, because an unordered
+    weighing cannot be the one before another.
+
+    Args:
+        events: Every event of the record, in whatever order it lists them.
+
+    Returns:
+        The weighings, unordered.
+    """
+    taken = []
+    for one in events:
+        weighed = (one.get("vitals") or {}).get("weight_kg")
+        when = in_days((one.get("metadata") or {}).get("date_offset"))
+        if weighed and when is not None:
+            taken.append((when, weighed))
+    return taken
+
+
+def the_body_weighed_at(events: Tuple[Dict[str, Any], ...],
+                        event: Dict[str, Any]) -> TheBodyTheChartWeighed:
+    """The weighings one visit's prose may quote, taken from the record around it.
+
+    Args:
+        events: Every event of the record, in whatever order it lists them.
+        event: The visit whose prose is being read.
+
+    Returns:
+        This visit's weighing, the one most recently before it, and the stored height.
+    """
+    vitals = event.get("vitals") or {}
+    this_visit = in_days((event.get("metadata") or {}).get("date_offset"))
+    # A weighing taken on this visit's own date is this visit's, which `today_kg` already holds.
+    before = [taken for taken in when_each_weighing_was(events)
+              if this_visit is None or taken[0] < this_visit]
+    last = max(before)[1] if before else None
+    return TheBodyTheChartWeighed(vitals["weight_kg"], last, vitals.get("height_cm"))
+
+
+def it_quotes_nobodys_weighing(written: str, found: "re.Match[str]",
+                               weighed: TheBodyTheChartWeighed) -> bool:
+    """Whether one matched figure is a weight the record never took.
+
+    Args:
+        written: The field the figure sits in.
+        found: The match over the figure and the words introducing it.
+        weighed: The weighings the prose may be quoting.
+
+    Returns:
+        `True` if the figure should come to this visit's own weighing.
+    """
+    around = written[max(0, found.start() - 60):found.end() + 20]
+    if IT_IS_A_WEIGHT_THAT_CHANGED.search(around) or IT_IS_THE_BABYS.search(around):
+        return False
+    opening = written[max(0, found.start() - A_CLAUSE_REACHES_BACK):found.start("figure")]
+    broken = A_CLAUSE_OPENS_AT.search(opening)
+    if IT_IS_A_REFERENCE_WEIGHT.search(broken.group(0) if broken else opening):
+        return False
+    return not weighed.is_a_weighing(found.group("figure"))
+
+
+def one_weight_rewritten(found: "re.Match[str]", weighed: TheBodyTheChartWeighed) -> str:
+    """One matched figure written again as this visit's own weighing.
+
+    Args:
+        found: The match over the figure and the words introducing it.
+        weighed: The weighings the prose may be quoting.
+
+    Returns:
+        The matched text, with its figure replaced.
+    """
+    return (found.group("opening") + the_figure_written(weighed.today_kg, found.group("figure"))
+            + found.group("unit"))
+
+
+def the_weights_corrected(written: str, weighed: TheBodyTheChartWeighed) -> str:
+    """One note field with every weight it measures brought to the weighing it was written beside.
 
     Args:
         written: The field as stored.
-        stored_kg: The weight the encounter's chart holds.
-        height_cm: The stored height, for any body mass index quoted beside the weight.
+        weighed: The weighings the prose may be quoting.
 
     Returns:
         The field, corrected.
     """
     corrected = False
 
-    def one_weight(found: re.Match) -> str:
+    def one_weight(found: "re.Match[str]") -> str:
         nonlocal corrected
-        opening, figure, unit = found.groups()
-        around = written[max(0, found.start() - 60):found.end() + 20]
-        if IT_IS_A_WEIGHT_THAT_CHANGED.search(around) or IT_IS_THE_BABYS.search(around):
-            return found.group(0)
-        if abs(float(figure) - stored_kg) <= THE_SAME_BODY_WITHIN_KG:
+        if not it_quotes_nobodys_weighing(written, found, weighed):
             return found.group(0)
         corrected = True
-        return f"{opening}{the_figure_written(stored_kg, figure)}{unit}"
+        return one_weight_rewritten(found, weighed)
 
     settled = A_MEASURED_WEIGHT.sub(one_weight, written)
-    if not corrected or not height_cm:
-        return settled
-    index = stored_kg / (height_cm / CENTIMETRES_PER_METRE) ** 2
+    return the_index_beside_it_recomputed(settled, weighed) if corrected else settled
+
+
+def the_template_weights_corrected(written: str, weighed: TheBodyTheChartWeighed) -> str:
+    """One field with only the weights no day of this record could have taken brought to the chart.
+
+    A stay's later days and a discharge line are weighed on days the chart holds no reading for,
+    so a figure of theirs is left to the narrative it belongs to -- but a figure ten kilograms
+    from the body that was admitted is nobody's weighing on any of those days either, and those
+    are the template's defaults the fifty lines this pass began with are made of.
+
+    Args:
+        written: The field as stored.
+        weighed: The weighings the prose may be quoting.
+
+    Returns:
+        The field, corrected.
+    """
+    corrected = False
+
+    def one_weight(found: "re.Match[str]") -> str:
+        nonlocal corrected
+        if not it_quotes_nobodys_weighing(written, found, weighed):
+            return found.group(0)
+        if abs(float(found.group("figure")) - weighed.today_kg) <= THE_SAME_BODY_WITHIN_KG:
+            return found.group(0)
+        corrected = True
+        return one_weight_rewritten(found, weighed)
+
+    settled = A_MEASURED_WEIGHT.sub(one_weight, written)
+    return the_index_beside_it_recomputed(settled, weighed) if corrected else settled
+
+
+def the_arrival_weight_corrected(written: str, weighed: TheBodyTheChartWeighed) -> str:
+    """One stay narrative with the weight taken on arrival brought to the chart's.
+
+    The chart holds one weight for a stay and it is the admission weighing, so only the first
+    figure answers to it, and only while no later day has been written before it.
+
+    Args:
+        written: The narrative as stored.
+        weighed: The weighings the prose may be quoting.
+
+    Returns:
+        The narrative, corrected.
+    """
+    arrival = A_MEASURED_WEIGHT.search(written)
+    if not arrival:
+        return written
+    later = A_LATER_DAY_OF_THE_STAY.search(written)
+    if later and later.start() < arrival.start():
+        return written
+    if not it_quotes_nobodys_weighing(written, arrival, weighed):
+        return written
+    settled = (written[:arrival.start()] + one_weight_rewritten(arrival, weighed)
+               + written[arrival.end():])
+    return the_index_beside_it_recomputed(settled, weighed)
+
+
+def the_index_beside_it_recomputed(written: str, weighed: TheBodyTheChartWeighed) -> str:
+    """One field with any index quoted beside a corrected weight computed from the chart again.
+
+    Args:
+        written: The field, with its weights already corrected.
+        weighed: The weighings the prose may be quoting, and the stored height.
+
+    Returns:
+        The field, with its indices recomputed.
+    """
+    if not weighed.height_cm:
+        return written
+    index = the_body_mass_index_of(weighed.today_kg, weighed.height_cm)
     return A_BODY_MASS_INDEX.sub(
-        lambda found: f"{found.group(1)}{the_figure_written(index, found.group(2))}", settled)
+        lambda found: f"{found.group(1)}{the_figure_written(index, found.group(2))}", written)
 
 
 def the_body_mass_index_of(stored_kg: float, stored_cm: float) -> float:
@@ -394,6 +724,13 @@ def the_hand_readings_applied(mrn: str, event: Dict[str, Any], tally: Counter) -
             vitals["weight_kg"] = instead
             tally["a chart repeating the template's weight rather than a scale's"] += 1
             changed += 1
+    for patient, at, weight in AS_THE_BODY_GAINED_WEIGHT:
+        if patient == mrn and at == index:
+            vitals = event.setdefault("vitals", {})
+            if vitals.get("weight_kg") != weight:
+                vitals["weight_kg"] = weight
+                tally["a chart repeating the weight the note says was gained past"] += 1
+                changed += 1
     for patient, at, stature in AS_THE_BODY_LOST_HEIGHT:
         if patient == mrn and at == index:
             vitals = event.setdefault("vitals", {})
@@ -422,6 +759,17 @@ def the_hand_readings_applied(mrn: str, event: Dict[str, Any], tally: Counter) -
             if settled != text:
                 note[field] = settled
                 tally["a vitals line restating the chart with one weight adrift"] += 1
+                changed += 1
+    for patient, at, written, instead in AS_THE_RATE_FOLLOWS_THE_BODY:
+        if patient != mrn or at != index:
+            continue
+        for field, text in note.items():
+            if not isinstance(text, str):
+                continue
+            settled = the_passage_rewritten(text, written, instead)
+            if settled != text:
+                note[field] = settled
+                tally["a rate restating a fixed dose over the wrong body"] += 1
                 changed += 1
     for patient, at, written, instead in AS_THE_STAY_CHANGED_THE_BODY:
         if patient != mrn or at != index:
@@ -452,6 +800,31 @@ def the_hand_readings_applied(mrn: str, event: Dict[str, Any], tally: Counter) -
     return changed
 
 
+def the_weighings_of_one_field_settled(field: str, written: str,
+                                      weighed: TheBodyTheChartWeighed) -> str:
+    """One note field with the weights the chart answers for brought to the chart.
+
+    Which weights those are depends on the field: a block written on the day of the weighing
+    answers for all of them, a stay's narrative for the reading taken on arrival, and a discharge
+    line for none, being written on a day the chart holds no weighing for. In every field a figure
+    ten kilograms from the body admitted is the template's and comes to the chart regardless.
+
+    Args:
+        field: The note field's name.
+        written: The field as stored.
+        weighed: The weighings the prose may be quoting.
+
+    Returns:
+        The field, corrected.
+    """
+    if field in A_BLOCK_WRITTEN_ON_THE_DAY_WEIGHED:
+        return the_weights_corrected(written, weighed)
+    if field in A_STAYS_NARRATIVE:
+        return the_arrival_weight_corrected(the_template_weights_corrected(written, weighed),
+                                            weighed)
+    return the_template_weights_corrected(written, weighed)
+
+
 def the_notes_settled(emr: Dict[str, Any], tally: Counter) -> int:
     """Bring every note's measured weight to the weight its own encounter recorded.
 
@@ -468,22 +841,21 @@ def the_notes_settled(emr: Dict[str, Any], tally: Counter) -> int:
             changed += the_hand_readings_applied(mrn, event, tally)
             if mrn in A_CHILDS_CASE_IN_AN_ADULT_RECORD:
                 continue
-            vitals = event.get("vitals") or {}
-            stored_kg, stored_cm = vitals.get("weight_kg"), vitals.get("height_cm")
-            if not stored_kg:
+            if not (event.get("vitals") or {}).get("weight_kg"):
                 continue
+            weighed = the_body_weighed_at(tuple(events), event)
             note = _the_note(event)
             for field, written in note.items():
                 if not isinstance(written, str):
                     continue
-                settled = the_weights_corrected(written, stored_kg, stored_cm)
+                settled = the_weighings_of_one_field_settled(field, written, weighed)
                 if settled != written:
                     tally["a note quoting a weight its own chart contradicts"] += 1
-                if stored_cm:
-                    after_height = the_statures_corrected(settled, stored_cm)
+                if weighed.height_cm:
+                    after_height = the_statures_corrected(settled, weighed.height_cm)
                     if after_height != settled:
                         tally["a note quoting a height its own chart contradicts"] += 1
-                    settled = the_index_corrected(after_height, stored_kg, stored_cm)
+                    settled = the_index_corrected(after_height, weighed.today_kg, weighed.height_cm)
                     if settled != after_height:
                         tally["a body-mass index the weight and the height deny"] += 1
                 if settled != written:
