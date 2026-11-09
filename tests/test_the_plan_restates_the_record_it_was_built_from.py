@@ -32,7 +32,7 @@ from sampling.let_the_plan_restate_the_record_it_was_built_from import (
 )
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
-SUMMARY_PASSAGES_SETTLED = 11
+SUMMARY_PASSAGES_SETTLED = 14
 A_DOSE_NO_NOTE_ARBITRATES = 16
 # Each left-alone class, pinned so it cannot grow unnoticed. Nothing is left that the note
 # settles and nothing that it leaves silent, so only the per-kilogram rules remain -- a rule in
@@ -426,3 +426,32 @@ def test_a_clause_does_not_reach_past_another_drugs_dose():
         "enoxaparin", 80.0, "mg")
     assert the_note_states("Enoxaparin 60 mg subcutaneously every 12 h",
                            "enoxaparin", 60.0, "mg")
+
+
+A_SUMMARY_NAMING_A_PROXY = (("PT001435", 1), ("PT001435", 2))
+AS_THE_NOTES_NAME_HIM = "neighbour"
+
+
+@pytest.mark.parametrize("mrn,at", A_SUMMARY_NAMING_A_PROXY)
+def test_a_summary_names_the_proxy_its_own_notes_name(mrn, at):
+    """Both of his notes name the neighbour who brought him, and no mother and no daughter."""
+    profiles, chart = _cohort(the_cohort_of(mrn))
+    summary = the_planned_visit_of(profiles, mrn, at)["encounter_summary"]
+    written = the_note_of(next(one for one in chart[mrn]
+                               if one["metadata"]["event_index"] == at))
+    assert AS_THE_NOTES_NAME_HIM in written
+    assert AS_THE_NOTES_NAME_HIM in summary
+    for absent in ("mother", "daughter"):
+        assert absent not in summary.lower(), (mrn, at, absent)
+        assert absent not in written.lower(), (mrn, at, absent)
+
+
+@pytest.mark.parametrize("mrn,at", A_SUMMARY_NAMING_A_PROXY)
+def test_no_summary_of_his_calls_a_man_of_thirty_three_young(mrn, at):
+    """Early-onset schizophrenia is a claim about an age the profile does not hold."""
+    profiles, chart = _cohort(the_cohort_of(mrn))
+    held = next(one for one in profiles if one["mrn_no"] == mrn)
+    assert held["age"] >= 18, held["age"]
+    summary = the_planned_visit_of(profiles, mrn, at)["encounter_summary"]
+    for absent in ("early-onset", "unusually young"):
+        assert absent not in summary.lower(), (mrn, at, absent)

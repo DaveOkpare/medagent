@@ -55,6 +55,22 @@ against 2000 mg. Reading both as an amount of one kind settles them, and it sett
 way too -- PT000105's eleventh visit planned "amoxicillin/clavulanate 0.9 g" where the order and
 the note both hold 750 mg, which is 150 mg less and not a spelling of the same dose.
 
+**A summary naming a person its own notes replaced: 2 of 9,578.** A first detector put the class
+at 174, and the reading is the same as everywhere else in this pass -- the summary is a narrative
+and the note is the record, so the two name people from different sides. 49 summaries say
+"caregiver" where the note says which relative that is; "neighbor" and "neighbour" are the same
+word; and most of the rest are a relation written from the other person's point of view, which is
+ordinary English: "her daughter reported closer attention to her mother's dosing" calls the
+patient the mother, "his son attended given his father's difficulty" calls the patient the father,
+and "her young son's future" is the thirteen-year-old the visit is about. A neighbour watching the
+children, a postpartum "mother", and the grandmother whose glibenclamide was swallowed are each
+somebody other than the proxy. Narrowing to a summary naming one specific relative where the note
+names a different one leaves 15, and reading those leaves 2.
+
+Both are PT001435, a man of thirty-three. His summaries call him unusually young for his
+diagnosis, name a mother where both notes name the neighbour who brought him -- there is a test on
+that in `let_each_named_record_say_one_thing` -- and hand him a daughter the record does not hold.
+
 A per-kilogram rule cannot stand in for the prose, and the corpus's own medians show why: pooled
 over adults and children they put 415 orders at more than three times the median for their drug,
 and the first thirty are prednisone at 1.84 mg/kg for a sixteen-kilogram child, a gram of
@@ -240,6 +256,24 @@ A_SUMMARY_PASSAGE_SETTLED: Tuple[ASummaryPassageSettled, ...] = (
     # preterm's growth is aimed at. `let_a_named_finding_answer_to_its_own_figure` owns the two
     # note blocks that say it; this is the summary's copy of the word.
     ASummaryPassageSettled("PT000388", 4, "with slow weight gain", "with steady weight gain"),
+    # PT001435's two summaries name a mother the notes replaced with a neighbour, call a man of
+    # thirty-three unusually young for his diagnosis, and hand him a daughter the record does not
+    # hold. Both of his notes name the neighbour as the one who reports and who agreed to watch
+    # the response, and `let_each_named_record_say_one_thing` has a test on it; the summary is the
+    # third copy the correction never reached.
+    ASummaryPassageSettled(
+        "PT001435", 1,
+        "formally diagnosed with early-onset schizophrenia, an unusually young age for the "
+        "condition that added to his mother's distress.",
+        "formally diagnosed with schizophrenia, which the neighbour who brought him found "
+        "distressing."),
+    ASummaryPassageSettled(
+        "PT001435", 1,
+        "Treatment was started, and his mother agreed to closely monitor his daughter's response.",
+        "Treatment was started, and his neighbour agreed to closely monitor his response."),
+    ASummaryPassageSettled(
+        "PT001435", 2, "His mother was anxious about the change",
+        "His neighbour was anxious about the change"),
 )
 
 
