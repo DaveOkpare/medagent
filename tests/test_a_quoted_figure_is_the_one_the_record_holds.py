@@ -164,3 +164,53 @@ def test_a_figure_row_is_settled_once_any_reading_holds_the_figure():
     row = next(one for one in AS_THE_RESULT_IS_STORED if one.instead is not None)
     assert the_reading_is_settled([{"observed_value": row.instead}], row)
     assert not the_reading_is_settled([{"observed_value": row.was}], row)
+
+
+def test_one_leaked_number_is_gone_from_all_three_of_its_slots():
+    """3632 was a saline bolus, a C-reactive protein and a pulse in one narrative."""
+    visit = _the_visit(next(one for one in AS_THE_FIGURE_READS if one.mrn == "PT000326"))
+    narrative = visit["note"]["note"]["hospital_course_narrative"]
+    assert "3632" not in narrative
+    assert "a 120 mL 0.9% saline bolus" in narrative
+    assert "CRP (346 mg/L)" in narrative
+
+
+def test_each_replacement_is_the_figure_the_record_itself_holds():
+    visit = _the_visit(next(one for one in AS_THE_FIGURE_READS if one.mrn == "PT000326"))
+    narrative = visit["note"]["note"]["hospital_course_narrative"]
+    bolus = next(one for one in visit["medications"]
+                 if one["drug_name"] == "sodium chloride 0.9%")
+    assert bolus["dosage"] == 120.0
+    panel = next(one for one in visit["lab_results"]
+                 if one["panel_name"].endswith("Reactive Protein") and one["day"] == 1)
+    assert panel["metrics"][0]["observed_value"] == "346 mg/L"
+    evening = [row for row in visit["observation_chart"]
+               if row["day"] == 1 and row["clock_time"] in ("18:00", "22:00")]
+    assert [row["vitals"]["PR"] for row in evening] == [136, 134]
+    assert [row["vitals"]["RR"] for row in evening] == [39, 36]
+    assert "PR 136 \u2192 134" in narrative and "RR 39 \u2192 36" in narrative
+
+
+def test_every_vitals_sentence_of_that_narrative_reads_as_its_chart_does():
+    """The same note gave a four-month-old a pulse of ninety; the chart never did."""
+    visit = _the_visit(next(one for one in AS_THE_FIGURE_READS if one.mrn == "PT000326"))
+    narrative = visit["note"]["note"]["hospital_course_narrative"].replace("\u202f", " ")
+    charted = {(row["day"], row["clock_time"]): row["vitals"]
+               for row in visit["observation_chart"]}
+    for day, clock in ((1, "12:00"), (2, "06:00"), (4, "06:00")):
+        vitals = charted[(day, clock)]
+        assert f"PR {vitals['PR']}" in narrative, (day, clock)
+        assert f"RR {vitals['RR']}" in narrative, (day, clock)
+    # And none of the adult figures it used to carry survives.
+    for adult in ("PR 130", "PR 110", "PR 90,", "RR 38,", "RR 28,", "RR 19,"):
+        assert adult not in narrative, adult
+
+
+def test_that_narrative_never_slows_an_infant_below_its_own_chart():
+    """Every pulse the note states sits inside the range the chart recorded."""
+    visit = _the_visit(next(one for one in AS_THE_FIGURE_READS if one.mrn == "PT000326"))
+    narrative = visit["note"]["note"]["hospital_course_narrative"].replace("\u202f", " ")
+    charted = [row["vitals"]["PR"] for row in visit["observation_chart"]]
+    stated = [int(one) for one in re.findall(r"PR (\d+)", narrative)]
+    assert stated
+    assert min(stated) >= min(charted) and max(stated) <= max(charted)

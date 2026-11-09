@@ -13,12 +13,15 @@ import pathlib
 import pytest
 
 from sampling.let_the_plan_restate_the_record_it_was_built_from import (
+    A_DOSE_THE_SILENT_NOTE_LEAVES,
     A_HIGHLIGHT,
     A_SUMMARY_FIGURE_SETTLED,
     COHORT_FILES,
+    a_hand_settles,
     every_planned_visit,
     the_cohort_of,
     the_dose_the_record_holds,
+    how_a_note_may_write,
     the_note_of,
     the_note_states,
     the_orders_named,
@@ -27,17 +30,20 @@ from sampling.let_the_plan_restate_the_record_it_was_built_from import (
 )
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
-SUMMARY_FIGURES_THE_NOTE_SETTLES = 3
-# Each left-alone class, pinned so it cannot grow unnoticed.
-THE_NOTE_STATES_NEITHER = 26
+SUMMARY_FIGURES_SETTLED = 10
+A_DOSE_NO_NOTE_ARBITRATES = 16
+# Each left-alone class, pinned so it cannot grow unnoticed. Nothing is left that the note
+# settles and nothing that it leaves silent, so only the differing units remain.
+THE_NOTE_STATES_NEITHER = 0
 THE_UNITS_DIFFER = 7
-THE_NOTE_STATES_BOTH = 1
+THE_NOTE_STATES_BOTH = 0
 # A highlight whose drug the visit orders more than once matches one of them every
 # time, so it is partial rather than wrong and never counts as a disagreement.
 A_DRUG_ORDERED_MORE_THAN_ONCE = 393
-# The five summaries whose figure the note supports, which the detector first reported as drift.
-A_SUMMARY_THE_NOTE_SUPPORTS = (("PT000411", 7), ("PT000686", 1), ("PT000780", 1),
-                               ("EV000071", 4), ("EV000130", 14))
+# "weight 4 kg below usual" is a difference, not a weight: four summaries say it, and a first
+# detector read every one as a disagreement with the chart.
+A_SUMMARY_STATING_A_DIFFERENCE = (("PT000367", 22), ("PT000376", 20),
+                                  ("PT000452", 2), ("PT000728", 1))
 THE_SAME_FIGURE = 0.01
 
 
@@ -71,8 +77,53 @@ def _disagreeing():
         yield cohort, planned, event, line, found, same, doses, said
 
 
-def test_the_roster_is_the_class_the_note_settles():
-    assert len(A_SUMMARY_FIGURE_SETTLED) == SUMMARY_FIGURES_THE_NOTE_SETTLES
+def test_the_roster_is_the_class_the_record_settles():
+    assert len(A_SUMMARY_FIGURE_SETTLED) == SUMMARY_FIGURES_SETTLED
+    assert len(A_DOSE_THE_SILENT_NOTE_LEAVES) == A_DOSE_NO_NOTE_ARBITRATES
+
+
+def test_every_rostered_dose_is_a_visit_the_cohort_holds():
+    """A roster row naming a visit that has gone would silently stop settling anything."""
+    for row in A_DOSE_THE_SILENT_NOTE_LEAVES:
+        profiles, chart = _cohort(the_cohort_of(row.mrn))
+        the_planned_visit_of(profiles, row.mrn, row.at)
+        event = next(one for one in chart[row.mrn]
+                     if one["metadata"]["event_index"] == row.at)
+        assert the_orders_named(event, row.drug), (row.mrn, row.at, row.drug)
+
+
+def test_every_rostered_dose_is_one_no_note_arbitrates():
+    """The roster is for silence. A row the note now settles is a row that should be deleted."""
+    for row in A_DOSE_THE_SILENT_NOTE_LEAVES:
+        _, chart = _cohort(the_cohort_of(row.mrn))
+        event = next(one for one in chart[row.mrn]
+                     if one["metadata"]["event_index"] == row.at)
+        order = the_orders_named(event, row.drug)[0]
+        assert not the_note_states(the_note_of(event), row.drug, order["dosage"],
+                                   order["dosage_unit"]), (row.mrn, row.at, row.drug)
+
+
+def test_every_rostered_highlight_now_states_its_order():
+    for row in A_DOSE_THE_SILENT_NOTE_LEAVES:
+        profiles, chart = _cohort(the_cohort_of(row.mrn))
+        planned = the_planned_visit_of(profiles, row.mrn, row.at)
+        event = next(one for one in chart[row.mrn]
+                     if one["metadata"]["event_index"] == row.at)
+        order = the_orders_named(event, row.drug)[0]
+        written = planned["key_highlights"]["medication_highlights"]
+        line = next(one for one in written if one.lower().startswith(row.drug.lower()))
+        assert A_HIGHLIGHT.match(line)
+        assert abs(float(A_HIGHLIGHT.match(line).group("dose")) - order["dosage"]) \
+            <= THE_SAME_FIGURE
+
+
+def test_a_hand_settles_reads_the_visit_and_the_drug():
+    event = {"metadata": {"mrn_no": "PT000019", "event_index": 1}}
+    assert a_hand_settles(event, "paracetamol")
+    assert a_hand_settles(event, "PARACETAMOL")
+    assert not a_hand_settles(event, "amoxicillin")
+    assert not a_hand_settles({"metadata": {"mrn_no": "PT000019", "event_index": 2}},
+                              "paracetamol")
 
 
 @pytest.mark.parametrize("row", A_SUMMARY_FIGURE_SETTLED, ids=lambda row: f"{row.mrn}-{row.was}")
@@ -84,13 +135,19 @@ def test_every_summary_figure_is_the_one_its_note_states(row):
 
 
 @pytest.mark.parametrize("row", A_SUMMARY_FIGURE_SETTLED, ids=lambda row: f"{row.mrn}-{row.was}")
-def test_every_moved_summary_figure_is_written_in_the_note(row):
-    """The note is the arbiter, so the figure the summary takes has to be the note's."""
+def test_every_moved_summary_figure_is_one_the_record_states(row):
+    """The record is the arbiter, so what the summary takes has to be the note's or the chart's."""
     profiles, chart = _cohort(the_cohort_of(row.mrn))
     event = next(one for one in chart[row.mrn]
                  if one["metadata"]["event_index"] == row.at)
-    figure = row.instead.split()[-1].removesuffix("kg")
-    assert figure in the_note_of(event)
+    figures = [float(word) for word in row.instead.replace("(", " ").split()
+               if word.replace(".", "", 1).isdigit()]
+    if not figures:
+        return
+    # A note writes 53.0 kg as "53 kg", so each figure is looked for as the note would spell it.
+    written, stored = the_note_of(event), (event.get("vitals") or {}).get("weight_kg")
+    assert any(f"{figure:g}" in written or figure == stored for figure in figures), \
+        (row.mrn, row.at, row.instead)
 
 
 def test_no_highlight_is_left_that_its_own_note_settles():
@@ -133,16 +190,50 @@ def test_a_drug_the_visit_orders_twice_always_matches_one_of_them():
     assert (total, matched) == (A_DRUG_ORDERED_MORE_THAN_ONCE, A_DRUG_ORDERED_MORE_THAN_ONCE)
 
 
-@pytest.mark.parametrize("mrn,at", A_SUMMARY_THE_NOTE_SUPPORTS)
-def test_a_summary_whose_own_note_supports_it_is_left_whole(mrn, at):
-    """A detector comparing a summary against `vitals` reported seven; the note leaves two."""
+@pytest.mark.parametrize("mrn,at", A_SUMMARY_STATING_A_DIFFERENCE)
+def test_a_summary_stating_a_difference_is_not_stating_a_weight(mrn, at):
+    """"weight 4 kg below usual" is how much was lost, and says nothing about the body."""
     profiles, chart = _cohort(the_cohort_of(mrn))
     summary = the_planned_visit_of(profiles, mrn, at)["encounter_summary"]
     event = next(one for one in chart[mrn] if one["metadata"]["event_index"] == at)
-    stated = [word.removesuffix("kg").rstrip() for word in summary.split("weight ")[1:]]
-    assert stated
-    figure = stated[0].split()[0]
-    assert figure in the_note_of(event)
+    assert "weight 4 kg below usual" in summary
+    assert (event.get("vitals") or {}).get("weight_kg") != 4.0
+
+
+def test_a_summary_restating_the_chart_row_takes_its_weight():
+    """Three notes quote the chart's whole row with the weight the one figure adrift."""
+    for mrn, at, weight in (("PT000686", 1, 52.7), ("EV000071", 4, 58.9),
+                            ("EV000130", 14, 64.5)):
+        profiles, chart = _cohort(the_cohort_of(mrn))
+        summary = the_planned_visit_of(profiles, mrn, at)["encounter_summary"]
+        event = next(one for one in chart[mrn] if one["metadata"]["event_index"] == at)
+        assert (event.get("vitals") or {}).get("weight_kg") == weight
+        assert f"weight {weight:g} kg" in summary
+        assert f"{weight:g}" in the_note_of(event)
+
+
+def test_the_preterm_summary_belongs_to_the_baby_it_describes():
+    """PT000388 carried PT000454's summary; its own note gives the age and the weight."""
+    profiles, chart = _cohort("train")
+    summary = the_planned_visit_of(profiles, "PT000388", 4)["encounter_summary"]
+    event = next(one for one in chart["PT000388"] if one["metadata"]["event_index"] == 4)
+    written = the_note_of(event)
+    assert "now 7 weeks old" in summary and "now 3 weeks old" not in summary
+    assert "Weight 4.6 kg" in summary and "Weight 2.1 kg" not in summary
+    assert "is now 7 weeks old" in written
+    assert (event.get("vitals") or {}).get("weight_kg") == 4.6
+    # The gain is the note's own and is right, so it stays as the summary already had it.
+    assert "gain 18 g/kg/day" in summary and "18" in written
+
+
+def test_the_preterm_summary_does_not_start_a_supplement_already_running():
+    """Its plan continues both until a year, which a seven-week-old is inside."""
+    profiles, chart = _cohort("train")
+    summary = the_planned_visit_of(profiles, "PT000388", 4)["encounter_summary"]
+    event = next(one for one in chart["PT000388"] if one["metadata"]["event_index"] == 4)
+    assert "vitamin D and iron continued through the first year" in summary
+    assert "from 2 weeks" not in summary
+    assert "until 1 year of age" in the_note_of(event)
 
 
 def test_the_admission_weight_of_a_stay_is_not_its_discharge_weight():
@@ -227,3 +318,51 @@ def test_a_planned_visit_the_cohort_lacks_is_refused():
 def test_the_cohort_is_read_off_the_record_prefix():
     assert the_cohort_of("EV000071") == "eval"
     assert the_cohort_of("PT001448") == "train"
+
+
+def test_a_note_states_a_dose_written_a_thousand_apart():
+    """"vitamin A 10 000 IU" is the dose the order calls 10000."""
+    assert the_note_states("Vitamin A (retinol) 10 000 IU oral once daily",
+                           "vitamin A (retinol)", 10000.0, "IU")
+    assert the_note_states("gave 10,000 IU of vitamin A", "vitamin A", 10000.0, "IU")
+    assert not the_note_states("Vitamin A 20 000 IU", "vitamin A", 10000.0, "IU")
+
+
+def test_a_note_states_a_dose_in_the_unit_above_it():
+    """An adult's gram is the thousand milligrams the order holds."""
+    assert the_note_states("paracetamol 1 g orally q6h", "paracetamol", 1000.0, "mg")
+    assert the_note_states("ceftriaxone 2 g IV once daily", "ceftriaxone", 2000.0, "mg")
+    assert not the_note_states("paracetamol 2 g orally", "paracetamol", 1000.0, "mg")
+
+
+def test_a_dose_below_its_unit_is_not_read_in_the_unit_above():
+    """500 mg is not "0.5 g" to a note that never writes it that way."""
+    assert how_a_note_may_write(500.0, "mg") == [("500", "mg")]
+    assert ("1", "g") in how_a_note_may_write(1000.0, "mg")
+
+
+def test_a_note_states_a_dose_through_a_non_breaking_hyphen():
+    """The corpus spells co-trimoxazole with U+2011 in prose and plainly in the order."""
+    written = the_note_of(
+        {"note": {"note": {"plan": "oral co\u2011trimoxazole 100\u202fmg twice daily"}}})
+    assert the_note_states(written, "co-trimoxazole", 100.0, "mg")
+
+
+def test_a_rule_between_a_drug_and_its_dose_does_not_interrupt_the_clause():
+    """A note states its own arithmetic that way, and the figure after it is still the drug's."""
+    assert the_note_states(
+        "Paracetamol will be continued at 15 mg/kg per dose (approximately 440 mg) orally",
+        "paracetamol", 440.0, "mg")
+    assert the_note_states(
+        "Paracetamol will be given at approximately 14 mg per kilogram, which for him "
+        "equates to 570 mg taken orally", "paracetamol", 570.0, "mg")
+
+
+def test_a_clause_does_not_reach_past_another_drugs_dose():
+    """"Enoxaparin continued, and ... atorvastatin 80 mg" is not an enoxaparin of eighty."""
+    assert not the_note_states(
+        "Enoxaparin continued, and beta-blocker (metoprolol 25 mg twice daily) and "
+        "high-intensity statin (atorvastatin 80 mg nightly) were added",
+        "enoxaparin", 80.0, "mg")
+    assert the_note_states("Enoxaparin 60 mg subcutaneously every 12 h",
+                           "enoxaparin", 60.0, "mg")

@@ -141,3 +141,23 @@ def test_the_two_adult_records_no_longer_quote_a_childs_rule(charts):
         reason = the_visit_at(charts[mrn], at)["note"]["note"]["reason"]
         assert where_the_reading_sits(reason, "100 mg/kg") < 0
         assert where_the_reading_sits(reason, "ceftriaxone 2 g") >= 0
+
+
+def test_a_gentamicin_states_the_dose_its_own_rule_gives(charts):
+    """Three notes order 320 mg at five milligrams per kilogram; only one body weighs that."""
+    for mrn, at, weight, dose in (("PT001057", 1, 53.2, 260.0), ("PT001068", 1, 55.9, 280.0)):
+        visit = the_visit_at(charts[mrn], at)
+        assert (visit.get("vitals") or {}).get("weight_kg") == weight
+        assert the_order_at(visit, "gentamicin")["dosage"] == dose
+        # This pass writes its rows with plain spaces, as its own anchors are read.
+        plan = visit["note"]["note"]["plan"]
+        assert f"{dose:g} mg" in plan and "320" not in plan
+        # The rule the sentence quotes is what the order answers to, within a milligram per kilo.
+        assert abs(dose / weight - 5.0) < 1.0
+
+
+def test_the_body_that_weighs_the_template_figure_keeps_it(charts):
+    """PT001247 is 63.3 kg, where five milligrams per kilogram is the 320 mg it orders."""
+    visit = the_visit_at(charts["PT001247"], 1)
+    assert the_order_at(visit, "gentamicin")["dosage"] == 320.0
+    assert "320" in visit["note"]["note"]["plan"]

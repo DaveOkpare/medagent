@@ -9,35 +9,56 @@ round reported PT000773's artesunate at 138 mg and EV000209's amoxicillin at 875
 when the served orders had already been corrected to 31.5 mg and 440 mg: the plan was what they
 were reading.
 
-**A medication highlight the chart has moved past: 281 of them, in 151 records.** Every
+**A medication highlight the chart has moved past: 308 of them, in 160 records.** Every
 weight-based dose pass this corpus has run corrected the order and the sentence and left the
-plan's highlight behind, which is why paracetamol accounts for 144 of them, artesunate 51,
-enoxaparin 44 and amoxicillin 25. The note's own prose arbitrates, and needs no clinical rule to
-do it: in all 281 the note writes the drug at the order's dose and never at the plan's, so the
-order is the record and the highlight is restated from it. Only the figure moves; the frequency
-the plan phrases its own way is left alone.
+plan's highlight behind, which is why paracetamol accounts for 143 of them, artesunate 51,
+enoxaparin 44 and amoxicillin 25. The note's own prose arbitrates 292, and needs no clinical rule
+to do it: the note writes the drug at the order's dose and never at the plan's. Nothing points the
+other way -- in 14,951 highlights there is not one the note settles for the plan, and not one it
+states both figures for -- which is what makes the plan a copy of the record rather than a second
+opinion about it. Only the figure moves; the frequency the plan phrases its own way is left alone.
 
-Measured and left:
+Reading a clause is most of the work, and four spellings each hid a figure the note does state.
+A note writes a thousand apart ("vitamin A 10 000 IU" against an order of 10000), writes an
+adult's gram where the order holds a thousand milligrams ("paracetamol 1 g"), spells a drug with
+a non-breaking hyphen the order spells plainly ("co-trimoxazole"), and puts its own rule between
+the drug and the dose ("15 mg/kg per dose (approximately 440 mg)"). Widening the clause for that
+last one is what a character count cannot do safely: at 110 characters "Enoxaparin continued, and
+... atorvastatin 80 mg nightly" reads as an enoxaparin of eighty. So the span is bounded by meaning
+instead -- it may not cross another drug's dose, while a per-kilogram rate is one drug's own
+arithmetic and does not interrupt. That reaches 140 characters and settles 11 more highlights than
+a 40-character window, including the one case the window had called ambiguous.
 
-    26 highlights     The note states neither figure, so nothing in the record decides between
-                      them. Nine of these are the opposite fault and belong to a dose pass rather
-                      than here -- the plan's figure is the one that fits the child's weight at the
-                      rule the corpus doses them at, and the order's is not: PT000196's and
-                      EV000032's ibuprofen, PT000430's and EV000111's artesunate, EV000087's
-                      paracetamol.
-    7 highlights      The plan states the same dose in another unit -- "glyceryl trinitrate
-                      400 mcg" against an order of 0.4 mg, "ceftriaxone 2 g" against 2000 mg -- or
-                      states a per-kilogram rule rather than a dose ("Activated charcoal 1 g/kg").
-    1 highlight       The note states both figures.
+The remaining 16 are rostered in `A_DOSE_THE_SILENT_NOTE_LEAVES`, whose notes state neither figure.
+What is checked for those is not the plan, which has no standing of its own, but that the order is
+a dose the record supports: three where the plan wrote "1 mg" and meant one milligram per kilogram,
+one whose order states its rule in its own duration, four at fifteen milligrams per kilogram of the
+body the chart weighs, four adult doses against a paediatric figure, two artesunates at 2.4 mg/kg,
+one the same patient's own earlier visit orders, and one at the corpus's paediatric amoxicillin.
+
+What is not read as a disagreement, and the census that says so:
+
     393 highlights    Name a drug the visit orders more than once, and every one of them matches
                       one of those orders -- which is what the rehydration passes left when they
                       replaced a single order with an hour's litre and its continuation. The plan
-                      is partial there rather than wrong, so none of these is a disagreement.
+                      is partial there rather than wrong.
+    30 highlights     Name a drug the visit does not order at all, which is
+                      `let_the_highlight_name_the_drug_the_visit_ordered`'s class and settled there.
+    7 highlights      State the same dose in another unit -- "glyceryl trinitrate 400 mcg" against
+                      an order of 0.4 mg -- or state a per-kilogram rule rather than a dose
+                      ("Activated charcoal 1 g/kg").
+    9,188 highlights  Already state the order's dose, and 5,025 are not a drug-and-dose line.
 
-**A summary quoting a weight the record does not support: 2.** `encounter_summary` is otherwise
-faithful -- 769 of its 781 stated weights agree with the `vitals` of the visit they describe -- and
-seven differ by 0.3 to 2.3 kg. Comparing a summary against `vitals` is not enough to fault it,
-though, and the note is the arbiter here as it is for the highlights. It leaves two:
+A per-kilogram rule cannot stand in for the prose, and the corpus's own medians show why: pooled
+over adults and children they put 415 orders at more than three times the median for their drug,
+and the first thirty are prednisone at 1.84 mg/kg for a sixteen-kilogram child, a gram of
+methylprednisolone, a 300 mg clopidogrel load and a 20 mg zinc -- every one of them standard. A
+median taken across mixed ages and fixed-dose drugs is not a rule, so it is not used as one.
+
+**A summary quoting a weight the record does not support: 7.** `encounter_summary` is otherwise
+faithful -- 769 of its 781 stated weights agree with the `vitals` of the visit they describe.
+Comparing a summary against `vitals` is not enough to fault it, though, and the note is the arbiter
+here as it is for the highlights. Two of the seven are a figure the note replaces outright:
 
     PT001448 visit 1    The summary says 51.6 kg where the note says "Her weight is 53 kg, height
                         155.6 cm giving a BMI of 21.7". Its index already reads as the note does.
@@ -46,16 +67,33 @@ though, and the note is the arbiter here as it is for the highlights. It leaves 
 
 The other five are the summary's own figure, not a stale one:
 
+    PT000367 visit 22   "weight 4 kg below usual" is a difference and not a weight, which is what
+    PT000376 visit 20   a first detector read as a disagreement in all four of these. The phrase is
+    PT000452 visit 2    the record's own and says nothing about what the body weighs.
+    PT000728 visit 1
     PT000780 visit 1    A five-night admission. The note has both figures and the summary quotes
                         each in its place -- "arrived lethargic ... weight 54.0 kg" and
                         "Discharged ... weight 56.3 kg" -- while `vitals` holds the discharge
                         weight. `let_a_summary_restate_the_visit_it_sums_up` authors that whole
                         summary, and already says it correctly.
-    PT000411 visit 7    The note states the summary's figure and not the chart's, as do PT000686's
-    PT000686 visit 1    visit 1, EV000071's visit 4 and EV000130's visit 14. There the note and the
-    EV000071 visit 4    plan agree and the `vitals` field is the odd one, which is a question about
-    EV000130 visit 14   the chart rather than about the plan, and
-                        `let_the_note_weigh_the_body_the_chart_weighed` is where it belongs.
+Four more quote a weight 0.3 to 0.8 kg from the chart's, and the chart is right in all four.
+PT000686's visit 1, EV000071's visit 4 and EV000130's visit 14 each have a note whose vitals line
+restates the chart's whole row -- blood pressure, pulse, temperature, respiratory rate, saturation
+and, for two of them, the stored height, every one exact -- with the weight as the single figure
+adrift, so the line is the chart written out and `let_the_note_weigh_the_body_the_chart_weighed`
+brings those three to it. PT000411's visit 7 states no weight in prose at all, so the chart is the
+only measurement there is.
+
+And one summary belongs to another infant. PT000388's visit 4 carries PT000454's summary word for
+word, down to "now 3 weeks old" and "Weight 2.1 kg", where its own note reads "born at 33 weeks
+gestation weighing 1.8 kg, is now 7 weeks old" beside a charted 4.6 kg. The gain of 18 g/kg/day
+the summary quotes is the note's and is correct -- 2.8 kg over 49 days against the 3.2 kg average
+of the interval -- so the premise and the rate stay and the age and the weight move. Its plan
+continues both supplements "until 1 year of age", which a seven-week-old is inside, so the summary
+stops starting them "from 2 weeks", an age it has passed. Three records share that template and
+this was the last of them still stating another baby's figures.
+
+Left as the summary's own figure, not a stale one:
 
 Because `details` quotes `encounter_summary` verbatim in 5,269 briefs,
 `let_a_brief_quote_the_visit_it_cites` has to run after this pass.
@@ -83,8 +121,68 @@ COHORT_FILES = {"train": ("patients.json", "emr.json"),
 A_HIGHLIGHT = re.compile(r"^(?P<drug>.+?)\s(?P<dose>\d+(?:\.\d+)?)\s(?P<unit>[^\s]+)\s(?P<rest>.+)$")
 # What a figure may differ by and still be the same figure, once both are rounded for printing.
 THE_SAME_FIGURE = 0.01
-# The corpus writes a narrow no-break space between a figure and its unit in note prose.
-A_NARROW_SPACE = " "
+# The corpus writes a narrow no-break space between a figure and its unit in note prose, a
+# non-breaking hyphen inside a drug's name, and a no-break space inside a four-figure dose.
+A_SPACE_OR_A_HYPHEN_BY_ANOTHER_NAME = {" ": " ", "\u00a0": " ", "‑": "-"}
+# Where a note may put a separator inside a figure: "10 000 IU" is the dose the order calls 10000.
+A_THOUSAND_APART = re.compile(r"(?<=\d)(?=(?:\d{3})+$)")
+# The unit a note may write one dose in instead: an adult's gram for a thousand milligrams.
+A_LARGER_UNIT = {"mg": ("g", 1000.0), "mcg": ("mg", 1000.0), "\u00b5g": ("mg", 1000.0)}
+# A dose of some other drug between a name and a figure means the figure is not this drug's. A
+# rate is not such a dose: "15 mg/kg per dose (approximately 440 mg)" states one drug's own.
+A_DOSE_OF_ITS_OWN = re.compile(
+    r"\d+(?:[.,]\d+)?\s*(?:mg|g|mcg|\u00b5g|mL|L|IU|units?)\b"
+    r"(?!\s*(?:/|per\s+)(?:kg|kilogram))", re.I)
+# How far a clause may reach between a drug's name and its figure, once nothing competes.
+A_CLAUSE_REACHES = 140
+
+
+class ADoseTheSilentNoteLeaves(NamedTuple):
+    """One highlight whose note states neither figure, where the order is the record anyway."""
+
+    mrn: str
+    at: int
+    drug: str
+
+
+# Sixteen highlights whose notes never write the dose, so the prose cannot arbitrate. The plan has
+# no authority of its own to fall back on -- it is a copy of the record, and in the 292 highlights
+# the prose does settle it was never once the figure the note states -- so what is checked here is
+# only that the order is a dose the record supports. Each is grouped by what makes it one.
+A_DOSE_THE_SILENT_NOTE_LEAVES: Tuple[ADoseTheSilentNoteLeaves, ...] = (
+    # The plan wrote the rule where the dose belongs: "enoxaparin 1 mg" is one milligram per
+    # kilogram, and the orders hold 68, 71.4 and 71.4 mg, which is 0.97, 0.92 and 0.95 of it.
+    ADoseTheSilentNoteLeaves("PT000098", 13, "enoxaparin"),
+    ADoseTheSilentNoteLeaves("PT000453", 15, "enoxaparin"),
+    ADoseTheSilentNoteLeaves("PT000453", 19, "enoxaparin"),
+    # And one order states its own rule in its duration: "5 days (1 mg/kg)" at 70.0 kg is the 70 mg
+    # the order holds, not the 80 the plan kept.
+    ADoseTheSilentNoteLeaves("PT000043", 14, "enoxaparin"),
+    # Fifteen milligrams per kilogram of the body the chart weighs: 3.5, 18.0, 4.9 and 20.9 kg
+    # give 50, 270, 70 and 310 mg, which are the four orders. Each plan figure is a different
+    # body's -- 120 mg is 24 mg/kg of a 4.9 kg infant, which no paracetamol is written at.
+    ADoseTheSilentNoteLeaves("PT000019", 1, "paracetamol"),
+    ADoseTheSilentNoteLeaves("PT000305", 8, "paracetamol"),
+    ADoseTheSilentNoteLeaves("PT000326", 4, "paracetamol"),
+    ADoseTheSilentNoteLeaves("PT001347", 1, "paracetamol"),
+    # An adult's whole dose against a paediatric figure the plan computed per kilogram: a gram of
+    # paracetamol, and a 500 mL bolus of saline, which is what both of these visits order.
+    ADoseTheSilentNoteLeaves("PT001444", 1, "paracetamol"),
+    ADoseTheSilentNoteLeaves("PT000782", 1, "sodium chloride 0.9%"),
+    ADoseTheSilentNoteLeaves("EV000479", 1, "sodium chloride 0.9%"),
+    # Half a milligram intramuscularly is the adult anaphylaxis dose, and the 0.1 mg the plan kept
+    # is the intravenous one, which is not the route the order is written for.
+    ADoseTheSilentNoteLeaves("PT000782", 1, "adrenaline (epinephrine) 1:1000"),
+    # 2.4 mg/kg of a severe malaria: 59.6 and 39.3 kg give 143 and 92.4 mg. The 144 the plan holds
+    # is the template's figure for a 60 kg body, which only the first of them is.
+    ADoseTheSilentNoteLeaves("PT001080", 1, "artesunate"),
+    ADoseTheSilentNoteLeaves("EV000199", 13, "artesunate"),
+    # The figure the record states at another of its own visits: this patient's visit 3 orders the
+    # same 550 mg of amoxicillin/clavulanate for the same 22.1 kg after the same dog bite.
+    ADoseTheSilentNoteLeaves("PT000026", 6, "amoxicillin/clavulanate"),
+    # Twenty-five milligrams per kilogram twice daily, which 14.1 kg makes 350 mg.
+    ADoseTheSilentNoteLeaves("PT001015", 1, "amoxicillin"),
+)
 
 
 class ASummaryFigureSettled(NamedTuple):
@@ -102,6 +200,26 @@ A_SUMMARY_FIGURE_SETTLED: Tuple[ASummaryFigureSettled, ...] = (
     # Its index is computed from the weight beside it, so it moves onto the 21.4 the note gives.
     # PT001448's index already reads as its own note does, and is left.
     ASummaryFigureSettled("PT001452", 1, "BMI 27.1", "BMI 21.4"),
+    # Four summaries quote a weight 0.3 to 0.8 kg from the chart's. Three of their notes restate
+    # the chart's whole row -- blood pressure, pulse, temperature, respiratory rate, saturation
+    # and, for two, the stored height, all exact -- with the weight the one figure adrift, and
+    # `let_the_note_weigh_the_body_the_chart_weighed` brings those three lines to the chart. The
+    # fourth states no weight at all, so the chart is the only measurement there is.
+    ASummaryFigureSettled("PT000411", 7, "weight 70.0 kg", "weight 69.2 kg"),
+    ASummaryFigureSettled("PT000686", 1, "weight 52.3 kg", "weight 52.7 kg"),
+    ASummaryFigureSettled("EV000071", 4, "weight 59.2 kg", "weight 58.9 kg"),
+    ASummaryFigureSettled("EV000130", 14, "weight 64.2 kg", "weight 64.5 kg"),
+    # PT000388's summary is PT000454's, which three records share word for word. Its own note
+    # reads "born at 33 weeks gestation weighing 1.8 kg, is now 7 weeks old" and "Weight 4.6 kg
+    # (gain 18 g/kg/day)" -- and 18 g/kg/day is right, being 2.8 kg over 49 days against the
+    # 3.2 kg average of the interval -- so the premise stays and the age and the weight move onto
+    # the figures the note gives. Its plan continues both supplements "until 1 year of age", which
+    # a seven-week-old is inside, so the summary stops starting them at an age already passed.
+    ASummaryFigureSettled("PT000388", 4, "now 3 weeks old", "now 7 weeks old"),
+    ASummaryFigureSettled("PT000388", 4, "Weight 2.1 kg (gain 18 g/kg/day)",
+                          "Weight 4.6 kg (gain 18 g/kg/day)"),
+    ASummaryFigureSettled("PT000388", 4, "vitamin D and iron from 2 weeks",
+                          "vitamin D and iron continued through the first year"),
 )
 
 
@@ -121,25 +239,76 @@ def the_note_of(event: Dict[str, Any]) -> str:
     """
     body = (event.get("note") or {}).get("note") or {}
     written = " ".join(one for one in body.values() if isinstance(one, str))
-    return written.replace(A_NARROW_SPACE, " ")
+    for typographic, plain in A_SPACE_OR_A_HYPHEN_BY_ANOTHER_NAME.items():
+        written = written.replace(typographic, plain)
+    return written
+
+
+def how_a_note_may_write(dose: float, unit: str) -> List[Tuple[str, str]]:
+    """Every figure-and-unit spelling of one dose a note may use, as patterns.
+
+    Args:
+        dose: The figure the order holds.
+        unit: The unit the order holds it in.
+
+    Returns:
+        The dose's own spelling, with and without a separator between its thousands, and the
+        same dose in the next unit up where there is one.
+    """
+    def as_written(value: float) -> str:
+        whole, _, fraction = f"{value:g}".partition(".")
+        grouped = A_THOUSAND_APART.sub(r"[ ,]?", whole)
+        return grouped + (rf"\.{fraction}" if fraction else "")
+
+    spellings = [(as_written(dose), unit)]
+    larger, per_larger = A_LARGER_UNIT.get(unit, (None, 0.0))
+    if larger and dose >= per_larger:
+        spellings.append((as_written(dose / per_larger), larger))
+    return spellings
 
 
 def the_note_states(written: str, drug: str, dose: float, unit: str) -> bool:
-    """Whether a note writes one drug at one dose, in either order and either spacing.
+    """Whether one clause of a note writes this drug at this dose, with nothing between them.
+
+    A clause that reaches past another drug's dose has left the drug it started at, which is how
+    "Enoxaparin continued, and ... atorvastatin 80 mg nightly" reads as an enoxaparin of eighty.
+    A per-kilogram rate is not another dose: a note states its own arithmetic that way.
 
     Args:
         written: The note's prose, as `the_note_of` gives it.
         drug: The drug's name as the order and the highlight both spell it.
         dose: The figure to look for.
-        unit: The unit that figure is written in.
+        unit: The unit the order writes that figure in.
 
     Returns:
-        Whether the note puts that figure and that drug inside one clause.
+        Whether the note puts that figure and that drug inside one uninterrupted clause.
     """
-    figure, name = re.escape(f"{dose:g}"), re.escape(drug)
-    beside = (rf"{name}[^.;]{{0,40}}?{figure}\s*{re.escape(unit)}"
-              rf"|{figure}\s*{re.escape(unit)}[^.;]{{0,30}}?{name}")
-    return bool(re.search(beside, written, re.I))
+    name = re.escape(drug)
+    for figure, written_unit in how_a_note_may_write(dose, unit):
+        beside = re.escape(written_unit)
+        either_way = (
+            rf"(?:{name}(?P<after>[^.;]{{0,{A_CLAUSE_REACHES}}}?){figure}\s*{beside}"
+            rf"|{figure}\s*{beside}(?P<before>[^.;]{{0,{A_CLAUSE_REACHES}}}?){name})")
+        for found in re.finditer(either_way, written, re.I):
+            between = found.group("after") or found.group("before") or ""
+            if not A_DOSE_OF_ITS_OWN.search(between):
+                return True
+    return False
+
+
+def a_hand_settles(event: Dict[str, Any], drug: str) -> bool:
+    """Whether one visit's drug is rostered as a dose the record supports without its prose.
+
+    Args:
+        event: The visit the highlight describes.
+        drug: The drug's name as the order and the highlight both spell it.
+
+    Returns:
+        Whether `A_DOSE_THE_SILENT_NOTE_LEAVES` holds this visit and this drug.
+    """
+    metadata = event.get("metadata") or {}
+    return any(row.mrn == metadata.get("mrn_no") and row.at == metadata.get("event_index")
+               and row.drug.lower() == drug.lower() for row in A_DOSE_THE_SILENT_NOTE_LEAVES)
 
 
 def the_orders_named(event: Dict[str, Any], drug: str) -> List[Dict[str, Any]]:
@@ -172,10 +341,11 @@ def the_dose_the_record_holds(event: Dict[str, Any], line: str) -> Optional[str]
     if found.group("unit") != same[0].get("dosage_unit"):
         return None
     written = the_note_of(event)
-    if not the_note_states(written, found.group("drug"), doses[0], found.group("unit")):
-        return None
     if the_note_states(written, found.group("drug"), float(found.group("dose")),
                        found.group("unit")):
+        return None
+    if not the_note_states(written, found.group("drug"), doses[0], found.group("unit")) \
+            and not a_hand_settles(event, found.group("drug")):
         return None
     return (f"{found.group('drug')} {doses[0]:g} "
             f"{found.group('unit')} {found.group('rest')}")

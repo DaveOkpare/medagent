@@ -22,6 +22,13 @@ Two carry a paediatric rule into an adult's record. Both notes for sporadic meni
 meningitis quote "ceftriaxone 100 mg/kg IM or IV for 5 days" -- nine grams for one of them -- beside
 the two grams an adult is actually given. The rule takes the adult figure.
 
+Two gentamicins are a template's figure rather than the body's. Three notes order "gentamicin
+320 mg once daily" at a rule each of them states as five milligrams per kilogram, which is the dose
+of a body of sixty-four kilograms. PT001247 weighs 63.3 and keeps it; PT001057 and PT001068 weigh
+53.2 and 55.9, where the rule gives 266 and 280, and their own orders already hold 260 and 280. So
+the order is the record and the figure the sentence states is what moves -- the other way round
+from the rows above, where the parenthetical was the stale side.
+
 Four give an adult a praziquantel the note itself calls forty milligrams per kilogram and the scale
 does not support: 2400 mg is the corpus's own adult dose and right for the fifty-five to seventy
 kilograms most of these patients weigh, but these four weigh seventy-eight to ninety-two. The
@@ -167,6 +174,16 @@ A_PASSAGE_REWRITTEN: Tuple[APassageRewritten, ...] = (
     APassageRewritten("EV000072", 9, "plan",
                       "praziquantel 2400 mg (approximately 40 mg/kg)",
                       "praziquantel 3600 mg (approximately 40 mg/kg)"),
+    # Three notes order "gentamicin 320 mg once daily" at five milligrams per kilogram, which is
+    # the dose of a body of sixty-four kilograms. One patient weighs that and keeps it; the other
+    # two weigh 53.2 and 55.9 kg, where the rule gives 266 and 280, and their orders already hold
+    # 260 and 280. The figure the sentence states is the one that moves.
+    APassageRewritten("PT001057", 1, "plan",
+                      "Gentamicin 320 mg IV once daily",
+                      "Gentamicin 260 mg IV once daily"),
+    APassageRewritten("PT001068", 1, "plan",
+                      "gentamicin 320 mg once daily",
+                      "gentamicin 280 mg once daily"),
 )
 
 

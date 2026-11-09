@@ -11,11 +11,13 @@ measurement, and the chart still holding the height before it is the stale side.
 """
 
 import json
+import re
 import pathlib
 
 import pytest
 
 from sampling.let_the_note_weigh_the_body_the_chart_weighed import (
+    AS_THE_LINE_RESTATES_THE_CHART_ROW,
     A_CHILDS_CASE_IN_AN_ADULT_RECORD,
     IT_IS_A_TARGET_OR_A_CRITERION,
     IT_IS_READ_AGAINST_A_GROWTH_CHART,
@@ -125,3 +127,50 @@ def test_correcting_twice_changes_nothing_the_second_time(emr_file):
     for where, field, written, weight, height in _measured_visits(emr_file):
         once = the_index_corrected(the_statures_corrected(written, height), weight, height)
         assert the_index_corrected(the_statures_corrected(once, height), weight, height) == once, where
+
+
+A_READING_THE_LINE_RESTATES = ("BP", "PR", "Temp_celsius", "RR", "oxygen_saturation_pct")
+# How many of them a line must hold before it is the chart's own row written out.
+IT_RESTATES_THE_ROW_AT = 5
+
+
+def _every_chart():
+    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    return both
+
+
+def test_a_line_restating_the_chart_row_holds_the_chart_weight():
+    """Each of these notes quotes its visit's whole row, so its weight is the chart's too."""
+    charts = _every_chart()
+    for mrn, at, was, instead in AS_THE_LINE_RESTATES_THE_CHART_ROW:
+        visit = next(one for one in charts[mrn]
+                     if (one.get("metadata") or {}).get("event_index") == at)
+        written = visit["note"]["note"]["objective"]
+        assert instead in written, (mrn, at)
+        assert was not in written, (mrn, at)
+        # The weight it now states is the stored one.
+        stored = (visit.get("vitals") or {}).get("weight_kg")
+        assert f"{stored:g}\u202fkg" in instead, (mrn, at, stored)
+
+
+def test_the_line_that_was_rewritten_restates_every_other_reading_exactly():
+    """What licenses the rewrite: the rest of the line is the chart, figure for figure."""
+    charts = _every_chart()
+    for mrn, at, _, _ in AS_THE_LINE_RESTATES_THE_CHART_ROW:
+        visit = next(one for one in charts[mrn]
+                     if (one.get("metadata") or {}).get("event_index") == at)
+        written = visit["note"]["note"]["objective"].replace("\u202f", " ")
+        vitals = visit.get("vitals") or {}
+        held = [name for name in A_READING_THE_LINE_RESTATES
+                if vitals.get(name) is not None and str(vitals[name]) in written]
+        assert len(held) == IT_RESTATES_THE_ROW_AT, (mrn, at, held)
+
+
+def test_the_drift_these_rows_correct_is_under_a_kilogram():
+    """A larger gap is a different question, which the ten-kilogram rule is there to ask."""
+    weight = re.compile(r"(\d+(?:\.\d+)?)\s*kg")
+    for _, _, was, instead in AS_THE_LINE_RESTATES_THE_CHART_ROW:
+        before, after = (weight.search(one.replace("\u202f", " ")) for one in (was, instead))
+        assert before and after, (was, instead)
+        assert abs(float(before.group(1)) - float(after.group(1))) < 1.0, (was, instead)

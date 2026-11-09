@@ -36,6 +36,17 @@ read as a statement of the patient's index: a target or a criterion ("maintain w
 measurement, and a BMI-for-age z-score, which is read against a growth chart and is not this
 number at all.
 
+Three vitals lines quote a weight the ten-kilogram rule above leaves alone, and give
+themselves away by what is written beside it. PT000686's visit 1, EV000071's visit 4 and
+EV000130's visit 14 each restate their own chart row -- blood pressure, pulse, temperature,
+respiratory rate and saturation, and for two of them the stored height, every figure exact -- with
+the weight 0.3 to 0.8 kg adrift and nothing else out. A line that is the chart written out holds
+the chart's weight too, which is the reading PT000199's visit 25 above already rests on: there the
+index in the same breath was what gave it away. These three are rostered rather than swept: the
+0.05-to-ten-kilogram band holds a hundred and nineteen more weights in an `objective` block, and
+whether a note may quote a weighing from another day is the question that tolerance exists to
+answer, so that band wants its own census before anything moves in it.
+
 Two statures go the other way. A note that records a four-centimetre loss beside the figure is the
 measurement, and a chart still holding the height before it is the stale side, so for those two the
 chart comes to the prose.
@@ -197,6 +208,21 @@ AS_THE_STAY_CHANGED_THE_BODY: Tuple[Tuple[str, int, str, str], ...] = (
     # Six kilograms from the chart, which the ten-kilogram rule above leaves alone -- but the
     # index written in the same breath is computed from it, so the line gives itself away.
     ("PT000199", 25, "Weight: 85 kg", "Weight: 90.9 kg"),
+)
+
+
+# A vitals line that restates this visit's own chart row, as (patient, event, written,
+# instead). The ten-kilogram rule above leaves these alone, but each of these lines quotes the
+# blood pressure, pulse, temperature, respiratory rate and saturation the chart holds exactly,
+# and two of them the stored height as well, so the line is the chart's row written out and the
+# weight is the one figure in it that drifted. PT000199's visit 25 above is the same reading from
+# the other side: the index written beside the weight gave that line away.
+AS_THE_LINE_RESTATES_THE_CHART_ROW: Tuple[Tuple[str, int, str, str], ...] = (
+    ("PT000686", 1, "He weighs 52.3 kg.", "He weighs 52.7 kg."),
+    ("EV000071", 4, "He weighed 59.2 kg and measured 163.2 cm",
+     "He weighed 58.9 kg and measured 163.2 cm"),
+    ("EV000130", 14, "He weighed 64.2 kg and his height is 156.1 cm",
+     "He weighed 64.5 kg and his height is 156.1 cm"),
 )
 
 
@@ -385,6 +411,17 @@ def the_hand_readings_applied(mrn: str, event: Dict[str, Any], tally: Counter) -
             if settled != text:
                 note[field] = settled
                 tally["a vital written into the weight's slot"] += 1
+                changed += 1
+    for patient, at, written, instead in AS_THE_LINE_RESTATES_THE_CHART_ROW:
+        if patient != mrn or at != index:
+            continue
+        for field, text in note.items():
+            if not isinstance(text, str):
+                continue
+            settled = the_passage_rewritten(text, written, instead)
+            if settled != text:
+                note[field] = settled
+                tally["a vitals line restating the chart with one weight adrift"] += 1
                 changed += 1
     for patient, at, written, instead in AS_THE_STAY_CHANGED_THE_BODY:
         if patient != mrn or at != index:

@@ -5,6 +5,23 @@ neighbouring visits settle what the number was. Seventeen passages, three record
 infusion rate and three stored results in five records disagree with their own record, and in each
 of them the record says which side moves.
 
+**One number in three slots.** PT000326's septic four-month-old has 3632 written into a saline
+bolus, an admission C-reactive protein and a pulse, in one narrative and nowhere else in the
+corpus. The record holds all three figures itself: the order is 120 mL, which is 24 mL/kg of her
+4.9 kg; the day-one panel reads 346 mg/L against a reference of under five; and the chart's 18:00
+and 22:00 rows read 136 and 134 bpm. The respiratory rates in the same parenthesis are the chart's
+39 and 36 rather than the 34 and 30 written beside them, so the whole parenthesis comes to the two
+chart rows it claims to summarise. A detector looking for digits run together -- "PR 9216 bpm" --
+does not see this one, because 3632 is a number of a shape a volume could have.
+
+That narrative then describes the same baby with an adult's pulse and breathing in three more
+sentences: a heart rate of 130, 110 and 90 and a respiratory rate of 38, 28 and 19, where its own
+hourly chart reads 139, 132 and 126 and 41, 35 and 31. The chart is right and consistent -- no
+four-month-old recovering from septic shock has a pulse of ninety -- and the blood pressure,
+temperature and saturation in each of those sentences already match it exactly, so the two figures
+that do not are the ones that moved. All five sentences of that narrative now read as its chart
+does, figure for figure.
+
 **A figure the panel contradicts.** PT000031's hyperosmolar visit reports "Serum glucose
 580 mg/dL" beside a panel of 810, and a hyperosmolar state is defined above 600, so the panel is
 the side that is right. Its hypertensive admission pairs "creatinine 2.5 mg/dL, eGFR 38" when the
@@ -57,8 +74,8 @@ from data.corpus_files import write
 DATA_DIR = ROOT / "data"
 COHORT_FILES: Dict[str, str] = {"main": "emr.json", "eval": "emr_eval.json"}
 
-PASSAGES_THE_RECORD_CONTRADICTS = 17
-RECORDS_THEY_SIT_IN = 5
+PASSAGES_THE_RECORD_CONTRADICTS = 23
+RECORDS_THEY_SIT_IN = 6
 
 
 class AsTheFigureReads(NamedTuple):
@@ -73,6 +90,33 @@ class AsTheFigureReads(NamedTuple):
 
 
 AS_THE_FIGURE_READS: Tuple[AsTheFigureReads, ...] = (
+    # PT000326's septic four-month-old carries one number, 3632, in three slots of one narrative:
+    # a saline bolus, an admission C-reactive protein and a pulse. The record holds all three
+    # itself -- the order is 120 mL, which is 24 mL/kg of her 4.9 kg; the day-one panel reads
+    # 346 mg/L; and the chart's 18:00 and 22:00 rows read 136 and 134 bpm. The respiratory rates
+    # in the same parenthesis are the chart's 39 and 36, not the 34 and 30 written there.
+    AsTheFigureReads(
+        "main", "PT000326", 4, "hospital_course_narrative",
+        "a 3632 mL 0.9% saline bolus", "a 120 mL 0.9% saline bolus"),
+    AsTheFigureReads(
+        "main", "PT000326", 4, "hospital_course_narrative",
+        "CRP (3632 mg/L)", "CRP (346 mg/L)"),
+    AsTheFigureReads(
+        "main", "PT000326", 4, "hospital_course_narrative",
+        "PR 3632 \u2192 115, Temp 38.0 \u2192 37.8 \u00b0C, RR 34 \u2192 30",
+        "PR 136 \u2192 134, Temp 38.0 \u2192 37.8 \u00b0C, RR 39 \u2192 36"),
+    AsTheFigureReads(
+        "main", "PT000326", 4, "hospital_course_narrative",
+        "PR 130, Temp 38.5 °C, RR 38",
+        "PR 139, Temp 38.5 °C, RR 41"),
+    AsTheFigureReads(
+        "main", "PT000326", 4, "hospital_course_narrative",
+        "PR 110, Temp 37.5 °C, RR 28",
+        "PR 132, Temp 37.5 °C, RR 35"),
+    AsTheFigureReads(
+        "main", "PT000326", 4, "hospital_course_narrative",
+        "PR 90, Temp 36.6 °C, RR 19",
+        "PR 126, Temp 36.6 °C, RR 31"),
     AsTheFigureReads(
         "main", "PT000031", 10, "objective",
         "Serum glucose 580 mg/dL (↑)", "Serum glucose 810 mg/dL (↑)"),
