@@ -26,6 +26,10 @@ def test_no_failing_kidney_is_ordered_a_drug_it_cannot_clear():
     a drug through the injury and resuming it after is the care rather than the fault: PT000211's
     rate dips to 26 and 29 at two emergency admissions and stands at 65, 107 and 115 at the clinic
     visits that prescribe metformin.
+
+    The route is part of the contraindication. An NSAID is wrong in these records by mouth or by
+    needle and right as a gel, because almost none of a topical dose reaches the organ, so each
+    row is checked only against the routes it names.
     """
     from sampling.let_the_prescription_suit_the_body_it_is_for import (
         AS_THE_KIDNEY_ALLOWS,
@@ -42,10 +46,28 @@ def test_no_failing_kidney_is_ordered_a_drug_it_cannot_clear():
                 if not staged and not the_kidney_is_failing_at(encounter):
                     continue
                 for order in encounter.get("medications") or []:
-                    for names, _instead, _said in AS_THE_KIDNEY_ALLOWS:
+                    for names, _instead, _said, routes in AS_THE_KIDNEY_ALLOWS:
+                        if routes and not routes.search(str(order.get("route") or "")):
+                            continue
                         assert not re.search(names, str(order.get("drug_name")), re.I), (
                             f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
                             f"{order.get('drug_name')}")
+
+
+def test_a_topical_anti_inflammatory_is_not_what_a_failing_kidney_cannot_take():
+    """The route the row names is the route the contraindication is about.
+
+    An oral diclofenac is barred in a record staging a failing kidney and a topical one is not, so
+    the row has to distinguish them rather than match the drug's name alone.
+    """
+    from sampling.let_the_drug_be_one_the_patient_can_take import SYSTEMIC
+    from sampling.let_the_prescription_suit_the_body_it_is_for import AS_THE_KIDNEY_ALLOWS
+
+    barred = [routes for names, _instead, _said, routes in AS_THE_KIDNEY_ALLOWS
+              if re.search(names, "diclofenac", re.I)]
+    assert barred == [SYSTEMIC]
+    assert SYSTEMIC.search("oral")
+    assert not SYSTEMIC.search("topical")
 
 
 def test_no_child_is_off_the_growth_curve():

@@ -29,6 +29,7 @@ from sampling.let_an_analgesic_answer_to_the_labs_at_its_own_visit import (
     the_order_replaced,
     the_reading_restated,
 )
+from sampling.let_the_drug_be_one_the_patient_can_take import SYSTEMIC
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 AN_NSAID = ("ibuprofen", "diclofenac", "ketorolac", "naproxen", "indomethacin", "indometacin",
@@ -85,6 +86,18 @@ def the_drugs_of(visit):
 def orders_an_nsaid(visit):
     """Whether one visit orders any anti-inflammatory."""
     return any(nsaid in drug for drug in the_drugs_of(visit) for nsaid in AN_NSAID)
+
+
+def orders_a_systemic_nsaid(visit):
+    """Whether one visit orders an anti-inflammatory by a route that reaches the kidney.
+
+    A gel is the anti-inflammatory a raised creatinine does not argue with, so a visit holding
+    only a topical one is not a visit whose kidney has to answer for the drug.
+    """
+    return any(nsaid in str(order.get("drug_name", "")).lower()
+               and SYSTEMIC.search(str(order.get("route") or ""))
+               for order in visit.get("medications") or []
+               for nsaid in AN_NSAID)
 
 
 def names_a_standing_thinner(visit):
@@ -359,7 +372,7 @@ def test_the_nsaids_above_a_creatinine_band_their_own_records_answer_for_are_lef
     """Five readings the record itself explains; the pass moves a drug, not a lab."""
     kept = {f"{mrn} ev{visit['metadata']['event_index']}"
             for mrn, chart in charts.items() for visit in chart
-            if orders_an_nsaid(visit) and the_creatinine_is_raised(visit)}
+            if orders_a_systemic_nsaid(visit) and the_creatinine_is_raised(visit)}
     assert kept == AN_NSAID_ABOVE_A_CREATININE_BAND
 
 

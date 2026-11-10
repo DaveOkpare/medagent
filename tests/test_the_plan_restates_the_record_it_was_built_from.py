@@ -42,7 +42,7 @@ IT_STATES_A_RULE_AND_NOT_A_DOSE = 3
 THE_NOTE_STATES_BOTH = 0
 # A highlight whose drug the visit orders more than once matches one of them every
 # time, so it is partial rather than wrong and never counts as a disagreement.
-A_DRUG_ORDERED_MORE_THAN_ONCE = 393
+A_DRUG_ORDERED_MORE_THAN_ONCE = 381
 # "weight 4 kg below usual" is a difference, not a weight: four summaries say it, and a first
 # detector read every one as a disagreement with the chart.
 A_SUMMARY_STATING_A_DIFFERENCE = (("PT000367", 22), ("PT000376", 20),

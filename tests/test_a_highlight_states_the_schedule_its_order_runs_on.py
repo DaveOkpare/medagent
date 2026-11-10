@@ -202,6 +202,9 @@ ADDED_BY_THE_HYPEROSMOLAR_REHYDRATION = 30 + 2 * 23
 # visits dated inside a stay that no day was free for; nine of the ten had an order to
 # quote.
 TAKEN_BY_THE_VISITS_THAT_COULD_NOT_BE_PLACED = 9
+# And six went when `let_one_analgesic_be_ordered_once` dropped the duplicate order each of them
+# quoted; every one of those visits already carried a highlight for the regimen that stands.
+TAKEN_BY_THE_DUPLICATE_ANALGESICS = 6
 
 
 def test_the_corpus_holds_the_highlights_the_docstring_counted():
@@ -212,7 +215,8 @@ def test_the_corpus_holds_the_highlights_the_docstring_counted():
                        + ADDED_BY_THE_CHOLERA_RESUSCITATION
                        + ADDED_BY_THE_BURN_RESUSCITATION
                        + ADDED_BY_THE_HYPEROSMOLAR_REHYDRATION
-                       - TAKEN_BY_THE_VISITS_THAT_COULD_NOT_BE_PLACED)
+                       - TAKEN_BY_THE_VISITS_THAT_COULD_NOT_BE_PLACED
+                       - TAKEN_BY_THE_DUPLICATE_ANALGESICS)
 
 
 def test_no_medication_highlight_denies_the_order_it_quotes():

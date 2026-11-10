@@ -4,9 +4,12 @@ Takes the drugs a failing kidney cannot clear, and five others, out of the recor
 Seventy-eight times across both cohorts a patient whose record states stage 4 or stage 5 chronic
 kidney disease is ordered a drug that kidney cannot take:
 
-    An NSAID. Thirty-two records order ibuprofen or diclofenac for a back or a joint. A
-    prostaglandin-dependent kidney at a filtration of twenty loses what is left of it to one
-    course, which is why every guideline says paracetamol instead.
+    An NSAID **taken into the body**. Thirty-two records order ibuprofen or diclofenac for a back
+    or a joint. A prostaglandin-dependent kidney at a filtration of twenty loses what is left of
+    it to one course, which is why every guideline says paracetamol instead. The route decides it:
+    almost none of a topical gel reaches the organ, so `diclofenac gel 1 %, topical` is the one
+    anti-inflammatory these records can have and the row names the routes it applies to rather
+    than matching on the drug's name alone.
 
     Metformin. Twenty-four records continue it below a filtration of thirty, where it accumulates
     and the lactic acidosis it is famous for actually happens. These patients go onto insulin,
@@ -56,6 +59,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from sampling.let_the_drug_be_one_the_patient_can_take import SYSTEMIC
 from sampling.let_the_record_name_the_patient_it_belongs_to import every_string_about_the_patient
 
 DATA_DIR = ROOT / "data"
@@ -130,8 +134,14 @@ def the_kidney_is_failing(patient: Dict[str, Any], encounters: List[Dict[str, An
             or any(the_kidney_is_failing_at(encounter) for encounter in encounters))
 
 
-# What each drug a failing kidney cannot take becomes, and the sentence that says why.
-AS_THE_KIDNEY_ALLOWS: Tuple[Tuple[str, Dict[str, Any], str], ...] = (
+# A topical anti-inflammatory is the one a failing kidney can have -- almost none of a gel reaches
+# the organ, which is why every osteoarthritis guideline puts it ahead of the tablet -- so a row
+# naming `SYSTEMIC` must not be written over `diclofenac gel 1 %, topical`. The routes themselves
+# are the ones `let_the_drug_be_one_the_patient_can_take` already names.
+
+# What each drug a failing kidney cannot take becomes, the sentence that says why, and the routes
+# by which it is a danger at all. `None` means every route.
+AS_THE_KIDNEY_ALLOWS: Tuple[Tuple[str, Dict[str, Any], str, Optional[re.Pattern[str]]], ...] = (
     (r"alendron|risedron|ibandron",
      # The schedule is six-monthly, which the frequency enum has no word for, so the order is
      # written as the single dose it is with the repeat in its duration.
@@ -140,25 +150,30 @@ AS_THE_KIDNEY_ALLOWS: Tuple[Tuple[str, Dict[str, Any], str], ...] = (
       "adherence_status_verified": True},
      " A bisphosphonate is not given at this level of kidney function, so denosumab 60 mg "
      "subcutaneously every six months is used instead, with calcium and vitamin D cover and a "
-     "check of the corrected calcium before each dose."),
+     "check of the corrected calcium before each dose.",
+     None),
     (r"\bibuprofen|diclofenac|naproxen|indometh|ketorolac|celecoxib|meloxicam",
      {"drug_name": "paracetamol", "dosage": 1000.0, "dosage_unit": "mg", "route": "oral",
       "frequency": "three times daily", "duration": "as needed",
       "adherence_status_verified": True},
-     " No anti-inflammatory is given: at this level of kidney function one course can take away "
-     "what filtration is left, so the analgesia is paracetamol, and the family is told which "
-     "over-the-counter medicines to avoid."),
+     " No oral anti-inflammatory is given: at this level of kidney function one course can take "
+     "away what filtration is left, so the systemic analgesia is paracetamol, with a topical "
+     "anti-inflammatory for the joint itself, and the family is told which over-the-counter "
+     "medicines to avoid.",
+     SYSTEMIC),
     (r"\bmetformin\b",
      {"drug_name": "insulin glargine", "dosage": 8.0, "dosage_unit": "units",
       "route": "subcutaneous", "frequency": "once daily", "duration": "indefinite",
       "adherence_status_verified": True},
      " Metformin is stopped because it accumulates below a filtration of thirty, and the glucose "
-     "is handed to a basal insulin started at a low dose and titrated against fasting readings."),
+     "is handed to a basal insulin started at a low dose and titrated against fasting readings.",
+     None),
     (r"\bnitrofurantoin\b",
      {"drug_name": "cefixime", "dosage": 200.0, "dosage_unit": "mg", "route": "oral",
       "frequency": "once daily", "duration": "7 days", "adherence_status_verified": True},
      " Nitrofurantoin works only by being concentrated in the urine, which this kidney cannot do, "
-     "so a reduced-dose oral cephalosporin is used instead."),
+     "so a reduced-dose oral cephalosporin is used instead.",
+     None),
 )
 
 # The five read one at a time, by patient and visit.
@@ -221,20 +236,24 @@ AS_THE_BAND_IS_EXPLAINED = {
 
 
 def the_order_replaced(encounter: Dict[str, Any], names: str,
-                       instead: Optional[Dict[str, Any]]) -> int:
+                       instead: Optional[Dict[str, Any]],
+                       routes: Optional[re.Pattern[str]] = None) -> int:
     """Replace every order of one drug in a visit with the one that is safe, in place.
 
     Args:
         encounter: The visit, corrected in place.
         names: A pattern matching the drug to remove.
         instead: The order to put in its place, or `None` to remove without replacing.
+        routes: The routes by which the drug is a danger, or `None` for every route. An order
+            taking another route is left standing, because the contraindication is not about it.
 
     Returns:
         How many orders were replaced.
     """
     orders = encounter.get("medications") or []
     standing = [position for position, order in enumerate(orders)
-                if re.search(names, str(order.get("drug_name")), re.I)]
+                if re.search(names, str(order.get("drug_name")), re.I)
+                and (routes is None or routes.search(str(order.get("route") or "")))]
     if not standing:
         return 0
     already = {str(order.get("drug_name")) for order in orders}
@@ -302,8 +321,8 @@ def the_kidney_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]
     for encounter in encounters:
         if not staged and not the_kidney_is_failing_at(encounter):
             continue
-        for names, instead, said in AS_THE_KIDNEY_ALLOWS:
-            how_many = the_order_replaced(encounter, names, instead)
+        for names, instead, said, routes in AS_THE_KIDNEY_ALLOWS:
+            how_many = the_order_replaced(encounter, names, instead, routes)
             if how_many:
                 the_prose_settled(encounter, ((names, str(instead["drug_name"])),))
                 the_reason_added(encounter, said)
