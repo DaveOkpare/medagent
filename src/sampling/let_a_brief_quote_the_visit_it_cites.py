@@ -18,7 +18,8 @@ the clinic visit coded exactly that, while quoting the ward admission for a quin
 Two of the quoted summaries carry quotation marks of their own, a patient's words -- "a burning
 fire", "dizzy" -- which would close the brief's quote early. Those are nested as single quotes, the
 way 161 briefs already carry a quoted phrase, and the same rendering decides staleness so the pass
-settles.
+settles. The nesting is reported alongside the requote it belongs to and not on its own: counted for
+every record carrying such a summary, it read as two outstanding repairs on a corpus with none.
 
 One record is the other way round. EV000102's segment is about obesity, quotes the obesity
 admission, and cites the routine HIV clinic review beside it, so there the citation is the odd one:
@@ -69,6 +70,9 @@ A_BRIEF_QUOTING_PAST_ITS_CITATION = {("EV000102", "S-002", "SEG-01"): 1}
 # counted, so a new name for a repair has to be added here or the repair is made and thrown away.
 AS_A_REWRITE_IS_REPORTED = ("a brief requoted from the visit it cites",
                             "a brief requoted from the visit its topic names")
+# A note on a rewrite rather than a rewrite of its own, so it is kept out of the tuple above that
+# decides whether a cohort is written out.
+AS_A_NESTING_IS_REPORTED = "a requoted summary's own quotation marks nested"
 
 
 def the_recaps_of(patient: Dict[str, Any]) -> Dict[int, str]:
@@ -175,7 +179,8 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
         record: Their conversations, corrected in place.
 
     Returns:
-        How many quotes were refreshed, and how many were left for a reason.
+        How many quotes were refreshed, by the citation each was taken from, and how many of those
+        carried quotation marks of their own to nest.
     """
     recaps = the_recaps_of(patient)
     counted: Dict[str, int] = {}
@@ -190,10 +195,11 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
             cited = instead if instead is not None else the_visit_a_segment_cites(segment, recaps)
             if cited is None or cited not in recaps:
                 continue
-            name = AS_A_REWRITE_IS_REPORTED[1 if instead is not None else 0]
-            count(name, the_brief_requoted(segment, recaps[cited]))
-            if A_QUOTE_MARK in recaps[cited]:
-                count("a summary whose own quotation marks were nested", 1)
+            quoted_past_its_citation = instead is not None
+            requoted = the_brief_requoted(segment, recaps[cited])
+            count(AS_A_REWRITE_IS_REPORTED[int(quoted_past_its_citation)], requoted)
+            if requoted and A_QUOTE_MARK in recaps[cited]:
+                count(AS_A_NESTING_IS_REPORTED, requoted)
     return counted
 
 

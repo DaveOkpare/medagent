@@ -8,6 +8,10 @@ what moved.
 
 The recall matters as much as the repair here: two openers found 3,960 quoting briefs and a third,
 "Context:", found 1,309 more. The first test holds the census so a fourth opener cannot go unnoticed.
+
+The report is held to the same standard as the data. A census line counted on every run -- the two
+summaries carrying quotation marks of their own -- read as two outstanding repairs on a corpus that
+had none, so the nesting is now reported only with the requote it belongs to.
 """
 
 import json
@@ -20,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sampling.let_a_brief_quote_the_visit_it_cites import (
-    AS_A_REWRITE_IS_REPORTED, A_BRIEF_QUOTING_PAST_ITS_CITATION, A_QUOTE_MARK,
-    COHORT_FILES, DATA_DIR,
+    AS_A_NESTING_IS_REPORTED, AS_A_REWRITE_IS_REPORTED, A_BRIEF_QUOTING_PAST_ITS_CITATION,
+    A_QUOTE_MARK, COHORT_FILES, DATA_DIR,
     WHERE_A_BRIEF_QUOTES_A_RECAP, as_a_brief_quotes_it, settled, the_brief_requoted,
     the_quotes_in, the_recaps_of, the_visit_a_segment_cites, the_visit_to_quote)
 
@@ -202,3 +206,38 @@ def test_a_record_with_no_conversations_reports_nothing() -> None:
 
 def test_a_quotation_mark_is_the_character_the_openers_close_on() -> None:
     assert A_QUOTE_MARK == '"'
+
+
+def test_a_settled_brief_quoting_a_summary_with_its_own_quotes_reports_nothing() -> None:
+    """A note on a rewrite, counted without one, reads as a repair the corpus still owes."""
+    record = {"mrn_no": "PT000001", "expected_event_timeline": [
+        {"event_index": 1, "encounter_summary": 'He said it feels like "a burning fire".'}]}
+    conversations = {"sessions": [{"session_id": "S-01", "segments": [
+        {"segment_id": "G-1", "linked_emr_event_indices": [1],
+         "details": 'Back then: "He said it feels like \'a burning fire\'." and now.'}]}]}
+    assert settled(record, conversations) == {}
+
+
+def test_requoting_a_summary_with_its_own_quotes_reports_the_nesting() -> None:
+    record = {"mrn_no": "PT000001", "expected_event_timeline": [
+        {"event_index": 1, "encounter_summary": 'He said it feels like "a burning fire".'}]}
+    conversations = {"sessions": [{"session_id": "S-01", "segments": [
+        {"segment_id": "G-1", "linked_emr_event_indices": [1],
+         "details": f'Back then: "{"stale " * 20}" and now.'}]}]}
+    assert settled(record, conversations) == {AS_A_REWRITE_IS_REPORTED[0]: 1,
+                                              AS_A_NESTING_IS_REPORTED: 1}
+
+
+def test_a_nesting_is_not_one_of_the_names_that_write_a_cohort_out() -> None:
+    assert AS_A_NESTING_IS_REPORTED not in AS_A_REWRITE_IS_REPORTED
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_RECORDS))
+def test_the_corpus_leaves_this_pass_nothing_to_report(cohort: str) -> None:
+    """The whole report, not only the repairs: a settled corpus answers with an empty dict."""
+    reported: dict = {}
+    for record in THE_RECORDS[cohort]:
+        conversations = THE_CONVERSATIONS[cohort].get(record["mrn_no"]) or {}
+        for name, how_many in settled(record, conversations).items():
+            reported[name] = reported.get(name, 0) + how_many
+    assert reported == {}, reported
