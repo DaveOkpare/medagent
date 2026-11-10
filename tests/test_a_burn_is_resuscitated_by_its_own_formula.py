@@ -10,6 +10,12 @@ The two left alone are inside the accepted band, which is a clinical choice and 
 first day of the fluid chart follows the order because Parkland governs the first twenty-four
 hours; days two onward are a taper the formula says nothing about, and the tests here hold that
 boundary as deliberately as they hold the repair.
+
+The formula's clock runs from the injury, so the other boundary is how old the burn is. Three of
+the twenty-four date it past the window: two are refuted by their own arrival physiology and have
+the dating clause moved, and EV000071's is corroborated, so the formula's name comes out of it
+instead. The interval is read only from a clause that names the injury -- EV000071 dates an
+unrelated dermatitis fourteen months back -- and a range is read at its later end.
 """
 
 import json
@@ -22,14 +28,22 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sampling.let_a_burn_be_resuscitated_by_its_own_formula import (
-    A_COEFFICIENT_WORTH_LEAVING, COHORT_FILES, DATA_DIR, PARKLAND, THE_FIRST_DAY, APhase,
+    AN_ORDER_NO_LONGER_CLAIMING_IT, AS_A_REWRITE_IS_REPORTED, AS_THE_BURN_IS_DATED,
+    AS_THE_FORMULA_IS_UNCLAIMED, A_COEFFICIENT_WORTH_LEAVING, COHORT_FILES, DATA_DIR, PARKLAND,
+    THE_FIRST_DAY, THE_FORMULA_GOVERNS_THE_FIRST_HOURS, THE_FORMULA_NAMED, APhase,
     it_is_a_major_burn, it_is_already_in_the_band, settled, the_burnt_area,
     the_crystalloid_orders, the_first_days_balance_recomputed, the_formula_asks_for,
-    the_phases_of, the_volume_ordered, the_window_of)
+    the_formula_still_governs, the_hours_since_the_injury, the_phases_of, the_prose_of,
+    the_volume_ordered, the_window_of)
 
 THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
               for cohort, files in COHORT_FILES.items()}
 A_MAJOR_BURN_IN_THE_CORPUS = 23
+# Of the twenty-four the diagnoses and severities name, three date the injury past the window the
+# formula prescribes for.
+A_BURN_THE_FORMULA_NO_LONGER_GOVERNS = 1
+# Two arrive six hours after the injury, and the two re-dated clauses now read the same way.
+A_BURN_DATED_AT_ALL = 5
 A_CHART_WORTH_TRUSTING = 1900
 CLOSE_ENOUGH = 0.02
 
@@ -232,3 +246,158 @@ def test_a_visit_with_no_chart_is_settled_without_one() -> None:
     del encounter["fluid_balance"]
     assert the_first_days_balance_recomputed(encounter, 8400.0) == 0
     assert settled({}, [encounter])["an order written to the formula the record names"] == 2
+
+
+def every_burn_of(mrn: str):
+    """Each visit of one record that codes a burn grave enough for this pass."""
+    for charts in THE_CHARTS.values():
+        for one in charts.get(mrn) or ():
+            if it_is_a_major_burn(one):
+                yield one
+
+
+def the_visit(mrn: str, index: int) -> dict:
+    """One visit of one record, by the index it carries."""
+    return next(one for one in every_burn_of(mrn)
+                if one["metadata"].get("event_index") == index)
+
+
+def test_the_window_is_the_twenty_four_hours_the_formula_prescribes_for() -> None:
+    assert THE_FORMULA_GOVERNS_THE_FIRST_HOURS == 24.0
+
+
+def test_a_burn_the_record_does_not_date_is_taken_as_this_visit() -> None:
+    """Most burns date nothing, and a missing interval must not read as a late one."""
+    assert the_hours_since_the_injury(a_burn()) is None
+    assert the_formula_still_governs(a_burn()) is True
+
+
+def test_an_interval_is_read_in_the_unit_it_is_written_in() -> None:
+    for written, hours in (("6 hours ago", 6.0), ("2 days earlier", 48.0),
+                           ("3 weeks previously", 504.0), ("two days previously", 48.0),
+                           ("06 h post-injury", 6.0)):
+        encounter = a_burn()
+        encounter["note"]["note"]["daily_notes"] = f"Scald burn sustained {written}."
+        assert the_hours_since_the_injury(encounter) == hours, written
+
+
+def test_a_range_is_read_at_its_later_end() -> None:
+    """The reading that keeps the formula off a burn that may be the older of the two."""
+    encounter = a_burn()
+    encounter["note"]["note"]["daily_notes"] = "Burns sustained 2\u20113 months ago."
+    assert the_hours_since_the_injury(encounter) == 3 * 730.5
+
+
+def test_the_furthest_interval_stated_is_the_one_read() -> None:
+    """A detector that chose the nearest would let one stray day-one line admit a late burn."""
+    encounter = a_burn()
+    encounter["note"]["note"]["daily_notes"] = (
+        "Day 1 (06 h post-injury): arrived. Scald burn sustained 7 days earlier.")
+    assert the_hours_since_the_injury(encounter) == 168.0
+
+
+def test_an_interval_in_a_clause_naming_no_injury_dates_nothing() -> None:
+    """EV000071 dates an unrelated dermatitis fourteen months back in a clause of its own."""
+    encounter = a_burn()
+    encounter["note"]["note"]["daily_notes"] = (
+        "Burns to the trunk. A similar dermatitis was seen in clinic 14 months ago.")
+    assert the_hours_since_the_injury(encounter) is None
+
+
+def test_a_burn_inside_the_window_is_still_the_formula_s() -> None:
+    encounter = a_burn()
+    encounter["note"]["note"]["daily_notes"] = "Arrived 6 h post-injury with 30 % TBSA burns."
+    assert the_formula_still_governs(encounter) is True
+
+
+def test_a_burn_at_the_edge_of_the_window_is_still_the_formula_s() -> None:
+    encounter = a_burn()
+    encounter["note"]["note"]["daily_notes"] = "Burn sustained 24 hours earlier."
+    assert the_formula_still_governs(encounter) is True
+
+
+def test_a_burn_past_the_window_is_not() -> None:
+    encounter = a_burn()
+    encounter["note"]["note"]["daily_notes"] = "Burn sustained 25 hours earlier."
+    assert the_formula_still_governs(encounter) is False
+
+
+def test_a_burn_past_the_window_is_passed_over_entirely() -> None:
+    """Not deferred into a counter: the formula has no phase to prescribe for it."""
+    encounter = a_burn()
+    encounter["note"]["note"]["daily_notes"] = "Burn sustained 3 months ago, 30 % TBSA."
+    assert settled({}, [encounter]) == {}
+    assert the_crystalloid_orders(encounter)[0]["dosage"] == 1000.0
+
+
+def test_a_mild_burn_past_the_window_is_not_the_formula_s_either() -> None:
+    assert the_formula_still_governs(a_burn(severity="Mild")) is False
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_no_burn_the_formula_governs_dates_itself_outside_its_window(cohort: str) -> None:
+    adrift = []
+    for mrn, encounter in every_major_burn():
+        since = the_hours_since_the_injury(encounter)
+        if the_formula_still_governs(encounter) and since is not None:
+            if since > THE_FORMULA_GOVERNS_THE_FIRST_HOURS:
+                adrift.append(f"{mrn} E{encounter['metadata'].get('event_index')} {since}")
+    assert adrift == [], adrift
+
+
+def test_the_corpus_still_dates_the_burns_the_pass_reasoned_about() -> None:
+    """A fourth dated burn, or a dating that drifts away, changes what was measured."""
+    dated = [(mrn, the_hours_since_the_injury(one)) for mrn, one in every_major_burn()
+             if the_hours_since_the_injury(one) is not None]
+    assert len(dated) == A_BURN_DATED_AT_ALL
+    past = [one for one in dated if one[1] > THE_FORMULA_GOVERNS_THE_FIRST_HOURS]
+    assert len(past) == A_BURN_THE_FORMULA_NO_LONGER_GOVERNS
+
+
+def test_the_record_whose_dating_is_corroborated_claims_no_formula() -> None:
+    """EV000071 never falls hypotensive and takes a single bolus, so its dating is the true side."""
+    mrn, index = AN_ORDER_NO_LONGER_CLAIMING_IT[0][:2]
+    encounter = the_visit(mrn, index)
+    assert the_formula_still_governs(encounter) is False
+    assert THE_FORMULA_NAMED not in the_prose_of(encounter)
+    assert all(THE_FORMULA_NAMED not in str(one.get("duration"))
+               for one in encounter.get("medications") or ())
+
+
+@pytest.mark.parametrize("row", AS_THE_BURN_IS_DATED + AS_THE_FORMULA_IS_UNCLAIMED)
+def test_every_hand_row_reads_the_new_way_and_not_the_old(row: tuple) -> None:
+    mrn, index, field, written, instead = row
+    said = str((the_visit(mrn, index)["note"]["note"]).get(field) or "")
+    assert instead in said
+    assert written not in said
+
+
+@pytest.mark.parametrize("row", AS_THE_BURN_IS_DATED)
+def test_every_re_dated_burn_is_back_inside_the_window(row: tuple) -> None:
+    """The point of moving the clause: the formula that wrote its orders now governs it again."""
+    encounter = the_visit(row[0], row[1])
+    assert the_formula_still_governs(encounter) is True
+
+
+@pytest.mark.parametrize("row", AN_ORDER_NO_LONGER_CLAIMING_IT)
+def test_every_unclaimed_order_runs_the_window_it_was_given(row: tuple) -> None:
+    mrn, index, written, instead = row
+    durations = [str(one.get("duration")) for one in the_visit(mrn, index).get("medications") or ()]
+    assert instead in durations
+    assert written not in durations
+
+
+def test_a_hand_row_whose_passage_reads_neither_way_is_raised_on() -> None:
+    """A row that has gone stale must not pass silently as nothing to do."""
+    encounter = a_burn()
+    encounter["note"]["note"]["assessment"] = "Nothing of the sort."
+    with pytest.raises(ValueError):
+        settled({"mrn_no": AS_THE_FORMULA_IS_UNCLAIMED[0][0]},
+                [{**encounter, "metadata": {**encounter["metadata"],
+                                            "event_index": AS_THE_FORMULA_IS_UNCLAIMED[0][1]}}])
+
+
+def test_every_repair_name_the_report_uses_writes_the_cohort_out() -> None:
+    """A repair counted under a name outside this tuple is made and thrown away."""
+    assert len(AS_A_REWRITE_IS_REPORTED) == 4
+    assert len(set(AS_A_REWRITE_IS_REPORTED)) == 4

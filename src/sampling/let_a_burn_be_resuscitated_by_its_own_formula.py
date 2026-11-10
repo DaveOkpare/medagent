@@ -25,6 +25,24 @@ A paediatric burn takes maintenance fluid on top of the formula, which this pass
 for the two patients under sixteen the Parkland volume is a floor rather than the whole
 prescription, and writing it is a strict improvement on what is there.
 
+**Parkland's clock starts at the injury, not at arrival.** Of the twenty-four major burns, five date
+the injury and three of those put it outside the twenty-four hours the formula governs, so the
+formula has no resuscitation phase to prescribe for and the detector now declines them. Which side
+of each is wrong is settled by the arrival physiology, not by the interval:
+
+* **EV000099 e9 and EV000131 e8** date the burn seven days and two days back in one clause each and
+  then describe a day-one resuscitation in every other line -- arrival at 94/72 with a pulse of 122
+  and at 80/55 with a pulse of 127, "initial hypovolaemia corrected by guided fluid resuscitation",
+  "haemodynamically unstable on arrival", a first-day balance of +1,300 mL and +1,700 mL, a burn area
+  "re-estimated at 15 % on admission". One clause against a whole stay: the clause moves, and the
+  formula keeps the orders it already wrote.
+* **EV000071 e21** is the other way round. It never falls hypotensive (104/73, and 100-108/70-74
+  through the first twenty-four hours), passes 25 mL in its first hour against a target of 30, takes
+  a single 500 mL bolus as needed and turns +600 mL on day one -- a tenth of what Parkland would ask
+  of a 57.8 kg body. Its "sustained 2-3 months ago" is corroborated, so the formula's name is what
+  is wrong, and it comes out of the order's duration and the two sentences that claim it. The 500 mL
+  stays: a modest fluid challenge titrated to urine output is what the chart records.
+
 Usage:
     python src/sampling/let_a_burn_be_resuscitated_by_its_own_formula.py [--dry-run]
 """
@@ -59,6 +77,29 @@ A_DAY_HOLDS = {"every 8 hours": 3.0, "every 6 hours": 4.0, "every 4 hours": 6.0,
                "three times daily": 3.0, "four times daily": 4.0, "twice daily": 2.0}
 A_SINGLE_RUN = 1.0
 A_TBSA_STATED = re.compile(r"(\d{1,2}(?:\.\d)?)\s*%\s*(?:total body surface|TBSA)", re.I)
+# Parkland prescribes the first twenty-four hours after the injury, so a record dating the burn
+# further back than this has no resuscitation phase for the formula to govern.
+THE_FORMULA_GOVERNS_THE_FIRST_HOURS = 24.0
+HOURS_PER_UNIT = {"hour": 1.0, "h": 1.0, "hr": 1.0, "day": 24.0, "week": 168.0,
+                  "month": 730.5, "year": 8766.0}
+A_FIGURE_IN_WORDS = {"one": 1.0, "two": 2.0, "three": 3.0, "four": 4.0, "five": 5.0, "six": 6.0,
+                     "seven": 7.0, "eight": 8.0, "nine": 9.0, "ten": 10.0}
+# How this corpus joins a figure to its unit: with a space, or with one of the narrow and
+# non-breaking characters it prefers in prose.
+A_GAP = r"[\s\u2011\u2010\u202f\u00a0]*"
+A_FIGURE = r"(?:\d+(?:\.\d+)?|" + "|".join(A_FIGURE_IN_WORDS) + r")"
+# "two days previously", "~7 days earlier", "2-3 months ago", "06 h post-injury". A range is read
+# at its later end, which is the reading that keeps the formula off a burn that may be older.
+AN_INTERVAL_SINCE = re.compile("".join((
+    r"(?P<nearest>", A_FIGURE, r")",
+    r"(?:", A_GAP, r"[\u2011\u2010-]", A_GAP, r"(?P<furthest>", A_FIGURE, r"))?", A_GAP,
+    r"(?P<unit>hours|hour|hrs|hr|h|days|day|weeks|week|months|month|years|year)\b", A_GAP,
+    r"(?:ago|earlier|previously|prior\b|post\W*injury",
+    r"|before\s+(?:arrival|admission|presentation))")), re.I)
+# An interval belongs to the burn only where its own clause names the burn. EV000071 dates an
+# unrelated dermatitis "14 months ago" in a clause of its own, and that is not this injury.
+A_CLAUSE = re.compile(r"[^.;]+")
+IT_NAMES_THE_INJURY = re.compile(r"burn|scald|explosion|\bfire\b|\binjur", re.I)
 # Parkland governs the first twenty-four hours, so only the chart's first day follows the order.
 # Days two onward are a taper the formula says nothing about, and they are left as they are.
 THE_FIRST_DAY = 1
@@ -68,6 +109,34 @@ AS_A_BALANCE_IS_MADE = ("oral_intake_ml", "intravenous_intake_ml", "urine_output
                         "other_losses_ml")
 AS_A_VOLUME_IS_WRITTEN = "mL"
 THE_FORMULA_NAMED = "Parkland formula"
+# What the report calls a rewrite. A cohort is written out when one of these is counted, so a new
+# name for a repair has to be added here or the repair is made and thrown away.
+AS_A_REWRITE_IS_REPORTED = ("an order written to the formula the record names",
+                            "a clause dating the burn against its own arrival",
+                            "a passage no longer claiming the formula",
+                            "an order no longer claiming the formula")
+# Two clauses date a burn days back and are refuted by every other line of their own stay. Keyed by
+# the record, then the visit, each row names the field, what it reads and what it should read.
+AS_THE_BURN_IS_DATED: Tuple[Tuple[str, int, str, str, str], ...] = (
+    ("EV000099", 9, "daily_notes",
+     "a scald burn sustained ~7\u202fdays earlier",
+     "a scald burn sustained ~6\u202fhours earlier"),
+    ("EV000131", 8, "reason",
+     "a scald injury sustained two days previously",
+     "a scald injury sustained six hours previously"),
+)
+# EV000071's burn is two to three months old, so the formula its note names never applied to it.
+AS_THE_FORMULA_IS_UNCLAIMED: Tuple[Tuple[str, int, str, str, str], ...] = (
+    ("EV000071", 21, "daily_notes",
+     "Ringer's lactate 500\u202fmL bolus given per Parkland formula",
+     "Ringer's lactate 500\u202fmL bolus given, with further fluid titrated to urine output"),
+    ("EV000071", 21, "assessment",
+     "Fluid resuscitation guided by Parkland formula achieved target urine output",
+     "Fluid replacement titrated to urine output achieved target"),
+)
+AN_ORDER_NO_LONGER_CLAIMING_IT: Tuple[Tuple[str, int, str, str], ...] = (
+    ("EV000071", 21, "per Parkland formula", "titrated to urine output"),
+)
 
 
 class APhase(NamedTuple):
@@ -82,6 +151,32 @@ class APhase(NamedTuple):
         return f"{self.window} ({THE_FORMULA_NAMED})"
 
 
+def the_prose_of(encounter: Dict[str, Any]) -> str:
+    """Every written field of a visit's note, as one passage.
+
+    Args:
+        encounter: The visit.
+
+    Returns:
+        Those fields, joined.
+    """
+    return " ".join(str(one) for one in
+                    ((encounter.get("note") or {}).get("note") or {}).values()
+                    if isinstance(one, str))
+
+
+def the_diagnoses_of(encounter: Dict[str, Any]) -> str:
+    """What a visit codes, as one passage.
+
+    Args:
+        encounter: The visit.
+
+    Returns:
+        The diagnosis names, joined.
+    """
+    return " | ".join(str(one.get("name")) for one in encounter["metadata"].get("diagnoses") or ())
+
+
 def the_burnt_area(encounter: Dict[str, Any]) -> Optional[float]:
     """The per-cent of body surface a visit records as burnt.
 
@@ -91,12 +186,57 @@ def the_burnt_area(encounter: Dict[str, Any]) -> Optional[float]:
     Returns:
         That per-cent, or `None` where the visit states none.
     """
-    said = " | ".join(str(one.get("name")) for one in encounter["metadata"].get("diagnoses") or ())
-    said += " " + " ".join(str(one) for one in
-                           ((encounter.get("note") or {}).get("note") or {}).values()
-                           if isinstance(one, str))
-    found = A_TBSA_STATED.search(said)
+    found = A_TBSA_STATED.search(f"{the_diagnoses_of(encounter)} {the_prose_of(encounter)}")
     return float(found.group(1)) if found else None
+
+
+def as_a_figure(written: str) -> Optional[float]:
+    """One interval's figure, whether it is written in digits or in words.
+
+    Args:
+        written: The figure as the note writes it.
+
+    Returns:
+        It, or `None` where the word is not one this reads.
+    """
+    return float(written) if written[0].isdigit() else A_FIGURE_IN_WORDS.get(written.lower())
+
+
+def the_hours_since_the_injury(encounter: Dict[str, Any]) -> Optional[float]:
+    """How long before this visit a note dates the burn, at the furthest it allows.
+
+    Args:
+        encounter: The visit, read for the clauses of its note that name the injury.
+
+    Returns:
+        Those hours, or `None` where no clause naming the injury dates it.
+    """
+    stated = []
+    for clause in A_CLAUSE.finditer(the_prose_of(encounter)):
+        if not IT_NAMES_THE_INJURY.search(clause.group(0)):
+            continue
+        for found in AN_INTERVAL_SINCE.finditer(clause.group(0)):
+            figure = as_a_figure(found.group("furthest") or found.group("nearest"))
+            an_hour_is = HOURS_PER_UNIT.get(found.group("unit").rstrip("s").lower())
+            if figure is not None and an_hour_is is not None:
+                stated.append(figure * an_hour_is)
+    return max(stated) if stated else None
+
+
+def the_formula_still_governs(encounter: Dict[str, Any]) -> bool:
+    """Whether a visit is a major burn still inside the window the formula prescribes for.
+
+    Args:
+        encounter: The visit.
+
+    Returns:
+        Whether it is. A burn the record dates further back than the formula's own window has no
+        resuscitation phase, so its volume is not the formula's to set.
+    """
+    if not it_is_a_major_burn(encounter):
+        return False
+    since = the_hours_since_the_injury(encounter)
+    return since is None or since <= THE_FORMULA_GOVERNS_THE_FIRST_HOURS
 
 
 def it_is_a_major_burn(encounter: Dict[str, Any]) -> bool:
@@ -108,9 +248,8 @@ def it_is_a_major_burn(encounter: Dict[str, Any]) -> bool:
     Returns:
         Whether it is.
     """
-    named = " | ".join(str(one.get("name"))
-                       for one in encounter["metadata"].get("diagnoses") or ()).lower()
-    return A_BURN in named and encounter["metadata"].get("severity") in GRAVELY_BURNT
+    return (A_BURN in the_diagnoses_of(encounter).lower()
+            and encounter["metadata"].get("severity") in GRAVELY_BURNT)
 
 
 def the_crystalloid_orders(encounter: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -321,6 +460,87 @@ def the_highlights_rebuilt(patient: Dict[str, Any], encounter: Dict[str, Any]) -
     return False
 
 
+def the_passage_settled(encounter: Dict[str, Any], field: str, written: str, instead: str) -> int:
+    """Put one clause of a visit's note the way the rest of its own record reads, in place.
+
+    Args:
+        encounter: The visit, corrected in place.
+        field: The note field the clause sits in.
+        written: The clause as it reads now.
+        instead: What it should read.
+
+    Returns:
+        1 where the clause moved, 0 where it already reads the new way.
+
+    Raises:
+        ValueError: If the field holds neither reading, so the row has gone stale.
+    """
+    note = (encounter.get("note") or {}).get("note") or {}
+    said = str(note.get(field) or "")
+    if written in said:
+        note[field] = said.replace(written, instead)
+        return 1
+    if instead in said:
+        return 0
+    msg = f"{field} of event {encounter['metadata'].get('event_index')} reads neither {written!r}"
+    raise ValueError(msg)
+
+
+def the_duration_settled(encounter: Dict[str, Any], written: str, instead: str) -> int:
+    """Put the window one of a visit's orders runs over the way the record reads, in place.
+
+    Args:
+        encounter: The visit, whose orders are corrected in place.
+        written: The duration as it reads now.
+        instead: What it should read.
+
+    Returns:
+        How many orders moved.
+    """
+    moved = 0
+    for order in encounter.get("medications") or ():
+        if str(order.get("duration")) == written:
+            order["duration"] = instead
+            moved += 1
+    return moved
+
+
+def the_rows_of(rows: Tuple[Tuple[Any, ...], ...], mrn: str,
+                encounter: Dict[str, Any]) -> Tuple[Tuple[Any, ...], ...]:
+    """Every hand row written for one visit of one record.
+
+    Args:
+        rows: The roster.
+        mrn: Whose record.
+        encounter: The visit.
+
+    Returns:
+        Those rows, with the record and the visit index dropped from each.
+    """
+    index = encounter["metadata"].get("event_index")
+    return tuple(row[2:] for row in rows if row[0] == mrn and row[1] == index)
+
+
+def the_hand_rows_applied(mrn: str, encounter: Dict[str, Any]) -> Dict[str, int]:
+    """Apply every hand row this pass holds for one visit, in place.
+
+    Args:
+        mrn: Whose record.
+        encounter: The visit, corrected in place.
+
+    Returns:
+        How many of each repair was made.
+    """
+    dated = sum(the_passage_settled(encounter, *row)
+                for row in the_rows_of(AS_THE_BURN_IS_DATED, mrn, encounter))
+    unclaimed = sum(the_passage_settled(encounter, *row)
+                    for row in the_rows_of(AS_THE_FORMULA_IS_UNCLAIMED, mrn, encounter))
+    orders = sum(the_duration_settled(encounter, *row)
+                 for row in the_rows_of(AN_ORDER_NO_LONGER_CLAIMING_IT, mrn, encounter))
+    return {AS_A_REWRITE_IS_REPORTED[1]: dated, AS_A_REWRITE_IS_REPORTED[2]: unclaimed,
+            AS_A_REWRITE_IS_REPORTED[3]: orders}
+
+
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
     """Resuscitate one patient's major burns by the formula their record names, in place.
 
@@ -329,7 +549,7 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
         encounters: Their visits, corrected in place.
 
     Returns:
-        How many of each repair was made.
+        How many of each repair was made, the hand rows among them.
     """
     counted: Dict[str, int] = {}
 
@@ -338,7 +558,10 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
             counted[name] = counted.get(name, 0) + by
 
     for encounter in encounters:
-        if not it_is_a_major_burn(encounter):
+        for name, how_many in the_hand_rows_applied(str(patient.get("mrn_no")),
+                                                    encounter).items():
+            count(name, how_many)
+        if not the_formula_still_governs(encounter):
             continue
         burnt = the_burnt_area(encounter)
         weight = (encounter.get("vitals") or {}).get("weight_kg")
@@ -351,8 +574,7 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
         standing = the_crystalloid_orders(encounter)
         was = (standing[0].get("dosage") or 0.0) if standing else 0.0
         phases = the_phases_of(the_formula_asks_for(weight, burnt))
-        count("an order written to the formula the record names",
-              the_resuscitation_set(encounter, weight, burnt))
+        count(AS_A_REWRITE_IS_REPORTED[0], the_resuscitation_set(encounter, weight, burnt))
         count("a passage restating the volume", the_prose_restated(encounter, was, phases))
         count("a first day of the chart following the order",
               the_first_days_balance_recomputed(encounter, the_formula_asks_for(weight, burnt)))
@@ -370,7 +592,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     for patient in patients:
         for name, how_many in settled(patient, emr.get(patient["mrn_no"]) or []).items():
             counted[name] = counted.get(name, 0) + how_many
-    if counted.get("an order written to the formula the record names") and not dry_run:
+    if any(counted.get(name) for name in AS_A_REWRITE_IS_REPORTED) and not dry_run:
         write(DATA_DIR / emr_file, emr)
         write(DATA_DIR / patients_file, patients)
     return counted
