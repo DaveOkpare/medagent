@@ -102,7 +102,11 @@ COHORT_FILES = {"main": ("emr.json", "patients.json"),
                 "eval": ("emr_eval.json", "patient_eval.json")}
 # Which cohort each listed record belongs to, so a row names only its own patient.
 THE_COHORT_OF = {"PT001216": "main", "PT000781": "main", "PT000189": "main",
-                 "PT000370": "main", "PT000522": "main", "EV000361": "eval"}
+                 "PT000370": "main", "PT000522": "main", "EV000361": "eval",
+                 "PT000296": "main", "PT000312": "main", "PT000329": "main",
+                 "PT000358": "main", "PT000985": "main", "PT000998": "main",
+                 "PT000999": "main", "EV000424": "eval",
+                 "EV000451": "eval"}
 # Where a row's passage lives when it is not a field of the note itself.
 WHERE_THE_PLAN_SUMS_IT_UP = "encounter_summary"
 AN_ADULT_GENERALIST = "General Practitioner / Family Medicine"
@@ -234,6 +238,116 @@ AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
     AsThePassageReads(
         "PT000781", 1, WHERE_THE_PLAN_SUMS_IT_UP,
         "unable to breastfeed, stiff neck", "unable to drink, stiff neck"),
+
+    # A child in the room who is not the patient. Each of these records addresses somebody of
+    # another age in one clause and the patient everywhere else: the note names the illness, the
+    # body and the plan of the adult the biodata describes, and then hands the advice to a child
+    # the record does not hold. Where the record does hold an adult child -- sixty-one passages
+    # whose consultation type is "Adult child querying for an elderly parent" -- "the child" is
+    # the house word for the proxy and stands.
+    AsThePassageReads(
+        "PT000296", 10, "subjective",
+        "The child notes occasional subconjunctival haemorrhages",
+        "She notes occasional subconjunctival haemorrhages"),
+    AsThePassageReads(
+        "EV000424", 2, "subjective",
+        "The child is concerned that the symptoms have worsened",
+        "She is concerned that the symptoms have worsened"),
+    AsThePassageReads(
+        "PT000985", 1, "plan", "once the child can drink", "once he can drink"),
+    # And one return precaution calls thirty-six degrees a fever, which is a normal temperature.
+    AsThePassageReads(
+        "PT000998", 2, "post_discharge_plan",
+        "seek urgent care if fever >36\u202f\u00b0C develops, lesions become purulent, new "
+        "burrows appear, or the child becomes lethargic",
+        "seek urgent care if fever above 38\u202f\u00b0C develops, lesions become purulent, new "
+        "burrows appear, or he becomes lethargic"),
+    # A school the patient left twenty years ago. PT000329 is thirty-one with chronic heart
+    # failure and PT000358 is thirty-seven, and what each is being kept away from is work.
+    AsThePassageReads(
+        "PT000329", 7, "plan",
+        "Keep the child at home and avoid school attendance until crusts have resolved to "
+        "prevent spread.",
+        "Stay away from work until the crusts have resolved to prevent spread."),
+    AsThePassageReads(
+        "PT000329", 7, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "PT000358", 3, "plan",
+        "Reinforce low\u2011vision support and school accommodations for the child",
+        "Reinforce low\u2011vision support and workplace accommodations for her"),
+    AsThePassageReads(
+        "PT000358", 3, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision and workplace support"),
+    # A paediatric bed for a man of eighty-six. His own note calls him an "elderly man" in its
+    # first line, and the bolus beside it is twenty millilitres of the fifty kilograms nobody
+    # weighed rather than of the 57.7 kg the chart holds.
+    AsThePassageReads(
+        "EV000451", 1, "plan",
+        "20 mL/kg bolus (approx 1000 mL)", "20 mL/kg bolus (approx 1150 mL)"),
+    AsThePassageReads(
+        "EV000451", 1, "plan",
+        "Admit to Pediatric ICU for close monitoring",
+        "Admit to the intensive care unit for close monitoring"),
+    AsThePassageReads(
+        "EV000451", 1, "plan",
+        "follow\u2011up with pediatric pulmonology after discharge",
+        "follow\u2011up with respiratory medicine after discharge"),
+    AsThePassageReads(
+        "EV000451", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+        "admitted to the pediatric ICU for further monitoring",
+        "admitted to the intensive care unit for further monitoring"),
+    # A whole summary written for a small child over a note that is adult throughout. PT000999 is
+    # sixty; his note opens "Adebayo reports that earlier today he was stung ... while working
+    # outside", weighs him at 59.6 kg, reads his two paracetamol tablets against that weight, and
+    # admits him to "the intensive care unit". The summary alone has a parent reporting for him, a
+    # child feeding poorly, and a paediatric bed.
+    AsThePassageReads(
+        "PT000999", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+        "after his parent reported a scorpion sting earlier that day",
+        "after a scorpion sting earlier that day while he was working outside"),
+    AsThePassageReads(
+        "PT000999", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+        "On arrival the child was lethargic, feeding poorly, and had taken leftover tablets from "
+        "a previous illness, raising concern for drug interactions.",
+        "On arrival he was lethargic and vomiting, and had taken two leftover paracetamol tablets "
+        "from a previous illness, which at 59.6 kg is an ordinary single dose."),
+    AsThePassageReads(
+        "PT000999", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+        "arranged admission to the pediatric ICU for close monitoring. The episode concluded with "
+        "the child stabilized and transferred to the ICU for ongoing care.",
+        "arranged admission to the intensive care unit for close monitoring. The episode concluded "
+        "with him stabilized and transferred to the unit for ongoing care."),
+    # One summary sentence calls its patient an older adult on twelve bodies from thirty-eight to
+    # ninety-one, while the diagnosis beneath it is plainly "Knee osteoarthritis". The corpus's own
+    # floor for an older adult is fifty-eight, which it holds in seven catalog diagnoses, so the
+    # two youngest are the ones it denies. PT000312's obesity is borne out by an index of 33.5 and
+    # stays; EV000116's is denied by an index of 21.4, so both of its clauses go and the whole
+    # sentence belongs to `let_the_weight_category_be_the_one_the_index_names`, which holds the
+    # index -- one sentence, one owner.
+    AsThePassageReads(
+        "PT000312", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+        "Clinical knee osteoarthritis in an older adult with obesity",
+        "Clinical knee osteoarthritis with obesity"),
+    # And one child is too young for the school her own diagnosis sends her to. PT000370 is two,
+    # her assessment already reads "Thinness (mild undernutrition) in a toddler", and her plan
+    # doses albendazole at "the dose for a child under two"; the seven other patients this catalog
+    # entry is given to are between seven and thirteen.
+    AsThePassageReads(
+        "PT000370", 7, "plan",
+        "Link family to school feeding programme and community nutrition support.",
+        "Link family to the community supplementary feeding programme and nutrition support."),
+    AsThePassageReads(
+        "PT000370", 7, WHERE_THE_PLAN_SUMS_IT_UP,
+        "poor appetite, low energy at school and not gaining weight",
+        "poor appetite, low energy and not gaining weight"),
+    AsThePassageReads(
+        "PT000370", 7, WHERE_THE_PLAN_SUMS_IT_UP,
+        "Thinness (mild undernutrition) in a school-age child",
+        "Thinness (mild undernutrition) in a toddler"),
+    AsThePassageReads(
+        "PT000370", 7, WHERE_THE_PLAN_SUMS_IT_UP,
+        "school feeding linkage", "community feeding linkage"),
 )
 
 
@@ -322,6 +436,15 @@ AS_A_DOSE_IS_WRITTEN: Tuple[AsADoseIsWritten, ...] = (
     # 7.5 mg/kg of gentamicin, which at 16.3 kg are 810 and 122.
     AsADoseIsWritten("PT000522", 1, "ampicillin", 1100.0, 810.0),
     AsADoseIsWritten("PT000522", 1, "gentamicin", 165.0, 122.0),
+)
+
+# A visit diagnosis naming an age its own patient is not, as (patient, event, written, instead).
+# PT000370 is two. Her assessment already reads "Thinness (mild undernutrition) in a toddler" and
+# her plan doses albendazole at "the dose for a child under two", so the record knows; it is the
+# diagnosis the catalog hands down, and the seven other patients it names are seven to thirteen.
+AS_THE_DIAGNOSIS_IS_NAMED: Tuple[Tuple[str, int, str, str], ...] = (
+    ("PT000370", 7, "Thinness (mild undernutrition) in a school-age child",
+     "Thinness (mild undernutrition) in a toddler"),
 )
 
 # The visits a paediatric cadre authored for a patient these notes describe as an adult.
@@ -499,6 +622,31 @@ def the_plan_item_at(record: Dict[str, Any], at: int) -> Optional[Dict[str, Any]
     """
     return next((item for item in record.get("expected_event_timeline") or ()
                  if item.get("event_index") == at), None)
+
+
+def named_for_the_patients_own_age(visit: Dict[str, Any], written: str, instead: str) -> bool:
+    """Rename one visit's diagnosis to the age its own patient is, in place.
+
+    Args:
+        visit: The visit whose metadata holds the diagnosis.
+        written: The name the catalog handed down.
+        instead: The name the record's own prose uses.
+
+    Returns:
+        Whether it was renamed, which is `False` once it already reads the new way.
+
+    Raises:
+        ValueError: Where the visit names neither.
+    """
+    named = (visit.get("metadata") or {}).get("diagnoses") or []
+    for diagnosis in named:
+        if diagnosis.get("name") == written:
+            diagnosis["name"] = instead
+            return True
+    if any(diagnosis.get("name") == instead for diagnosis in named):
+        return False
+    msg = f"No diagnosis reading {written!r} or {instead!r} at this visit"
+    raise ValueError(msg)
 
 
 def the_passage_holding(visit: Dict[str, Any], item: Optional[Dict[str, Any]],
@@ -707,6 +855,9 @@ def _settle(dry_run: bool) -> Dict[str, int]:
         "a highlight following the record beneath it": sum(
             the_highlight_read_for_the_patient(the_plan_item_at(by_record[row.mrn], row.at) or {}, row)
             for row in AS_A_HIGHLIGHT_READS),
+        "a diagnosis named for the patient's own age": sum(
+            named_for_the_patients_own_age(visit_of(mrn, at), written, instead)
+            for mrn, at, written, instead in AS_THE_DIAGNOSIS_IS_NAMED),
         "a body measured as a child of that age": sum(
             measured_as_a_child_of_that_age(visit_of(row.mrn, row.at), by_record[row.mrn], row)
             for row in AS_A_BODY_IS_MEASURED),

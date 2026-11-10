@@ -6,7 +6,7 @@ note claims for a twenty-one-year-old; PT001429 gets "paracetamol 420 mg", 15 mg
 28 kg; PT001096 gets "ceftriaxone 1.3 g", 80 mg/kg of 16 kg. PT001455 is given both doses as
 "15 mg/kg (approximately 380 mg)" and "7.5 mg/kg (approximately 190 mg)" in so many words. Three
 records go further and name the age -- a 13-month-old in a forty-five-year-old man, a 19-month-old
-in a sixty-two-year-old, a 17-month-old in a man of eighty-eight -- and bring a parent along to
+in a sixty-two-year-old, a 17-month-old in a man of eighty-six -- and bring a parent along to
 give the history for a patient whose header says they are querying for themselves.
 
 So each is read back as the adult the biodata describes: the weight the chart recorded, the fixed
@@ -15,6 +15,15 @@ pulse and respiratory rate an adult body would produce. Where a paediatric measu
 meaning it goes -- a mid-upper-arm circumference of 18 cm is severe wasting in a toddler and
 nothing at all in a thirty-one-year-old of 64.9 kg -- and where the advice was addressed to a
 caregiver it is addressed to the patient.
+
+PT001133 was found by its words rather than by its doses. An eighty-one-year-old man's anaphylaxis
+opens "Parent reports that Modou", reads his glucose as "acceptable for diabetic child", refers
+him to a paediatric clinic and discharges him "with parents" -- and the doses underneath are the
+six-to-twelve-year bands throughout: adrenaline at 0.3 mg where an adult takes 0.5, chlorphenamine
+at 6 mg where an adult takes 10, cetirizine at 5 mg and an auto-injector at 0.15 mg. His
+consultation type is "Adult child querying for an elderly parent", so the person reporting is his
+child and not his parent. The saline bolus of 600 mL is ten millilitres of his own 61.9 kg and the
+hydrocortisone of 200 mg is already the adult dose, so neither moves.
 
 Nothing is deleted whole. Every one of these records is a sound clinical story about the wrong
 body, and the story is kept.
@@ -67,6 +76,23 @@ AS_THE_RECORD_SHOULD_READ: Dict[str, Tuple[Tuple[str, str, str], ...]] = {
          "arrange referral to the allergy clinic"),
         ("plan", "Record this episode in the child's long-term health record",
          "Record this episode in his long-term health record"),
+    ),
+    "PT001133": (
+        ("subjective", "Parent reports that Modou suddenly developed",
+         "Modou's adult child reports that he suddenly developed"),
+        ("objective", "(acceptable for diabetic child)",
+         "(acceptable for a patient with diabetes)"),
+        ("plan", "Administer IM adrenaline 0.3 mg (1:1000)",
+         "Administer IM adrenaline 0.5 mg (1:1000)"),
+        ("plan", "Give chlorphenamine 6 mg IV", "Give chlorphenamine 10 mg IV"),
+        ("plan", "oral antihistamine (cetirizine 5 mg daily) and educate caregivers",
+         "oral antihistamine (cetirizine 10 mg daily) and educate him and his adult child"),
+        ("plan", "Provide adrenaline auto-injector (0.15 mg)",
+         "Provide adrenaline auto-injector (0.3 mg)"),
+        ("plan", "schedule follow-up in paediatric clinic within 2 weeks.",
+         "schedule follow-up within 2 weeks."),
+        ("plan", "Discharge with parents instructed to seek immediate care",
+         "Discharged with instructions to seek immediate care"),
     ),
     "PT000982": (
         ("hospital_course_narrative", "weight rose to 29.2 kg", "weight rose to 61.2 kg"),
@@ -168,7 +194,7 @@ AS_THE_RECORD_SHOULD_READ: Dict[str, Tuple[Tuple[str, str, str], ...]] = {
     ),
     "EV000479": (
         ("hospital_course_narrative", "Sani Gambo, 17-month-old male, was brought in by his parents",
-         "Sani Gambo, 88-year-old male, was brought in by his family"),
+         "Sani Gambo, 86-year-old male, was brought in by his family"),
         ("hospital_course_narrative",
          "Empirical ceftriaxone 0.75 g IV once daily, 0.9 % saline 190 mL bolus, and paracetamol "
          "140 mg PO q6h were started",
@@ -179,6 +205,8 @@ AS_THE_RECORD_SHOULD_READ: Dict[str, Tuple[Tuple[str, str, str], ...]] = {
 
 # The orders beside those sentences, as (drug, dosage, unit, frequency or None to leave it).
 AS_THE_ADULT_IS_PRESCRIBED: Dict[str, Tuple[Tuple[str, float, str, Optional[str]], ...]] = {
+    "PT001133": (("adrenaline (epinephrine) 1:1000", 0.5, "mg", None),
+                 ("chlorphenamine", 10.0, "mg", None)),
     "PT000782": (("adrenaline", 0.5, "mg", None), ("sodium chloride", 500.0, "mL", None),
                  ("chlorphenamine", 10.0, "mg", None), ("hydrocortisone", 200.0, "mg", None)),
     "PT001096": (("ceftriaxone", 2.0, "g", None), ("Ringer's lactate", 1000.0, "mL", None)),

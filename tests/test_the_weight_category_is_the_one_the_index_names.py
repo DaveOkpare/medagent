@@ -14,7 +14,10 @@ import pytest
 
 from sampling.let_the_weight_category_be_the_one_the_index_names import (
     A_CATEGORY_SETTLED,
+    WHERE_THE_PLAN_SUMS_IT_UP,
     settled,
+    the_passage_holding,
+    the_plan_item_at,
     the_category_of,
     the_cohort_of,
     the_visit_at,
@@ -22,7 +25,7 @@ from sampling.let_the_weight_category_be_the_one_the_index_names import (
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"train": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "patient_eval.json")}
-CLAUSES_THE_INDEX_RENAMES = 4
+CLAUSES_THE_INDEX_RENAMES = 8
 A_REGISTERED_OBESITY = "Obesity"
 # The patients whose clause was left whole because their problem list carries the condition.
 RESTATING_THE_PROBLEM_LIST = ("PT000200", "PT000222", "PT000227", "PT000321", "PT000323",
@@ -53,6 +56,15 @@ def _conditions(cohort, mrn):
     _, profiles = _cohort(cohort)
     profile = next((one for one in profiles if one["mrn_no"] == mrn), None)
     return (profile or {}).get("medical_conditions") or []
+
+
+def _written(row):
+    """One row's passage, wherever it lives: the visit's note or the plan item's summary."""
+    chart, profiles = _cohort(the_cohort_of(row.mrn))
+    record = next((one for one in profiles if one["mrn_no"] == row.mrn), {})
+    holder = the_passage_holding(the_visit_at(chart[row.mrn], row.at),
+                                 the_plan_item_at(record, row.at), row.field)
+    return holder.get(row.field) or ""
 
 
 def _claimed(match):
@@ -88,10 +100,9 @@ def test_the_bands_are_the_published_ones_at_every_boundary(index, category):
 @pytest.mark.parametrize("row", A_CATEGORY_SETTLED,
                          ids=lambda row: f"{row.mrn}-{row.at}-{row.field}")
 def test_every_row_reads_the_band_its_index_names(row):
-    events = _cohort(the_cohort_of(row.mrn))[0][row.mrn]
-    note = (the_visit_at(events, row.at).get("note") or {}).get("note") or {}
-    assert row.instead in note[row.field]
-    assert row.was not in note[row.field]
+    written = _written(row)
+    assert row.instead in written
+    assert row.was not in written
 
 
 @pytest.mark.parametrize("row", A_CATEGORY_SETTLED,
@@ -147,13 +158,33 @@ def test_the_demoted_category_took_its_weight_loss_target_with_it():
 
 def test_a_row_already_written_is_not_written_twice():
     row = A_CATEGORY_SETTLED[0]
-    assert settled({"note": {"note": {row.field: row.instead}}}, row) is False
+    assert settled({row.field: row.instead}, row) is False
 
 
 def test_a_row_whose_words_are_gone_is_refused():
     row = A_CATEGORY_SETTLED[0]
     with pytest.raises(ValueError):
-        settled({"note": {"note": {row.field: "nothing of the sort"}}}, row)
+        settled({row.field: "nothing of the sort"}, row)
+
+
+@pytest.mark.parametrize("row", A_CATEGORY_SETTLED,
+                         ids=lambda row: f"{row.mrn}-{row.at}-{row.field}")
+def test_the_index_each_row_names_is_the_one_its_own_passage_states(row):
+    """A row's index is what licenses its word, so the passage has to still state it."""
+    if row.field == WHERE_THE_PLAN_SUMS_IT_UP:
+        assert f"BMI {row.index:g}" in _written(row), row.mrn
+    assert the_category_of(row.index) != "obese" or "obes" in row.instead.lower()
+
+
+def test_the_plans_copy_is_found_where_the_notes_is_not():
+    """A summary row reads the plan item, which is a different holder from the note."""
+    row = next(one for one in A_CATEGORY_SETTLED
+               if one.field == WHERE_THE_PLAN_SUMS_IT_UP)
+    chart, profiles = _cohort(the_cohort_of(row.mrn))
+    record = next(one for one in profiles if one["mrn_no"] == row.mrn)
+    holder = the_passage_holding(the_visit_at(chart[row.mrn], row.at),
+                                 the_plan_item_at(record, row.at), row.field)
+    assert holder.get("event_index") == row.at
 
 
 def test_the_cohort_is_read_off_the_record_prefix():

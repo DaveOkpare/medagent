@@ -205,6 +205,12 @@ A_DOSE_THE_SILENT_NOTE_LEAVES: Tuple[ADoseTheSilentNoteLeaves, ...] = (
     # Half a milligram intramuscularly is the adult anaphylaxis dose, and the 0.1 mg the plan kept
     # is the intravenous one, which is not the route the order is written for.
     ADoseTheSilentNoteLeaves("PT000782", 1, "adrenaline (epinephrine) 1:1000"),
+    # And one more of the same: PT001133's eighty-one-year-old was written at the six-to-twelve-year
+    # 0.3 mg until `let_the_adult_record_dose_the_adult_body` put the order on the adult half
+    # milligram. The note states "IM adrenaline 0.5 mg (1:1000)", which the arbiter cannot read
+    # because the highlight names the drug as "adrenaline (epinephrine) 1:1000" and the note does
+    # not spell the parenthesis.
+    ADoseTheSilentNoteLeaves("PT001133", 1, "adrenaline (epinephrine) 1:1000"),
     # 2.4 mg/kg of a severe malaria: 59.6 and 39.3 kg give 143 and 92.4 mg. The 144 the plan holds
     # is the template's figure for a 60 kg body, which only the first of them is.
     ADoseTheSilentNoteLeaves("PT001080", 1, "artesunate"),

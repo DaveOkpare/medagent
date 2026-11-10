@@ -33,7 +33,7 @@ from sampling.let_the_plan_restate_the_record_it_was_built_from import (
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 SUMMARY_PASSAGES_SETTLED = 14
-A_DOSE_NO_NOTE_ARBITRATES = 16
+A_DOSE_NO_NOTE_ARBITRATES = 17
 # Each left-alone class, pinned so it cannot grow unnoticed. Nothing is left that the note
 # settles and nothing that it leaves silent, so only the per-kilogram rules remain -- a rule in
 # grams per kilogram is not an amount the order's grams can be read against.

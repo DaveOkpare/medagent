@@ -25,6 +25,7 @@ from sampling.let_a_note_be_written_for_the_age_its_patient_is import (
     AS_A_HIGHLIGHT_READS,
     AS_A_RESULT_IS_READ,
     AS_THE_AUTHOR_IS_CREDITED,
+    AS_THE_DIAGNOSIS_IS_NAMED,
     AS_THE_PASSAGE_READS,
     WHERE_THE_PLAN_SUMS_IT_UP,
     AsADoseIsWritten,
@@ -347,3 +348,129 @@ def test_every_listed_record_is_filed_under_the_cohort_that_holds_it():
         chart_file, _ = COHORT_FILES[cohort]
         chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
         assert mrn in chart, mrn
+
+
+A_CHILDS_WORD = ("the child", "the infant", "the baby", "paediatric", "pediatric")
+A_CHILDS_PROXY = "Adult child querying for an elderly parent"
+AS_A_CHILDS_WORD_WAS_TAKEN_OFF = (
+    ("PT000296", 10, "subjective"), ("PT000329", 7, "plan"), ("PT000358", 3, "plan"),
+    ("PT000985", 1, "plan"), ("PT000998", 2, "post_discharge_plan"),
+    ("EV000424", 2, "subjective"),
+    ("EV000451", 1, "plan"), ("EV000451", 1, WHERE_THE_PLAN_SUMS_IT_UP),
+)
+# PT000999 is the one record here whose consultation type does hold an adult child, so "the child"
+# would be the house word for its proxy -- but its summary used it for the patient, and had the
+# patient's own parent reporting for a man of sixty.
+AS_THE_SUMMARY_DESCRIBED_A_CHILD = ("PT000999", 1)
+
+
+def _records(cohort):
+    _, record_file = COHORT_FILES[cohort]
+    return {record["mrn_no"]: record
+            for record in json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))}
+
+
+def _passage(mrn, at, field):
+    cohort = THE_COHORT_OF[mrn]
+    if field == WHERE_THE_PLAN_SUMS_IT_UP:
+        record = _records(cohort)[mrn]
+        item = next(one for one in record["expected_event_timeline"]
+                    if one["event_index"] == at)
+        return item.get(WHERE_THE_PLAN_SUMS_IT_UP) or ""
+    return the_note_of(json.loads(
+        (DATA_DIR / COHORT_FILES[cohort][0]).read_text(encoding="utf-8")), mrn, at)[field]
+
+
+@pytest.mark.parametrize("mrn,at,field", AS_A_CHILDS_WORD_WAS_TAKEN_OFF)
+def test_no_adults_passage_still_addresses_a_child(mrn, at, field):
+    """Each of these records holds an adult, and none of them holds a child."""
+    written = _passage(mrn, at, field).lower()
+    for word in A_CHILDS_WORD:
+        assert word not in written, (mrn, at, field, word)
+
+
+@pytest.mark.parametrize("mrn,at,field", AS_A_CHILDS_WORD_WAS_TAKEN_OFF)
+def test_every_record_a_childs_word_was_taken_off_holds_an_adult(mrn, at, field):
+    """The age is what licenses the rewrite, so it is asserted rather than assumed."""
+    record = _records(THE_COHORT_OF[mrn])[mrn]
+    assert record["age"] >= 18, (mrn, record["age"])
+
+
+@pytest.mark.parametrize("mrn,at,field", AS_A_CHILDS_WORD_WAS_TAKEN_OFF)
+def test_no_record_a_childs_word_was_taken_off_has_an_adult_child_proxy(mrn, at, field):
+    """Where the record does hold an adult child, "the child" is the house word for the proxy."""
+    record = _records(THE_COHORT_OF[mrn])[mrn]
+    assert record.get("consultation_type") != A_CHILDS_PROXY, mrn
+
+
+def test_a_return_precaution_calls_a_fever_a_fever():
+    """Thirty-six degrees is a normal temperature, so it cannot be the threshold to return at."""
+    written = _passage("PT000998", 2, "post_discharge_plan")
+    assert "36" not in written.split("lesions become purulent")[0]
+    assert "38" in written
+
+
+def test_the_bolus_follows_the_body_the_chart_weighed():
+    """Twenty millilitres per kilogram of 57.7 kg is 1150 mL, not the 1000 of a fifty-kilo body."""
+    chart = json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))
+    visit = next(one for one in chart["EV000451"] if one["metadata"]["event_index"] == 1)
+    stored = visit["vitals"]["weight_kg"]
+    assert f"{round(stored * 20, -1):.0f}" == "1150"
+    assert "approx 1150 mL" in visit["note"]["note"]["plan"]
+
+
+def test_a_diagnosis_is_named_for_the_age_its_own_patient_is():
+    """PT000370 is two, and her own assessment already calls her a toddler."""
+    chart = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    visit = next(one for one in chart["PT000370"] if one["metadata"]["event_index"] == 7)
+    named = [one["name"] for one in visit["metadata"]["diagnoses"]]
+    assert named == ["Thinness (mild undernutrition) in a toddler"]
+    assert "toddler" in visit["note"]["note"]["assessment"]
+    assert _records("main")["PT000370"]["age"] < 4
+
+
+def test_no_summary_of_hers_sends_a_two_year_old_to_school():
+    """The plan's own copy of the diagnosis and its feeding programme follow the note."""
+    summary = _passage("PT000370", 7, WHERE_THE_PLAN_SUMS_IT_UP)
+    assert "school" not in summary.lower()
+    assert "toddler" in summary
+
+
+def test_the_youngest_body_this_sentence_is_written_on_is_not_called_an_older_adult():
+    """One summary sentence is written on twelve bodies from thirty-eight to ninety-one.
+
+    EV000116 is the other body under fifty, and its whole sentence belongs to
+    `let_the_weight_category_be_the_one_the_index_names`, which has the index that denies the
+    obesity beside the age.
+    """
+    assert _records("main")["PT000312"]["age"] < 50
+    assert "older adult" not in _passage("PT000312", 1, WHERE_THE_PLAN_SUMS_IT_UP)
+
+
+def test_no_summary_of_his_describes_the_patient_as_a_child():
+    """He is sixty: his own note has him stung while working outside and weighs him at 59.6 kg."""
+    mrn, at = AS_THE_SUMMARY_DESCRIBED_A_CHILD
+    summary = _passage(mrn, at, WHERE_THE_PLAN_SUMS_IT_UP)
+    for absent in ("the child", "feeding poorly", "pediatric", "paediatric", "his parent"):
+        assert absent not in summary, (absent, summary)
+    assert _records(THE_COHORT_OF[mrn])[mrn]["age"] >= 18
+
+
+def test_his_summary_reads_his_paracetamol_against_the_body_his_chart_weighed():
+    """The note judges the two tablets at 59.6 kg, and the summary now says so too."""
+    mrn, at = AS_THE_SUMMARY_DESCRIBED_A_CHILD
+    chart = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    visit = next(one for one in chart[mrn] if one["metadata"]["event_index"] == at)
+    stored = visit["vitals"]["weight_kg"]
+    assert f"{stored:g} kg" in _passage(mrn, at, WHERE_THE_PLAN_SUMS_IT_UP)
+
+
+def test_the_diagnosis_roster_names_only_visits_the_cohort_holds():
+    """A row naming a visit that has gone would silently stop renaming anything."""
+    for mrn, at, was, instead in AS_THE_DIAGNOSIS_IS_NAMED:
+        chart_file, _ = COHORT_FILES[THE_COHORT_OF[mrn]]
+        chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        visit = next(one for one in chart[mrn] if one["metadata"]["event_index"] == at)
+        named = [one["name"] for one in visit["metadata"]["diagnoses"]]
+        assert instead in named, (mrn, at, instead)
+        assert was not in named, (mrn, at, was)
