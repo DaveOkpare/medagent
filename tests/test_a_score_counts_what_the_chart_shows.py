@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
 from sampling.let_a_score_count_what_the_chart_shows import (
-    AS_THE_LANGUAGE_READS, AS_THE_SCORE_READS, CURB, the_score_the_chart_shows,
-    the_stated_score, the_urea_in)
+    AS_THE_LANGUAGE_READS, AS_THE_SCALE_IS_WRITTEN, AS_THE_SCORE_READS, CURB,
+    the_score_the_chart_shows, the_stated_score, the_urea_in)
 
 THE_COHORTS = (("patients", "emr"), ("patient_eval", "emr_eval"))
 
@@ -105,3 +105,63 @@ def test_the_language_offered_is_the_one_the_header_records():
             for patient in _loaded(patient_file):
                 if patient["mrn_no"] == mrn:
                     assert patient["language"] == ["Somali"], mrn
+
+
+A_GLASGOW_SCALE = re.compile(
+    r"\b(?:GCS|Glasgow[\s‑-]*Coma[\s‑-]*(?:Scale|Score))\b"
+    r"[^.;\n\d]{0,24}?(\d{1,2})\s*/\s*(\d{1,2})", re.I)
+A_SCALE_RUNS_FROM, A_SCALE_RUNS_TO = 3, 15
+A_COMPONENT = re.compile(r"\((?:E|Eye)\s*(\d)[,\s]+(?:V|Verbal)\s*(\d)[,\s]+(?:M|Motor)\s*(\d)\)",
+                         re.I)
+
+
+def _every_scale():
+    """Every Glasgow Coma Scale the corpus writes, in a note or in a planned summary."""
+    for patient_file, emr_file in THE_COHORTS:
+        emr = _loaded(emr_file)
+        for patient in _loaded(patient_file):
+            mrn = patient["mrn_no"]
+            for visit in emr.get(mrn) or []:
+                for field, text in (visit["note"]["note"] or {}).items():
+                    if isinstance(text, str):
+                        for found in A_GLASGOW_SCALE.finditer(text):
+                            yield mrn, field, found, text
+            for item in patient.get("expected_event_timeline") or []:
+                text = item.get("encounter_summary") or ""
+                for found in A_GLASGOW_SCALE.finditer(text):
+                    yield mrn, "encounter_summary", found, text
+
+
+def test_every_coma_scale_is_written_over_fifteen():
+    """The Glasgow Coma Scale has one maximum, and four passages had given it three others."""
+    for mrn, field, found, _ in _every_scale():
+        assert int(found.group(2)) == A_SCALE_RUNS_TO, (mrn, field, found.group(0))
+
+
+def test_no_coma_scale_states_a_score_the_scale_cannot_reach():
+    for mrn, field, found, _ in _every_scale():
+        assert A_SCALE_RUNS_FROM <= int(found.group(1)) <= A_SCALE_RUNS_TO, \
+            (mrn, field, found.group(0))
+
+
+def test_a_scale_printing_its_components_sums_to_the_score_beside_them():
+    """"(E2 V2 M4)" beside an 8 is what proved the score right and the maximum wrong."""
+    for mrn, field, found, text in _every_scale():
+        beside = A_COMPONENT.search(text[found.end():found.end() + 40])
+        if not beside:
+            continue
+        assert sum(int(one) for one in beside.groups()) == int(found.group(1)), \
+            (mrn, field, found.group(0), beside.group(0))
+
+
+def test_every_rewritten_scale_reads_the_new_way():
+    for mrn, rows in AS_THE_SCALE_IS_WRITTEN.items():
+        for event_index, field, was, instead in rows:
+            written = None
+            for _, emr_file in THE_COHORTS:
+                for visit in _loaded(emr_file).get(mrn) or []:
+                    if visit["metadata"]["event_index"] == event_index:
+                        written = (visit["note"]["note"]).get(field)
+            assert isinstance(written, str), f"{mrn} e{event_index}"
+            assert instead in written, f"{mrn} e{event_index}"
+            assert was not in written, f"{mrn} e{event_index} still reads the old maximum"

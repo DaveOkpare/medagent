@@ -1,4 +1,4 @@
-"""Rewrite the twelve records whose prose is a child's case worn by an adult.
+"""Rewrite the fourteen records whose prose is a child's case worn by an adult.
 
 The weights in these notes are not a stray figure: the arithmetic built on them is paediatric
 all the way down. PT001428 is prescribed "ibuprofen 210 mg", which is 7.5 mg/kg of the 28 kg the
@@ -24,6 +24,18 @@ at 6 mg where an adult takes 10, cetirizine at 5 mg and an auto-injector at 0.15
 consultation type is "Adult child querying for an elderly parent", so the person reporting is his
 child and not his parent. The saline bolus of 600 mL is ten millilitres of his own 61.9 kg and the
 hydrocortisone of 200 mg is already the adult dose, so neither moves.
+
+PT001095 and PT001207 are one template on two bodies, and the template is a toddler's. Both are
+women in their fifties brought in unresponsive and sweating after swallowing somebody else's
+glibenclamide, which is the classic paediatric accidental ingestion, and their planned summaries
+both call the drug "her grandmother's" -- a grandmother of fifty-one or fifty-seven would be in
+her late nineties. Their own notes already say "a relative", which is the word the summaries come
+to in `let_the_plan_restate_the_record_it_was_built_from`. What is left here is the dose and the
+words: PT001207's assessment reads "hypoglycaemic coma in a toddler", its follow-up is a paediatric
+clinic and its escalation a paediatric nephrology centre, and its dextrose bolus of 21 mL with an
+infusion at 5 mL/kg/hour is a child's. PT001095's second visit gives "32 mL (approximately
+2 mL/kg)", which is the paediatric rule its own first visit has already outgrown -- that visit
+reads "150 mL of 10 % dextrose IV bolus (0.26 g/kg)", so the adult figure is the record's own.
 
 Nothing is deleted whole. Every one of these records is a sound clinical story about the wrong
 body, and the story is kept.
@@ -76,6 +88,20 @@ AS_THE_RECORD_SHOULD_READ: Dict[str, Tuple[Tuple[str, str, str], ...]] = {
          "arrange referral to the allergy clinic"),
         ("plan", "Record this episode in the child's long-term health record",
          "Record this episode in his long-term health record"),
+    ),
+    "PT001207": (
+        ("assessment", "hypoglycaemic coma in a toddler with impaired renal clearance",
+         "hypoglycaemic coma with impaired renal clearance"),
+        ("plan", "21 mL bolus over 5 min followed by continuous infusion at 5 mL/kg/hour for 24 h",
+         "150 mL bolus over 5 min followed by a continuous infusion for 24 h"),
+        ("plan", "Arrange follow-up in the paediatric outpatient clinic within 48 h",
+         "Arrange follow-up in the outpatient clinic within 48 h"),
+        ("plan", "urgent referral to the regional paediatric nephrology centre",
+         "urgent referral to the regional nephrology centre"),
+    ),
+    "PT001095": (
+        ("plan", "an initial bolus of 32 mL (approximately 2 mL/kg)",
+         "an initial bolus of 150 mL (approximately 0.26 g/kg)"),
     ),
     "PT001133": (
         ("subjective", "Parent reports that Modou suddenly developed",
@@ -207,6 +233,8 @@ AS_THE_RECORD_SHOULD_READ: Dict[str, Tuple[Tuple[str, str, str], ...]] = {
 AS_THE_ADULT_IS_PRESCRIBED: Dict[str, Tuple[Tuple[str, float, str, Optional[str]], ...]] = {
     "PT001133": (("adrenaline (epinephrine) 1:1000", 0.5, "mg", None),
                  ("chlorphenamine", 10.0, "mg", None)),
+    "PT001095": (("dextrose 10%", 150.0, "mL", None),),
+    "PT001207": (("dextrose 10%", 150.0, "mL", None),),
     "PT000782": (("adrenaline", 0.5, "mg", None), ("sodium chloride", 500.0, "mL", None),
                  ("chlorphenamine", 10.0, "mg", None), ("hydrocortisone", 200.0, "mg", None)),
     "PT001096": (("ceftriaxone", 2.0, "g", None), ("Ringer's lactate", 1000.0, "mL", None)),
@@ -339,14 +367,15 @@ def the_records_settled(emr: Dict[str, Any], tally: Counter) -> int:
     """
     changed = 0
     for mrn in THE_RECORDS_REWRITTEN:
-        events = emr.get(mrn)
-        if not events:
-            continue
-        event = events[0]
-        note = (event.get("note") or {}).get("note") or {}
-        changed += the_readings_applied(note, AS_THE_RECORD_SHOULD_READ[mrn], tally)
-        changed += the_orders_applied(event, AS_THE_ADULT_IS_PRESCRIBED.get(mrn, ()), tally)
-        changed += the_vitals_applied(event, AS_THE_ADULT_BODY_MEASURES.get(mrn, {}), tally)
+        # Every visit, not only the first. These records were all single-visit until PT001095
+        # arrived with the paediatric bolus on its second, where a pass reading `events[0]` left
+        # it untouched and reported nothing. Each row's words are distinctive, so a row that
+        # belongs to one visit finds only that one.
+        for event in emr.get(mrn) or ():
+            note = (event.get("note") or {}).get("note") or {}
+            changed += the_readings_applied(note, AS_THE_RECORD_SHOULD_READ[mrn], tally)
+            changed += the_orders_applied(event, AS_THE_ADULT_IS_PRESCRIBED.get(mrn, ()), tally)
+            changed += the_vitals_applied(event, AS_THE_ADULT_BODY_MEASURES.get(mrn, {}), tally)
     return changed
 
 

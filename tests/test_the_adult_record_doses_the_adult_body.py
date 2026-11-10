@@ -20,7 +20,7 @@ from sampling.let_the_adult_record_dose_the_adult_body import (
 )
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
-RECORDS_REWRITTEN = 12
+RECORDS_REWRITTEN = 14
 AN_ADULT_IS = 18
 # What none of these records should still call its patient, now each reads as the adult it holds.
 A_CHILDS_WORD = ("the child", "a child", "diabetic child", "paediatric clinic",
@@ -108,3 +108,16 @@ def test_no_rewritten_passage_states_an_age_the_record_denies(mrn):
     written = " ".join(instead for _, _, instead in AS_THE_RECORD_SHOULD_READ[mrn])
     for stated in re.findall(r"(\d{1,3})[\s\u2011-]year[\s\u2011-]old", written):
         assert abs(int(stated) - profile["age"]) <= A_RECORD_AGES_BY, (mrn, stated, profile["age"])
+
+
+def test_a_record_with_more_than_one_visit_is_read_at_every_visit():
+    """PT001095's paediatric bolus sits on its second visit, which `events[0]` never reached."""
+    chart = _charts()["PT001095"]
+    assert len(chart) > 1
+    for visit in chart:
+        for order in visit.get("medications") or ():
+            if "dextrose" in (order.get("drug_name") or "").lower():
+                assert order["dosage"] == 150.0, visit["metadata"]["event_index"]
+    written = json.dumps([visit.get("note") for visit in chart], ensure_ascii=False)
+    assert "2\u202fmL/kg" not in written
+    assert "0.26\u202fg/kg" in written or "0.26 g/kg" in written

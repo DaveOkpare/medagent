@@ -106,7 +106,8 @@ THE_COHORT_OF = {"PT001216": "main", "PT000781": "main", "PT000189": "main",
                  "PT000296": "main", "PT000312": "main", "PT000329": "main",
                  "PT000358": "main", "PT000985": "main", "PT000998": "main",
                  "PT000999": "main", "EV000424": "eval",
-                 "EV000451": "eval"}
+                 "EV000451": "eval",
+                 "EV000042": "eval", "EV000154": "eval", "EV000171": "eval", "PT000092": "main", "PT000138": "main", "PT000220": "main", "PT000225": "main", "PT000228": "main", "PT000291": "main", "PT000326": "main", "PT000400": "main", "PT000417": "main", "PT000422": "main", "PT000459": "main", "PT000479": "main"}
 # Where a row's passage lives when it is not a field of the note itself.
 WHERE_THE_PLAN_SUMS_IT_UP = "encounter_summary"
 AN_ADULT_GENERALIST = "General Practitioner / Family Medicine"
@@ -348,6 +349,127 @@ AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
     AsThePassageReads(
         "PT000370", 7, WHERE_THE_PLAN_SUMS_IT_UP,
         "school feeding linkage", "community feeding linkage"),
+    # A clause instructing the patient about their own school attendance, on bodies that have
+    # left school or not reached it. Eight hundred and fifteen clauses in the corpus name a
+    # school; 513 belong to a schoolchild, and 158 are somebody else's -- a teacher, a principal,
+    # a school administrator, a parent escorting grandchildren, an exam-grading week, a cleaning
+    # product used at work, and the "school or work" pairs that name both arms on purpose. These
+    # are what is left: one impetigo sentence told twelve adults from twenty-eight to seventy-two
+    # to stay off school, one albinism sentence offered school support to six adults and to two
+    # infants, a three-month-old was kept away from school, and a two-year-old was sent home from
+    # one. PT000329 and PT000358 are the same two sentences, settled a round earlier on one body
+    # each; this is the rest of both classes.
+    AsThePassageReads(
+        "EV000042", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "EV000042", 3, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "EV000042", 4, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "EV000042", 7, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "EV000154", 11, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "PT000291", 9, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "PT000291", 11, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "PT000479", 14, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "PT000422", 8, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "PT000092", 6, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "PT000417", 7, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "EV000171", 15, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay off school until crusts dry", "stay off work until crusts dry"),
+    AsThePassageReads(
+        "PT000422", 8, "plan",
+        "avoid close contact with school children until crusts have resolved",
+        "avoid close contact with others until crusts have resolved"),
+    AsThePassageReads(
+        "PT000291", 9, "plan",
+        "avoid close contact with school peers until the lesions have resolved",
+        "avoid close contact with others until the lesions have resolved"),
+    AsThePassageReads(
+        "EV000154", 11, "plan",
+        "refrain from attending school until the crusts have resolved",
+        "refrain from attending work until the crusts have resolved"),
+    AsThePassageReads(
+        "EV000042", 1, "plan",
+        "refrain from school attendance until lesions have dried",
+        "refrain from attending work until lesions have dried"),
+    AsThePassageReads(
+        "PT000228", 3, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision and workplace support"),
+    AsThePassageReads(
+        "PT000228", 7, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision and workplace support"),
+    AsThePassageReads(
+        "PT000220", 18, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision and workplace support"),
+    AsThePassageReads(
+        "PT000220", 20, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision and workplace support"),
+    AsThePassageReads(
+        "PT000459", 5, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision and workplace support"),
+    AsThePassageReads(
+        "PT000138", 8, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision and workplace support"),
+    # Two of the bodies that sentence is written on are four and twenty-one months old, where
+    # neither a school nor a workplace is the setting, and the low-vision support is the whole of
+    # what is being offered.
+    AsThePassageReads(
+        "PT000326", 2, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision support"),
+    AsThePassageReads(
+        "PT000400", 4, WHERE_THE_PLAN_SUMS_IT_UP,
+        "low vision and school support", "low vision support"),
+    # A three-month-old with impetigo, kept from the school he has never been to. The corpus
+    # writes "day care" for a setting of that age, and what the advice is about is other children.
+    AsThePassageReads(
+        "PT000225", 4, "hospital_course_narrative",
+        "avoidance of communal towels or school until the lesions have resolved",
+        "avoidance of communal towels and of contact with other children until the lesions have "
+        "resolved"),
+    AsThePassageReads(
+        "PT000225", 4, "post_discharge_plan",
+        "keep Daniel away from school until all crusts have resolved",
+        "keep Daniel away from other children until all crusts have resolved"),
+    # And a two-year-old with rubella sent home from school. Her setting is day care.
+    AsThePassageReads(
+        "PT000370", 11, "plan",
+        "avoid attendance at school and contact with pregnant women",
+        "avoid attendance at day care and contact with pregnant women"),
+    AsThePassageReads(
+        "PT000370", 11, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stay away from school and pregnant women",
+        "stay away from day care and pregnant women"),
+    # The same twenty-one-month-old's plan arranges school-based support for her as well. At that
+    # age there is no school to base it on, and the low-vision referral is the whole of it.
+    AsThePassageReads(
+        "PT000400", 4, "plan",
+        "Referral for low-vision services and school-based support was arranged",
+        "Referral for low\u2011vision services was arranged"),
+    # And her developmental review plans school support at twenty-one months. The six other
+    # patients that template is written on are six to ten; the corpus's own word for what is
+    # planned at her age is early intervention, which it uses sixteen times.
+    AsThePassageReads(
+        "PT000400", 2, WHERE_THE_PLAN_SUMS_IT_UP,
+        "school support planning", "early intervention planning"),
 )
 
 

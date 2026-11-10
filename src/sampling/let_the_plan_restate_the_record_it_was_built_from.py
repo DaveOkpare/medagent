@@ -211,6 +211,13 @@ A_DOSE_THE_SILENT_NOTE_LEAVES: Tuple[ADoseTheSilentNoteLeaves, ...] = (
     # because the highlight names the drug as "adrenaline (epinephrine) 1:1000" and the note does
     # not spell the parenthesis.
     ADoseTheSilentNoteLeaves("PT001133", 1, "adrenaline (epinephrine) 1:1000"),
+    # And three dextrose boluses the same way. `let_the_adult_record_dose_the_adult_body` put these
+    # two women in their fifties on the adult 150 mL that PT001095's own first visit already
+    # prescribes -- "150 mL of 10 % dextrose IV bolus (0.26 g/kg)" -- but the highlight names the
+    # drug "dextrose 10%" where the prose writes "10 % dextrose", so the arbiter cannot read it.
+    ADoseTheSilentNoteLeaves("PT001095", 1, "dextrose 10%"),
+    ADoseTheSilentNoteLeaves("PT001095", 2, "dextrose 10%"),
+    ADoseTheSilentNoteLeaves("PT001207", 1, "dextrose 10%"),
     # 2.4 mg/kg of a severe malaria: 59.6 and 39.3 kg give 143 and 92.4 mg. The 144 the plan holds
     # is the template's figure for a 60 kg body, which only the first of them is.
     ADoseTheSilentNoteLeaves("PT001080", 1, "artesunate"),
@@ -280,6 +287,15 @@ A_SUMMARY_PASSAGE_SETTLED: Tuple[ASummaryPassageSettled, ...] = (
     ASummaryPassageSettled(
         "PT001435", 2, "His mother was anxious about the change",
         "His neighbour was anxious about the change"),
+    # One summary sentence on two bodies, and the body it was written for is a toddler's. PT001095
+    # is fifty-one and PT001207 fifty-seven; a grandmother of either would be in her late nineties,
+    # and both of their own notes already say "a relative" -- "the room where a relative keeps her
+    # tablets", "a relative's glibenclamide strip open on the floor", "keeping the relative's
+    # tablets locked away". The note's word is the record's.
+    ASummaryPassageSettled("PT001095", 1, "her grandmother's glibenclamide tablets",
+                           "a relative's glibenclamide tablets"),
+    ASummaryPassageSettled("PT001207", 1, "her grandmother's glibenclamide tablets",
+                           "a relative's glibenclamide tablets"),
 )
 
 

@@ -29,6 +29,13 @@ reason given for it.
 The twenty-nine others are left. A score of 2 on an age and a urea, or of 1 on a confusion, is
 what the chart shows, and nine notes state no number at all.
 
+And four Glasgow Coma Scales that do not read. A hundred and four of the 108 scales in this corpus
+state a score between 3 and 15 over a maximum of 15. Two write the maximum wrong while printing
+the components that prove the score -- "GCS 8/22 (E2 V2 M4)" and "GCS 8/16 (Eye 2, Verbal 2, Motor
+4)", each summing to the 8 they state -- so the denominator is the figure that moves. The other two
+are EV000111's "GCS 21/15" at two visits, which is no score at all; its own planned summary says
+11 at both, and so do the nine other records the same severe-malaria sentence is written on.
+
 And a language nobody speaks. Eight passages across two records offer written information,
 education and instructions "in Ethiopian". There is no Ethiopian language: both patients are
 ethnic Somalis from the Somali Region whose header records Somali, which is what a leaflet would
@@ -124,6 +131,19 @@ AS_THE_SCORE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
 }
 
 # A nationality offered as a language, and the language the patient's header records.
+# A Glasgow Coma Scale written over a maximum that is not fifteen, or over a score no scale
+# reaches. 104 of the 108 scales in this corpus read correctly, and these four do not. PT001095
+# and PT001207 each print the three components beside the total -- "(E2 V2 M4)", "(Eye 2, Verbal
+# 2, Motor 4)" -- which sum to the 8 they state, so the score is right and only the maximum is
+# wrong. EV000111's 21 is no score at all, and its own `encounter_summary` says 11 at both visits,
+# as do the nine other records this severe-malaria passage is written on.
+AS_THE_SCALE_IS_WRITTEN: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    "PT001095": ((1, "objective", "GCS 8/22", "GCS 8/15"),),
+    "PT001207": ((1, "objective", "GCS 8/16", "GCS 8/15"),),
+    "EV000111": ((2, "daily_notes", "GCS 21/15", "GCS 11/15"),
+                 (3, "objective", "GCS 21/15", "GCS 11/15")),
+}
+
 AS_THE_LANGUAGE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
     "PT000276": ((1, "subjective", "questions in Ethiopian", "questions in Somali"),
                  (1, "plan", "information in Ethiopian", "information in Somali"),
@@ -216,6 +236,7 @@ def the_passages_corrected(record: Tuple[str, Any], tally: Counter) -> int:
     mrn, encounters = record
     corrected = 0
     for table, what in ((AS_THE_SCORE_READS, "a score counted off the chart it is written on"),
+                        (AS_THE_SCALE_IS_WRITTEN, "a scale written over its own maximum"),
                         (AS_THE_LANGUAGE_READS, "a nationality offered as a language")):
         for event_index, field, was, instead in table.get(mrn, ()):
             written = ((_the_visit(encounters, event_index) or {}).get("note") or {}).get("note") or {}

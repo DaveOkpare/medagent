@@ -6,6 +6,7 @@ admissions written throughout for a two-year-old, and a three-and-a-half-year-ol
 
 import json
 import pathlib
+import re
 
 import pytest
 
@@ -474,3 +475,33 @@ def test_the_diagnosis_roster_names_only_visits_the_cohort_holds():
         named = [one["name"] for one in visit["metadata"]["diagnoses"]]
         assert instead in named, (mrn, at, instead)
         assert was not in named, (mrn, at, was)
+
+
+# A clause instructing the patient about their own school attendance only fits a schoolchild.
+A_SCHOOL_INSTRUCTION = re.compile(
+    r"stay off school|stay away from school|refrain from (?:attending school|school attendance)"
+    r"|avoid attendance at school|away from school|school support"
+    r"|close contact with school (?:children|peers)|communal towels or school", re.I)
+A_SCHOOL_AGE_IS = (3, 22)
+
+
+@pytest.mark.parametrize("mrn", sorted(THE_COHORT_OF))
+def test_no_record_this_pass_holds_sends_its_patient_to_a_school_it_has_left(mrn):
+    """Eight hundred school clauses in the corpus; these are the records whose body denies one."""
+    record = _records(THE_COHORT_OF[mrn])[mrn]
+    age = record.get("age")
+    if age is None or A_SCHOOL_AGE_IS[0] <= age <= A_SCHOOL_AGE_IS[1]:
+        return
+    chart_file, _ = COHORT_FILES[THE_COHORT_OF[mrn]]
+    chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    written = json.dumps([visit.get("note") for visit in chart[mrn]], ensure_ascii=False)
+    written += json.dumps(record.get("expected_event_timeline") or [], ensure_ascii=False)
+    assert not A_SCHOOL_INSTRUCTION.search(written), (mrn, age)
+
+
+def test_a_toddler_is_sent_to_the_setting_her_own_age_has():
+    """The corpus writes "day care" for a two-year-old, and a school for nobody that age."""
+    for field in ("plan",):
+        assert "day care" in _passage("PT000370", 11, field)
+    assert "day care" in _passage("PT000370", 11, WHERE_THE_PLAN_SUMS_IT_UP)
+    assert _records("main")["PT000370"]["age"] < A_SCHOOL_AGE_IS[0]

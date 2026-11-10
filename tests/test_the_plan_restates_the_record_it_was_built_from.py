@@ -32,8 +32,8 @@ from sampling.let_the_plan_restate_the_record_it_was_built_from import (
 )
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
-SUMMARY_PASSAGES_SETTLED = 14
-A_DOSE_NO_NOTE_ARBITRATES = 17
+SUMMARY_PASSAGES_SETTLED = 16
+A_DOSE_NO_NOTE_ARBITRATES = 20
 # Each left-alone class, pinned so it cannot grow unnoticed. Nothing is left that the note
 # settles and nothing that it leaves silent, so only the per-kilogram rules remain -- a rule in
 # grams per kilogram is not an amount the order's grams can be read against.
@@ -455,3 +455,29 @@ def test_no_summary_of_his_calls_a_man_of_thirty_three_young(mrn, at):
     summary = the_planned_visit_of(profiles, mrn, at)["encounter_summary"]
     for absent in ("early-onset", "unusually young"):
         assert absent not in summary.lower(), (mrn, at, absent)
+
+
+AS_ONE_TEMPLATE_WAS_WORN_BY_TWO = (("PT001095", 1), ("PT001207", 1))
+A_GRANDPARENT_IS_OLDER_BY = 40
+
+
+@pytest.mark.parametrize("mrn,at", AS_ONE_TEMPLATE_WAS_WORN_BY_TWO)
+def test_the_summary_names_the_relative_its_own_note_names(mrn, at):
+    """Both notes say "a relative"; only the summaries said "her grandmother"."""
+    profiles, chart = _cohort(the_cohort_of(mrn))
+    summary = the_planned_visit_of(profiles, mrn, at)["encounter_summary"]
+    written = the_note_of(next(one for one in chart[mrn]
+                               if one["metadata"]["event_index"] == at))
+    assert "grandmother" not in summary
+    assert "relative" in summary
+    assert "relative" in written
+
+
+@pytest.mark.parametrize("mrn,at", AS_ONE_TEMPLATE_WAS_WORN_BY_TWO)
+def test_neither_body_wearing_that_template_could_have_a_living_grandmother(mrn, at):
+    """A grandmother of a woman of fifty-one would be in her nineties, which is what gave the
+    template away: a toddler's accidental ingestion written onto two women in their fifties.
+    """
+    profiles, _ = _cohort(the_cohort_of(mrn))
+    held = next(one for one in profiles if one["mrn_no"] == mrn)
+    assert held["age"] + A_GRANDPARENT_IS_OLDER_BY > 90, (mrn, held["age"])
