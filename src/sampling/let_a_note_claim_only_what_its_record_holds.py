@@ -1,8 +1,8 @@
 """
 Stops a record claiming something its own facts deny.
 
-Seventy-nine passages, one coded diagnosis, one visit heading, seven orders, one dose and three
-panel indications across twenty-eight records assert something the record behind them refuses.
+Eighty-seven passages, one coded diagnosis, one visit heading, nine orders, two doses and three
+panel indications across thirty-three records assert something the record behind them refuses.
 
 **A visit the chart has not.** The test is a stated interval, not a bare reference. A hundred and
 sixty-three notes in a hundred and thirty-three records open their earliest visit as a follow-up --
@@ -92,6 +92,42 @@ propylthiouracil as a forty-eight-hour bridge while her interrupted carbimazole 
 therapeutic level, bounds both orders in their own durations, and checks her liver enzymes and
 white count while they overlap. That record is reasoning, not drifting, and it stays as written.
 
+Seven more, each a single line, read one at a time.
+
+Margaret is called a "35-year-old pregnant civil servant" in the one sentence that opens her
+stroke. Her record states no current or prior pregnancy, no gestation, hCG, obstetric examination
+or fetal assessment appears anywhere in it, and the same note starts atorvastatin forty milligrams
+long-term, which a pregnancy forbids. One word is wrong against the whole record, so the word
+goes and the statin, which is what secondary prevention after her infarct wants, stays.
+
+Two adults are given a child's framing by the template rather than by their own lives. Emmanuel is
+twenty-four and his emergency note opens "The child was brought in by his mother"; the proxy his
+record gives is a friend. Kimani is eighty-three, a retired accountant, and his was brought in by
+his mother "while playing outdoors"; his proxy is his adult child, the phrase twenty-five other
+notes use. The eye itself is nobody's child: a central corneal foreign body, a hyphaema and an
+acuity of 6/60 are an old man's eye as readily as a boy's, so only who brought him and what he was
+doing move.
+
+Bongani's chlamydial urethritis has him deny "lower abdominal or testicular pain, fever, or
+post-coital bleeding". Post-coital bleeding is cervical and he is a man. The rest of the denial
+list is his own, so the clause comes out rather than being replaced.
+
+Jean's problem list is benign prostatic hyperplasia alone, his comorbidity burden is one body
+system, and his first visit's assessment nonetheless carries "Type 2 Diabetes Mellitus, currently
+controlled on metformin", a plan item continuing it, and an order for it. No glucose or glycated
+haemoglobin is measured anywhere in the record -- his second visit's urinalysis reads glucose
+negative -- and neither of his two later visits mentions diabetes at all. The illness is the
+template's and not his: the sentence, the plan item and the order all go, and the follow-up takes
+the number the diabetes was using.
+
+Ifeyinwa's phenytoin loading is stated twice as 1550 milligrams against an order that reads 1150
+and a duration naming twenty milligrams per kilogram. She weighs 56.7, so 1,150 is the rule's own
+answer and 1,550 would be twenty-seven per kilogram. The prose moves, as Msafiri's did.
+
+And Ethan's septic arthritis is given "IV cloxacillin 2 g q6h" on his ward round beside an order
+for 1.25 grams. Two grams six-hourly is the adult dose for a septic joint and 1.25 is not a
+strength cloxacillin is dispensed in, so the order moves to what the round gave.
+
 Usage:
     python src/sampling/let_a_note_claim_only_what_its_record_holds.py [--dry-run]
 """
@@ -114,15 +150,15 @@ PATIENT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 SEED_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-PASSAGES_A_RECORD_DENIES = 79
-RECORDS_THEY_SIT_IN = 28
+PASSAGES_A_RECORD_DENIES = 87
+RECORDS_THEY_SIT_IN = 33
 CODES_A_RECORD_DENIES = 1
 HEADINGS_A_RECORD_DENIES = 1
-ORDERS_THE_YEARS_OR_THE_COURSE_REFUSE = 8
-DOSES_WRITTEN_FOR_A_BIGGER_BODY = 1
+ORDERS_THE_YEARS_OR_THE_COURSE_REFUSE = 9
+DOSES_WRITTEN_FOR_A_BIGGER_BODY = 2
 INDICATIONS_WRITTEN_FOR_A_DRUG_NOT_GIVEN = 3
 # What a withdrawn order leaves behind in the planned timeline, which the content audit reads.
-HIGHLIGHTS_AN_ORDER_LEFT_BEHIND = 5
+HIGHLIGHTS_AN_ORDER_LEFT_BEHIND = 6
 PLANNED_SUMMARIES_AN_ORDER_LEFT_BEHIND = 5
 # The dementia the recital invented, counted every time the record writes it.
 MENTIONS_OF_THE_DEMENTIA_IN_THE_WHOLE_RECORD = 2
@@ -229,6 +265,63 @@ class AsTheIndicationShouldRead(NamedTuple):
 
 
 AS_THE_RECORD_HOLDS_IT: Tuple[AsTheRecordHoldsIt, ...] = (
+    AsTheRecordHoldsIt(
+        'PT000937', 1, 'subjective',
+        'Margaret Muthoni, 35-year-old pregnant civil servant, presents with sudden '
+        'right\u2011sided weakness, facial droop and slurred speech',
+        'Margaret Muthoni, 35-year-old civil servant, presents with sudden right\u2011sided '
+        'weakness, facial droop and slurred speech',
+        'her record states no current or prior pregnancy, no gestation, hCG, obstetric '
+        'examination or fetal assessment appears anywhere in it, and the same note starts '
+        'atorvastatin 40 mg long-term, which a pregnancy would forbid'),
+    AsTheRecordHoldsIt(
+        'PT000888', 1, 'subjective',
+        'The child was brought in by his mother who says he has been experiencing',
+        'He was brought in by a friend who says he has been experiencing',
+        'he is twenty-four and lives with family; the proxy his record gives is a friend, not '
+        'a parent, and nothing else in the visit is a child\u2019s'),
+    AsTheRecordHoldsIt(
+        'PT001161', 1, 'subjective',
+        'Kimani was brought to the emergency department by his mother who reports that a few '
+        'hours ago dust/sand entered the left eye while playing outdoors.',
+        'Kimani was brought to the emergency department by his adult child, who reports that a '
+        'few hours ago dust/sand entered the left eye while he was outdoors in the compound on '
+        'a windy afternoon.',
+        'he is eighty-three and the proxy his record gives is his adult child; the corneal '
+        'foreign body, the hyphaema and the acuity of 6/60 are an old man\u2019s eye as '
+        'readily as a boy\u2019s, so only who brought him and what he was doing move'),
+    AsTheRecordHoldsIt(
+        'PT000441', 16, 'subjective',
+        'He denies any lower abdominal or testicular pain, fever, or post\u2011coital bleeding.',
+        'He denies any lower abdominal or testicular pain or fever.',
+        'post-coital bleeding is cervical and he is a man; the rest of the denial list is his '
+        'own, so the clause comes out rather than being replaced'),
+    AsTheRecordHoldsIt(
+        'PT000735', 1, 'assessment',
+        'reducing immediate concern for prostate cancer. 2. Type\u202f2 Diabetes Mellitus, '
+        'currently controlled on metformin.',
+        'reducing immediate concern for prostate cancer.',
+        'his problem list is benign prostatic hyperplasia alone, his comorbidity burden is one '
+        'body system, no glucose or glycated haemoglobin is measured anywhere in the record, '
+        'and neither of his two later visits mentions diabetes'),
+    AsTheRecordHoldsIt(
+        'PT000735', 1, 'plan',
+        '2. Diabetes mellitus:\n a. Continue metformin 500\u202fmg PO twice daily; reinforce '
+        'adherence and dietary measures.\n3. Follow\u2011up:',
+        '2. Follow\u2011up:',
+        'the diabetes the item treats is in no part of his record, and the follow-up takes its '
+        'number'),
+    AsTheRecordHoldsIt(
+        'PT001079', 1, 'reason',
+        'phenytoin loading (1550\u202fmg)',
+        'phenytoin loading (1150\u202fmg)',
+        'the order loads at the 20 mg/kg its own duration names, and she weighs 56.7 kg, which '
+        'is the 1,150 mg the order writes; 1,550 mg would be 27 mg/kg'),
+    AsTheRecordHoldsIt(
+        'PT001079', 1, 'daily_notes',
+        'Phenytoin 1550\u202fmg loading administered',
+        'Phenytoin 1150\u202fmg loading administered',
+        'the same loading dose, restated on the ward round'),
     AsTheRecordHoldsIt(
         'PT000688', 1, 'subjective',
         'He acknowledges his ongoing depression and diabetes but feels his symptoms have '
@@ -793,6 +886,11 @@ AS_THE_VISIT_IS_LINKED: Tuple[AsTheVisitIsLinked, ...] = (
 
 AS_THE_ORDER_IS_WITHDRAWN: Tuple[AsTheOrderIsWithdrawn, ...] = (
     AsTheOrderIsWithdrawn(
+        'PT000735',
+        1,
+        'metformin',
+        'the diabetes it treats is in no part of his record'),
+    AsTheOrderIsWithdrawn(
         'PT000064',
         2,
         'cetirizine',
@@ -836,6 +934,14 @@ AS_THE_ORDER_IS_WITHDRAWN: Tuple[AsTheOrderIsWithdrawn, ...] = (
 
 AS_THE_DOSE_SHOULD_READ: Tuple[AsTheDoseShouldRead, ...] = (
     AsTheDoseShouldRead(
+        'PT001346',
+        1,
+        'cloxacillin',
+        2.0,
+        'g',
+        'his own ward round gives 2 g six-hourly, twice, and 1.25 g is not a strength '
+        'cloxacillin is dispensed in'),
+    AsTheDoseShouldRead(
         'PT000740',
         3,
         'ceftriaxone',
@@ -867,6 +973,12 @@ AS_THE_INDICATION_SHOULD_READ: Tuple[AsTheIndicationShouldRead, ...] = (
 
 
 AS_THE_HIGHLIGHT_SHOULD_READ: Tuple[AsTheHighlightShouldRead, ...] = (
+    AsTheHighlightShouldRead(
+        'PT001346',
+        1,
+        'cloxacillin 1.25 g every 6 hours',
+        'cloxacillin 2 g every 6 hours',
+        'the planned visit highlights the dose the order no longer runs on'),
     AsTheHighlightShouldRead(
         "PT000064", 2, "cetirizine 2.5 mg once daily", "",
         "the visit orders no antihistamine, so nothing is highlighted"),

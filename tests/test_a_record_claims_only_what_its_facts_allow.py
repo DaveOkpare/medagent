@@ -1,8 +1,9 @@
 """A record claims only what its own facts allow.
 
-Covers `let_a_note_claim_only_what_its_record_holds`: the thirty-eight passages, one coded
-diagnosis, one visit heading, seven orders, one dose and three panel indications it settles across
-the ten records a review named, and the four corpus-wide facts those repairs establish.
+Covers `let_a_note_claim_only_what_its_record_holds`: the eighty-seven passages, one coded
+diagnosis, one visit heading, nine orders, two doses and three panel indications it settles
+across the thirty-three records successive reviews named, and the corpus-wide facts those
+repairs establish.
 """
 
 import functools
@@ -203,3 +204,58 @@ def test_an_order_already_withdrawn_is_left_alone():
 @pytest.mark.parametrize("index", [2, 99])
 def test_a_visit_the_chart_does_not_hold_is_not_found(index):
     assert the_visit_at([{"metadata": {"event_index": 1}}], index) is None
+def _the_chart_of(mrn):
+    """One patient's chart, as the corpus serves it."""
+    return next(holder for holder in the_charts() if mrn in holder)[mrn]
+
+
+def test_no_pregnancy_is_claimed_in_the_record_that_states_she_has_had_none():
+    """Her persona denies it, nothing stages it, and her own note starts a statin."""
+    said = json.dumps(_the_chart_of("PT000937"), ensure_ascii=False).lower()
+    assert "pregnan" not in said
+    assert "gestat" not in said
+
+
+def test_the_statin_her_stroke_wants_is_still_ordered():
+    ordered = [order["drug_name"] for visit in _the_chart_of("PT000937")
+               for order in visit.get("medications") or []]
+    assert "atorvastatin" in ordered
+
+
+def test_the_diabetes_no_part_of_his_record_holds_is_claimed_nowhere():
+    """A comorbidity asserted by a template leaves the prose, the plan and the order together."""
+    said = json.dumps(_the_chart_of("PT000735"), ensure_ascii=False).lower()
+    assert "diabet" not in said
+    assert "metformin" not in said
+
+
+def test_the_prostate_drug_his_record_does_hold_is_still_ordered():
+    ordered = [order["drug_name"] for visit in _the_chart_of("PT000735")
+               for order in visit.get("medications") or []]
+    assert "tamsulosin" in ordered
+
+
+def test_a_mans_denial_list_names_no_cervical_symptom():
+    said = json.dumps(_the_chart_of("PT000441"), ensure_ascii=False).lower()
+    assert "coital bleeding" not in said
+
+
+def test_no_adult_is_the_child_his_own_template_brought_in():
+    for mrn in ("PT000888", "PT001161"):
+        said = json.dumps(_the_chart_of(mrn), ensure_ascii=False).lower()
+        assert "by his mother" not in said, mrn
+        assert "the child was brought in" not in said, mrn
+
+
+def test_a_loading_dose_is_stated_as_the_order_gives_it():
+    """Weight decides: 20 mg/kg of 56.7 kg is the 1,150 mg the order writes, not 1,550."""
+    said = json.dumps(_the_chart_of("PT001079"), ensure_ascii=False)
+    assert "1550" not in said
+    assert said.count("1150") >= 3
+
+
+def test_a_highlight_names_the_dose_its_own_order_now_runs_on():
+    highlighted = [row for planned in the_people()["PT001346"]["expected_event_timeline"]
+                   for rows in (planned.get("key_highlights") or {}).values()
+                   for row in rows or [] if "cloxacillin" in str(row).lower()]
+    assert highlighted == ["cloxacillin 2 g every 6 hours"]

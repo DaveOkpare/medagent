@@ -174,6 +174,19 @@ A_PLAN_WITH_NOTHING_TO_ATTACH_TO: Tuple[APlanWithNothingToAttachTo, ...] = (
                                'Obstetric fistula',
                                'Protein-energy needs during pregnancy or lactation',
                                'Nutrition, Lifestyle & Wellness'),
+    # EV000309's problem list is empty and both her visits fall after this conversation, so there
+    # is nothing before it to re-point onto: at three months back she is some six months pregnant,
+    # and she delivers a fortnight ago. A support plan for a depression that follows a delivery is
+    # a plan for something that has not happened. Her own second conversation is already about
+    # major depression, the corpus writes four care plans for it, and a woman carrying a pregnancy
+    # can build one -- so the plan stays a plan and the depression stops being postpartum. Her
+    # other two postpartum-depression conversations are left: the one six months back is an
+    # educational inquiry, which asks rather than asserts, and today's walks through the delivery
+    # admission itself.
+    APlanWithNothingToAttachTo('EV000309', 'S-005', 'SEG-01',
+                               'Postpartum Depression',
+                               'Major Depressive Disorder',
+                               'Mental, Behavioural & Substance Use Health'),
 )
 
 
@@ -585,6 +598,13 @@ A_BRIEF_PHRASE_CORRECTED: Tuple[ABriefPhraseCorrected, ...] = (
     ABriefPhraseCorrected("PT000070", "S-014", "SEG-04",
                           "now that the last admission is behind them",
                           "now that the last clinic visit is behind them"),
+    # The brief names the condition once, in the sentence that says what the plan is for, so the
+    # re-topic above strands it there. The discussion type also reads "postpartum-depression
+    # support plan", but that is the schema's own example of what a care plan can be and not a
+    # claim about this patient, so it stays as the schema writes it.
+    ABriefPhraseCorrected("EV000309", "S-005", "SEG-01",
+                          "ongoing care/lifestyle plan for Postpartum depression.",
+                          "ongoing care/lifestyle plan for Major depressive disorder."),
 )
 
 

@@ -26,6 +26,8 @@ from sampling.let_every_eval_session_say_it_is_one import (
 THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
              for cohort, filename in SEED_FILES.items()}
 A_SESSION_WORTH_TRUSTING = 8000
+# The graded sessions of the eval cohort, so a re-score read against an empty corpus fails.
+EVERY_GRADED_SESSION = 1558
 # The shapes the corpus holds beside the full one, which are deliberate and are counted here so a
 # new straggler shows up: a train session carrying a difficulty the train cohort does not grade on,
 # a train session with no supplementary tools, and an eval history session, which is not graded.
@@ -109,22 +111,26 @@ def test_the_difficulty_bands_are_contiguous_and_do_not_overlap():
 
 def test_every_stored_difficulty_score_is_the_one_todays_corpus_gives():
     """This was the refusal's premise, inverted: a corpus-wide re-score made them comparable."""
-    from sampling.build_eval_sessions import build_corpus_frequencies, score_session
     from sampling.let_every_graded_session_be_scored_on_todays_corpus import (
         THE_PLACES_A_SCORE_CARRIES)
+    from sampling.select_benchmark_sessions import build_corpus_frequencies, score_session
 
     records = {one["mrn_no"]: one for one in
                json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
     conditions, categories = build_corpus_frequencies(THE_SEEDS["eval"])
     adrift = []
+    scored = 0
     for mrn, session in the_sessions_of("eval"):
         if "difficulty_score" not in session:
             continue
+        scored += 1
         recomputed = score_session(mrn, session, records[mrn], conditions, categories,
                                    sum(conditions.values()), sum(categories.values()))["score"]
         if round(recomputed, THE_PLACES_A_SCORE_CARRIES) != session["difficulty_score"]:
             adrift.append((mrn, session["session_id"], session["difficulty_score"], recomputed))
     assert adrift == []
+    # Without this the check passes on a corpus that stores no score at all.
+    assert scored >= EVERY_GRADED_SESSION
 
 
 def test_a_flag_is_written_once_and_then_left_alone():

@@ -104,8 +104,9 @@ A_TRADE_THE_PERSONA_IS_NOT: Tuple[ATradeThePersonaIsNot, ...] = (
                           'she farms for subsistence, semi-retired'),
     ATradeThePersonaIsNot("PT000917", 1, 'Guinean market trader', 'Guinean man',
                           'he no longer works and is cared for by his family'),
-    ATradeThePersonaIsNot("PT000937", 1, 'pregnant pharmacist', 'pregnant civil servant',
-                          'she is a retired civil servant'),
+    ATradeThePersonaIsNot("PT000937", 1, 'pregnant pharmacist', 'civil servant',
+                          'she is a civil servant, and the pregnancy the note claimed beside the '
+                          'trade is one her record denies, so it came out with it'),
     ATradeThePersonaIsNot("PT000958", 1, 'civil engineer', 'retired transport company manager',
                           'he managed a transport company and has retired'),
     ATradeThePersonaIsNot("PT000994", 1, 'Ghanaian market trader', 'Ghanaian retired nurse',

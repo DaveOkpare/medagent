@@ -204,7 +204,7 @@ COHORT_FILES = {"main": ("emr.json", "patients.json"),
 SEED_FILES = {"main": "session_seeds.json", "eval": "session_seeds_eval.json"}
 BESIDE = " "
 RECORDS_READ_END_TO_END = 18
-RECORDS_THIS_PASS_SETTLES = 15
+RECORDS_THIS_PASS_SETTLES = 20
 # What a between-sessions crisis is called in a patient whose kidneys are already replaced, in the
 # words three of these records use for the same crisis when a dialysis session is missed.
 AS_A_DIALYSIS_PATIENT_DECOMPENSATES = (
@@ -384,6 +384,43 @@ AN_ORDER_READS: Tuple[AnOrderReads, ...] = (
 )
 
 AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
+    # Round 33 named five more, and each is a clause the record around it denies. Every one is
+    # removed rather than restated, because a visit that stops denying a fact does not have to
+    # assert it: the fact is already stated where the record states it, and asserting it here
+    # would be a second claim to check. PT000239's visit 15 is the clearest reason to prefer the
+    # removal -- it is an acute hepatitis E, and hepatitis E at twenty-nine weeks is a different
+    # illness from the moderate one its assessment describes, so writing the gestation into the
+    # subjective would oblige a restaging nobody asked for.
+    AsThePassageReads("main", "PT000239", 15, "subjective",
+                      "She reports no confusion, no bleeding and confirms that she is not "
+                      "pregnant.",
+                      "She reports no confusion and no bleeding."),
+    # Her chart records a blood pressure at all twenty-seven of her visits, the last of them a
+    # month before this one. The opportunistic check is still why she is here; the year is not.
+    AsThePassageReads("main", "PT000051", 21, "subjective",
+                      "opportunistic blood pressure check; she has not had a BP measurement for "
+                      "over a year.",
+                      "opportunistic blood pressure check."),
+    # She arrived at 5.4 g/dL and left at 9.3 after two units, so the figure after the first is
+    # between them: 7.4 splits the 3.9 g/dL rise into the 2.0 and 1.9 two units give. As written
+    # the first unit dropped her haemoglobin.
+    AsThePassageReads("main", "PT000051", 22, "hospital_course_narrative",
+                      "Haemoglobin rose to 5.0 g/dL after the first unit",
+                      "Haemoglobin rose to 7.4 g/dL after the first unit"),
+    # Three denials of a fever the same visit charted above the threshold its own notes set. The
+    # corpus states that threshold 237 times as "above 38.5" and 181 times as "above 38", so a
+    # denial at 38.0 to 38.2 agrees with the rule its note quotes and is left alone -- which is
+    # the whole of the 38.2 cystitis convention, thirty-nine records of it. These three are the
+    # rows that break their own pattern: 38.9, 39.2 and 38.5 beside a note quoting 38.
+    AsThePassageReads("main", "PT000143", 13, "subjective",
+                      "She denies fever, chills, jaw stiffness",
+                      "She denies chills, jaw stiffness"),
+    AsThePassageReads("eval", "EV000069", 4, "subjective",
+                      "She denies any current fever, chills, vomiting",
+                      "She denies chills, vomiting"),
+    AsThePassageReads("main", "PT000355", 1, "subjective",
+                      "She denies fever, chest pain, dyspnoea",
+                      "She denies chest pain, dyspnoea"),
     AsThePassageReads("eval", "EV000020", 10, "subjective",
                       "He notes no prior diagnosis of diabetes and mentions the presence of "
                       "interdigital tinea",
