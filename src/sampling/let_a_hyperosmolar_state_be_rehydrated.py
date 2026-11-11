@@ -231,6 +231,29 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
     return counted
 
 
+# A counter named this way reports a record the pass deliberately left alone, which is a census and
+# not a repair. The two are split in the printed report so that "nothing to repair" reads as an
+# empty dict rather than as a tally nobody can tell from unfinished work.
+IT_WAS_LEFT_ALONE = ", left alone"
+
+
+def as_the_report_reads(counted: Dict[str, int]) -> Dict[str, Dict[str, int]]:
+    """One cohort's tally split into what was repaired and what was left alone.
+
+    Args:
+        counted: Every counter the cohort raised, keyed by name.
+
+    Returns:
+        The repairs under `repaired` and the census under `left alone`, each name with the
+        marker stripped.
+    """
+    return {"repaired": {name: how_many for name, how_many in counted.items()
+                         if not name.endswith(IT_WAS_LEFT_ALONE)},
+            "left alone": {name[:-len(IT_WAS_LEFT_ALONE)]: how_many
+                           for name, how_many in counted.items()
+                           if name.endswith(IT_WAS_LEFT_ALONE)}}
+
+
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Rehydrate one cohort's hyperosmolar states."""
     patients_file, emr_file = COHORT_FILES[cohort]
@@ -243,7 +266,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     if counted.get("an order written to the standard the notes discuss") and not dry_run:
         write(DATA_DIR / patients_file, patients)
         write(DATA_DIR / emr_file, emr)
-    return counted
+    return as_the_report_reads(counted)
 
 
 def main() -> None:

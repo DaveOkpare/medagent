@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sampling.let_a_burn_be_resuscitated_by_its_own_formula import (
+    as_the_report_reads,
     AN_ORDER_NO_LONGER_CLAIMING_IT, AS_A_REWRITE_IS_REPORTED, AS_THE_BURN_IS_DATED,
     AS_THE_FORMULA_IS_UNCLAIMED, A_COEFFICIENT_WORTH_LEAVING, COHORT_FILES, DATA_DIR, PARKLAND,
     THE_FIRST_DAY, THE_FORMULA_GOVERNS_THE_FIRST_HOURS, THE_FORMULA_NAMED, APhase,
@@ -401,3 +402,22 @@ def test_every_repair_name_the_report_uses_writes_the_cohort_out() -> None:
     """A repair counted under a name outside this tuple is made and thrown away."""
     assert len(AS_A_REWRITE_IS_REPORTED) == 4
     assert len(set(AS_A_REWRITE_IS_REPORTED)) == 4
+
+
+def test_the_report_tells_a_repair_from_a_record_left_alone() -> None:
+    """A census counter is not unfinished work, so "nothing to repair" has to read as empty."""
+    report = as_the_report_reads({"a thing mended": 2,
+                                  "a record already right, left alone": 7})
+    assert report == {"repaired": {"a thing mended": 2},
+                      "left alone": {"a record already right": 7}}
+
+
+def test_a_report_with_nothing_in_it_reads_as_settled() -> None:
+    assert as_the_report_reads({}) == {"repaired": {}, "left alone": {}}
+
+
+def test_a_report_of_only_census_counters_still_reads_as_settled() -> None:
+    """Which is the state the corpus is in: every such record is already right."""
+    report = as_the_report_reads({"a record already right, left alone": 7})
+    assert report["repaired"] == {}
+    assert report["left alone"]

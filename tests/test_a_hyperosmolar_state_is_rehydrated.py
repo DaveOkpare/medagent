@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sampling.let_a_hyperosmolar_state_be_rehydrated import (
+    as_the_report_reads,
     AS_THE_OLD_ORDER_READS, A_SALINE, COHORT_FILES, DATA_DIR, ENOUGH_PER_KILOGRAM, THE_FIRST_HOUR,
     THE_HIGHLIGHTS, THE_HOURS_AFTER, it_is_a_hyperosmolar_state, it_is_already_prescribed_for,
     settled, the_prose_restated, the_rehydration_set, the_saline_orders, the_volume_ordered)
@@ -163,3 +164,22 @@ def test_a_state_already_prescribed_for_is_reported_and_untouched() -> None:
 
 def test_the_saline_words_cover_what_the_corpus_orders() -> None:
     assert "sodium chloride" in A_SALINE and "saline" in A_SALINE
+
+
+def test_the_report_tells_a_repair_from_a_record_left_alone() -> None:
+    """A census counter is not unfinished work, so "nothing to repair" has to read as empty."""
+    report = as_the_report_reads({"a thing mended": 2,
+                                  "a record already right, left alone": 7})
+    assert report == {"repaired": {"a thing mended": 2},
+                      "left alone": {"a record already right": 7}}
+
+
+def test_a_report_with_nothing_in_it_reads_as_settled() -> None:
+    assert as_the_report_reads({}) == {"repaired": {}, "left alone": {}}
+
+
+def test_a_report_of_only_census_counters_still_reads_as_settled() -> None:
+    """Which is the state the corpus is in: every such record is already right."""
+    report = as_the_report_reads({"a record already right, left alone": 7})
+    assert report["repaired"] == {}
+    assert report["left alone"]

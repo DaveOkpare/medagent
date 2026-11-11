@@ -31,6 +31,41 @@ Four readings are refused rather than repaired, because the word is sound:
 - `Borderline hypotensive (BP 100/60 mmHg)` and four more like it sit in the low-normal band,
   where the hedged word is ordinary clinical language.
 
+A pulse word is read a second way, because the notes often print its figure with no measurement
+name at all -- `tachycardic (85 bpm)` -- and the table above looks for the name between the two.
+`bpm` measures nothing else, so for this word the unit identifies the measurement on its own. That
+reading finds fifteen more adults, and most of their figures are the chart's: PT000775's 85 bpm,
+PT001160's and PT000861's are each the arrival round, and the stays run down from there. Three are
+the figure's fault rather than the word's -- PT001302 arrived at 125 bpm and 85 is where the pulse
+had fallen to by day 14, PT001170's 59 bpm appears nowhere in the record against an arrival round
+of 96, and PT000112's 95 bpm and 150/95 mmHg are neither of them in the record, whose own figures
+are 85 bpm and 136/86. Two sentences lose a second word with the first: PT000115's `hypertensive
+(114/76 mmHg)`, which the pressure reading above cannot see either, because that one also wants
+the name `BP` in front of the figure, and PT000112's pressure, which stays hypertensive at the
+diastolic and only moves its reading.
+
+A pressure word is read the same second way, and for the same reason: the notes mostly print the
+reading with no `BP` in front of it. Making the name optional takes the pairs read from 293 to 519
+and finds seven more adults, every one of whose readings is the chart's arrival round -- so again
+it is the word that goes. Two of the seven deny themselves in so many words, `hypertensive within
+normal limits (120/76 mmHg)`, a phrase the corpus writes in those two records and nowhere else.
+PT000457's 132/83 is the one that is not simply normal: it is above optimal without reaching the
+140/90 a hypertension needs, so its reading is stated rather than renamed normotensive. Reading
+the name as optional also brings a plan's `aim for BP <130/80 mmHg` into reach, which measures
+nothing and is refused: a bound the plan aims at cannot deny the heading above it.
+
+The pulse reading is made for adults only. A well infant's pulse reaches a hundred and sixty and
+a school-age child's a hundred and thirty, so the twenty-two paediatric claims in the corpus --
+a two-month-old at 157 bpm in septic shock, a five-year-old at 132 with a spreading cellulitis --
+are the top of a normal band rather than a figure that denies its word, and they stay as their own
+clinician wrote them. The one exception needs no band at all: PT000604's 72 bpm appears nowhere in
+a four-year-old's record whose every round reads 125 and over, and 72 would be slow for that age
+rather than fast. Nine adult claims between the denial line and a hundred stay for the band's own
+reason: `mild tachycardia (PR 100 bpm)` is ordinary clinical language on the threshold itself. The
+pressure reading is gated the same way, though it currently excludes nothing: a well two-year-old
+runs at 90/55, which the adult bound would call hypotensive, and the gate is there so that the
+first paediatric claim written is not faulted by an adult's numbers.
+
 Usage:
     python src/sampling/let_a_named_finding_answer_to_its_own_figure.py [--dry-run]
 """
@@ -96,14 +131,42 @@ THE_WORDS_A_FIGURE_CAN_DENY: Tuple[AsTheWordIsJudged, ...] = (
 
 # A blood pressure is two figures over a solidus, and either of them can bear the word out, so it
 # is read on its own rather than through the table above.
+# The name is read as optional for the same reason it is for a pulse: the commonest spelling in the
+# corpus prints none -- "hypertensive (116/76 mmHg)" -- and two numbers over a solidus in the same
+# clause as a pressure word are a pressure, nothing else. Making it optional takes the pairs read
+# from 293 to 519.
 A_PRESSURE_CLAIMED = re.compile(
     r"(hypo-?tensi(?:on|ve)|hyper-?tensi(?:on|ve))([^.;\d]{0,70}?)"
-    r"\b(?:BP|blood[\s‑-]*pressure)\b" + _SPACED + r"(?:of|at|=|:)?" + _SPACED
+    r"(?:\b(?:BP|blood[\s‑-]*pressure)\b" + _SPACED + r"(?:of|at|=|:)?" + _SPACED + r")?"
     + r"(\d{2,3})/(\d{2,3})", re.I)
 # Hypertension needs a systolic of 140 or a diastolic of 90; a pressure under both of these by a
 # clear margin denies the word. Hypotension needs a systolic under 90 or a diastolic under 60.
 A_PRESSURE_IS_DENIED_UNDER = {"hyper": (135, 85)}
 A_PRESSURE_IS_DENIED_OVER = {"hypo": (110, 65)}
+# A bound the plan aims at is not a measurement of anything, so "aim for BP <130/80" states no
+# reading that could deny the heading above it. Reading the name as optional is what brings these
+# into reach at all, so the guard arrives with it.
+A_TARGET_NOT_A_READING = re.compile(
+    r"(?:aim|target|goal|keep|maintain|below|under|above|over)[^.;]{0,30}$"
+    r"|[<>\u2264\u2265]" + _SPACED + r"$", re.I)
+
+# A pulse word may print its figure with no measurement name between the two -- "tachycardic
+# (85 bpm)", "tachycardia up to 90 bpm" -- which the table above cannot see, because it looks for
+# the name. `bpm` measures nothing but a pulse, so for this one word the unit identifies the
+# measurement on its own and the name is read as optional.
+A_PULSE_CLAIMED = re.compile(
+    r"(tachycardi[ac]\w*)" + _SPACED + r"(?:up to" + _SPACED + r")?\(?" + _SPACED
+    + r"(?:(?:PR|HR|pulse|heart[\s\u2011-]*rate)" + _SPACED + r"(?:of|at|=|:)?" + _SPACED + r")?"
+    + r"(\d{2,3})(?:" + _SPACED + r"[\u2013-]" + _SPACED + r"\d{2,3})?" + _SPACED
+    + r"(?:bpm|beats|/min)", re.I)
+# A resting pulse is fast above a hundred, and a figure this far under it denies the word.
+A_PULSE_IS_FAST_ABOVE = 100.0
+A_PULSE_IS_DENIED_AT = 90.0
+# A child's normal pulse reaches a hundred and sixty in infancy and a hundred and thirty at school
+# age, so an adult bound would call a well child tachycardic. The figures below are the top of each
+# normal band rather than a diagnostic line, which is why this reading is made for adults only and
+# every paediatric claim in the corpus is left as its own clinician wrote it.
+AN_ADULT_FROM = 16
 
 # A word the sentence says is gone, planned for, or denied is not claiming the finding.
 A_FINDING_SPOKEN_OF_OTHERWISE = re.compile(
@@ -219,6 +282,129 @@ AS_THE_FINDING_ANSWERS_TO_ITS_FIGURE: Dict[str, Tuple[AsTheFindingAnswers, ...]]
             "and normotensive (BP 128/78)",
             "128/78 is the arrival round's pressure; the tachycardia beside it at 110 bpm is the"
             " chart's and stands"),
+        AsTheFindingAnswers(
+            "PT000081", 5, "daily_notes",
+            "tachycardic 85", "pulse 85",
+            "85 bpm is the arrival round and the stay's peak, and the stay runs down to 68"),
+        AsTheFindingAnswers(
+            "PT000115", 18, "daily_notes",
+            "tachycardic (80\u202fbpm) and hypertensive (114/76\u202fmmHg)",
+            "with a pulse of 80\u202fbpm and a blood pressure of 114/76\u202fmmHg",
+            "80 bpm is the arrival round and the stay peaks at 81; 114/76 is neither"
+            " hypertensive, so the sentence's second word goes with the first"),
+        AsTheFindingAnswers(
+            "PT000253", 7, "hospital_course_narrative",
+            "and mildly tachycardic (85", "and had a pulse (85",
+            "85 bpm is the admission round and the stay's peak, falling to 62 by discharge"),
+        AsTheFindingAnswers(
+            "PT000409", 8, "hospital_course_narrative",
+            "hypertensive borderline (120/76\u202fmmHg), tachycardic (85\u202fbpm) and complained",
+            "with a blood pressure of 120/76\u202fmmHg and a pulse of 85\u202fbpm, and complained",
+            "both are the arrival round's figures, and 120/76 is not a borderline pressure any"
+            " more than 85 bpm is a fast pulse"),
+        AsTheFindingAnswers(
+            "PT000418", 9, "hospital_course_narrative",
+            "with tachycardia up to 90", "with a pulse up to 90",
+            "90 bpm is the day 1 peak of the whole chart, which starts at 78"),
+        AsTheFindingAnswers(
+            "PT000852", 1, "hospital_course_narrative",
+            "tachycardic (85\u202fbpm) but haemodynamically stable (BP",
+            "and haemodynamically stable (PR 85\u202fbpm, BP",
+            "the sentence already calls her haemodynamically stable, which 85 bpm is; the pulse"
+            " joins the readings that say so"),
+        AsTheFindingAnswers(
+            "PT000861", 1, "hospital_course_narrative",
+            "mildly tachycardic (85\u202fbpm) and modestly",
+            "with a pulse of 85\u202fbpm and modestly",
+            "85 bpm is the arrival round and the stay's peak"),
+        AsTheFindingAnswers(
+            "PT000996", 1, "hospital_course_narrative",
+            "tachycardic (90\u202fbpm) and had extensive",
+            "with a pulse of 90\u202fbpm and had extensive",
+            "90 bpm is the arrival round; the chart reaches 102 on day 5, which is not what a"
+            " clause about the arrival is describing"),
+        AsTheFindingAnswers(
+            "PT001160", 1, "hospital_course_narrative",
+            "mildly tachycardic (85\u202fbpm) and had a tender",
+            "with a pulse of 85\u202fbpm and had a tender",
+            "85 bpm is the arrival round and the stay peaks at 92"),
+        AsTheFindingAnswers(
+            "PT001244", 1, "hospital_course_narrative",
+            "tachycardic (85", "with a pulse (85",
+            "85 bpm is the arrival round and the stay peaks at 90, in a cholera the same sentence"
+            " describes as having a weak thready pulse"),
+        AsTheFindingAnswers(
+            "PT001269", 1, "hospital_course_narrative",
+            "tachycardic (85\u202fbpm) and had a Glasgow",
+            "with a pulse of 85\u202fbpm, and had a Glasgow",
+            "85 bpm is the arrival round and the stay peaks at 92"),
+        AsTheFindingAnswers(
+            "PT001302", 1, "daily_notes",
+            "tachycardia (85\u202fbpm) and a painful",
+            "tachycardia (125\u202fbpm) and a painful",
+            "here the word stands and the figure moves: the arrival round is 125 bpm, which is"
+            " the stay's peak, and 85 is where the pulse has fallen to by day 14"),
+        AsTheFindingAnswers(
+            "PT000775", 1, "hospital_course_narrative",
+            "tachycardic (85\u202fbpm) and had widespread",
+            "with a pulse of 85\u202fbpm and had widespread",
+            "85 bpm is the arrival round and the stay peaks at 92"),
+        AsTheFindingAnswers(
+            "PT001170", 1, "hospital_course_narrative",
+            "tachycardic (59\u202fbpm) and had a GCS",
+            "with a pulse of 96\u202fbpm and had a GCS",
+            "59 bpm appears nowhere in the record and would be a slow pulse, not a fast one; the"
+            " arrival round and the stay's peak are both 96"),
+        AsTheFindingAnswers(
+            "PT001209", 1, "hospital_course_narrative",
+            "tachycardia (90\u202fbpm) and marked wasting",
+            "a pulse of 90\u202fbpm and marked wasting",
+            "90 bpm is the arrival round and the stay peaks at 95"),
+        AsTheFindingAnswers(
+            "PT000112", 11, "daily_notes",
+            "hypertension (150/95 mmHg) and tachycardia (95",
+            "hypertension (136/86 mmHg) and a pulse (85",
+            "neither figure is in the record: the vitals block and the first two rounds hold"
+            " 136/86 and 85 bpm, and 136/86 is still hypertensive at the diastolic, so that"
+            " word stays and only its reading moves"),
+        AsTheFindingAnswers(
+            "PT000604", 1, "daily_notes",
+            "tachycardia (72\u202fbpm) and deep",
+            "a pulse of 125\u202fbpm and deep",
+            "the one paediatric claim decidable without a paediatric band: 72 bpm appears nowhere"
+            " and would be slow for a four-year-old, whose arrival round reads 125"),
+        AsTheFindingAnswers(
+            "PT000088", 13, "hospital_course_narrative",
+            "mildly hypotensive (117/76", "normotensive (117/76",
+            "117/76 is the arrival round and the stay holds 115 to 118 systolic throughout; the"
+            " bradycardia named in the same clause at 55 bpm is real and stays"),
+        AsTheFindingAnswers(
+            "PT000274", 4, "hospital_course_narrative",
+            "mildly hypertensive (118/76", "normotensive (118/76",
+            "118/76 is the arrival round and the stay falls to 112/72"),
+        AsTheFindingAnswers(
+            "PT000749", 1, "hospital_course_narrative",
+            "hypertensive within normal limits (120/76", "normotensive (120/76",
+            "the phrase denies itself, and 120/76 is the arrival round: within normal limits is"
+            " the half of it the record supports"),
+        AsTheFindingAnswers(
+            "PT000844", 1, "hospital_course_narrative",
+            "hypertensive within normal limits (119/76", "normotensive (119/76",
+            "the same self-denying phrase, which the corpus writes in these two records only"),
+        AsTheFindingAnswers(
+            "PT001333", 2, "hospital_course_narrative",
+            "hypertensive 116/76", "normotensive 116/76",
+            "116/76 is the arrival round and the stay reaches 119/80"),
+        AsTheFindingAnswers(
+            "PT001354", 1, "hospital_course_narrative",
+            "hypertensive 119/76", "normotensive 119/76",
+            "119/76 is the arrival round and the stay holds 117 to 120 systolic"),
+        AsTheFindingAnswers(
+            "PT000457", 24, "hospital_course_narrative",
+            "hypertensive (132/83\u202fmmHg), pulse",
+            "with a blood pressure of 132/83\u202fmmHg, pulse",
+            "132/83 is the arrival round, and it is above optimal without reaching the 140/90 a"
+            " hypertension needs, so the reading is stated rather than renamed normotensive"),
     ),
     "eval": (),
 }
@@ -328,15 +514,20 @@ def the_findings_a_figure_denies(written: str) -> Iterator[Tuple[str, float, str
                 yield found.group(1), figure, sentence.strip()
 
 
-def the_pressures_a_reading_denies(written: str) -> Iterator[Tuple[str, str, str]]:
-    """Every pressure word in one field that the reading beside it denies.
+def the_pressures_a_reading_denies(written: str, age: Optional[float]
+                                   ) -> Iterator[Tuple[str, str, str]]:
+    """Every pressure word in one adult field that the reading beside it denies.
 
     Args:
         written: One written field of a note.
+        age: Whose record it is. A child is not read, for the reason the pulse reading is not:
+            a well two-year-old runs at 90/55, which the adult bound would call hypotensive.
 
     Yields:
         The word as it is written, the reading, and the sentence holding both.
     """
+    if age is None or age < AN_ADULT_FROM:
+        return
     for found in A_PRESSURE_CLAIMED.finditer(written):
         claim = "hypo" if found.group(1).lower().startswith("hypo") else "hyper"
         systolic, diastolic = float(found.group(3)), float(found.group(4))
@@ -346,8 +537,31 @@ def the_pressures_a_reading_denies(written: str) -> Iterator[Tuple[str, str, str
                   or (over is not None and systolic >= over[0] and diastolic >= over[1]))
         sentence = the_sentence_around(written, found.start())
         if denied and _the_word_is_claimed_in(sentence) and not A_STANDING_DIAGNOSIS.search(
-                sentence):
+                sentence) and not A_TARGET_NOT_A_READING.search(written[:found.end(2)]):
             yield found.group(1), f"{found.group(3)}/{found.group(4)}", sentence.strip()
+
+
+def the_pulses_a_figure_denies(written: str, age: Optional[float]
+                               ) -> Iterator[Tuple[str, float, str]]:
+    """Every tachycardia named in one adult field that the pulse beside it denies.
+
+    Args:
+        written: One written field of a note.
+        age: Whose record it is. A child is not read at all, because the figures a paediatric
+            band allows are the top of normal rather than a line a clinician would not cross.
+
+    Yields:
+        The word as it is written, the pulse beside it, and the sentence holding both.
+    """
+    if age is None or age < AN_ADULT_FROM:
+        return
+    for found in A_PULSE_CLAIMED.finditer(written):
+        pulse = float(found.group(2))
+        sentence = the_sentence_around(written, found.start())
+        if A_FINDING_DENIED_OUTRIGHT.search(written[:found.start()][-40:]):
+            continue
+        if pulse <= A_PULSE_IS_DENIED_AT and _the_word_is_claimed_in(sentence):
+            yield found.group(1), pulse, sentence.strip()
 
 
 def the_finding_answered(event: Dict[str, Any], row: AsTheFindingAnswers) -> bool:

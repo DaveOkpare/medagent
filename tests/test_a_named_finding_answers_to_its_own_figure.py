@@ -17,15 +17,28 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
 from sampling.let_a_named_finding_answer_to_its_own_figure import (
-    AS_THE_FINDING_ANSWERS_TO_ITS_FIGURE, A_PRESSURE_CLAIMED, BESIDE,
-    THE_WORDS_A_FIGURE_CAN_DENY, AsTheWordIsJudged, _as_the_word_reads, as_a_note_writes_it,
-    the_figure_denies, the_finding_answered, the_findings_a_figure_denies, the_prose_of,
-    the_pressures_a_reading_denies, the_sentence_around, the_visit_at)
+    AN_ADULT_FROM, AS_THE_FINDING_ANSWERS_TO_ITS_FIGURE, A_PRESSURE_CLAIMED,
+    A_PULSE_CLAIMED, A_PULSE_IS_DENIED_AT, BESIDE, THE_WORDS_A_FIGURE_CAN_DENY,
+    AsTheWordIsJudged, _as_the_word_reads, as_a_note_writes_it, the_figure_denies,
+    the_finding_answered, the_findings_a_figure_denies, the_prose_of,
+    the_pressures_a_reading_denies, the_pulses_a_figure_denies, the_sentence_around,
+    the_visit_at)
 
 THE_CHARTS = {"train": "emr", "eval": "emr_eval"}
+THE_PROFILES = {"train": "patients", "eval": "patient_eval"}
+# A paediatric claim the pass leaves alone, because a well child's pulse reaches these figures.
+# PT000604's was the twenty-third and is the one the pass repairs, because its 72 bpm appears
+# nowhere in the record and so needs no paediatric band to decide.
+A_PAEDIATRIC_CLAIM_LEFT_ALONE = 22
+# An adult claim between the denial line and a hundred, where the hedged word is ordinary clinical
+# language. PT000112's 95 bpm was the tenth and is repaired, its figure being absent too.
+A_CLAIM_ON_THE_THRESHOLD_LEFT_ALONE = 9
 # How few word-and-figure pairs in a cohort would mean the audit reads nothing rather than finds
 # nothing. The charts hold 639 of them and the eval charts 150.
 A_READING_WORTH_TRUSTING = {"train": 550, "eval": 120}
+# How few pressure pairs would mean the name was never made optional. The named-only pattern read
+# 293 across both cohorts and the widened one reads 519.
+A_PRESSURE_PAIR_WORTH_TRUSTING = {"train": 380, "eval": 90}
 
 
 def the_chart(cohort):
@@ -50,10 +63,11 @@ def test_no_named_finding_is_denied_by_the_figure_beside_it(cohort):
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
-def test_no_pressure_word_is_denied_by_the_reading_beside_it(cohort):
+def test_no_adult_pressure_word_is_denied_by_the_reading_beside_it(cohort):
+    ages = the_ages_in(cohort)
     denied = [(mrn, at, field, read)
               for mrn, at, field, written in the_prose_in(the_chart(cohort))
-              for read in the_pressures_a_reading_denies(written)]
+              for read in the_pressures_a_reading_denies(written, ages.get(mrn))]
     assert denied == []
 
 
@@ -126,21 +140,22 @@ def test_a_problem_list_headed_for_the_opposite_finding_is_renamed():
 
 def test_a_standing_diagnosis_of_hypertension_is_not_a_claim_about_today():
     sentence = "Essential hypertension - well controlled on current regimen (BP 118/76 mmHg)."
-    assert list(the_pressures_a_reading_denies(sentence)) == []
+    assert list(the_pressures_a_reading_denies(sentence, 40)) == []
 
 
 def test_a_pressure_hypertensive_at_the_diastolic_is_left_alone():
-    assert list(the_pressures_a_reading_denies("Hypertension: BP 131/94 mmHg today.")) == []
+    assert list(the_pressures_a_reading_denies("Hypertension: BP 131/94 mmHg today.",
+                                               40)) == []
 
 
 def test_a_pressure_in_the_low_normal_band_is_left_alone():
     sentence = "On arrival he was mildly hypotensive (BP 101/64 mmHg) and drowsy."
-    assert list(the_pressures_a_reading_denies(sentence)) == []
+    assert list(the_pressures_a_reading_denies(sentence, 40)) == []
 
 
 def test_a_pressure_truly_denied_by_its_reading_is_read_as_denied():
     sentence = "On arrival she was mildly hypertensive (BP 120/73 mmHg) and febrile."
-    assert [read[0] for read in the_pressures_a_reading_denies(sentence)] == ["hypertensive"]
+    assert [read[0] for read in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
 
 
 def test_a_fasting_glucose_is_judged_against_its_own_threshold():
@@ -200,3 +215,154 @@ def test_a_dash_and_a_unit_are_written_the_way_a_note_prints_them():
 def test_a_note_field_that_is_not_written_prose_is_skipped():
     event = {"note": {"note": {"course": "a sentence", "stay_days": 5, "blank": ""}}}
     assert dict(the_prose_of(event)) == {"course": "a sentence"}
+
+
+def the_ages_in(cohort):
+    """Every record's age in one cohort."""
+    profiles = json.loads(
+        (DATA_DIR / f"{THE_PROFILES[cohort]}.json").read_text(encoding="utf-8"))
+    return {one["mrn_no"]: one.get("age") for one in profiles}
+
+
+def test_a_pulse_word_is_read_with_no_measurement_name_in_front_of_its_figure():
+    """The reading the table above cannot make, because it looks for the name between the two."""
+    assert list(the_findings_a_figure_denies("She was tachycardic (85 bpm) on arrival.")) == []
+    read = list(the_pulses_a_figure_denies("She was tachycardic (85 bpm) on arrival.", 40))
+    assert [(word, pulse) for word, pulse, _sentence in read] == [("tachycardic", 85.0)]
+
+
+@pytest.mark.parametrize("written", [
+    "mildly tachycardic (85 bpm)",
+    "tachycardic 85 bpm,",
+    "tachycardia (PR 85 bpm)",
+    "tachycardia up to 85 bpm",
+    "tachycardic (pulse of 85 bpm)",
+    "tachycardia 85 beats per minute",
+])
+def test_every_spelling_of_the_claim_is_read(written):
+    assert [pulse for _word, pulse, _sentence in the_pulses_a_figure_denies(written, 40)] == [85.0]
+
+
+def test_a_pulse_that_bears_the_word_out_is_not_read():
+    assert list(the_pulses_a_figure_denies("She was tachycardic (118 bpm).", 40)) == []
+
+
+def test_a_pulse_on_the_threshold_is_not_read():
+    """A hundred is where the word becomes ordinary, so the margin stops below it."""
+    read = f"She was mildly tachycardic ({A_PULSE_IS_DENIED_AT + 1:.0f} bpm)."
+    assert list(the_pulses_a_figure_denies(read, 40)) == []
+
+
+def test_a_childs_pulse_is_not_read_at_all():
+    """A well infant's pulse reaches a hundred and sixty, so the adult bound would deny it."""
+    written = "He was tachycardic (85 bpm) on arrival."
+    assert list(the_pulses_a_figure_denies(written, AN_ADULT_FROM - 1)) == []
+    assert list(the_pulses_a_figure_denies(written, 0.25)) == []
+    assert list(the_pulses_a_figure_denies(written, None)) == []
+    assert list(the_pulses_a_figure_denies(written, AN_ADULT_FROM)) != []
+
+
+def test_a_resolved_or_denied_pulse_claim_is_not_read():
+    assert list(the_pulses_a_figure_denies(
+        "The tachycardia resolved (PR 85 bpm) by the evening.", 40)) == []
+    assert list(the_pulses_a_figure_denies(
+        "There was no tachycardia (85 bpm) at any round.", 40)) == []
+
+
+def test_a_pulse_claim_read_from_a_progression_is_not_read():
+    """A sentence carrying a pulse from one state to another states the second figure."""
+    assert list(the_pulses_a_figure_denies(
+        "Vitals progressed from tachycardic (125 bpm) to 85 bpm by Day 3.", 40)) == []
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_no_adult_pulse_word_is_denied_by_the_figure_beside_it(cohort):
+    ages = the_ages_in(cohort)
+    denied = [(mrn, at, field, read)
+              for mrn, at, field, written in the_prose_in(the_chart(cohort))
+              for read in the_pulses_a_figure_denies(written, ages.get(mrn))]
+    assert denied == []
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_the_pulse_reading_reads_the_claims_rather_than_finding_none(cohort):
+    """A claim the regex cannot see would make the audit above vacuous."""
+    claims = sum(len(A_PULSE_CLAIMED.findall(written))
+                 for _, _, _, written in the_prose_in(the_chart(cohort)))
+    assert claims >= 10
+
+
+def test_the_paediatric_claims_the_corpus_keeps_are_still_there():
+    """The refusal is the point: these are the top of a normal band, not a contradiction.
+
+    A two-month-old at 157 bpm in septic shock and a five-year-old at 132 with a spreading
+    cellulitis are both reasonably called tachycardic, so the pass does not read a child at all
+    and the claims have to still be there.
+    """
+    kept = 0
+    for cohort in THE_CHARTS:
+        ages = the_ages_in(cohort)
+        for mrn, _at, _field, written in the_prose_in(the_chart(cohort)):
+            age = ages.get(mrn)
+            if age is not None and age < AN_ADULT_FROM:
+                kept += len(A_PULSE_CLAIMED.findall(written))
+    assert kept == A_PAEDIATRIC_CLAIM_LEFT_ALONE
+
+
+def test_the_adult_claims_on_the_threshold_are_still_there():
+    """99 and 100 bpm, where a hedged word is how a clinician writes it."""
+    on_the_line = 0
+    for cohort in THE_CHARTS:
+        ages = the_ages_in(cohort)
+        for mrn, _at, _field, written in the_prose_in(the_chart(cohort)):
+            if (ages.get(mrn) or 0) < AN_ADULT_FROM:
+                continue
+            on_the_line += sum(1 for found in A_PULSE_CLAIMED.finditer(written)
+                               if A_PULSE_IS_DENIED_AT < float(found.group(2)) <= 100)
+    assert on_the_line == A_CLAIM_ON_THE_THRESHOLD_LEFT_ALONE
+
+
+def test_a_pressure_word_is_read_with_no_measurement_name_in_front_of_its_reading():
+    """The reading the named form could not make, which is the commonest spelling in the notes."""
+    sentence = "On arrival she was febrile, hypertensive (116/76 mmHg) and in pain."
+    assert [read[0] for read in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
+
+
+def test_a_self_denying_pressure_phrase_is_read_as_denied():
+    """"hypertensive within normal limits" is two claims, and the second is the record's."""
+    sentence = "She was hypertensive within normal limits (120/76 mmHg), heart rate 78 bpm."
+    assert [read[0] for read in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
+
+
+def test_a_pressure_target_is_not_a_reading():
+    """"aim for BP <130/80" measures nothing, so it cannot deny the heading above it."""
+    for sentence in ("Hypertension: Reinforce low-salt diet, aim for BP <130/80 mmHg.",
+                     "Hypertension: target BP 130/80 mmHg.",
+                     "Hypotension: keep BP above 100/60 mmHg.",
+                     "Hypertension: maintain BP below 140/90 mmHg."):
+        assert list(the_pressures_a_reading_denies(sentence, 40)) == [], sentence
+
+
+def test_a_childs_pressure_is_not_read_at_all():
+    """A well two-year-old runs at 90/55, which the adult bound would call hypotensive."""
+    sentence = "He was hypotensive (118/76 mmHg) on arrival."
+    assert list(the_pressures_a_reading_denies(sentence, AN_ADULT_FROM - 1)) == []
+    assert list(the_pressures_a_reading_denies(sentence, 2)) == []
+    assert list(the_pressures_a_reading_denies(sentence, None)) == []
+    assert list(the_pressures_a_reading_denies(sentence, AN_ADULT_FROM)) != []
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_the_pressure_reading_reads_more_pairs_than_the_named_form_did(cohort):
+    """The widening is the point: a minimum that the named-only pattern could not have met."""
+    pairs = sum(len(A_PRESSURE_CLAIMED.findall(written))
+                for _, _, _, written in the_prose_in(the_chart(cohort)))
+    assert pairs >= A_PRESSURE_PAIR_WORTH_TRUSTING[cohort]
+
+
+def test_no_record_calls_a_pressure_hypertensive_within_normal_limits():
+    """The phrase denies itself, and the corpus wrote it in exactly two records."""
+    for cohort in THE_CHARTS:
+        said = [(mrn, at) for mrn, at, _field, written in the_prose_in(the_chart(cohort))
+                if "hypertensive within normal limits" in written.lower()]
+        assert said == [], said

@@ -6,9 +6,19 @@ does a fluid balance row hold a balance its own four figures do not make.
 It also pins the reading the pass rests on -- that the balance is a day's ledger and not a running
 total. Of the charts with more than one readable row, not one matches cumulative arithmetic on every
 row, so there is a single convention to hold to.
+
+And it pins which day a chart may run to, because that one reads as a fault and is not.
+`length_of_stay_days` is "Nights in the bed, for an admission", so four nights span five calendar
+days: the admission day through the discharge day. 151 charts run to nights plus one and 1,509 stop
+at the nights, and both are right -- a patient discharged in the morning may have no full day's
+ledger. 127 of the 151 last rows say so themselves ("Ready for discharge", "Final day, discharge
+preparation"), no chart anywhere runs more than one day past the nights, and no note states the stay
+in days against a chart that runs longer. `let_a_sample_be_drawn_on_a_day_of_the_stay` already holds
+samples to the same bound, for the same reason.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +36,17 @@ from sampling.let_a_fluid_balance_be_its_own_arithmetic import (
 THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
               for cohort, filename in CHART_FILES.items()}
 A_ROW_WORTH_TRUSTING = {"train": 4000, "eval": 900}
+# A chart may hold a ledger for the morning after the last night, which is the stay's own last day.
+# The same bound `let_a_sample_be_drawn_on_a_day_of_the_stay` holds a dated sample to.
+A_DAY_AFTER_THE_LAST_NIGHT = 1
+# How many charts take that last day, against how many stop at the nights. Neither is the fault it
+# looks like, so both are counted and the ratio is left alone.
+A_CHART_TAKING_THE_DISCHARGE_DAY = 151
+A_LAST_ROW_NAMING_ITS_DISCHARGE = 127
+# How such a row names itself. 118 say "discharge" outright and nine more use one of the others,
+# which is why the count is read against this vocabulary and not against the one word.
+IT_IS_THE_DISCHARGE_DAY = re.compile(
+    r"discharg\w*|final day|ready to go|\bhome\b|transition", re.I)
 
 
 def the_rows_of(cohort):
@@ -159,3 +180,78 @@ def test_a_whole_balance_is_written_as_a_whole_number():
                                              (None, None), ("not recorded", None)])
 def test_a_figure_is_read_through_the_words_around_it(written, figure):
     assert the_figure_in(written) == figure
+
+
+def the_charted_stays_of(cohort):
+    """Every admission with both a stay length and a readable fluid chart."""
+    for mrn, events in THE_CHARTS[cohort].items():
+        for event in events:
+            nights = event.get("length_of_stay_days")
+            days = [row.get("day") for row in event.get("fluid_balance") or []
+                    if isinstance(row.get("day"), int)]
+            if isinstance(nights, int) and nights and days:
+                yield mrn, (event.get("metadata") or {}).get("event_index"), nights, days, event
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_no_chart_runs_past_the_morning_after_the_last_night(cohort):
+    """Four nights reach day five and no further; a day six nobody was there for is the fault."""
+    past = [(mrn, at, nights, max(days))
+            for mrn, at, nights, days, _event in the_charted_stays_of(cohort)
+            if max(days) > nights + A_DAY_AFTER_THE_LAST_NIGHT]
+    assert past == []
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_no_chart_starts_before_the_admission_day(cohort):
+    first = [(mrn, at, min(days))
+             for mrn, at, _nights, days, _event in the_charted_stays_of(cohort)
+             if min(days) < 1]
+    assert first == []
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_a_charts_days_run_without_a_gap_or_a_repeat(cohort):
+    """A ledger is one row a day, so the days it holds are consecutive and distinct."""
+    broken = [(mrn, at, days)
+              for mrn, at, _nights, days, _event in the_charted_stays_of(cohort)
+              if days != list(range(min(days), min(days) + len(days)))]
+    assert broken == []
+
+
+def test_the_charts_taking_the_discharge_day_say_so_themselves():
+    """The refutation, as a count: these read as a fault and are the stay's own last day.
+
+    `length_of_stay_days` is nights, so a chart reaching nights-plus-one covers the admission day
+    through the discharge day. The last row's own note is the evidence, and most of them give it.
+    """
+    taking = naming = 0
+    for cohort in THE_CHARTS:
+        for _mrn, _at, nights, days, event in the_charted_stays_of(cohort):
+            if max(days) != nights + A_DAY_AFTER_THE_LAST_NIGHT:
+                continue
+            taking += 1
+            last = next(row for row in event["fluid_balance"] if row.get("day") == max(days))
+            if IT_IS_THE_DISCHARGE_DAY.search(str(last.get("notes") or "")):
+                naming += 1
+    assert taking == A_CHART_TAKING_THE_DISCHARGE_DAY
+    assert naming == A_LAST_ROW_NAMING_ITS_DISCHARGE
+
+
+def test_no_note_states_the_stay_in_days_against_a_chart_that_runs_longer():
+    """The other way the convention could have been wrong, which no record takes."""
+    a_stay_in_days = re.compile(
+        r"(?:stay\w*|admitted|admission|inpatient)[^.;\n]{0,40}?(\d{1,2})[\s ]*days?\b",
+        re.I)
+    contradicted = []
+    for cohort in THE_CHARTS:
+        for mrn, at, nights, days, event in the_charted_stays_of(cohort):
+            if max(days) <= nights:
+                continue
+            for written in ((event.get("note") or {}).get("note") or {}).values():
+                if not isinstance(written, str):
+                    continue
+                for found in a_stay_in_days.finditer(written):
+                    if int(found.group(1)) == nights:
+                        contradicted.append((mrn, at, found.group(0)))
+    assert contradicted == []

@@ -41,8 +41,10 @@ THE_NOTE_STATES_NEITHER = 0
 IT_STATES_A_RULE_AND_NOT_A_DOSE = 3
 THE_NOTE_STATES_BOTH = 0
 # A highlight whose drug the visit orders more than once matches one of them every
-# time, so it is partial rather than wrong and never counts as a disagreement.
-A_DRUG_ORDERED_MORE_THAN_ONCE = 381
+# time, so it is partial rather than wrong and never counts as a disagreement. Eight of these are
+# the oxytocin bolus and infusion that `let_a_uterotonic_be_given_by_a_route_it_can_take` split
+# out of one impossible row; the highlight quotes the bolus.
+A_DRUG_ORDERED_MORE_THAN_ONCE = 389
 # "weight 4 kg below usual" is a difference, not a weight: four summaries say it, and a first
 # detector read every one as a disagreement with the chart.
 A_SUMMARY_STATING_A_DIFFERENCE = (("PT000367", 22), ("PT000376", 20),
