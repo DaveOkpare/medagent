@@ -19,6 +19,9 @@ dependencies = [
     # `html.parser`; a PDF is a binary format with compressed content streams and there is no
     # reading it without a reader, so this is the one place a dependency cannot be avoided.
     "pypdf>=5.1.0",
+    # The brief rewrite runs on the Message Batches API; `briefs/batches.py` is the only module
+    # that calls it.
+    "anthropic>=2.8.0",
 ]
 
 [project.scripts]

@@ -222,6 +222,12 @@ __marimo__/
 # get large; remove this line if you'd rather keep them for audit/reproducibility.
 src/jobs/*/runs/
 
+# Batch runner artifacts (src/data/{batch_runs,brief_runs}/<timestamp>/) -- the requests, the
+# batch ids, the downloaded replies and the rejections. A full brief rewrite writes some 170 MB
+# of requests, all of it rebuildable from the corpus and the prompt by `run build`.
+src/data/batch_runs/
+src/data/brief_runs/
+
 # Built database artifact (regenerable via migrations.run_all)
 src/sandbox/*.db
 

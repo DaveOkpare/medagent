@@ -24,7 +24,7 @@ DATA_DIR = Path(__file__).resolve().parent
 # The files big enough for the layout to matter. The rest are small and stay indented.
 BIG_FILES = ("emr.json", "emr_eval.json", "session_seeds.json", "session_seeds_eval.json",
              "patients.json", "patient_eval.json", "past_session_summaries.json",
-             "eval_pilot_40_sessions.json")
+             "eval_pilot_40_sessions.json", "segment_details.json", "segment_details_eval.json")
 # Compact within an entry: no space after a comma or a colon.
 TIGHT = (",", ":")
 
