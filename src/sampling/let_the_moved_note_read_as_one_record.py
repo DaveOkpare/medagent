@@ -33,6 +33,12 @@ came from did; a twenty-year-old with one episode of abdominal pain carries no p
 Where the note names the disease the list keeps it, and the burden and the tier are recomputed from
 what is left.
 
+PT000252's heading row is superseded and must not be run. On 2026-11-01 `4ebfba6` read that visit
+as mumps -- its own diagnosis is "Mumps with meningitis", and its narrative says the throat sample
+"was positive for mumps, which accounts for the parotitis and for the meningism without a bacterial
+growth", six weeks after a meningococcal meningitis that had completed ceftriaxone. This pass points
+the visit back at the meningococcal episode the note distinguishes it from.
+
 Usage:
     python src/sampling/let_the_moved_note_read_as_one_record.py [--dry-run]
 """
@@ -42,7 +48,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Sequence, Tuple
+from typing import Any, Dict, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))

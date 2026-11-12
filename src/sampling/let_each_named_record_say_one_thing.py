@@ -118,6 +118,12 @@ first, and a fourth one that had to name the illness rather than just the admiss
 the viewer reads an illness re-diagnosed without mention of the earlier episode as a first
 episode that is not one.
 
+Two groups of rows are superseded and must not be run. PT000252's diagnoses were read as mumps on
+2026-11-01 by `4ebfba6`, and this pass renames them back to meningococcal meningitis, which its own
+narrative refutes. The cholera rows -- PT000780 among them -- would flatten the per-kilogram fluid
+orders that `let_a_cholera_admission_be_resuscitated` and `let_a_severe_dehydration_be_resuscitated` wrote on 2026-11-05; 30 mL/kg then 70 mL/kg is the
+rehydration plan those passes exist to write, and a flat volume is not.
+
 Usage:
     python src/sampling/let_each_named_record_say_one_thing.py [--dry-run]
 """

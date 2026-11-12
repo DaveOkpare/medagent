@@ -19,9 +19,14 @@ afterwards. Correcting the summary is exactly what stops the refresher recognisi
 copy of it, so a pass that fixed only the timeline would strand every quote it had just orphaned.
 
 A name in one of these entries is the patient's, because a planned summary says what happened to the
-patient. Two exceptions: a relative named as a relative -- "her daughter Joy" -- is left alone, and
-so is every part of the patient's own name, because a hyphenated one holds a name inside it and
-rewriting Jean-Pierre's "Jean" gives Jean-Pierre-Pierre.
+patient. Four exceptions. A relative named as a relative -- "her daughter Joy" -- is left alone,
+and so is every part of the patient's own name, because a hyphenated one holds a name inside it and
+rewriting Jean-Pierre's "Jean" gives Jean-Pierre-Pierre. The other two are words this corpus hands
+out as given names which are not names where they are written: a word hyphenated into a compound
+term, because Alpha-Fetoprotein is a laboratory analyte and not a patient called Alpha; and a day
+or a month, because "a job they were hired for starts on Friday" is a date. Without those two the
+detector reported twenty-nine passages and every one of them was a false positive -- fifteen
+analytes and fourteen Fridays.
 
 Usage:
     python src/sampling/let_every_record_name_its_own_patient.py [--dry-run]
@@ -54,6 +59,14 @@ SOMEBODY_ELSE_IS_NAMED = re.compile(
     r"neighbou?r|friend|aunt|uncle|cousin|niece|nephew|twin|co-?wife|guardian|carer|caregiver|"
     r"grand(?:mother|father|child|son|daughter)|child)\b[\s,'’\w]{0,16}$", re.I)
 THE_WORDS_BEFORE_IT = 24
+# What joins a word into a compound term. The corpus writes both of these between two capitals.
+A_HYPHEN_JOINING_A_TERM = frozenset("-\u2011")
+# The calendar words this corpus also hands out as given names. Only Friday is one today, but a
+# date is never a name, so the whole calendar is named rather than the one that happens to clash.
+A_DAY_OR_A_MONTH = frozenset((
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+    "January", "February", "March", "April", "June", "July", "August", "September",
+    "October", "November", "December"))
 # The fields of a planned event that are written in words about the patient.
 WHAT_A_PLANNED_EVENT_SAYS = ("encounter_summary",)
 WHAT_ITS_HIGHLIGHTS_SAY = "key_highlights"
@@ -78,6 +91,20 @@ def _is_somebody_elses(written: str, found: re.Match) -> bool:
                                                       found.start()]))
 
 
+def _is_not_a_name_here(written: str, found: re.Match) -> bool:
+    """Whether the word is a term or a date rather than anybody's name.
+
+    `Alpha-Fetoprotein` is a laboratory analyte and `starts on Friday` is a day of the week, but
+    Alpha and Friday are both given names this corpus hands out, so each would otherwise be
+    rewritten to the patient's own.
+    """
+    if found.group(1) in A_DAY_OR_A_MONTH:
+        return True
+    before = written[found.start() - 1] if found.start() else ""
+    after = written[found.end()] if found.end() < len(written) else ""
+    return before in A_HYPHEN_JOINING_A_TERM or after in A_HYPHEN_JOINING_A_TERM
+
+
 def as_the_patients_own(written: str, patient: Dict[str, Any], in_use: Set[str]) -> str:
     """One passage with every other patient's name in it put to this patient's name.
 
@@ -97,7 +124,8 @@ def as_the_patients_own(written: str, patient: Dict[str, Any], in_use: Set[str])
 
     def _settled(found: re.Match) -> str:
         name = found.group(1)
-        if name in own or name not in in_use or _is_somebody_elses(written, found):
+        if (name in own or name not in in_use or _is_somebody_elses(written, found)
+                or _is_not_a_name_here(written, found)):
             return name
         return theirs[0]
 
@@ -155,7 +183,8 @@ def _cohort(cohort: Tuple[str, str], in_use: Set[str], dry_run: bool) -> Dict[st
         rewritten = named_for_themselves(patient, seeds.get(patient["mrn_no"]) or {}, in_use)
         passages += rewritten
         people += bool(rewritten)
-    if not dry_run:
+    # Both files are large, so a run that rewrote nothing leaves them alone.
+    if passages and not dry_run:
         write(DATA_DIR / patients_file, patients)
         write(DATA_DIR / seed_file, seeds)
     return {"passages rewritten": passages, "patients": people}

@@ -22,6 +22,13 @@ and tier follow it.
 Left alone: the twenty-two conversations in the twenty-eight to thirty band, where the index itself
 is the crude instrument.
 
+The problem-list row is refuted by the record and must not be run. PT000501's obesity is asserted
+twelve times -- two visits whose assessments name it, an E66 code, three lab indications naming it
+as the indication, a severity, a dietitian plan with a 500 kcal deficit, a waist of 112 cm and a
+planned summary -- while this pass edits only the list, the burden and the tier. Taking the label
+off would strand all twelve. Her weight is 65.0 kg repeated unchanged across six visits, which is
+the copied-figure mark `let_the_weight_move` describes, so the premise is what moves.
+
 Usage:
     python src/sampling/let_the_weight_conversation_match_the_weight.py [--dry-run]
 """
@@ -32,7 +39,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Sequence
+from typing import Any, Dict
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))

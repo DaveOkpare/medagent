@@ -30,6 +30,13 @@ save a plausibility it does not need: two serious accidents in two years is a ha
 an impossible one. Three is, and the third was also the one that disagreed with itself, which is
 how it was identified as the spurious one rather than by counting.
 
+Superseded, and must not be run. On 2026-11-01 `let_a_diagnosis_name_what_the_visit_found` gave
+this visit the specific diagnosis its own code names, "Closed forearm shaft fracture", in place of
+the category "Fall-related injury, closed limb fracture" this pass writes, and
+`test_no_diagnosis_is_still_named_for_its_category` now enforces that. Running this pass puts the
+category name back and fails that test. Its two corrections stay reported for the record; the
+reading they came from is kept here, not applied.
+
 Usage:
     python src/sampling/let_the_fracture_have_one_mechanism_and_one_limb.py [--dry-run]
 """

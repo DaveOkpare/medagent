@@ -133,8 +133,10 @@ def _cohort(cohort: str, recaps: Dict[str, Any], dry_run: bool) -> Dict[str, int
                 continue
             renamed = recapped(recap, session)
             if renamed:
-                counts[f"a recap still saying {renamed[0][0]!r}"] = counts.get(
-                    f"a recap still saying {renamed[0][0]!r}", 0) + 1
+                said, discussed = renamed
+                undiscussed = sorted(set(said) - set(discussed))
+                counter = f"a recap still saying {undiscussed[0]!r}"
+                counts[counter] = counts.get(counter, 0) + 1
             if redated(recap, session):
                 counts["a recap dated as its session is"] = counts.get(
                     "a recap dated as its session is", 0) + 1

@@ -96,7 +96,7 @@ AS_THE_SEGMENT_IS_POINTED: Dict[str, Tuple[Tuple[str, str, str, str], ...]] = {
     "PT000342": (("S-013", "SEG-03", "Obesity and weight management", ""),
                  ("S-018", "SEG-02",
                   "Weight management and activity plan (supporting vascular/leg health)", "")),
-    "PT000741": (("S-001", "SEG-02", "Urinary tract infection", ""),),
+    "PT000741": (("S-001", "SEG-02", "Urinary Tract Infection", ""),),
     "PT000750": (("S-001", "SEG-01", "Medication side-effect reporting", "Moderate"),),
     "PT000756": (("S-001", "SEG-01", "Medication side-effect reporting", "Moderate"),),
     "PT000776": (("S-001", "SEG-01", "Chronic non-healing wound", ""),),
