@@ -31,11 +31,19 @@ COHORTS = {"main": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "pat
 # "class II", and the two records whose bodies reach this keep the name.
 A_BODY_SEVERE_OBESITY_NEEDS = 35.0
 A_CIRRHOSIS = re.compile(r"cirrhosis|chronic liver disease|hepatic failure", re.I)
+# A liver injured at this visit, whatever the problem list says: four records diagnosed one,
+# started the antidote for paracetamol, and were given paracetamol beside it.
+AN_ACUTE_LIVER_INJURY = re.compile(
+    r"acute (?:toxic )?hepatitis|toxic hepatitis|toxic liver disease"
+    r"|hepatic (?:failure|necrosis|injury)|acute liver (?:failure|injury)"
+    r"|fulminant hepat|drug[- ]induced liver", re.I)
 PARACETAMOL = re.compile(r"paracetamol|acetaminophen", re.I)
 A_PRESSURE = re.compile(r"(\d{2,3})\s*/\s*(\d{2,3})")
 A_HYPERTENSIVE_CRISIS = re.compile(r"hypertensive (?:emergency|urgency|crisis)", re.I)
 # Milligrams a day a cirrhotic liver clears, which is the rule the drug-safety pass states.
 WHAT_A_CIRRHOTIC_LIVER_TAKES = 2000.0
+# Milligrams a dose, which is the same rule read the way an as-needed order can be read.
+WHAT_IT_TAKES_EACH_TIME = 500.0
 # A crisis is a systolic of 180 or a diastolic of 110, with end-organ damage.
 WHAT_A_CRISIS_NEEDS = (180, 110)
 # How many doses a day each schedule gives. A schedule not here cannot be totalled.
@@ -127,6 +135,18 @@ def the_pressure_of(visit):
     """The systolic and diastolic a visit recorded, or `None` where it recorded none."""
     found = A_PRESSURE.search(str((visit.get("vitals") or {}).get("BP") or ""))
     return (int(found.group(1)), int(found.group(2))) if found else None
+
+
+def the_liver_is_the_problem(profile, visit):
+    """Whether this visit's paracetamol answers to a failing liver.
+
+    The problem list is not enough on its own: PT000580's reads chronic hepatitis B, and the
+    acute toxic hepatitis that forbids the dose is in the visit's own diagnoses.
+    """
+    if A_CIRRHOSIS.search(json.dumps(profile.get("medical_conditions") or [])):
+        return True
+    return bool(AN_ACUTE_LIVER_INJURY.search(
+        json.dumps(visit["metadata"].get("diagnoses") or [])))
 
 
 def every_visit_of(charts):
@@ -258,18 +278,22 @@ def test_no_note_gives_paracetamol_four_hourly(cohort, cohorts):
 
 @pytest.mark.parametrize("cohort", sorted(COHORTS))
 def test_no_cirrhotic_liver_is_given_more_paracetamol_than_it_clears(cohort, cohorts):
-    """Seventy-two orders gave a gram four or six times a day."""
+    """Seventy-two gave a gram on a schedule, fourteen as needed, and four beside the antidote."""
     charts, profiles = cohorts[cohort]
     over = []
     for mrn, position, visit in every_visit_of(charts):
-        if not A_CIRRHOSIS.search(json.dumps(profiles[mrn].get("medical_conditions") or [])):
+        if not the_liver_is_the_problem(profiles[mrn], visit):
             continue
         for order in visit.get("medications") or ():
             if not PARACETAMOL.search(str(order.get("drug_name") or "")):
                 continue
-            daily = a_days_worth(order)
-            if daily is not None and daily > WHAT_A_CIRRHOTIC_LIVER_TAKES:
-                over.append(f"{mrn}[{position}] {daily:.0f} mg/day")
+            each = IN_MILLIGRAMS.get(str(order.get("dosage_unit") or "").lower())
+            if each is None or order.get("dosage") is None:
+                continue
+            # Read per dose: an as-needed order has no daily total, and is still a gram.
+            if float(order["dosage"]) * each > WHAT_IT_TAKES_EACH_TIME:
+                over.append(f"{mrn}[{position}] {order.get('dosage')}"
+                            f"{order.get('dosage_unit')} a dose")
     assert over == []
 
 
