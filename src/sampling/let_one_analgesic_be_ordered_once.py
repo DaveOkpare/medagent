@@ -215,14 +215,15 @@ AS_THE_PROSE_NAMES_ONE_REGIMEN: Tuple[Tuple[str, int, str, str, str], ...] = (
      "paracetamol 500 mg PO q6h PRN and paracetamol 500 mg PO q8h PRN with food, mindful "
      "of liver disease",
      "paracetamol 500 mg PO q8h PRN with food, mindful of liver disease"),
+    # Her liver takes five hundred milligrams a dose, so the order that survives is that.
     ("PT000978", 1, "daily_notes",
-     "She was given paracetamol 500 mg PO tid and paracetamol 1000 mg PO qid",
-     "She was given paracetamol 1000 mg PO qid"),
+     "She was given paracetamol 500 mg PO tid and paracetamol 500 mg PO qid",
+     "She was given paracetamol 500 mg PO qid"),
     ("PT000978", 2, "daily_notes",
      "1. paracetamol 500 mg oral three times daily for 5 days.\n"
-     "2. paracetamol 1000 mg oral four times daily for 3 days.\n"
+     "2. paracetamol 500 mg oral four times daily for 3 days.\n"
      "Both agents administered as ordered; adherence verified.",
-     "1. paracetamol 1000 mg oral four times daily for 3 days.\n"
+     "1. paracetamol 500 mg oral four times daily for 3 days.\n"
      "It was administered as ordered; adherence verified."),
     ("EV000009", 5, "plan",
      "paracetamol 1000 mg PO three times daily for 5 days and paracetamol 1000 mg PO four "

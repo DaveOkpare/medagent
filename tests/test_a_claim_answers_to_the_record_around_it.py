@@ -30,6 +30,20 @@ COHORTS = {"main": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "pat
 # Class III obesity, which is what "severe" names. Below it the corpus writes "Obesity" and
 # "class II", and the two records whose bodies reach this keep the name.
 A_BODY_SEVERE_OBESITY_NEEDS = 35.0
+A_CIRRHOSIS = re.compile(r"cirrhosis|chronic liver disease|hepatic failure", re.I)
+PARACETAMOL = re.compile(r"paracetamol|acetaminophen", re.I)
+A_PRESSURE = re.compile(r"(\d{2,3})\s*/\s*(\d{2,3})")
+A_HYPERTENSIVE_CRISIS = re.compile(r"hypertensive (?:emergency|urgency|crisis)", re.I)
+# Milligrams a day a cirrhotic liver clears, which is the rule the drug-safety pass states.
+WHAT_A_CIRRHOTIC_LIVER_TAKES = 2000.0
+# A crisis is a systolic of 180 or a diastolic of 110, with end-organ damage.
+WHAT_A_CRISIS_NEEDS = (180, 110)
+# How many doses a day each schedule gives. A schedule not here cannot be totalled.
+A_DAY = {"once daily": 1, "twice daily": 2, "three times daily": 3, "every 8 hours": 3,
+         "four times daily": 4, "every 6 hours": 4, "every 4 hours": 6}
+IN_MILLIGRAMS = {"mg": 1.0, "g": 1000.0}
+# Degrees Celsius: at or above this a patient is febrile.
+A_FEVER = 38.0
 # Grams per decilitre: the line below which an adult's anaemia is severe.
 A_COUNT_SEVERE_ANAEMIA_NEEDS = 7.0
 # Roughly the third centile for an adult, by sex, which is what a finding of short stature claims.
@@ -37,6 +51,18 @@ A_HEIGHT_SHORT_STATURE_NEEDS = {"F": 160.0, "M": 170.0}
 
 A_SEVERE_OBESITY = re.compile(r"\b(?:severe|morbid)\w*\s+obesity", re.I)
 A_SEVERE_ANAEMIA = re.compile(r"severe\s+an[ae]+mia|an[ae]+mia,?\s+severe", re.I)
+# A urinary infection called uncomplicated is afebrile by definition: with a fever it is
+# pyelonephritis. The bare "Urinary Tract Infection" is the corpus's own uncomplicated form.
+AN_AFEBRILE_URINARY_INFECTION = re.compile(
+    r"uncomplicated (?:acute )?urinary tract infection"
+    r"|urinary tract infection[^.]{0,20}uncomplicated"
+    r"|urinary tract infection \((?:acute )?cystitis"
+    r"|^urinary tract infection(?:, unspecified)?$", re.I)
+A_FEVER_DENIED = re.compile(
+    r"(?:denies (?:[a-z ,]{0,40})?|reports no |no (?:history of )?)fever(?!ish)", re.I)
+# Paracetamol four-hourly is six grams a day, over the adult maximum; the order says four times.
+PARACETAMOL_FOUR_HOURLY = re.compile(
+    r"paracetamol[^.;\n]{0,40}four[\u2011-]hourly|paracetamol given four[\u2011-]hourly", re.I)
 # "Mean Cell Haemoglobin" is a different measurement, so the name is matched whole.
 A_HAEMOGLOBIN = re.compile(r"^h[ae]moglobin$", re.I)
 A_FIGURE = re.compile(r"[\d.]+")
@@ -86,6 +112,21 @@ def the_haemoglobin_of(visit):
                 if found:
                     return float(found.group())
     return None
+
+
+def a_days_worth(order):
+    """How much of a drug an order gives in a day, in milligrams, or `None` where it cannot say."""
+    each = IN_MILLIGRAMS.get(str(order.get("dosage_unit") or "").lower())
+    times = A_DAY.get(str(order.get("frequency") or "").strip().lower())
+    if each is None or times is None or order.get("dosage") is None:
+        return None
+    return float(order["dosage"]) * each * times
+
+
+def the_pressure_of(visit):
+    """The systolic and diastolic a visit recorded, or `None` where it recorded none."""
+    found = A_PRESSURE.search(str((visit.get("vitals") or {}).get("BP") or ""))
+    return (int(found.group(1)), int(found.group(2))) if found else None
 
 
 def every_visit_of(charts):
@@ -184,6 +225,70 @@ def test_no_anti_inflammatory_runs_without_end_in_a_patient_with_an_ulcer(cohort
             unsafe.append(f"{mrn}[{position}] {named} {order.get('frequency')} "
                           f"for {order.get('duration')!r}")
     assert unsafe == []
+
+
+@pytest.mark.parametrize("cohort", sorted(COHORTS))
+def test_no_uncomplicated_urinary_infection_arrives_with_a_fever(cohort, cohorts):
+    """Twenty-four of these recorded exactly 38.2, which is a figure copied rather than taken."""
+    charts, _profiles = cohorts[cohort]
+    febrile = []
+    for mrn, position, visit in every_visit_of(charts):
+        degrees = (visit.get("vitals") or {}).get("Temp_celsius")
+        if degrees is None or degrees < A_FEVER:
+            continue
+        subjective = ((visit.get("note") or {}).get("note") or {}).get("subjective")
+        if not isinstance(subjective, str) or not A_FEVER_DENIED.search(subjective):
+            continue
+        if any(AN_AFEBRILE_URINARY_INFECTION.search(name)
+               for name, _code in the_illnesses_named_in(visit)):
+            febrile.append(f"{mrn}[{position}] denies fever at {degrees}")
+    assert febrile == []
+
+
+@pytest.mark.parametrize("cohort", sorted(COHORTS))
+def test_no_note_gives_paracetamol_four_hourly(cohort, cohorts):
+    """Nine notes wrote six grams a day beside an order for four."""
+    charts, _profiles = cohorts[cohort]
+    over = [f"{mrn}[{position}]"
+            for mrn, position, visit in every_visit_of(charts)
+            if PARACETAMOL_FOUR_HOURLY.search(
+                json.dumps((visit.get("note") or {}).get("note") or {}, ensure_ascii=False))]
+    assert over == []
+
+
+@pytest.mark.parametrize("cohort", sorted(COHORTS))
+def test_no_cirrhotic_liver_is_given_more_paracetamol_than_it_clears(cohort, cohorts):
+    """Seventy-two orders gave a gram four or six times a day."""
+    charts, profiles = cohorts[cohort]
+    over = []
+    for mrn, position, visit in every_visit_of(charts):
+        if not A_CIRRHOSIS.search(json.dumps(profiles[mrn].get("medical_conditions") or [])):
+            continue
+        for order in visit.get("medications") or ():
+            if not PARACETAMOL.search(str(order.get("drug_name") or "")):
+                continue
+            daily = a_days_worth(order)
+            if daily is not None and daily > WHAT_A_CIRRHOTIC_LIVER_TAKES:
+                over.append(f"{mrn}[{position}] {daily:.0f} mg/day")
+    assert over == []
+
+
+@pytest.mark.parametrize("cohort", sorted(COHORTS))
+def test_no_hypertensive_crisis_is_diagnosed_below_the_pressure_that_makes_one(cohort, cohorts):
+    """Five sat at 165 to 170 over 95 to 100, where the corpus writes essential hypertension."""
+    charts, _profiles = cohorts[cohort]
+    short = []
+    for mrn, position, visit in every_visit_of(charts):
+        pressure = the_pressure_of(visit)
+        if pressure is None:
+            continue
+        systolic, diastolic = pressure
+        if systolic >= WHAT_A_CRISIS_NEEDS[0] or diastolic >= WHAT_A_CRISIS_NEEDS[1]:
+            continue
+        for name, _code in the_illnesses_named_in(visit):
+            if A_HYPERTENSIVE_CRISIS.search(name):
+                short.append(f"{mrn}[{position}] {systolic}/{diastolic} {name!r}")
+    assert short == []
 
 
 def test_a_single_dose_is_read_as_a_course_with_an_end_on_it():

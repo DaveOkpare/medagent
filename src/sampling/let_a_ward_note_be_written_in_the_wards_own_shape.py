@@ -80,6 +80,10 @@ AFTER_A_DELIVERY = ("Paracetamol 1 g six-hourly as needed for pain and ferrous s
                     "daily for six weeks. Support breastfeeding and give the baby a birth check "
                     "before discharge. Arrange a postnatal review at six weeks, with "
                     "contraception discussed before she goes home.")
+# Eight of the nine post-delivery discharges take the gram this template gives. PT000348's liver
+# does not: her chronic list carries cirrhosis, so her discharge analgesia is halved.
+AFTER_A_DELIVERY_ON_A_FAILING_LIVER = AFTER_A_DELIVERY.replace(
+    "Paracetamol 1 g six-hourly", "Paracetamol 500 mg six-hourly")
 ON_MAGNESIUM = ("Magnesium sulphate was continued for 24 hours after the last fit, with hourly "
                 "reflexes, respiratory rate and urine output charted.")
 
@@ -121,7 +125,7 @@ AS_THE_WARD_NOTE_READS: Tuple[AsTheWardNoteReads, ...] = (
         "first day. The uterus is well contracted at the level of the umbilicus, lochia is "
         "light, and the abdominal wound is dry and the dressing is clean. Haemoglobin on the "
         "first day after the birth is 9.1 g/dL. " + HOW_SHE_IS,
-        AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY),
+        AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY_ON_A_FAILING_LIVER),
     AsTheWardNoteReads(
         "main", "PT000355", 16,
         "Eclamptic fit at 34 weeks' gestation.",

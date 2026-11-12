@@ -320,7 +320,13 @@ def test_a_weight_based_intravenous_regimen_is_left_alone(cohorts) -> None:
 
 
 def test_the_strengths_that_are_real_tablets_are_left_alone(cohorts) -> None:
-    """Paracetamol 650 mg and co-amoxiclav 875 mg are dispensed, so they did not move."""
+    """Paracetamol 650 mg and co-amoxiclav 875 mg are dispensed, so they did not move.
+
+    Two of the nine paracetamols left here have since come down, for a reason this pass does not
+    read: PT000020 and PT000818 both carry cirrhosis, and 650 mg six-hourly is 2.6 g a day where
+    a failing liver takes two. A dispensable strength is still the wrong dose for that liver, and
+    500 mg is dispensable too.
+    """
     doses: Dict[str, int] = {}
     for _, _, at, order in every_order(cohorts):
         if at < AN_ADULT:
@@ -329,7 +335,7 @@ def test_the_strengths_that_are_real_tablets_are_left_alone(cohorts) -> None:
         if (name, in_milligrams(order)) in {("paracetamol", 650.0),
                                             ("amoxicillin/clavulanate", 875.0)}:
             doses[name] = doses.get(name, 0) + 1
-    assert doses == {"paracetamol": 9, "amoxicillin/clavulanate": 2}
+    assert doses == {"paracetamol": 7, "amoxicillin/clavulanate": 2}
 
 
 def test_the_highlight_that_named_no_order_now_names_one(cohorts) -> None:
