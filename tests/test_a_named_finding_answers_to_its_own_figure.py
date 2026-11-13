@@ -34,7 +34,10 @@ A_PAEDIATRIC_CLAIM_LEFT_ALONE = 22
 # language. PT000112's 95 bpm was the tenth and is repaired, its figure being absent too. The eight
 # remaining all read 99 or 100; PT000266's 92 was the ninth, and `mild tachycardia` is not a hedge
 # at that distance, so `let_a_rate_word_answer_to_the_figure_beside_it` corrected it by hand.
-A_CLAIM_ON_THE_THRESHOLD_LEFT_ALONE = 8
+# Two more left the band rather than the corpus: PT001027 and PT001039 each hedged a 99 beside a
+# pressure of 80/50, and `let_a_shocked_heart_answer_to_its_own_pressure` gave both the pulse that
+# pressure asks for, so their notes now read 116 and 132 and need no hedge at all.
+A_CLAIM_ON_THE_THRESHOLD_LEFT_ALONE = 6
 # How few word-and-figure pairs in a cohort would mean the audit reads nothing rather than finds
 # nothing. The charts hold 639 of them and the eval charts 150.
 A_READING_WORTH_TRUSTING = {"train": 550, "eval": 120}

@@ -10,8 +10,8 @@ resting rate the corpus's own well children of that age hold.
 This test carries both readings of the result. The hard one is an invariant: no reading anywhere in
 a paediatric record sits below the lowest resting rate a child of that band can hold, except one
 that is a finding rather than a drift. The soft one is a census against the tenth percentile of the
-corpus's own well-child readings, which is stricter than physiology and still passed by 710 pulses
-and 420 rates -- an ill child legitimately rests below where a well one does, so that figure is
+corpus's own well-child readings, which is stricter than physiology and still passed by 711 pulses
+and 409 rates -- an ill child legitimately rests below where a well one does, so that figure is
 recorded rather than driven to nought.
 
 PT000362's visit 15 is the one exemption, and it is named so nobody lifts it: a respiratory rate of
@@ -51,7 +51,11 @@ AS_AN_OUTPATIENT_SETTING_IS_NAMED = "Outpatient"
 A_WELL_READING_WORTH_A_FLOOR = 5
 # What the corpus holds against the tenth percentile of its own well-child readings, which is
 # stricter than physiology: an ill child rests below where a well one does.
-PULSES_BELOW_THE_FLOOR = 710
+# Rebuilding the 69 shock stays' pulse series moved this by one. Two rounds of a stay whose own
+# chart already ran to 73 came to rest at 78 and 79 against the 82 a six-to-twelve-year-old holds
+# (PT000741's tenth reading and EV000209's fifth), and PT000012's arrival left the count
+# altogether when its pulse rose from 76 to the figure its pressure of 87/53 asks for.
+PULSES_BELOW_THE_FLOOR = 711
 RATES_BELOW_THE_FLOOR = 409
 # Distinct patients. A child who crosses a band between visits is one patient, not two.
 PATIENTS_WITH_A_READING_BELOW_THE_FLOOR = 120
