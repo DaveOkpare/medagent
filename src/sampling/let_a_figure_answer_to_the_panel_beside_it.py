@@ -6,7 +6,9 @@ Round thirty-four's second and third tiers, each confirmed against the rest of i
 a down arrow, and two earlier visits call her HDL low in as many words. Two millimoles is not low,
 and the panel's own arithmetic settles it: the non-HDL cholesterol it reports, 6.4 mmol/L, is the
 total of 7.2 less 0.8, not less 2.0. So the figure is 0.8, flagged as the abnormal value it is, and
-the prose follows -- along with an LDL the same sentence writes as 5.2 where its panel says 5.5.
+the prose follows -- along with an LDL the same sentence writes as 5.2 where its panel says 5.5, and
+the plan's own lab highlight, which lists the panel it expected and would otherwise be left quoting
+a figure the record no longer holds.
 
 **A creatinine that rose and fell without moving.** PT000858's nephrotic admission reports five
 days of renal function, and all five panels hold a creatinine of 150 µmol/L and a filtration of 58.
@@ -81,6 +83,7 @@ from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
+RECORD_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 BETWEEN_A_FIGURE_AND_ITS_UNIT = " "
 A_NON_BREAKING_HYPHEN = "‑"
 
@@ -272,6 +275,24 @@ AS_A_METRIC_IS_SETTLED: Dict[str, Tuple[AsAMetricIsSettled, ...]] = {
 }
 
 
+class AsAHighlightIsSettled(NamedTuple):
+    """One plan highlight restating a laboratory figure that has moved."""
+
+    mrn: str
+    at: int
+    was: str
+    instead: str
+
+
+# The plan lists the panel it expected the visit to report, so a figure that moves in the panel
+# moves here too, or the plan is left asserting what the record no longer holds.
+AS_A_HIGHLIGHT_IS_SETTLED: Dict[str, Tuple[AsAHighlightIsSettled, ...]] = {
+    "train": (),
+    "eval": (AsAHighlightIsSettled("EV000223", 17, "HDL cholesterol 2.0 mmol/L",
+                                   "HDL cholesterol 0.8 mmol/L"),),
+}
+
+
 class AsAnOrderIsWithdrawn(NamedTuple):
     """One drug the visit's own note says is being held."""
 
@@ -366,6 +387,31 @@ def withdrawn(event: Dict[str, Any], row: AsAnOrderIsWithdrawn) -> bool:
     return True
 
 
+def the_plan_item_at(record: Dict[str, Any], at: int) -> Optional[Dict[str, Any]]:
+    """The plan item of a record describing one event index."""
+    return next((item for item in record.get("expected_event_timeline") or []
+                 if item.get("event_index") == at), None)
+
+
+def highlighted(item: Dict[str, Any], row: AsAHighlightIsSettled) -> bool:
+    """Write one plan highlight to the figure its panel now reports, in place.
+
+    Args:
+        item: The plan item whose highlights are rewritten in place.
+        row: The two readings of the figure.
+
+    Returns:
+        Whether it was written, which is `False` once it already reads the new way.
+    """
+    moved = False
+    for key, written in (item.get("key_highlights") or {}).items():
+        for position, one in enumerate(written or []):
+            if row.was in str(one):
+                written[position] = str(one).replace(row.was, row.instead)
+                moved = True
+    return moved
+
+
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's figures, denials and orders answer to the records beside them.
 
@@ -373,7 +419,10 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         ValueError: If a measured visit is no longer in the cohort.
     """
     chart_path = DATA_DIR / CHART_FILES[cohort]
+    record_path = DATA_DIR / RECORD_FILES[cohort]
     chart = json.loads(chart_path.read_text(encoding="utf-8"))
+    records = json.loads(record_path.read_text(encoding="utf-8"))
+    by_record = {one["mrn_no"]: one for one in records}
 
     def visit_of(mrn: str, at: int) -> Dict[str, Any]:
         event = the_visit_at(chart.get(mrn) or [], at)
@@ -392,10 +441,14 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         "a drug the note says is held":
             sum(withdrawn(visit_of(row.mrn, row.at), row)
                 for row in AS_AN_ORDER_IS_WITHDRAWN[cohort]),
+        "a plan still highlighting the old figure":
+            sum(highlighted(the_plan_item_at(by_record.get(row.mrn) or {}, row.at) or {}, row)
+                for row in AS_A_HIGHLIGHT_IS_SETTLED[cohort]),
     }
     written = {because: count for because, count in counted.items() if count}
     if written and not dry_run:
         write(chart_path, chart)
+        write(record_path, records)
     return written
 
 

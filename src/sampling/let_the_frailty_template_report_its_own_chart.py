@@ -209,6 +209,11 @@ def reported_in_the_briefs(seed: Dict[str, Any], before: str, after: str) -> int
     Returns:
         How many briefs were requoted.
     """
+    if before == after:
+        # The plan was already rewritten on an earlier run, so its old wording is gone and
+        # there is nothing left to tell the briefs apart by. Replacing the new text with
+        # itself would count a move on every run.
+        return 0
     moved = 0
     for segment in the_briefs_quoting(seed):
         for key, said in list(segment.items()):
