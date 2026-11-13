@@ -80,12 +80,17 @@ def test_no_order_gives_a_parenteral_only_drug_an_oral_route():
 
 
 def test_the_combination_therapy_is_still_an_oral_order():
-    """134 artemether-lumefantrine orders are tablets, and a substring match would take them."""
-    oral = [order for cohort in COHORTS for events in _cohort(cohort).values()
-            for event in events for order in event.get("medications") or ()
-            if "artemether" in (order.get("drug_name") or "").lower()
-            and "oral" in (order.get("route") or "").lower()]
-    assert len(oral) == 134
+    """Artemether-lumefantrine is a tablet, and `artemether` sits inside the injectable.
+
+    Pinning every order rather than a count, because the count moves whenever the corpus
+    gains a malaria order and says nothing about the substring the pass had to guard.
+    """
+    combinations = [order for cohort in COHORTS for events in _cohort(cohort).values()
+                    for event in events for order in event.get("medications") or ()
+                    if "artemether" in (order.get("drug_name") or "").lower()]
+    assert combinations
+    assert [order for order in combinations
+            if "oral" not in (order.get("route") or "").lower()] == []
 
 
 def test_the_roster_is_the_class_that_was_measured():
