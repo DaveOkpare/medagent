@@ -42,8 +42,11 @@ A_DATED_ENCOUNTER = re.compile(
 # A third of the interval, and never less than three weeks: a gap may be named roundly.
 HOW_FAR_AN_INTERVAL_MAY_BE = 1 / 3
 AT_LEAST_DAYS = 22.0
-# A visit has to be at least this much earlier to be one this note could be dating.
-AN_EARLIER_VISIT_IS_EARLIER_BY_DAYS = 6.0
+# A visit has to be on an earlier day than this one to be a visit this note could be dating.
+# A wider floor than that hides the visit a day-scale claim is counting from: one record names
+# its periodontal visit four days back, and a six-day floor left the nearest candidate at
+# eighty-nine.
+AN_EARLIER_VISIT_IS_EARLIER_BY_DAYS = 1.0
 
 
 @pytest.fixture(scope="module")

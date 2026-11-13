@@ -144,7 +144,11 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # pregnancy tests -- became the primary dysmenorrhoea her last visit diagnoses. The name is part of
 # the key, so her note redrew, and what it says is how a sixteen-year-old talks, which the name of
 # the conversation does not change.
-NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 20
+# And one more for PT000092, whose S-005/SEG-02 was topic'd hepatitis A against a visit its own
+# brief describes as chronic hepatitis B with cirrhosis. The letter is part of the key, so the
+# note redrew; what it says is unchanged in kind, because the conversation was always about the
+# hepatitis this record has.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 21
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:
