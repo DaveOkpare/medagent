@@ -112,7 +112,13 @@ OF_THOSE_A_LIVE_PRESENTATION = 9
 # And four fewer when `let_the_chat_name_a_condition_the_record_holds` took the hidden thread off
 # four conversations it had recast as questions: with the thread clause gone, the note that was
 # already stored is the note the draw gives, so those four stopped being exceptions at all.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2929
+# Fourteen fewer again, for the opposite reason. `let_a_side_effect_query_be_asked_rather_than_
+# presented` re-typed fifteen drug-side-effect queries as the questions they are, which puts their
+# notes in the wrong form, so each was rewritten here -- and a note this pass has just written is
+# by definition the note the draw gives. Fourteen of the fifteen were exceptions beforehand, each
+# leading with a stored symptom fragment its own keys no longer produce, and the fifteenth
+# reproduced already.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2915
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7

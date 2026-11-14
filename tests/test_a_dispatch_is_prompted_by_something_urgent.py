@@ -20,7 +20,10 @@ from sampling.let_a_dispatch_be_prompted_by_something_urgent import (
     the_clause_removed, what_an_emergency_denies_in)
 
 THE_SEEDS = {cohort: read(DATA_DIR / name) for cohort, name in SEED_FILES.items()}
-DISPATCHES = {"train": 484, "eval": 186}
+# One fewer on the train side: PT000664's severe malaria is a question about the medicine she is
+# taking rather than a presentation of the illness, and this corpus ends none of its two hundred
+# and forty-eight questions about an emergency-floor illness in an ambulance.
+DISPATCHES = {"train": 483, "eval": 186}
 
 
 def every_dispatch(cohort: str) -> Iterator[Tuple[str, str, str, str]]:

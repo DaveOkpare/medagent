@@ -56,7 +56,10 @@ A_SEGMENT_WORTH_TRUSTING = 16000
 # is no longer presenting is a look-back, so it enters this population as well as that bucket.
 # Four fewer: the conversations dropped with the visits they cited split one routine,
 # one reading its cited visit and two convalescent.
-LOOK_BACKS = 11385
+# Fifteen more: `let_a_side_effect_query_be_asked_rather_than_presented` re-typed the fifteen
+# drug-side-effect queries as the questions they are, and a conversation that is not presenting is
+# a look-back, so all fifteen enter this population as a routine one.
+LOOK_BACKS = 11400
 # Twelve moved from a routine look-back to the visit they cite, and one from convalescence:
 # twenty-one care plans naming an illness their record has no trace of were re-pointed at a
 # chronic entry on their own problem list, and a plan whose topic is now the linked visit's own
@@ -69,7 +72,9 @@ LOOK_BACKS = 11385
 # One fewer again: PT001205's diabetes walkthrough cited a pyelonephritis admission, so nothing
 # graded it but the routine reading, and it now takes the acuity of the diabetes review
 # `let_a_walkthrough_have_the_visit_it_walks_through` wrote down for it.
-READ_AS_A_ROUTINE_LOOK_BACK = 8954
+# Fifteen more: the re-typed drug-side-effect queries cite no visit and carry the steady reading,
+# which is what a routine look-back is.
+READ_AS_A_ROUTINE_LOOK_BACK = 8969
 # Twelve of the twenty-three dropped copies read as the acuity of the visit they cited, and
 # PT001205's walkthrough joined them with its own visit.
 READ_AS_THE_VISIT_IT_CITES = 1761
@@ -79,13 +84,14 @@ READ_AS_THE_VISIT_IT_CITES = 1761
 # or a ward is convalescent, which is the reading this bucket is for.
 READ_AS_CONVALESCENCE_FROM_A_CRISIS = 670
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
-# `let_every_chat_read_as_long_as_its_conversation_allows` settled a hundred and fifty-four of the
-# hundred and sixty-nine that were adrift: every look-back, and every presentation but the fifteen
-# drug-side-effect queries whose discussion type rather than whose reading is the wrong half. It
-# was eighteen until `let_a_reported_side_effect_name_a_drug_the_condition_has` rewrote the three
-# whose condition has no medicine to report, which made them presentations the schema can read.
+# `let_every_chat_read_as_long_as_its_conversation_allows` settled every one of the hundred and
+# sixty-nine that were adrift. The eighteen drug-side-effect queries it left -- whose discussion
+# type rather than whose reading was the wrong half -- were answered by the two passes that own
+# that: three became presentations in earnest once their condition was found to have no medicine to
+# report, and the other fifteen became the questions they always were, which is the reading they
+# already carried.
 LOOK_BACKS_MISSTATING_THEIR_ACUITY = 0
-PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY = 15
+PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY = 0
 A_ROUTINE_REVIEW = AcuityLevel.CHRONIC_STABLE.value
 A_CONVALESCENCE = AcuityLevel.SUBACUTE.value
 SESSION = {"session_id": "S-001", "date_offset": "-6 months"}

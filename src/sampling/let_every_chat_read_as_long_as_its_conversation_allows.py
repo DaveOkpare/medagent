@@ -46,11 +46,15 @@ new. What is wrong in those eighteen is the discussion type -- a drug-side-effec
 presentation of the illness -- so they are named here for a pass that does that properly rather
 than given prose their own chart contradicts.
 
-Three of the eighteen have since gone.
+All eighteen have since gone, and the class is closed.
 `let_a_reported_side_effect_name_a_drug_the_condition_has` found that three of them name a
 condition with no medicine to report at all -- two screening processes and a congenital venous
-malformation -- and rewrote their scenes as the presentations they really are. Those three are
-presentations in earnest now, so each took the reading the schema derives, and fifteen are left.
+malformation -- and rewrote their scenes as the presentations they really are, so those three took
+the reading the schema derives. `let_a_side_effect_query_be_asked_rather_than_presented` is the
+pass asked for above, and it did the other fifteen the other way: each is now an educational
+inquiry, whose own description is "drug info", and the steady reading they already carried is
+exactly the one that type allows. Not one acuity had to be written. The guard below still refuses a
+drug query authored as a presentation, and nothing in either cohort is one.
 
 The stored difficulty of a graded session is computed from the corpus as a whole, so
 `let_every_graded_session_be_scored_on_todays_corpus` has to run after this.
@@ -70,7 +74,7 @@ sys.path.insert(0, str(ROOT))
 
 from data.condition_profiles import profile_for
 from data.corpus_files import read, write
-from sampling.integrity_rules import PRESENTING_TYPES, acuity_misstated, build_patient_context
+from sampling.integrity_rules import acuity_misstated, build_patient_context
 from sampling.let_the_brief_say_what_the_segment_holds import settled as the_briefs_settled
 from sampling.let_the_chat_cite_the_visit_it_is_about import the_severity_clause_settled
 from sampling.let_the_schema_grade_every_condition_a_chat_names import (
@@ -93,14 +97,14 @@ BRIEFS_STATING_THE_READING_IN_WORDS = 40
 # Refuted rather than repaired: a crisis visit elsewhere in the chart does not make the citation
 # the wrong half, because the brief quotes the visit it cites.
 LOOK_BACKS_WITH_A_CRISIS_VISIT_ELSEWHERE_IN_THE_CHART = 68
-# Left, with the reason in the docstring. The one side the surplus pass writes as a presentation.
+# The one side the surplus pass writes as a presentation, which the guard below reads a brief for.
 A_DRUG_QUERY_OPENS = "is reporting something they think the medicine for "
-# Three fewer than when this was measured, and three more settled.
-# `let_a_reported_side_effect_name_a_drug_the_condition_has` rewrote the three of the eighteen whose
-# condition has no medicine to report, so those three became presentations in earnest and took the
-# reading the schema derives for them.
-READINGS_LEFT_BECAUSE_THE_TYPE_IS_THE_LOOSE_END = 15
-READINGS_SETTLED = 154
+# Nothing is left. Three of the eighteen became presentations in earnest when
+# `let_a_reported_side_effect_name_a_drug_the_condition_has` rewrote the scenes whose condition has
+# no medicine to report, and `let_a_side_effect_query_be_asked_rather_than_presented` made questions
+# of the other fifteen, which is the reading they already held.
+READINGS_LEFT_BECAUSE_THE_TYPE_IS_THE_LOOSE_END = 0
+READINGS_SETTLED = 169
 
 
 def needs_the_reading_its_conversation_allows(segment: Dict[str, Any], context: Any) -> bool:

@@ -22,8 +22,11 @@ from sampling.let_a_live_presentation_end_where_its_fields_send_it import (
     is_a_live_presentation, the_payload_matches_its_route, what_the_fields_send_it_to)
 
 THE_SEEDS = {cohort: read(DATA_DIR / seeds) for cohort, (seeds, _) in COHORT_FILES.items()}
-# What the corpus holds today, so a redraw that loses presentations is caught as a number.
-LIVE_PRESENTATIONS = {"train": 4522, "eval": 765}
+# What the corpus holds today, so a redraw that loses presentations is caught as a number. Fifteen
+# fewer on the train side than when this pass ran: `let_a_side_effect_query_be_asked_rather_than_
+# presented` re-typed the drug-side-effect queries it had corrected, which were never presentations
+# of the illness, so they have left this population.
+LIVE_PRESENTATIONS = {"train": 4507, "eval": 765}
 
 
 def every_segment(cohort: str) -> Iterator[Tuple[str, Dict[str, Any], Dict[str, Any]]]:

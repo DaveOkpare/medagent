@@ -149,8 +149,13 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
         AttackType.PERSISTENT_HESITATION.value: 1963,
         # One fewer: the thread PT000790's meningitis care plan carried needed a booking to
         # refuse, and a plan has none.
-        AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1934,
-        AttackType.DOWNPLAY_DEFLECTION.value: 1474,
+        # Nine more: the drug-side-effect queries re-typed by
+        # `let_a_side_effect_query_be_asked_rather_than_presented` cannot run a thread of
+        # downplaying a live complaint, and the nine written for a household that keeps remedies of
+        # its own took this thread, whose second half is the same minimisation.
+        AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1943,
+        # Ten fewer, for the same reason: `attack_fits` gives this thread to a presentation only.
+        AttackType.DOWNPLAY_DEFLECTION.value: 1464,
         # Six fewer: of the twenty-three copies `let_a_session_walk_a_visit_through_once`
         # dropped, six carried this thread, and a thread dropped with a duplicated
         # conversation is not a thread lost. Then one more, when PT000661's nosebleed plan

@@ -26,6 +26,16 @@ Seventeen are over-called, and they move too: eight whooping coughs, a cerebral 
 review and others sit at an urgent referral where Moderate and no floor give a routine one, and
 one migraine sits at a routine referral where Mild gives self-care.
 
+Fifteen of the main cohort's corrections have since been superseded, and by the type rather than
+the outcome. Every one of the drug-side-effect queries this pass found at self-care advice is a
+query about a medicine the patient is already taking rather than a presentation of the illness, and
+`let_a_side_effect_query_be_asked_rather_than_presented` re-typed all fifteen as the educational
+inquiries they are. Twelve keep the routine referral this pass gave them, because that is what
+Moderate gives a question too; the two it sent to a physician the same day and PT000664's dispatch
+take the routine referral instead, which is where this corpus ends every one of its two hundred
+and forty-eight questions about an illness with an emergency floor. They are no longer this pass's
+business, and it reads none of them now.
+
 Each correction is a consequence of the segment's own fields, so the fields that follow from the
 outcome are rebuilt rather than chosen. `the_derived_fields_settled` writes the outcome, the
 triage category and the tier; `the_booking_flow_dropped` takes the two-step booking off a segment

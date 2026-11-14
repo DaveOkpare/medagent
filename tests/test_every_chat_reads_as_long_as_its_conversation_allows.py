@@ -17,8 +17,6 @@ is written into its prose.
 
 import pathlib
 
-import pytest
-
 from data.corpus_files import read
 from data.condition_profiles import profile_for
 from sampling.add_segment_details import A_SEVERITY_CLAUSE_OPENS, _ACUITY_LAY, _SEVERITY_LAY
@@ -26,7 +24,6 @@ from sampling.integrity_rules import (
     PRESENTING_TYPES,
     DT,
     acceptable_acuities,
-    acuity_misstated,
     build_patient_context,
     encounter_matches,
     expected_acuity,
@@ -89,14 +86,20 @@ def test_no_conversation_reads_longer_than_its_own_kind_allows():
     assert faulted == []
 
 
-def test_the_readings_left_are_the_drug_queries_and_only_those():
+def test_no_reading_is_left_for_another_pass_at_all():
     left = [(mrn, segment["segment_id"])
             for mrn, segment, context, _ in the_segments()
             if needs_the_reading_its_conversation_allows(segment, context)]
     assert len(left) == READINGS_LEFT_BECAUSE_THE_TYPE_IS_THE_LOOSE_END
+
+
+def test_every_drug_query_in_the_corpus_asks_rather_than_presents():
+    """The type was the loose end, and `let_a_side_effect_query_be_asked_rather_than_presented`
+    pulled it: a conversation reporting what a drug is doing to the patient is no longer written as
+    a presentation of the illness anywhere in either cohort."""
     for mrn, segment, _, _ in the_segments():
         if the_type_is_the_loose_end(segment):
-            assert segment["discussion_type"] in PRESENTING_TYPES, mrn
+            assert segment["discussion_type"] not in PRESENTING_TYPES, mrn
 
 
 def test_the_side_the_exemption_names_is_one_that_pass_really_writes():

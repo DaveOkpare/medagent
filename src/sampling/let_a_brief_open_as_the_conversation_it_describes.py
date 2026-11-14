@@ -94,8 +94,11 @@ WALKTHROUGHS_OPENING_AS_A_PRESENTATION = 126
 EDUCATIONAL_INQUIRIES_OPENING_FROM_THE_RECORD = 9
 CLAUSES_DROPPED = 128
 CLAUSES_GIVEN = 23
-# Left alone, with the reason in the docstring.
-BRIEFS_A_PASS_OF_ITS_OWN_WROTE_WHOLE = 18
+# Left alone, with the reason in the docstring. Fifteen fewer than when this was measured: all
+# eighteen were the drug-side-effect queries `let_a_chat_only_patient_take_the_surplus` writes, and
+# `let_a_side_effect_query_be_asked_rather_than_presented` re-typed fifteen of them as the
+# educational inquiries they are, which is not a kind this count reads.
+BRIEFS_A_PASS_OF_ITS_OWN_WROTE_WHOLE = 3
 # One fewer since: raising three patients' schooling raised their health literacy, and the pass
 # that owns that coupling rebuilt the three briefs quoting it. One of the rebuilt walkthroughs now
 # opens on its own cited visit rather than on the fallback.
