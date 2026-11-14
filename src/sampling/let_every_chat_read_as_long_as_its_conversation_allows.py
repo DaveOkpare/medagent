@@ -36,15 +36,21 @@ the reading in words, which forty of them do. The tier is stated in prose too, i
 names the patient's background illness, so the pass that owns every derived clause settles each
 record this one touches.
 
-Eighteen are left, and they are one shape: `let_a_chat_only_patient_take_the_surplus` writes five
+Eighteen were left, and they are one shape: `let_a_chat_only_patient_take_the_surplus` writes five
 sides of an illness for a patient it mints, and the one it writes as a presentation is a query
 about what a drug is doing to them -- "is reporting something they think the medicine for X is
 doing to them" -- with a moderate severity, a self-care ending and the steady reading that pass
-gives all five. The schema would read ten of them as a decompensation and eight as a fresh
+gives all five. The schema would read most of them as a decompensation and the rest as a fresh
 problem, and neither is true: the illness has not suddenly got worse and the laceration is not
 new. What is wrong in those eighteen is the discussion type -- a drug-side-effect query is not a
 presentation of the illness -- so they are named here for a pass that does that properly rather
 than given prose their own chart contradicts.
+
+Three of the eighteen have since gone.
+`let_a_reported_side_effect_name_a_drug_the_condition_has` found that three of them name a
+condition with no medicine to report at all -- two screening processes and a congenital venous
+malformation -- and rewrote their scenes as the presentations they really are. Those three are
+presentations in earnest now, so each took the reading the schema derives, and fifteen are left.
 
 The stored difficulty of a graded session is computed from the corpus as a whole, so
 `let_every_graded_session_be_scored_on_todays_corpus` has to run after this.
@@ -89,8 +95,12 @@ BRIEFS_STATING_THE_READING_IN_WORDS = 40
 LOOK_BACKS_WITH_A_CRISIS_VISIT_ELSEWHERE_IN_THE_CHART = 68
 # Left, with the reason in the docstring. The one side the surplus pass writes as a presentation.
 A_DRUG_QUERY_OPENS = "is reporting something they think the medicine for "
-READINGS_LEFT_BECAUSE_THE_TYPE_IS_THE_LOOSE_END = 18
-READINGS_SETTLED = 151
+# Three fewer than when this was measured, and three more settled.
+# `let_a_reported_side_effect_name_a_drug_the_condition_has` rewrote the three of the eighteen whose
+# condition has no medicine to report, so those three became presentations in earnest and took the
+# reading the schema derives for them.
+READINGS_LEFT_BECAUSE_THE_TYPE_IS_THE_LOOSE_END = 15
+READINGS_SETTLED = 154
 
 
 def needs_the_reading_its_conversation_allows(segment: Dict[str, Any], context: Any) -> bool:

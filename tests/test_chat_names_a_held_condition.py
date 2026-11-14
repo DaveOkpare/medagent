@@ -15,12 +15,17 @@ from sampling.add_segment_details import _DISCUSSION_OPENER, _destination_note
 from sampling.let_the_chat_name_a_condition_the_record_holds import (
     AN_EDUCATIONAL_INQUIRY,
     AS_A_QUESTION_IS_ASKED,
+    ALREADY_JUDGED_AGAINST_ITS_CHRONOLOGY,
     A_PLAN_AGREED,
+    A_PLAN_FOR_LIVING_WITH_IT,
     A_QUESTION_ANSWERED_AND_NOTHING_MORE,
     A_QUESTION_STILL_REACHING_A_PLAN,
     ASKED_ABOUT_INSTEAD,
+    EVERY_CORRECTION,
+    IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED,
     RE_TOPICKED,
     THE_BOOKING_TOOL,
+    _the_record_of,
     a_question_still_reaching_a_plan,
     a_sibling_already_discusses,
     as_an_educational_inquiry,
@@ -31,7 +36,7 @@ from sampling.let_the_chat_name_a_condition_the_record_holds import (
     themes_following_its_segments,
 )
 
-A_CARE_PLAN = "Collaborative Care/Lifestyle-Change Program Development"
+A_CARE_PLAN = A_PLAN_FOR_LIVING_WITH_IT
 A_NEW_PRESENTATION = "New Case Presentation -> Triage -> Recommendation/Booking"
 A_WALKTHROUGH = "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)"
 A_ROUTINE_REFERRAL = "ROUTINE_CLINIC_REFERRAL"
@@ -366,3 +371,123 @@ def test_every_session_offers_the_tools_its_segments_must_call() -> None:
     short = [(mrn, one["segment_id"]) for mrn, session, one in every_conversation()
              if not set(one.get("mandatory_tools") or []) <= set(session.get("tool_list") or [])]
     assert short == []
+
+# The plans that asserted a diagnosis nobody had looked for.
+WHAT_ASKS_AFTER_ITS_DIAGNOSIS_NOW = (
+    ("session_seeds", "PT000025", 2, 1, "Inflammatory bowel disease (Crohn's / ulcerative colitis)"),
+    ("session_seeds_eval", "EV000175", 11, 2, "Rheumatoid Arthritis, long-term management"),
+    ("session_seeds_eval", "EV000192", 1, 1, "Osteomyelitis"),
+    ("session_seeds_eval", "EV000310", 4, 0, "Uterine fibroids"),
+)
+# The plan this pass must not touch, because another one judged it against its chronology.
+WHOSE_PLAN_ANOTHER_PASS_HAS_JUDGED = ("EV000309", 4, 0, "Major Depressive Disorder")
+
+
+@lru_cache(maxsize=1)
+def _every_record() -> Dict[str, str]:
+    """Everything each patient's record says it knows, by MRN, as the pass reads it."""
+    held = {}
+    for patients_file, emr_file in (("patients", "emr"), ("patient_eval", "emr_eval")):
+        encounters_of = _loaded(emr_file)
+        for one in _loaded(patients_file):
+            held[one["mrn_no"]] = _the_record_of(one, encounters_of.get(one["mrn_no"]) or [])
+    return held
+
+
+def _everything_known_about(mrn: str) -> str:
+    return _every_record().get(mrn, "")
+
+
+def a_conversation_at(seed_file: str, mrn: str, session: int, at: int) -> Dict[str, Any]:
+    """One conversation, addressed by its session and its place in it."""
+    return _loaded(seed_file)[mrn]["sessions"][session]["segments"][at]
+
+
+def test_a_diagnosis_nobody_holds_until_it_is_investigated_is_read_as_a_claim() -> None:
+    for named in ("Inflammatory bowel disease (Crohn's / ulcerative colitis)",
+                  "Rheumatoid Arthritis, long-term management", "Osteomyelitis",
+                  "Uterine fibroids"):
+        assert IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED.search(named), named
+
+
+def test_a_complaint_a_patient_brings_unaided_is_not_one_of_those() -> None:
+    for named in ("Acne management", "Urticaria (hives)", "Constipation",
+                  "Dental caries / toothache", "Chronic non-healing wound",
+                  "Inguinal hernia in an older adult", "Cholera outbreak"):
+        assert not IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED.search(named), named
+
+
+def test_a_topic_no_record_codes_is_still_read_when_it_needs_investigating() -> None:
+    assert the_condition_unaccounted_for("Osteomyelitis", "tension-type headache, scurvy")
+
+
+def test_the_same_topic_is_accounted_for_where_the_record_names_it() -> None:
+    assert the_condition_unaccounted_for("Osteomyelitis",
+                                         "chronic osteomyelitis of the tibia") is None
+
+
+def test_a_plan_asserting_an_uninvestigated_diagnosis_asks_about_it_instead() -> None:
+    held = record(segment("Uterine fibroids"))
+    counted = settled(patient([]), [], held)
+    assert counted[ASKED_ABOUT_INSTEAD] == 1
+    assert held["sessions"][0]["segments"][0]["discussion_type"] == AN_EDUCATIONAL_INQUIRY
+
+
+def test_each_plan_that_asserted_one_asks_after_it_in_the_corpus() -> None:
+    for seed_file, mrn, session, at, named in WHAT_ASKS_AFTER_ITS_DIAGNOSIS_NOW:
+        held = a_conversation_at(seed_file, mrn, session, at)
+        assert held["specific_condition_name"] == named, mrn
+        assert held["discussion_type"] == AN_EDUCATIONAL_INQUIRY, mrn
+        assert AS_A_QUESTION_IS_ASKED in held["details"], mrn
+
+
+def test_a_plan_another_pass_has_judged_is_left_where_it_put_it() -> None:
+    mrn, session, at, named = WHOSE_PLAN_ANOTHER_PASS_HAS_JUDGED
+    held = a_conversation_at("session_seeds_eval", mrn, session, at)
+    assert held["specific_condition_name"] == named
+    assert held["discussion_type"].startswith(A_PLAN_FOR_LIVING_WITH_IT)
+    assert held["expected_outcome"] == A_PLAN_AGREED
+
+
+def test_this_pass_would_otherwise_read_that_plan_as_a_claim() -> None:
+    """The record codes no major depressive disorder, which is why the refusal has to be named."""
+    mrn, _, _, named = WHOSE_PLAN_ANOTHER_PASS_HAS_JUDGED
+    assert the_condition_unaccounted_for(named, _everything_known_about(mrn))
+
+
+def test_the_refusal_keeps_that_plan_untouched() -> None:
+    mrn, _, _, named = WHOSE_PLAN_ANOTHER_PASS_HAS_JUDGED
+    held = record(segment(named))
+    assert settled({"mrn_no": mrn, "medical_conditions": []}, [], held) == {
+        name: 0 for name in EVERY_CORRECTION}
+    assert held["sessions"][0]["segments"][0]["specific_condition_name"] == named
+
+
+def test_the_same_plan_on_any_other_record_is_still_read() -> None:
+    _, _, _, named = WHOSE_PLAN_ANOTHER_PASS_HAS_JUDGED
+    held = record(segment(named))
+    counted = settled({"mrn_no": "EV000001", "medical_conditions": []}, [], held)
+    assert counted[ASKED_ABOUT_INSTEAD] == 1
+
+
+def test_only_that_one_conversation_is_refused() -> None:
+    assert ALREADY_JUDGED_AGAINST_ITS_CHRONOLOGY == {("EV000309", "Major Depressive Disorder")}
+
+
+def test_a_plan_for_one_of_those_is_fine_where_the_record_holds_it() -> None:
+    """Twelve plans name one of those four, and every one of their records codes it."""
+    planning = [(mrn, str(one.get("specific_condition_name")))
+                for mrn, _, one in every_conversation()
+                if str(one.get("discussion_type")).startswith(A_PLAN_FOR_LIVING_WITH_IT)
+                and IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED.search(
+                    str(one.get("specific_condition_name")))]
+    assert planning
+
+
+def test_no_conversation_in_the_corpus_plans_for_a_diagnosis_nobody_looked_for() -> None:
+    unheld = [(mrn, named) for mrn, _, one in every_conversation()
+              if str(one.get("discussion_type")).startswith(A_PLAN_FOR_LIVING_WITH_IT)
+              and IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED.search(
+                  named := str(one.get("specific_condition_name")))
+              and the_condition_unaccounted_for(named, _everything_known_about(mrn))]
+    assert unheld == []

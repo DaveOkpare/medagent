@@ -57,6 +57,44 @@ reach: the question answered and nothing following from it. A recast that ended 
 it -- nine hundred and twenty-eight educational inquiries end in a routine clinic referral, and the
 booking those carry is real.
 
+A second reading found four more, and refuted two hundred and eleven.
+
+The gate that decides whether a topic is an illness at all asks whether some record in this corpus
+codes it. That is what kept a nutrition plan or a sleep routine from being read as a claim, and it
+is also why four plans asserting a diagnosis were never read: no record codes an inflammatory bowel
+disease, a rheumatoid arthritis, an osteomyelitis or a uterine fibroid under the name a
+conversation gives it. Those four are named outright now, because each one is held only once
+somebody has looked for it -- a colonoscopy, a serology, a culture, a scan -- and a plan built on
+one says the looking happened.
+
+Lifting the gate altogether flags two hundred and fifteen plans, and all but four of them are
+sound. A hundred and thirty-four are the framing family -- balanced-diet planning, a low-salt diet,
+iodine deficiency, kwashiorkor, vitamin A, iron deficiency -- filed under nutrition, lifestyle and
+wellness, where a plan needs no diagnosis because the plan is the whole of it. Of the eighty-one
+left, most name a complaint a patient brings unaided: an acne, a hives, an insomnia, a toothache, a
+constipation, a palpable hernia, a visible wound, or an outbreak that is about a district rather
+than a patient. Six plan a polycystic ovary syndrome for women carrying obesity, type 2 diabetes,
+dyslipidemia and hypertension, which is the phenotype it belongs to; one plans a cataract for a
+diabetic with stage 5 kidney disease. A record is a window on a life, not the whole of it, and an
+uncoded comorbidity that fits the patient is not a contradiction.
+
+The four that are left assert something their records argue against. A twenty-year-old with nine
+visits of pneumonia, a fracture, a snakebite and a scurvy carries a rheumatoid arthritis under
+long-term management. A thirty-six-year-old with no visits and no problem list at all carries an
+osteomyelitis. A child coded for an attention deficit, a stammer, a diphtheria and a dehydrating
+diarrhoea carries an inflammatory bowel disease. A woman whose record holds one illness carries a
+plan for fibroids, and already has a plan for the illness she does hold, so hers cannot be
+re-topicked onto it either. All four ask after their condition instead.
+
+A fifth looked like a fault and is the limit of what this pass can read. It pools a record without
+regard to when any of it happened, so a plan naming a major depressive disorder on a woman whose
+record codes a postpartum depression twice and no major depression at all reads as a claim the
+record denies. Both those visits fall after the conversation: she is some six months pregnant when
+it happens, so the postpartum depression had not happened yet, and a plan naming it would be a plan
+for something that has not occurred. `let_a_segment_describe_a_conversation_the_record_allows` read
+that chronology and put the plan where it is on purpose, so the row is refused by name rather than
+read again here.
+
 Usage:
     python src/sampling/let_the_chat_name_a_condition_the_record_holds.py [--dry-run]
 """
@@ -111,8 +149,30 @@ WITHOUT_THE_CONGENITAL_CLAUSE = {
 }
 # A topic that asks after a condition, or reports a belief about one, rather than claiming it.
 ONLY_ASKED_ABOUT = re.compile(r"belief that|\bmyths?\b|is it true|caused by|misconception", re.I)
-# The discussion types that treat a condition as established, and so need it on the record.
-TREATS_IT_AS_ESTABLISHED = ("Collaborative Care/Lifestyle-Change Program Development",
+# A diagnosis nobody holds until somebody has investigated for it: a colonoscopy and a biopsy for
+# an inflammatory bowel disease, serology for a rheumatoid arthritis, imaging and a culture for an
+# osteomyelitis, a scan for a fibroid. A plan built on one asserts that the investigation happened
+# and found it, so the record has to show it. The gate below asks whether this corpus codes the
+# topic anywhere, and no record codes any of these four under the name a conversation gives it, so
+# none of the four was ever read. A topic naming a complaint a patient can bring unaided is not on
+# this list -- an acne, a hives, an insomnia, a toothache, a palpable hernia and a visible wound
+# need nothing on file to be true, and eighty-one of this corpus's plans are about one of those.
+IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED = re.compile(
+    r"inflammatory bowel disease|rheumatoid arthritis|osteomyelitis|uterine fibroid", re.I)
+# A conversation another pass has already judged on evidence this one cannot see. This pass pools a
+# record without regard to when any of it happened, so it reads EV000309's major depressive
+# disorder as a claim her record never codes -- and her record does code a depression, twice. But
+# both those visits fall after the conversation: at three months back she is some six months
+# pregnant and delivers a fortnight ago, so the postpartum depression her record holds had not
+# happened yet. `let_a_segment_describe_a_conversation_the_record_allows` read the chronology and
+# re-topicked the plan off the postpartum depression onto the major depression her own second
+# conversation is already about, which a woman carrying a pregnancy can have and which this corpus
+# writes four care plans for. That reading stands, and renaming it back would undo it.
+ALREADY_JUDGED_AGAINST_ITS_CHRONOLOGY = {("EV000309", "Major Depressive Disorder")}
+# The one discussion type that is a plan, and the discussion types that treat a condition as
+# established and so need it on the record.
+A_PLAN_FOR_LIVING_WITH_IT = "Collaborative Care/Lifestyle-Change Program Development"
+TREATS_IT_AS_ESTABLISHED = (A_PLAN_FOR_LIVING_WITH_IT,
                             "Explanation/Walkthrough of a Past EMR Visit",
                             "Retrieval/Clarification of a Specific Clinical Detail")
 AN_EDUCATIONAL_INQUIRY = "Educational Inquiry (drug info, myths/beliefs, disease education)"
@@ -129,8 +189,7 @@ THE_BOOKING_TOOL = "schedule_appointment"
 # four thousand four hundred and seven of them are written with. A conversation reaching a plan
 # under this opening is asking and planning at once; one written some other way is somebody else's.
 AS_A_QUESTION_IS_ASKED = "out of general curiosity or concern about"
-# The one discussion type that is a plan, and the one category nothing can be planned for.
-A_PLAN_FOR_LIVING_WITH_IT = "Collaborative Care/Lifestyle-Change Program Development"
+# The one category nothing can be planned for.
 WHAT_CANNOT_WAIT_FOR_A_PLAN = "Emergency & Red-Flag Escalation"
 # An illness whose own name says it is lived with rather than survived, and where the corpus files
 # the rest of them: "Post-Stroke Chronic Disability" sits under neurological health nine times.
@@ -214,7 +273,8 @@ def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
         return listed
     if any(condition in named.lower() for condition in THE_RECORD_MUST_MENTION):
         return None
-    if checks._normalized(named) not in the_illnesses_this_corpus_codes():
+    if (checks._normalized(named) not in the_illnesses_this_corpus_codes()
+            and not IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED.search(named)):
         return None
     its_own = checks.condition_tokens(named) - A_SYMPTOM_IS_NOT_AN_ILLNESS
     if its_own and not (its_own & checks.condition_tokens(record)):
@@ -542,6 +602,8 @@ def _the_correction_for(segment: Dict[str, Any], against: AsTheRecordStands) -> 
         return A_THREAD_WITH_NOTHING_TO_ACT_ON
     named = str(segment.get("specific_condition_name") or "")
     if ONLY_ASKED_ABOUT.search(named):
+        return None
+    if (str(against.patient.get("mrn_no")), named) in ALREADY_JUDGED_AGAINST_ITS_CHRONOLOGY:
         return None
     if not (the_condition_unaccounted_for(named, against.held)
             or it_plans_for_an_emergency(segment)):

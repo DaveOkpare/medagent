@@ -55,7 +55,11 @@ COHORT_SEEDS = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"
 PLANS_SETTING_OUT_TO_MANAGE = 541
 TOPICS_THEY_SET_OUT_ON = 208
 PLANS_SET_OUT_ON_THE_WORK = 91
-PLANS_BUILT_FOR_A_TOPIC_INSTEAD = 1488
+# Four fewer than when this was first measured: `let_the_chat_name_a_condition_the_record_holds`
+# recast four plans that asserted a diagnosis nobody had investigated into questions about it, and
+# all four were written with this sentence. The clause is matched with the topic spelled as the
+# field spells it, so a plan whose prose sentence-cases its condition was never counted among them.
+PLANS_BUILT_FOR_A_TOPIC_INSTEAD = 1484
 
 # How a brief says what the two of them are working out, with the topic following the verb. The
 # clause is anchored on the verb and the topic together rather than read to the end of the

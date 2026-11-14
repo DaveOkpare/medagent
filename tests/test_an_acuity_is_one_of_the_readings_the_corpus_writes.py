@@ -79,11 +79,13 @@ READ_AS_THE_VISIT_IT_CITES = 1761
 # or a ward is convalescent, which is the reading this bucket is for.
 READ_AS_CONVALESCENCE_FROM_A_CRISIS = 670
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
-# `let_every_chat_read_as_long_as_its_conversation_allows` settled a hundred and fifty-one of the
-# hundred and sixty-nine that were adrift: every look-back, and every presentation but the eighteen
-# drug-side-effect queries whose discussion type rather than whose reading is the wrong half.
+# `let_every_chat_read_as_long_as_its_conversation_allows` settled a hundred and fifty-four of the
+# hundred and sixty-nine that were adrift: every look-back, and every presentation but the fifteen
+# drug-side-effect queries whose discussion type rather than whose reading is the wrong half. It
+# was eighteen until `let_a_reported_side_effect_name_a_drug_the_condition_has` rewrote the three
+# whose condition has no medicine to report, which made them presentations the schema can read.
 LOOK_BACKS_MISSTATING_THEIR_ACUITY = 0
-PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY = 18
+PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY = 15
 A_ROUTINE_REVIEW = AcuityLevel.CHRONIC_STABLE.value
 A_CONVALESCENCE = AcuityLevel.SUBACUTE.value
 SESSION = {"session_id": "S-001", "date_offset": "-6 months"}
