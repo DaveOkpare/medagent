@@ -16,7 +16,6 @@ Usage:
     python src/sampling/add_drug_side_effect_segments.py [--dry-run]
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -31,7 +30,7 @@ from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import derive_expected_outcome, derive_mandatory_tools
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 CONDITION = "Medication side-effect reporting"
@@ -105,10 +104,10 @@ def convert(seg: Dict[str, Any], event_index: int, drug_name: str, patient: Dict
 
 def run_cohort(sessions_path: Path, patients_path: Path, emr_path: Path, n_target: int,
                rng: random.Random, dry_run: bool) -> None:
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
+    session_seeds = read(sessions_path)
+    patients = read(patients_path)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    emr = read(emr_path)
     medicated = _medicated_events_by_mrn(emr)
 
     # Prefer patients who already carry an ungrounded "Medication side-effect reporting"

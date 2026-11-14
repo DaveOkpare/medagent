@@ -77,7 +77,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -345,7 +345,7 @@ def _visit_for(chart: Dict[str, Any], mrn: str, at: int) -> Dict[str, Any]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's growth records agree with the charts beside them."""
     chart_path = DATA_DIR / CHART_FILES[cohort]
-    chart = json.loads(chart_path.read_text(encoding="utf-8"))
+    chart = read(chart_path)
     claims = sum(the_claim_settled(_visit_for(chart, row.mrn, row.at), row)
                  for row in (*A_CLAIM_SETTLED, *A_QUOTED_FIGURE_SETTLED)
                  if the_cohort_of(row.mrn) == cohort)

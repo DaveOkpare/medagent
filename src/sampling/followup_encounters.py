@@ -20,7 +20,6 @@ Usage:
 
 import argparse
 import hashlib
-import json
 import sys
 from collections import Counter
 from dataclasses import dataclass
@@ -38,7 +37,7 @@ from sampling.integrity_corrections import clamp_severity, format_days_ago
 from sampling.integrity_rules import build_patient_context, encounter_fit_issues, same_condition
 from schema.base import TriageOutcome
 from schema.conversations import AttackType, DiscussionType
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MAX_EMR_ENCOUNTERS = 25
@@ -262,7 +261,7 @@ def add_encounters(patient: Dict[str, Any], record: Dict[str, Any], events: List
 
 
 def load_json(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def save_json(name: str, payload: Any) -> None:

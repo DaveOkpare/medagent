@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_history_come_from_someone_the_patient_has import (
     AS_A_DOSE_IS_WRITTEN,
     AS_THE_HISTORY_READS,
@@ -46,13 +47,13 @@ THE_RECORDS = sorted({row.mrn for row in AS_THE_HISTORY_READS})
 
 @pytest.fixture(scope="module")
 def chart():
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "emr.json")
 
 
 @pytest.fixture(scope="module")
 def records():
     return {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
 
 
 def the_note_of(chart, mrn, at):

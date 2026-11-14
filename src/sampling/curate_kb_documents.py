@@ -16,14 +16,13 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Tuple
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -300,7 +299,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     arguments = parser.parse_args()
-    worklist = json.loads(KB_TOPICS_PATH.read_text(encoding="utf-8"))
+    worklist = read(KB_TOPICS_PATH)
     proposed = sorted({url for entry in worklist if not entry["url"]
                        for url in documents_for(str(entry["topic"]))})
     print(f"checking {len(proposed)} curated documents...")

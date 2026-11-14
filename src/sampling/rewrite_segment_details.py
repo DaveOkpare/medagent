@@ -25,7 +25,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -34,7 +33,7 @@ from typing import Any, Dict
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.session_seeds_store import load_session_seeds, save_session_seeds
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 _ADDENDUM_MARKERS = (
     "Cultural grounding for this segment:",
@@ -56,7 +55,7 @@ def _load_replacements(outputs_dir: Path, prefix: str) -> Dict[str, Dict[str, Di
     if not files:
         raise SystemExit(f"No output files matching {prefix}_chunk_*.json found in {outputs_dir}")
     for f in files:
-        chunk = json.loads(f.read_text(encoding="utf-8"))
+        chunk = read(f)
         for mrn, sessions in chunk.items():
             merged.setdefault(mrn, {})
             for sid, segs in sessions.items():
@@ -79,7 +78,7 @@ def main():
     if args.source == "main":
         session_seeds = load_session_seeds()
     else:
-        session_seeds = json.loads(_EVAL_SEEDS_PATH.read_text(encoding="utf-8"))
+        session_seeds = read(_EVAL_SEEDS_PATH)
 
     missing = []
     empty_or_bad = []

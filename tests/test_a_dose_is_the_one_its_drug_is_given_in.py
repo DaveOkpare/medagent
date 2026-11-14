@@ -6,7 +6,6 @@ ordered six to eleven milligrams a kilogram of a drug with no milligram-a-kilogr
 orders read twenty or forty milligrams of potassium chloride, which is a third of a millimole.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -14,14 +13,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_dose_be_the_one_its_drug_is_given_in import (
     AS_THE_HIGHLIGHT_READS, AS_THE_NOTE_READS, AS_THE_ORDER_READS, A_GRAM, BESIDE_A_FIGURE,
     IN_MILLIMOLES)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
-THE_ROSTERS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_ROSTERS = {name: read(DATA_DIR / f"{name}.json")
                for name in ("patients", "patient_eval")}
 # Twenty millimoles of potassium chloride is a gram and a half, so no adult replacement dose of it
 # is measured in a number of milligrams this small. A child's is: 150 mg three times daily at

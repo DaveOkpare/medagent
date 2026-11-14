@@ -23,7 +23,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -33,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent / "viz"))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_look_back_name_the_visit_it_means import (
     the_latest_of, the_visits_between, the_visits_of)
@@ -63,11 +62,11 @@ def the_review_it_should_stand_on(segment: Dict[str, Any], held_on: Optional[flo
     """
     if held_on is None or segment.get("discussion_type") != A_PLAN_FOR_LIVING_WITH_IT:
         return None
-    read = [index for index in segment.get("linked_emr_event_indices") or []
+    linked = [index for index in segment.get("linked_emr_event_indices") or []
             if visits.get(index, (None, ""))[0] is not None]
-    if not read:
+    if not linked:
         return None
-    newest = min(read, key=lambda index: visits[index][0])
+    newest = min(linked, key=lambda index: visits[index][0])
     when, subject = visits[newest]
     # The illness to bring a plan up to date on is the one the plan is for, not whatever the visit
     # it happens to cite is filed under. PT000301's COPD plan cites a visit filed as chronic heart
@@ -117,8 +116,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     emr_file, seed_file = COHORT_FILES[cohort]
     seed_path = DATA_DIR / seed_file
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads(seed_path.read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(seed_path)
     tally: Counter = Counter()
     if the_plans_grounded(emr, seeds, tally) and not dry_run:
         write(seed_path, seeds)

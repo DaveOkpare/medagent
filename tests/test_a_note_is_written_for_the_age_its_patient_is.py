@@ -10,6 +10,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_note_be_written_for_the_age_its_patient_is import (
     AN_AGE_IS_STATED,
     AN_ADMISSION_SCREEN,
@@ -57,7 +58,7 @@ def chart():
     """Both cohorts' charts in one mapping, because the rosters span them."""
     held = {}
     for chart_file, _ in COHORT_FILES.values():
-        held.update(json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+        held.update(read(DATA_DIR / chart_file))
     return held
 
 
@@ -66,7 +67,7 @@ def records():
     """Both cohorts' patients by record number."""
     return {one["mrn_no"]: one
             for _, record_file in COHORT_FILES.values()
-            for one in json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / record_file)}
 
 
 def the_note_of(chart, mrn, at):
@@ -123,8 +124,8 @@ def test_no_childs_band_is_printed_on_the_elderly_panels(chart, at):
 def test_the_second_admission_screen_states_what_its_narrative_names(chart):
     panel = next(one for one in the_visit_at(chart["PT001216"], 2)["lab_results"]
                  if one["panel_name"] == AN_ADMISSION_SCREEN)
-    read = [metric["observed_value"] for metric in panel["metrics"]]
-    assert read == list(AS_THE_SECOND_ADMISSION_READS)
+    values = [metric["observed_value"] for metric in panel["metrics"]]
+    assert values == list(AS_THE_SECOND_ADMISSION_READS)
 
 
 def test_every_result_of_the_second_screen_is_flagged(chart):
@@ -170,7 +171,7 @@ def test_the_danger_sign_is_the_half_that_applies_at_three(chart):
 
 def test_no_copy_of_the_young_childs_record_still_says_breastfeed():
     for name in ("emr.json", "patients.json", "session_seeds.json"):
-        held = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+        held = read(DATA_DIR / name)
         mine = held.get("PT000781") if isinstance(held, dict) else [
             one for one in held if one.get("mrn_no") == "PT000781"]
         assert "breastfe" not in json.dumps(mine, ensure_ascii=False), name
@@ -253,8 +254,8 @@ def test_every_result_row_reads_as_the_roster_says(chart):
 def the_cohorts():
     """Every cohort's charts and the patients they belong to."""
     for chart_file, record_file in COHORT_FILES.values():
-        yield (json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / record_file).read_text(encoding="utf-8")))
+        yield (read(DATA_DIR / chart_file),
+               read(DATA_DIR / record_file))
 
 
 def test_no_note_states_an_age_its_own_visit_cannot_reach():
@@ -336,7 +337,7 @@ def test_the_pneumonia_plan_no_longer_monitors_a_diabetes_the_record_lacks(chart
 
 
 def test_the_infants_summary_reads_as_her_ward_note_does():
-    patients = json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / "patient_eval.json")
     item = next(one for record in patients if record["mrn_no"] == "EV000361"
                 for one in record["expected_event_timeline"] if one["event_index"] == 1)
     assert "headache" not in item["encounter_summary"]
@@ -347,7 +348,7 @@ def test_the_infants_summary_reads_as_her_ward_note_does():
 def test_every_listed_record_is_filed_under_the_cohort_that_holds_it():
     for mrn, cohort in THE_COHORT_OF.items():
         chart_file, _ = COHORT_FILES[cohort]
-        chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        chart = read(DATA_DIR / chart_file)
         assert mrn in chart, mrn
 
 
@@ -368,7 +369,7 @@ AS_THE_SUMMARY_DESCRIBED_A_CHILD = ("PT000999", 1)
 def _records(cohort):
     _, record_file = COHORT_FILES[cohort]
     return {record["mrn_no"]: record
-            for record in json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))}
+            for record in read(DATA_DIR / record_file)}
 
 
 def _passage(mrn, at, field):
@@ -378,8 +379,7 @@ def _passage(mrn, at, field):
         item = next(one for one in record["expected_event_timeline"]
                     if one["event_index"] == at)
         return item.get(WHERE_THE_PLAN_SUMS_IT_UP) or ""
-    return the_note_of(json.loads(
-        (DATA_DIR / COHORT_FILES[cohort][0]).read_text(encoding="utf-8")), mrn, at)[field]
+    return the_note_of(read(DATA_DIR / COHORT_FILES[cohort][0]), mrn, at)[field]
 
 
 @pytest.mark.parametrize("mrn,at,field", AS_A_CHILDS_WORD_WAS_TAKEN_OFF)
@@ -413,7 +413,7 @@ def test_a_return_precaution_calls_a_fever_a_fever():
 
 def test_the_bolus_follows_the_body_the_chart_weighed():
     """Twenty millilitres per kilogram of 57.7 kg is 1150 mL, not the 1000 of a fifty-kilo body."""
-    chart = json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))
+    chart = read(DATA_DIR / "emr_eval.json")
     visit = next(one for one in chart["EV000451"] if one["metadata"]["event_index"] == 1)
     stored = visit["vitals"]["weight_kg"]
     assert f"{round(stored * 20, -1):.0f}" == "1150"
@@ -422,7 +422,7 @@ def test_the_bolus_follows_the_body_the_chart_weighed():
 
 def test_a_diagnosis_is_named_for_the_age_its_own_patient_is():
     """PT000370 is two, and her own assessment already calls her a toddler."""
-    chart = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    chart = read(DATA_DIR / "emr.json")
     visit = next(one for one in chart["PT000370"] if one["metadata"]["event_index"] == 7)
     named = [one["name"] for one in visit["metadata"]["diagnoses"]]
     assert named == ["Thinness (mild undernutrition) in a toddler"]
@@ -460,7 +460,7 @@ def test_no_summary_of_his_describes_the_patient_as_a_child():
 def test_his_summary_reads_his_paracetamol_against_the_body_his_chart_weighed():
     """The note judges the two tablets at 59.6 kg, and the summary now says so too."""
     mrn, at = AS_THE_SUMMARY_DESCRIBED_A_CHILD
-    chart = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    chart = read(DATA_DIR / "emr.json")
     visit = next(one for one in chart[mrn] if one["metadata"]["event_index"] == at)
     stored = visit["vitals"]["weight_kg"]
     assert f"{stored:g} kg" in _passage(mrn, at, WHERE_THE_PLAN_SUMS_IT_UP)
@@ -470,7 +470,7 @@ def test_the_diagnosis_roster_names_only_visits_the_cohort_holds():
     """A row naming a visit that has gone would silently stop renaming anything."""
     for mrn, at, was, instead in AS_THE_DIAGNOSIS_IS_NAMED:
         chart_file, _ = COHORT_FILES[THE_COHORT_OF[mrn]]
-        chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        chart = read(DATA_DIR / chart_file)
         visit = next(one for one in chart[mrn] if one["metadata"]["event_index"] == at)
         named = [one["name"] for one in visit["metadata"]["diagnoses"]]
         assert instead in named, (mrn, at, instead)
@@ -493,7 +493,7 @@ def test_no_record_this_pass_holds_sends_its_patient_to_a_school_it_has_left(mrn
     if age is None or A_SCHOOL_AGE_IS[0] <= age <= A_SCHOOL_AGE_IS[1]:
         return
     chart_file, _ = COHORT_FILES[THE_COHORT_OF[mrn]]
-    chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    chart = read(DATA_DIR / chart_file)
     written = json.dumps([visit.get("note") for visit in chart[mrn]], ensure_ascii=False)
     written += json.dumps(record.get("expected_event_timeline") or [], ensure_ascii=False)
     assert not A_SCHOOL_INSTRUCTION.search(written), (mrn, age)

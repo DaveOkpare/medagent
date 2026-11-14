@@ -5,11 +5,11 @@ conversation about the same single visit twice.
 """
 
 import functools
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.add_segment_details import _sibling_note
 from sampling.let_a_recap_name_the_topics_its_session_discussed import the_topics_discussed
 from sampling.let_a_session_walk_a_visit_through_once import (
@@ -33,13 +33,13 @@ A_SESSION_LEFT_WITH_ONE = ("PT001298", "S-001", "SEG-02")
 def seeds():
     both = {}
     for name in SEED_FILES:
-        both.update(json.loads((DATA_DIR / name).read_text(encoding="utf-8")))
+        both.update(read(DATA_DIR / name))
     return both
 
 
 @functools.lru_cache(maxsize=None)
 def recaps():
-    return json.loads((DATA_DIR / RECAP_FILE).read_text(encoding="utf-8"))
+    return read(DATA_DIR / RECAP_FILE)
 
 
 def every_session():

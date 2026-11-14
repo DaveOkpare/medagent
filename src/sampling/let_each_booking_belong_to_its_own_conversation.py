@@ -47,7 +47,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -56,7 +55,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.apply_appointment_booking import apply_to_segment
 from sampling.appointment_negotiation import BookingSite, facility_tier_for, plan_booking
 
@@ -172,9 +171,9 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     patient_file, emr_file, seed_file = COHORT_FILES[cohort]
     seed_path = DATA_DIR / seed_file
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads(seed_path.read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(seed_path)
     tally: Counter = Counter()
     if the_bookings_rebuilt(patients, emr, seeds, tally) and not dry_run:
         write(seed_path, seeds)

@@ -19,7 +19,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -32,7 +31,7 @@ from data.encounter_clinical_library import has_template, template_for
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.condition_vitals_patterns import pattern_for
 from sampling.encounter_vitals import VitalsRequest, vital_signs
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES: Tuple[Tuple[str, str, str], ...] = (
@@ -209,7 +208,7 @@ def repair_cohort(patients: List[Dict[str, Any]], emr: Dict[str, Any]) -> Counte
 
 
 def _load(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _save(name: str, payload: Any) -> None:

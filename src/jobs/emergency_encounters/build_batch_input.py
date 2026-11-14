@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Set, Tuple
 
+from data.corpus_files import read
 from jobs.common.patient_fields import flatten_patient_for_prompt
 from jobs.common.prompt_utils import render_json_schema_for_prompt, split_system_user
 from prompts.prompts import EMERGENCY_ENCOUNTER_PLAN_PROMPT
@@ -64,7 +65,7 @@ def _segments_already_served(cohort: str) -> Set[str]:
     """
     if not LISTED.exists():
         return set()
-    listed = json.loads(LISTED.read_text(encoding="utf-8")).get(cohort) or []
+    listed = read(LISTED).get(cohort) or []
     return {str(node) for row in listed for node in _nodes_of(row)}
 
 
@@ -100,4 +101,4 @@ def request_for(patient: Dict[str, Any], episodes: List[Episode], cohort: str) -
 
 
 def _read(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)

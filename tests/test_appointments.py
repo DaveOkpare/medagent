@@ -9,6 +9,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from data.corpus_files import read
 from data.appointment_grid import (
     CONTENDED_BOOKING_SHARE_PERCENT,
     ROUTINE_HORIZON_DAYS,
@@ -346,7 +347,7 @@ def test_an_unknown_urgency_is_refused_on_availability(client):
 
 def _stored_sessions():
     for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
-        for record in json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")).values():
+        for record in read(DATA_DIR / seeds_file).values():
             yield from record["sessions"]
 
 
@@ -420,7 +421,7 @@ A_FROZEN_YEAR = SNAPSHOT_YEAR
 def _stored_booking_sites():
     """Every stored booking, with the record and session it sits in."""
     for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
-        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        seeds = read(DATA_DIR / seeds_file)
         for mrn, record in seeds.items():
             for session in record.get("sessions") or ():
                 for segment in session.get("segments") or ():
@@ -621,9 +622,9 @@ def test_every_booking_refers_to_where_the_patient_was_last_seen():
             ("patients.json", "emr.json", "session_seeds.json"),
             ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")):
         patients = {p["mrn_no"]: p for p in
-                    json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+                    read(DATA_DIR / patients_file)}
+        emr = read(DATA_DIR / emr_file)
+        seeds = read(DATA_DIR / seeds_file)
         for mrn, record in seeds.items():
             if mrn not in patients:
                 continue

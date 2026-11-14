@@ -5,12 +5,12 @@ patient's own, thirteen passages giving a man a female body, and two stating a l
 denies.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_note_state_the_person_the_header_records import (
     AS_THE_AGE_SHOULD_READ,
     AS_THE_PASSAGE_SHOULD_READ,
@@ -47,11 +47,11 @@ A_YEAR_OF_ROUNDING = 1.0
 def the_cohorts():
     """Every cohort as its patients by number, its charts and its conversations."""
     for cohort, (patient_file, chart_file, seed_file) in COHORT_FILES.items():
-        patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patient_file)
         yield (cohort,
                {patient["mrn_no"]: patient for patient in patients},
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+               read(DATA_DIR / chart_file),
+               read(DATA_DIR / seed_file))
 
 
 def the_ages_stated_in_prose():
@@ -166,7 +166,7 @@ def test_the_briefs_quoting_a_repaired_summary_followed_it():
 def test_the_pregnant_pharmacist_is_the_fisherwoman_the_header_records():
     """Her occupation, her pregnancy status and her disability flag all agree with the summary now."""
     patients = {patient["mrn_no"]: patient
-                for patient in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+                for patient in read(DATA_DIR / "patients.json")}
     patient = patients["PT000940"]
     written = str(the_summary_of(patient, 1).get("encounter_summary") or "")
     assert patient["occupation"] == "Fisherwoman"
@@ -211,8 +211,8 @@ def test_a_patient_with_no_name_is_refused():
 def test_a_replacement_that_the_visit_denies_is_refused():
     """A roster row whose new age the visit's own offset does not give is refused."""
     patients = {patient["mrn_no"]: patient
-                for patient in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+                for patient in read(DATA_DIR / "patients.json")}
+    charts = read(DATA_DIR / "emr.json")
     row = AS_THE_AGE_SHOULD_READ[0]._replace(instead=99)
     with pytest.raises(ValueError, match="not 99"):
         the_age_settled(patients[row.mrn], charts[row.mrn], row)

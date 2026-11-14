@@ -5,10 +5,10 @@ majority in all six, so the ten emtricitabine visits take it, at the dose their 
 rather than emtricitabine's flat 200 mg.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_a_regimen_keep_one_analogue import (
     A_DOSE_OF_THE_OTHER_ANALOGUE,
     A_WORKING_KIDNEYS_DOSE,
@@ -29,7 +29,7 @@ COHORTS = {"main": ("patients.json", "emr.json"),
 
 
 def _emr(cohort):
-    return json.loads((DATA_DIR / COHORTS[cohort][1]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort][1])
 
 
 def test_no_record_orders_the_other_analogue_anywhere():

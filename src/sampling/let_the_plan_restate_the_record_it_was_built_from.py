@@ -134,7 +134,7 @@ from typing import Any, Dict, Iterator, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"),
@@ -548,8 +548,8 @@ def the_planned_visit_of(profiles: List[Dict[str, Any]], mrn: str, at: int) -> D
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's plan restate the record its own chart serves."""
     profiles_path = DATA_DIR / COHORT_FILES[cohort][0]
-    profiles = json.loads(profiles_path.read_text(encoding="utf-8"))
-    chart = json.loads((DATA_DIR / COHORT_FILES[cohort][1]).read_text(encoding="utf-8"))
+    profiles = read(profiles_path)
+    chart = read(DATA_DIR / COHORT_FILES[cohort][1])
     doses = sum(the_highlights_settled(planned, event)
                 for planned, event in every_planned_visit(profiles, chart))
     figures = sum(the_summary_settled(the_planned_visit_of(profiles, row.mrn, row.at), row)

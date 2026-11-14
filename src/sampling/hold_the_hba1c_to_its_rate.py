@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling import hold_a_reading_to_its_rate as hold
 from sampling.hold_a_reading_to_its_rate import Series
 from jobs.common.date_offsets import parse_date_offset_days_ago
@@ -103,7 +103,7 @@ def settled(encounters: List[Dict[str, Any]]) -> List[Tuple[float, float]]:
 
 def _cohort(path: Path, dry_run: bool) -> Tuple[int, int]:
     """Settle one cohort, returning (readings moved, patients)."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     moved = patients = 0
     for encounters in emr.values():
         changed = settled(encounters)

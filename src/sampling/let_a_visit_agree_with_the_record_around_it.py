@@ -167,7 +167,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -1126,7 +1126,7 @@ def _eval_passages(dry_run: bool) -> Dict[str, int]:
     named = [row for row in AS_A_DIAGNOSIS_IS_NAMED if row.mrn.startswith(AN_EVAL_RECORD)]
     if not rows and not named:
         return {}
-    chart = json.loads((DATA_DIR / EVAL_CHART_FILE).read_text(encoding="utf-8"))
+    chart = read(DATA_DIR / EVAL_CHART_FILE)
 
     def visit_of(mrn: str, at: int) -> Dict[str, Any]:
         visit = the_visit_at(chart.get(mrn), at)
@@ -1153,10 +1153,10 @@ def _settle(dry_run: bool) -> Dict[str, int]:
     Raises:
         ValueError: Where a listed visit or plan item is no longer in the cohort.
     """
-    chart = json.loads((DATA_DIR / CHART_FILE).read_text(encoding="utf-8"))
-    records = json.loads((DATA_DIR / RECORD_FILE).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / SEED_FILE).read_text(encoding="utf-8"))
-    past = json.loads((DATA_DIR / PAST_SESSIONS_FILE).read_text(encoding="utf-8"))
+    chart = read(DATA_DIR / CHART_FILE)
+    records = read(DATA_DIR / RECORD_FILE)
+    seeds = read(DATA_DIR / SEED_FILE)
+    past = read(DATA_DIR / PAST_SESSIONS_FILE)
     by_record = {record["mrn_no"]: record for record in records}
 
     def visit_of(mrn: str, at: int) -> Dict[str, Any]:

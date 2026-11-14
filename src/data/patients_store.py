@@ -5,12 +5,11 @@ batch and handed to append_patients). Assumes `src` is already on sys.path,
 matching every other module in this repo (from schema.X import Y).
 """
 
-import json
 import pathlib
 from typing import Any, Dict, List
 
 from schema.patients import PatientBiodata
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_PATH = pathlib.Path(__file__).parent / "patients.json"
 
@@ -18,7 +17,7 @@ DATA_PATH = pathlib.Path(__file__).parent / "patients.json"
 def load_patients() -> List[Dict[str, Any]]:
     if not DATA_PATH.exists():
         return []
-    return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    return read(DATA_PATH)
 
 
 def validate_patients(patients: List[Dict[str, Any]]) -> None:

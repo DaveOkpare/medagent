@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.assistant_identities_store import load_assistant_identities
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 TRAIN_SEEDS = "session_seeds.json"
@@ -121,8 +121,8 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
 
-    train = json.loads((DATA_DIR / TRAIN_SEEDS).read_text(encoding="utf-8"))
-    evaluation = json.loads((DATA_DIR / EVAL_SEEDS).read_text(encoding="utf-8"))
+    train = read(DATA_DIR / TRAIN_SEEDS)
+    evaluation = read(DATA_DIR / EVAL_SEEDS)
     held_by_train, held_by_eval = the_identities_in(train), the_identities_in(evaluation)
     shared = held_by_train & held_by_eval
     spare = the_identities_nobody_holds(load_assistant_identities(),

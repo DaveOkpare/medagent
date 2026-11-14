@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORTS = (("session_seeds.json", "patients.json"), ("session_seeds_eval.json", "patient_eval.json"))
@@ -73,9 +73,9 @@ def asking_who_they_are(tools: List[str]) -> List[str]:
 
 def _cohort(seeds_file: str, patients_file: str, dry_run: bool) -> Tuple[int, int]:
     """Settle one cohort, returning (segments now asking, patients they belong to)."""
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seeds_file)
     people = {entry["mrn_no"]: entry
-              for entry in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
+              for entry in read(DATA_DIR / patients_file)}
     segments, patients = 0, set()
     for mrn, entry in seeds.items():
         if not the_advice_has_to_fit_the_person(people.get(mrn) or {}):

@@ -46,7 +46,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
@@ -130,7 +130,7 @@ def the_subjects_settled(mrn: str, record: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's conversation subjects."""
     seed_file = COHORT_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seed_file)
     changed = sum(the_subjects_settled(mrn, record) for mrn, record in seeds.items())
     if changed and not dry_run:
         write(DATA_DIR / seed_file, seeds)

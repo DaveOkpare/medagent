@@ -10,6 +10,7 @@ import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_a_diagnosis_label_agree_with_its_code import (
     ASYMPTOMATIC_HIV_STATUS,
     AS_THE_CODE_READS,
@@ -42,8 +43,8 @@ THE_CODES_LEFT_TO_THE_CLASSIFICATION = {"B20.9", "B24"}
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_hiv_rows():

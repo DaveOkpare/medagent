@@ -22,6 +22,8 @@ import re
 
 import pytest
 
+from data.corpus_files import read
+
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"main": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "patient_eval.json")}
 THE_HEADER_SAYS_THE_CHILDREN_ARE_GROWN = re.compile(
@@ -40,8 +42,8 @@ def cohorts():
     """Every cohort's charts and records, keyed by cohort."""
     loaded = {}
     for cohort, (chart_name, record_name) in COHORTS.items():
-        charts = json.loads((DATA_DIR / chart_name).read_text(encoding="utf-8"))
-        records = json.loads((DATA_DIR / record_name).read_text(encoding="utf-8"))
+        charts = read(DATA_DIR / chart_name)
+        records = read(DATA_DIR / record_name)
         loaded[cohort] = (charts, {one["mrn_no"]: one for one in records})
     return loaded
 

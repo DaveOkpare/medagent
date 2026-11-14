@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.hold_the_weight_to_its_rate import (
     AS_A_NOTE_WRITES_IT,
     _as_the_record_writes_it,
@@ -183,8 +183,8 @@ def move_cohort(cohort: str, dry_run: bool) -> Dict[Tuple[str, int], List[Restat
         Visit to the figures that changed in it.
     """
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     changed: Dict[Tuple[str, int], List[Restated]] = {}
     for patient in patients:
         events = emr.get(patient["mrn_no"]) or []

@@ -21,7 +21,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -46,7 +45,7 @@ from sampling.emr_encounter_builder import (
 from data.screening_bloods import screen_for
 from schema.base import SeverityLevel
 from schema.EMR import EMRTimelineEvent
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str, str], ...] = (
@@ -247,8 +246,8 @@ def run_cohort(patients_file: str, emr_file: str, dry_run: bool) -> Counter:
     Returns:
         Counts of what was added across the cohort.
     """
-    patients = {patient["mrn_no"]: patient for patient in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = {patient["mrn_no"]: patient for patient in read(DATA_DIR / patients_file)}
+    emr = read(DATA_DIR / emr_file)
     counts: Counter = Counter()
     for mrn, events in emr.items():
         patient = patients.get(mrn)

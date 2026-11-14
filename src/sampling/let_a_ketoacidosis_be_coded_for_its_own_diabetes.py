@@ -31,6 +31,8 @@ from typing import Any, Dict, List, NamedTuple, Tuple
 
 from data import corpus_files
 
+from data.corpus_files import read
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -102,7 +104,7 @@ def quoted_for_type_two(events: List[Dict[str, Any]], row: AsACodeIsQuoted) -> i
 def _cohort(cohort: str) -> Dict[str, int]:
     """Recode one cohort's ketoacidoses, and the prose of the notes that quote them."""
     path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     counted = {"a code read against the record's own type": 0, "a note quoting it": 0}
     for mrn, events in charts.items():
         if not names_type_two_only(events):

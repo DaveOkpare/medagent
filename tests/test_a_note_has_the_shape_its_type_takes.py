@@ -11,10 +11,11 @@ daily progress notes and an inpatient note, all four-field SOAP notes over a fiv
 whose observation chart ran from day one to discharge. Each was written again in its own shape.
 """
 
-import json
 import pathlib
 
 import pytest
+
+from data.corpus_files import read
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = ("emr.json", "emr_eval.json")
@@ -34,7 +35,7 @@ THE_SHAPE_EACH_TYPE_TAKES = {
 
 
 def _notes(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     for mrn, encounters in emr.items():
         for encounter in encounters:
             note = encounter.get("note") or {}

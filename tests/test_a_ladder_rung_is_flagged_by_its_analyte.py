@@ -10,12 +10,12 @@ of protein; ketones, bacteria, ova and sugar do not belong in it at all, so any 
 finding.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_each_result_be_flagged_by_its_own_range import (
     AS_THE_RANGE_SHOULD_READ,
     A_LITTLE_ON_THE_LADDER,
@@ -38,7 +38,7 @@ def _metric(value, name="Protein", reference="Negative", abnormal=False):
 
 
 def _metrics(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     for mrn, encounters in emr.items():
         for encounter in encounters:
             for panel in encounter.get("lab_results") or ():

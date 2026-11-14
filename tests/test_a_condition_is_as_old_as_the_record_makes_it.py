@@ -14,12 +14,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_condition_be_as_old_as_the_record_makes_it import (
     AS_THE_NOTE_READS, AS_THE_SUMMARY_READS)
 
-THE_CHART = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-THE_ROSTER = json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
+THE_CHART = read(DATA_DIR / "emr.json")
+THE_ROSTER = read(DATA_DIR / "patients.json")
 
 
 def _the_visit(mrn, event_index):

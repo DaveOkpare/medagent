@@ -38,7 +38,7 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.geography import coordinates_for, locality_in, street_address
 from data.naming_cultures import places_the_person
 from sampling.give_each_name_one_people import with_these_words_changed
@@ -268,10 +268,10 @@ def _stores() -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     stores: Dict[str, Any] = {}
     for patients_file, emr_file, seed_file in COHORT_FILES:
         for name in (patients_file, emr_file, seed_file):
-            stores[name] = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+            stores[name] = read(DATA_DIR / name)
         patients.extend(stores[patients_file])
     for name in (SUMMARIES_FILE, PILOT_FILE):
-        stores[name] = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+        stores[name] = read(DATA_DIR / name)
     return patients, stores
 
 

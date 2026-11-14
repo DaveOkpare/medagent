@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.naming_cultures import THE_MOTHER_TONGUE_OF
 
 DATA_DIR = ROOT / "data"
@@ -66,7 +66,7 @@ def settled(patient: Dict[str, Any]) -> bool:
 
 def _cohort(path: Path, dry_run: bool) -> Tuple[int, int, int]:
     """Settle one cohort: (patients changed, given their own tongue, left as they were)."""
-    patients = json.loads(path.read_text(encoding="utf-8"))
+    patients = read(path)
     changed = sum(1 for patient in patients if settled(patient))
     theirs = sum(1 for patient in patients if mother_tongue_of(patient))
     if not dry_run:

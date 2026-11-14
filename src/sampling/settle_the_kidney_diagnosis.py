@@ -26,7 +26,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from dataclasses import dataclass
@@ -36,7 +35,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 # Every file that states a diagnosis by name, in both cohorts.
@@ -237,7 +236,7 @@ def settle_file(name: str, dry_run: bool) -> Dict[str, int]:
     Returns:
         What changed, by record number or by `every other record`.
     """
-    held = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    held = read(DATA_DIR / name)
     changed: Dict[str, int] = {}
     for correction in CORRECTIONS:
         count = sum(restate_throughout(row, correction.rewrites)

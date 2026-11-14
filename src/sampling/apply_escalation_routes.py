@@ -20,7 +20,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from collections import Counter
@@ -35,7 +34,7 @@ from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 from sampling.escalation_routes import EscalationRoute, route_for
 from schema.base import TriageOutcome
 from schema.patients import PatientBiodata
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str, str], ...] = (
@@ -123,8 +122,8 @@ def run_cohort(patients_file: str, seeds_file: str, dry_run: bool) -> Counter:
     Returns:
         Counts by route, plus how many segments changed.
     """
-    patients = {patient["mrn_no"]: patient for patient in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = {patient["mrn_no"]: patient for patient in read(DATA_DIR / patients_file)}
+    seeds = read(DATA_DIR / seeds_file)
     counts: Counter = Counter()
     for mrn, record in seeds.items():
         patient = patients[mrn]

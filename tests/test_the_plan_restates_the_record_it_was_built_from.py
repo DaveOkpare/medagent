@@ -7,11 +7,11 @@ corrected doses as live faults for exactly that reason.
 """
 
 import functools
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_plan_restate_the_record_it_was_built_from import (
     A_DOSE_THE_SILENT_NOTE_LEAVES,
     A_HIGHLIGHT,
@@ -55,8 +55,8 @@ A_SUMMARY_STATING_A_DIFFERENCE = (("PT000367", 22), ("PT000376", 20),
 def _cohort(cohort):
     """Read one cohort's profiles and charts once: each chart is tens of megabytes."""
     profiles_file, chart_file = COHORT_FILES[cohort]
-    return (json.loads((DATA_DIR / profiles_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / profiles_file),
+            read(DATA_DIR / chart_file))
 
 
 def _every_highlight():

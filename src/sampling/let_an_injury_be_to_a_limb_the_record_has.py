@@ -39,7 +39,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 DATA_DIR = ROOT / "data"
@@ -270,8 +270,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's injuries onto the limbs their records still have."""
     patients_file, emr_file = COHORT_FILES[cohort]
     patients_path, emr_path = DATA_DIR / patients_file, DATA_DIR / emr_file
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    emr = read(emr_path)
     held = {str(patient["mrn_no"]): patient for patient in patients}
     counted: Dict[str, int] = {}
     for row in AS_THE_SIDE_READS:

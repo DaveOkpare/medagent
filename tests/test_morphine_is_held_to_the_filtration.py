@@ -7,11 +7,11 @@ these settings have -- at half the dose, eight-hourly; and where the note beside
 morphine was given as needed, the order says so too.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_drug_be_one_the_patient_can_take import (
     A_FAILING_FILTRATION,
     A_SCHEDULE_TOO_OFTEN_FOR_A_FAILING_KIDNEY,
@@ -83,7 +83,7 @@ def test_an_instruction_to_adjust_as_needed_is_not_an_as_needed_dose():
 
 @pytest.mark.parametrize("emr_file", COHORTS)
 def test_no_standing_morphine_order_outruns_a_failing_kidney(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     outrunning = []
     for mrn, encounters in emr.items():
         measured = the_filtration_rates_in(encounters)

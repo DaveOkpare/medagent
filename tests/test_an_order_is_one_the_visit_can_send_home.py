@@ -5,9 +5,9 @@ the patient away before the second dose is due. Each is now the form that goes h
 solution, oral ondansetron, rectal diazepam, and a single litre of Ringer's lactate run in clinic.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_an_order_be_one_the_visit_can_send_home import (
     AS_AN_ORDER_IS_SENT_HOME,
     AS_THE_PASSAGE_READS,
@@ -38,8 +38,8 @@ A_SCHEDULE_A_CLINIC_ATTENDS_FOR = {"once daily", "once weekly", "once monthly", 
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_visit(encounters, at):

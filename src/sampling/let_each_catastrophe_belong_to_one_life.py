@@ -54,7 +54,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent / "viz"))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.apply_conversation_length import normalised, raw_multiplier, rescale_session
 from sampling.disperse_catastrophe_clusters import (
     LANGUAGE_BY_ETHNICITY,
@@ -603,9 +603,9 @@ def the_plan_written(mrn: str, encounters: List[Dict[str, Any]]) -> int:
 
 def _run(dry_run: bool) -> Dict[str, Any]:
     """Give each catastrophe a life of its own."""
-    patients = json.loads((DATA_DIR / PATIENT_FILE).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / EMR_FILE).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / SEED_FILE).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / PATIENT_FILE)
+    emr = read(DATA_DIR / EMR_FILE)
+    seeds = read(DATA_DIR / SEED_FILE)
     counted: Dict[str, Any] = {"a group of illnesses moved to a life of its own": 0,
                                "an ordinary childhood illness no longer rated severe": 0,
                                "a first psychosis that was a delirium": 0,

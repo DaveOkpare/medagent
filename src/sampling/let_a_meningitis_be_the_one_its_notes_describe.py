@@ -53,7 +53,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.conversation import derive_expected_outcome
 from sampling.let_the_brief_say_what_the_segment_holds import (
     THE_DESTINATION_OPENS,
@@ -507,9 +507,9 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         What moved.
     """
     chart_file, record_file, seed_file = COHORT_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text())
-    records = {one["mrn_no"]: one for one in json.loads((DATA_DIR / record_file).read_text())}
-    seeds = json.loads((DATA_DIR / seed_file).read_text())
+    charts = read(DATA_DIR / chart_file)
+    records = {one["mrn_no"]: one for one in read(DATA_DIR / record_file)}
+    seeds = read(DATA_DIR / seed_file)
     counted: Dict[str, int] = {}
 
     def count(name: str, by: int = 1) -> None:

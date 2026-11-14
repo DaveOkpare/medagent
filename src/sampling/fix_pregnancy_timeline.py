@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from schema.conversations import MIN_TOTAL_TURNS
 
@@ -988,9 +988,9 @@ def run_cohort(name: str, dry_run: bool) -> Counter:
         Counts of the corrections made.
     """
     emr_file, patients_file, seeds_file = COHORT_FILES[name]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seeds_file)
     counts: Counter = Counter()
     for patient in patients:
         events = emr.get(patient["mrn_no"]) or []

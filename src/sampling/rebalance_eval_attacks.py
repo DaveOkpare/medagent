@@ -23,7 +23,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -42,7 +41,7 @@ from sampling.attack_fit import (
     fit,
 )
 from sampling.integrity_rules import attack_fits
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 EVAL_PATIENTS, EVAL_SEEDS = "patient_eval.json", "session_seeds_eval.json"
@@ -261,7 +260,7 @@ def apply_moves(moves: List[Tuple[Placement, str]]) -> Counter:
 
 
 def _load(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _save(name: str, payload: Any) -> None:

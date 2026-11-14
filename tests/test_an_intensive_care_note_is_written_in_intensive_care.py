@@ -5,7 +5,6 @@ in neither cohort does a visit's note type sit under a care setting the corpus's
 implausible for it, and the record's metadata and the plan's copy of it agree.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -14,14 +13,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.audit_emr_content import _IMPLAUSIBLE_NOTE_TYPES_FOR_SETTING
 from sampling.let_an_intensive_care_note_be_written_in_intensive_care import (
     AS_THE_SETTING_IS_RECORDED, COHORT_FILES, recorded, the_visit_at)
 
-THE_RECORDS = {cohort: json.loads((DATA_DIR / seeds).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / seeds)
                for cohort, (seeds, _) in COHORT_FILES.items()}
-THE_CHARTS = {cohort: json.loads((DATA_DIR / chart).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / chart)
               for cohort, (_, chart) in COHORT_FILES.items()}
 A_VISIT_WORTH_TRUSTING = {"train": 7000, "eval": 2000}
 

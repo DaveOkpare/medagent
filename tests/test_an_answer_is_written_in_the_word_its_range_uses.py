@@ -5,7 +5,6 @@ neither cohort is a result judged against "Negative" written as a dash, so every
 the corpus can be read against the range beside it.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -14,11 +13,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_an_answer_be_written_in_the_word_its_range_uses import (
     COHORT_FILES, answered, the_answer_its_range_uses)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in COHORT_FILES.items()}
 A_NEGATIVE_WORTH_TRUSTING = {"train": 4000, "eval": 1000}
 
@@ -35,9 +34,9 @@ def the_results_of(cohort):
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
 def test_the_audit_reads_the_negatives_rather_than_finding_none(cohort):
-    read = [metric for _, _, metric in the_results_of(cohort)
+    found = [metric for _, _, metric in the_results_of(cohort)
             if str(metric.get("reference_range") or "").strip().lower() == "negative"]
-    assert len(read) >= A_NEGATIVE_WORTH_TRUSTING[cohort]
+    assert len(found) >= A_NEGATIVE_WORTH_TRUSTING[cohort]
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))

@@ -8,6 +8,7 @@ it. The site now follows the body the record has, and the interval follows its o
 import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_an_osteomyelitis_be_in_a_bone_the_record_still_has import (
     AS_THE_PASSAGE_READS,
     AS_THE_PLAN_READS,
@@ -27,11 +28,11 @@ DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 
 
 def _emr():
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "emr.json")
 
 
 def _patient():
-    return next(one for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
+    return next(one for one in read(DATA_DIR / "patients.json")
                 if str(one["mrn_no"]) == THE_RECORD)
 
 

@@ -47,7 +47,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -57,7 +56,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"),
@@ -259,7 +258,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     _, emr_file = COHORT_FILES[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     tally: Counter = Counter()
     corrected = sum(the_passages_corrected(record, tally) for record in emr.items())
     if corrected and not dry_run:

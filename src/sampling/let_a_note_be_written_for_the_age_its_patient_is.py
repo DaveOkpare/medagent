@@ -94,7 +94,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -945,8 +945,8 @@ def _settle(dry_run: bool) -> Dict[str, int]:
     """
     charts, rosters, by_record = {}, {}, {}
     for cohort, (chart_file, record_file) in COHORT_FILES.items():
-        charts[cohort] = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-        rosters[cohort] = json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))
+        charts[cohort] = read(DATA_DIR / chart_file)
+        rosters[cohort] = read(DATA_DIR / record_file)
         by_record.update({record["mrn_no"]: record for record in rosters[cohort]})
 
     def chart_of(mrn: str) -> Any:

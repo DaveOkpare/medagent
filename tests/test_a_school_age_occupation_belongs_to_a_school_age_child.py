@@ -11,7 +11,6 @@ sickle cell patients are not contradictions. And a school occupation's upper bou
 over-age enrolment that is routine across this corpus's countries.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -20,14 +19,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.audit_persona_realism import _THE_AGES_A_SCHOOL_BELONGS_TO, check_age_occupation
 from sampling.audit_session_seeds import _demographic_issue_at_either_age
 from sampling.conversation import category_condition_demographic_issue as check_category_demographics
 from sampling.let_a_school_age_occupation_belong_to_a_school_age_child import (
     AS_THE_OCCUPATION_FITS_THE_AGE, RECORD_FILES, WHERE_THE_OCCUPATION_IS, fitted)
 
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in RECORD_FILES.items()}
 A_RECORD_WORTH_TRUSTING = {"train": 1400, "eval": 400}
 GERIATRIC = "Geriatric & Elderly Care"
@@ -146,11 +145,10 @@ A_TRADE_RATHER_THAN_A_SCHOOL = ("apprentice", "tailor", "trader", "farmer", "mec
 
 def test_no_child_too_young_for_a_trade_is_recorded_in_one():
     """An apprenticeship is ordinary from twelve in these settings; at four it is not an answer."""
-    import json
 
     adrift = [(patient["mrn_no"], patient["age"], patient.get("occupation"))
               for name in ("patients.json", "patient_eval.json")
-              for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+              for patient in read(ROOT / "src" / "data" / name)
               if float(patient.get("age") or 99) < AN_APPRENTICESHIP_IS_ORDINARY_FROM
               and any(word in str(patient.get("occupation") or "").lower()
                       for word in A_TRADE_RATHER_THAN_A_SCHOOL)]
@@ -159,14 +157,13 @@ def test_no_child_too_young_for_a_trade_is_recorded_in_one():
 
 def test_an_apprenticeship_from_twelve_is_left_where_the_corpus_writes_it():
     """Nine records carry one between twelve and fourteen, and none of them is this pass's."""
-    import json
 
     from sampling.let_a_school_age_occupation_belong_to_a_school_age_child import (
         AS_THE_OCCUPATION_FITS_THE_AGE)
 
     kept = [patient["mrn_no"]
             for name in ("patients.json", "patient_eval.json")
-            for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+            for patient in read(ROOT / "src" / "data" / name)
             if AN_APPRENTICESHIP_IS_ORDINARY_FROM <= float(patient.get("age") or 0) <= 14
             and "apprentice" in str(patient.get("occupation") or "").lower()]
     named = {row.mrn for rows in AS_THE_OCCUPATION_FITS_THE_AGE.values() for row in rows}

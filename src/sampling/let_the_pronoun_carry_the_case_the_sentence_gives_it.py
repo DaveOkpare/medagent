@@ -29,7 +29,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("emr.json", "session_seeds.json"),
@@ -102,7 +102,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     changed = 0
     written = []
     for name in COHORT_FILES[cohort]:
-        held = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+        held = read(DATA_DIR / name)
         held, moved = the_prose_settled(held)
         changed += moved
         if moved:

@@ -1,11 +1,11 @@
 """Where a patient is, and how a dispatcher would reach them."""
 
-import json
 import re
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from data.geography import (
     COUNTRY_BY_NATIONALITY,
     PLACE_COORDINATES,
@@ -21,8 +21,8 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
 
 
 def _patients():
-    return (json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
-            + json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8")))
+    return (read(DATA_DIR / "patients.json")
+            + read(DATA_DIR / "patient_eval.json"))
 
 
 # ==========================================================================

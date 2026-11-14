@@ -1,11 +1,11 @@
 """Building one request per chat segment, and validating what comes back."""
 
-import json
 import re
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.config import BatchJobConfig
 from jobs.segment_details.build_batch_input import CUSTOM_ID_PARTS, custom_id, parse_custom_id, segment_prompts
 from jobs.segment_details.context import (
@@ -26,7 +26,7 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
 
 
 def _load(name):
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _segment(**overrides):

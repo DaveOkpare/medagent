@@ -5,7 +5,6 @@ obesity follow-up and was graded life-threatening and acute from the typhoid adm
 beside it.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -14,17 +13,17 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_walkthrough_be_graded_by_the_visit_it_explains import (
     AS_THE_VISIT_IS_EXPLAINED, AsTheVisitIsExplained, is_already_graded_by, the_segment_regraded)
 from schema.base import AcuityLevel, ComorbidityBurden, SeverityLevel, derive_complexity_tier
 
-THE_SEEDS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_SEEDS = {name: read(DATA_DIR / f"{name}.json")
              for name in ("session_seeds", "session_seeds_eval")}
 THE_ROSTERS = {name: {patient["mrn_no"]: patient for patient in
-                      json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))}
+                      read(DATA_DIR / f"{name}.json")}
                for name in ("patients", "patient_eval")}
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 ACUTE_ON_CHRONIC_OPENS = "This is acute-on-chronic: "
 

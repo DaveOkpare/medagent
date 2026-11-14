@@ -6,12 +6,12 @@ ischaemic stroke, on a schedule -- a loading dose then 75 mg daily, or a fortnig
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_an_antiplatelet_be_the_drug_it_is import (
     ORDERS_NAMING_THE_WRONG_DRUG,
     THE_DOSE_THE_CORPUS_WRITES,
@@ -38,7 +38,7 @@ WHOSE_ANTIPLATELET_WAS_RENAMED = (
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(cohort, mrn, at):

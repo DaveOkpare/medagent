@@ -82,7 +82,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -682,8 +682,8 @@ def the_timeline_settled(patient: Dict[str, Any]) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's orders against the pregnancies they are written in."""
     chart_file, patient_file = CHART_FILES[cohort], PATIENT_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / chart_file)
+    patients = read(DATA_DIR / patient_file)
     counted = {reason: 0 for reason in
                (*AS_THE_CHART_IS_COUNTED.values(), WHERE_HIGHLIGHTS_ARE_COUNTED,
                 WHERE_SUMMARIES_ARE_COUNTED, WHERE_QUOTATIONS_ARE_COUNTED)}
@@ -694,7 +694,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         settled = the_timeline_settled(patient)
         counted[WHERE_HIGHLIGHTS_ARE_COUNTED] += settled["highlights"]
         counted[WHERE_SUMMARIES_ARE_COUNTED] += settled["summaries"]
-    seeds = json.loads((DATA_DIR / SEED_FILES[cohort]).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / SEED_FILES[cohort])
     for row in AS_THE_SUMMARY_SHOULD_READ:
         if row.mrn in seeds:
             counted[WHERE_QUOTATIONS_ARE_COUNTED] += the_quotation_of(seeds[row.mrn], row)

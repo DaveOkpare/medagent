@@ -34,7 +34,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILE = "emr.json"
@@ -231,9 +231,9 @@ def _run(dry_run: bool) -> Dict[str, int]:
     """
     chart_path, record_path, seed_path = (DATA_DIR / CHART_FILE, DATA_DIR / RECORD_FILE,
                                          DATA_DIR / SEED_FILE)
-    chart = json.loads(chart_path.read_text(encoding="utf-8"))
-    records = json.loads(record_path.read_text(encoding="utf-8"))
-    seeds = json.loads(seed_path.read_text(encoding="utf-8"))
+    chart = read(chart_path)
+    records = read(record_path)
+    seeds = read(seed_path)
     by_record = {one["mrn_no"]: one for one in records}
 
     counted = {"a note claiming a loss its chart denies": 0,

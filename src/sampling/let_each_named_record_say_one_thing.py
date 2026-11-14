@@ -137,7 +137,7 @@ from typing import Any, Dict, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_chart_open_on_the_arrival_it_recorded import the_arrival_row
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 from sampling.let_no_patient_carry_more_than_two_catastrophes import the_burden_of, the_tier_for
@@ -3505,8 +3505,8 @@ def the_header_settled(patient: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's named records."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     notes = sum(the_notes_settled(patient["mrn_no"], emr.get(patient["mrn_no"]) or [])
                 for patient in patients)
     headers = sum(the_header_settled(patient) for patient in patients)

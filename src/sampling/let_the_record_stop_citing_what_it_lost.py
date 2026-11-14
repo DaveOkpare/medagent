@@ -38,7 +38,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 import semantic_checks as checks
 
@@ -206,7 +206,7 @@ def citations_settled(encounters: List[Dict[str, Any]]) -> Counter:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Hold one cohort's citations to the admissions they name."""
     emr_file = COHORT_FILES[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     counted: Counter = Counter()
     for encounters in emr.values():
         settled = citations_settled(encounters)

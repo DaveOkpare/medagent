@@ -20,7 +20,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -32,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 
 import semantic_checks as checks
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.presentation_axes import facet_of
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
@@ -115,7 +114,7 @@ def vary_cohort(cohort: str, dry_run: bool) -> Tuple[Counter, int]:
         (counter of what was varied, how many briefs changed).
     """
     _, _, seed_file = COHORT_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seed_file)
     tally: Counter = Counter()
     changed = sum(vary_topics(mrn, seed, tally) for mrn, seed in seeds.items())
     if not dry_run:

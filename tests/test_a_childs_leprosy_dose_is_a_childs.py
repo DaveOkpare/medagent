@@ -5,9 +5,9 @@ Two children under ten, weighing 15.7 and 16.8 kg, were taking the ten-to-fourte
 weight, and six orders, five passages and four highlights now say so.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_a_childs_leprosy_dose_be_a_childs import (
     AS_THE_HIGHLIGHT_READS,
     AS_THE_ORDER_READS,
@@ -34,8 +34,8 @@ THE_CHILD_THE_BAND_FITS = "PT000308"
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_leprosy_visits():

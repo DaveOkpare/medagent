@@ -20,7 +20,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from schema.base import PregnancyStatus
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_a_detail_agree_with_the_record_that_holds_it import (
@@ -29,9 +29,9 @@ from sampling.let_a_detail_agree_with_the_record_that_holds_it import (
     recorded, settled, settled_in_the_header, the_header_block_holding,
     the_passage_holding, the_plan_item_at, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in RECORD_FILES.items()}
 A_FIGURE = re.compile(r"-?\d+(?:\.\d+)?")
 A_MOTHER = re.compile(r"\b(?:single mother|mother of|widowed mother)\b", re.I)

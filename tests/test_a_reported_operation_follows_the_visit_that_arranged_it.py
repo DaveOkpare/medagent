@@ -5,11 +5,11 @@ rather than the roster: the patient's problem list, the visit before the one car
 and the kind of note that carries it.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_reported_operation_follow_the_visit_that_arranged_it import (
     REPORTED_WHERE_IT_WAS_ARRANGED,
     REPORTED_WHERE_IT_WAS_NOT_ARRANGED,
@@ -30,17 +30,17 @@ OPERATIONS_THE_CORPUS_REPORTS = 5
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one for one in
-                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 read(DATA_DIR / "patient_eval.json")})
     return both
 
 

@@ -11,6 +11,7 @@ import pathlib
 import re
 from collections import defaultdict
 
+from data.corpus_files import read
 from sampling.let_a_condition_keep_one_code_in_one_record import (
     AS_THE_CODE_READS,
     AS_THE_NAME_READS,
@@ -36,8 +37,8 @@ A_PAIR_A_RECORD_MAY_HOLD_BOTH_OF = {("D57.0", "D57.1"), ("I16.0", "I16.1"), ("N4
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_codes_by_condition(emr):

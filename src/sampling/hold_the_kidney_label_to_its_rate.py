@@ -30,7 +30,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.hold_the_kidney_on_its_level import A_FILTRATION_RATE
 from sampling.hold_the_failing_kidney_to_its_course import AN_INJURY_ON_TOP
@@ -296,7 +296,7 @@ def _chronic_baseline(encounters: List[Dict[str, Any]]) -> Dict[int, Optional[fl
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's kidney labels."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     totals: Dict[str, int] = {}
     for encounters in emr.values():
         baselines = _chronic_baseline(encounters)

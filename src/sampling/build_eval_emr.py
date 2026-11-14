@@ -48,7 +48,7 @@ from schema.EMR import (
     VitalSigns,
 )
 from schema.profession import ClinicalOfficer, Doctor
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DEFAULT_SEED = 20260812
 IN_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
@@ -289,9 +289,9 @@ def patients_needing_emr(patients: List[Dict[str, Any]], existing_emr: Dict[str,
 
 
 def main(seed: int = DEFAULT_SEED, dry_run: bool = False, force: bool = False) -> None:
-    patients = json.loads(IN_PATH.read_text(encoding="utf-8"))
+    patients = read(IN_PATH)
     existing_emr: Dict[str, List[Dict[str, Any]]] = {} if force else (
-        json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else {})
+        read(OUT_PATH) if OUT_PATH.exists() else {})
 
     targets = patients if force else patients_needing_emr(patients, existing_emr)
     if not targets:

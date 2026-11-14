@@ -13,19 +13,21 @@ from typing import Any, Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from data.corpus_files import read
+
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
 _GAP = r"[\s  ]*"
 
 
 def _emr(mrn: str) -> List[Dict[str, Any]]:
     """One patient's visits, as the corpus holds them."""
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))[mrn]
+    return read(DATA_DIR / "emr.json")[mrn]
 
 
 def _patient(mrn: str) -> Dict[str, Any]:
     """One patient's entry, as the corpus holds it."""
     return next(entry for entry in
-                json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
+                read(DATA_DIR / "patients.json")
                 if entry["mrn_no"] == mrn)
 
 
@@ -175,7 +177,7 @@ def test_a_childs_fluid_order_stays_with_the_children():
     )
 
     for cohort in ("patients.json", "patient_eval.json"):
-        for patient in json.loads((DATA_DIR / cohort).read_text(encoding="utf-8")):
+        for patient in read(DATA_DIR / cohort):
             if (patient.get("age") or 0) >= A_CHILD_IS_UNDER:
                 for entry in patient.get("expected_event_timeline") or []:
                     assert A_CHILDS_FLUID_ORDER not in str(entry.get("encounter_summary") or ""), (

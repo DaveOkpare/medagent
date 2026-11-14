@@ -16,13 +16,12 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -114,7 +113,7 @@ def separate(evaluation: List[Dict[str, Any]], eval_emr: Dict[str, Any], shared_
 
 
 def _load(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _save(name: str, payload: Any) -> None:

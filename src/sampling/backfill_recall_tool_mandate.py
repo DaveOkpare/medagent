@@ -21,7 +21,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -29,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from schema.tools import AbstractTask
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -44,7 +43,7 @@ def backfill(sessions_path: Path, dry_run: bool) -> int:
     Returns:
         Number of segments backfilled.
     """
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    session_seeds = read(sessions_path)
     backfilled = 0
     touched_sessions = set()
     for mrn, record in session_seeds.items():

@@ -6,9 +6,9 @@ record in nine places is restored, and the list of belt peoples gains the Toubou
 happen again.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_the_illness_belong_where_the_patient_lives import (
     AS_IT_HAPPENS_ELSEWHERE,
     AS_IT_HAPPENS_IN_THE_BELT,
@@ -33,8 +33,8 @@ def the_segments():
     """Every segment in either cohort, with its patient and the sitting it belongs to."""
     for patient_file, seed_file, _ in COHORTS.values():
         people = {one["mrn_no"]: one
-                  for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+                  for one in read(DATA_DIR / patient_file)}
+        seeds = read(DATA_DIR / seed_file)
         for mrn, record in seeds.items():
             patient = people.get(mrn)
             if patient is None:
@@ -66,7 +66,7 @@ def test_the_restored_conversations_name_the_epidemic_their_charts_record():
 
 
 def test_the_recap_of_a_restored_conversation_names_it_too():
-    recaps = json.loads((DATA_DIR / THE_RECAPS).read_text(encoding="utf-8"))
+    recaps = read(DATA_DIR / THE_RECAPS)
     for mrn, session_id, _ in AS_THE_BELT_IS_HOME_TO_THEM_AFTER_ALL:
         said = next(recap for recap in recaps[mrn] if recap["session_id"] == session_id)
         assert AS_IT_HAPPENS_IN_THE_BELT in said["topics"]
@@ -82,7 +82,7 @@ def test_the_only_epidemic_meningitis_charts_are_the_restored_patients():
     recorded = set()
     for patient_file, _, emr_file in COHORTS.values():
         del patient_file
-        for mrn, events in json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")).items():
+        for mrn, events in read(DATA_DIR / emr_file).items():
             for event in events:
                 for found in event["metadata"].get("diagnoses") or ():
                     if "mening" in found["name"].lower() and A_CLAIM_OF_SPREAD.search(

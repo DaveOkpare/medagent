@@ -17,7 +17,6 @@ Usage:
     python src/sampling/boost_eval_health_beliefs.py [--dry-run]
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -31,7 +30,7 @@ from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import derive_expected_outcome, derive_mandatory_tools
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 CATEGORY = ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION
@@ -111,9 +110,9 @@ def main() -> None:
     patients_path = DATA_DIR / "patient_eval.json"
     emr_path = DATA_DIR / "emr_eval.json"
 
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
-    patients_by_mrn = {p["mrn_no"]: p for p in json.loads(patients_path.read_text(encoding="utf-8"))}
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    session_seeds = read(sessions_path)
+    patients_by_mrn = {p["mrn_no"]: p for p in read(patients_path)}
+    emr = read(emr_path)
 
     used_mrns: set = set()
     touched_sessions = set()

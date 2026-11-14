@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from schema.EMR import DosageUnit, Frequency, Route
 from sampling.let_the_treatment_be_one_they_can_obtain import (
     AN_INSULIN_MISTYPED,
@@ -29,7 +30,7 @@ IMMUNOGLOBULIN_OR_LINAGLIPTIN_OR_REMDESIVIR = re.compile(
 @pytest.fixture(scope="module")
 def records():
     """Both cohorts' records, keyed by file name."""
-    return {name: json.loads((DATA_DIR / name).read_text(encoding="utf-8")) for name in COHORTS}
+    return {name: read(DATA_DIR / name) for name in COHORTS}
 
 
 def _orders(encounter):

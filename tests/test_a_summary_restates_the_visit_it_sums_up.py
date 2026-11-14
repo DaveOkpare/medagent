@@ -4,12 +4,12 @@ Covers `let_a_summary_restate_the_visit_it_sums_up`. Every figure is re-derived 
 vitals or its own narrative rather than compared with the roster's words.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_summary_restate_the_visit_it_sums_up import (
     AN_OBSERVATION_RESTATED,
     A_NURSING_WEIGHT_RESTATED,
@@ -36,17 +36,17 @@ AN_ADULT = 18.0
 
 @pytest.fixture(scope="module")
 def charts():
-    main = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    main.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    main = read(DATA_DIR / "emr.json")
+    main.update(read(DATA_DIR / "emr_eval.json"))
     return main
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one
-                 for one in json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 for one in read(DATA_DIR / "patient_eval.json")})
     return both
 
 

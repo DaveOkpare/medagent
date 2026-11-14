@@ -48,7 +48,7 @@ from typing import Any, Dict, List, Optional, Set
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from schema.base import derive_triage_category
 from schema.conversations import TriageOutcome
 from sampling.add_segment_details import _SEVERITY_LAY
@@ -503,9 +503,9 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Put one cohort's conversations to the urgency their illnesses carry."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         for correction, how_many in settled(patient, emr.get(patient["mrn_no"]) or [],

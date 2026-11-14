@@ -6,12 +6,12 @@ the wording.
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_an_acute_stroke_keep_the_pressure_it_needs import (
     AS_THE_TARGET_READS,
     VISITS_DRIVING_IT_DOWN,
@@ -32,7 +32,7 @@ LEAVES_IT_PERMISSIVE = re.compile(r"permissive|220/120|220 mmHg|<\s*18[05]|<\s
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):

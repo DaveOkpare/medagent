@@ -9,6 +9,7 @@ import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_the_backbone_be_one_a_failed_kidney_allows import (
     AS_THE_RECITAL_READS,
     AS_THE_SCREEN_READS,
@@ -31,8 +32,8 @@ WHOSE_TENOFOVIR_TREATS_A_HEPATITIS = {"PT000054", "PT000082", "PT000295"}
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def test_no_order_the_clearance_forbids_is_left_outside_a_hepatitis_record():

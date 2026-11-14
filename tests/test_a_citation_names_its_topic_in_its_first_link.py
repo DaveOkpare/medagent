@@ -16,9 +16,9 @@ unnoticed. It was eighty-six until
 meningitis-belt epidemic their own charts record, which is the illness their citations name.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.integrity_rules import (
     EMR_GROUNDED_TYPES,
     DT,
@@ -61,9 +61,9 @@ def the_grounded_segments():
     """Every segment in either cohort that is grounded in a past visit, with its context."""
     for cohort, (patient_file, seed_file, emr_file) in COHORTS.items():
         people = {one["mrn_no"]: one
-                  for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+                  for one in read(DATA_DIR / patient_file)}
+        seeds = read(DATA_DIR / seed_file)
+        emr = read(DATA_DIR / emr_file)
         for mrn, record in seeds.items():
             patient = people.get(mrn)
             if patient is None:

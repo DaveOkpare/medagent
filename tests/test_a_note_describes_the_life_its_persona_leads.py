@@ -5,12 +5,12 @@ its own patient's `occupation`; the rest pin the roster's shape, because the wor
 and a mistyped span would silently do nothing.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_note_describe_the_life_its_persona_leads import (
     A_TRADE_THE_PERSONA_IS_NOT,
     settled,
@@ -37,17 +37,17 @@ NO_LONGER_WORKING = {"PT000747", "PT000917", "PT001042"}
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one for one in
-                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 read(DATA_DIR / "patient_eval.json")})
     return both
 
 

@@ -48,7 +48,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -59,7 +58,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.condition_profiles import profile_for
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import derive_expected_outcome
 from sampling.integrity_corrections import clamp_severity
@@ -267,10 +266,10 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     patient_file, seed_file, emr_file = COHORT_FILES[cohort]
-    roster = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    roster = read(DATA_DIR / patient_file)
     people = {patient["mrn_no"]: patient for patient in roster}
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seed_file)
+    emr = read(DATA_DIR / emr_file)
     tally: Counter = Counter()
     for record in seeds.items():
         tally.update(the_record_settled(record, people, emr))

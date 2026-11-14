@@ -20,7 +20,7 @@ import json
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -48,7 +48,7 @@ def _summarize_session(session: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def build_for_cohort(sessions_path: Path) -> Dict[str, List[Dict[str, Any]]]:
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    session_seeds = read(sessions_path)
     out: Dict[str, List[Dict[str, Any]]] = {}
     for mrn, record in session_seeds.items():
         out[mrn] = [_summarize_session(s) for s in record["sessions"]]

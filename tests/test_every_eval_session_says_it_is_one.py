@@ -8,7 +8,6 @@ The key-set census is here too. A misspelled or absent key is invisible to every
 the shapes are swept rather than the values.
 """
 
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -18,12 +17,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_every_eval_session_say_it_is_one import (
     AS_THE_SESSION_IS_FLAGGED, SEED_FILES, THE_FIELD_THE_FLAG_FOLLOWS, WHERE_THE_FLAG_IS,
     flagged, the_flag_its_siblings_hold, the_session_of)
 
-THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_SEEDS = {cohort: read(DATA_DIR / filename)
              for cohort, filename in SEED_FILES.items()}
 A_SESSION_WORTH_TRUSTING = 8000
 # The graded sessions of the eval cohort, so a re-score read against an empty corpus fails.
@@ -116,7 +115,7 @@ def test_every_stored_difficulty_score_is_the_one_todays_corpus_gives():
     from sampling.select_benchmark_sessions import build_corpus_frequencies, score_session
 
     records = {one["mrn_no"]: one for one in
-               json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
+               read(DATA_DIR / "patient_eval.json")}
     conditions, categories = build_corpus_frequencies(THE_SEEDS["eval"])
     adrift = []
     scored = 0

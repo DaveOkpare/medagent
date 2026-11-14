@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_record_answer_to_what_it_already_holds import (
     AN_ORDER_READS,
     AS_A_DIAGNOSIS_READS,
@@ -43,13 +44,13 @@ A_WOMANS_HAEMOGLOBIN_TOPS_OUT_AT = 15.5
 
 @functools.lru_cache(maxsize=None)
 def charts(cohort):
-    return json.loads((DATA_DIR / CHART_FILES[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / CHART_FILES[cohort])
 
 
 @functools.lru_cache(maxsize=None)
 def headers(cohort):
     return {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / RECORD_FILES[cohort]).read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / RECORD_FILES[cohort])}
 
 
 def the_field(row):

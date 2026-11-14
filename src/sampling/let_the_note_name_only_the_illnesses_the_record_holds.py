@@ -77,7 +77,7 @@ from typing import Any, Dict, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "patient_eval.json")}
@@ -434,8 +434,8 @@ def the_doses_brought_down(encounters: Dict[str, Any], patients: Sequence[Dict[s
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's notes."""
     emr_file, patient_file = COHORT_FILES[cohort]
-    encounters = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    encounters = read(DATA_DIR / emr_file)
+    patients = read(DATA_DIR / patient_file)
     settled = dict(the_illnesses_named(encounters, cohort))
     settled.update(the_doses_brought_down(encounters, patients, cohort))
     if settled and not dry_run:

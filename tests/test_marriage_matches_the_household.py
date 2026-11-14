@@ -8,6 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_the_marriage_match_the_household import (
     MARRIED,
     WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE,
@@ -74,11 +75,10 @@ def test_a_married_patient_whose_household_is_not_read_by_hand_is_left_alone():
 
 def test_every_household_read_by_hand_names_a_status_the_cohort_already_uses():
     """`marital_status` is free text, so the only guard is that these are spellings in use."""
-    import json
 
     standing = {str(patient.get("marital_status"))
                 for name in ("patients.json", "patient_eval.json")
-                for patient in json.loads((ROOT / "src" / "data" / name).read_text())}
+                for patient in read(ROOT / "src" / "data" / name)}
     assert set(WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE.values()) <= standing
 
 
@@ -96,7 +96,6 @@ def test_a_household_raising_them_alone_is_read_as_one():
 
 
 def test_no_patient_is_partnered_beside_a_household_that_raises_them_alone():
-    import json
     import re
 
     from sampling.let_the_marriage_match_the_household import (
@@ -104,7 +103,7 @@ def test_no_patient_is_partnered_beside_a_household_that_raises_them_alone():
 
     adrift = [patient["mrn_no"]
               for name in ("patients.json", "patient_eval.json")
-              for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+              for patient in read(ROOT / "src" / "data" / name)
               if is_partnered(str(patient.get("marital_status") or ""))
               and RAISING_THEM_ALONE.search(
                   str((patient.get("sociocultural") or {}).get("household_structure") or ""))]
@@ -112,12 +111,11 @@ def test_no_patient_is_partnered_beside_a_household_that_raises_them_alone():
 
 
 def test_no_patient_is_monogamous_beside_a_household_of_co_wives():
-    import json
     import re
 
     adrift = [patient["mrn_no"]
               for name in ("patients.json", "patient_eval.json")
-              for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+              for patient in read(ROOT / "src" / "data" / name)
               if re.search(r"monogam", str(patient.get("marital_status") or ""), re.I)
               and re.search(r"polygam",
                             str((patient.get("sociocultural") or {}).get("household_structure")

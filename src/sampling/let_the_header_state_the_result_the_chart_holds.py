@@ -29,7 +29,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -39,7 +38,7 @@ from typing import Any, Dict, List, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"),
@@ -187,8 +186,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     patient_file, emr_file = COHORT_FILES[cohort]
     path = DATA_DIR / patient_file
-    patients = json.loads(path.read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(path)
+    emr = read(DATA_DIR / emr_file)
     tally: Counter = Counter()
     if the_highlights_settled(patients, emr, tally) and not dry_run:
         write(path, patients)

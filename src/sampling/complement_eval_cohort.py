@@ -25,7 +25,6 @@ Usage:
 
 import argparse
 import hashlib
-import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -42,7 +41,7 @@ from sampling.reroute_implausible_topics import (
     is_swappable,
     recomputed_dispatch,
 )
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 TRAIN_PATIENTS, TRAIN_SEEDS = "patients.json", "session_seeds.json"
@@ -430,7 +429,7 @@ def _retopic(segment: Dict[str, Any], was: Placement, now: Placement) -> None:
 
 
 def _load(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _save(name: str, payload: Any) -> None:

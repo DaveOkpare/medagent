@@ -12,11 +12,11 @@ visits is what a corpus of healthy outpatients looks like.
 """
 
 import collections
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.encounter_clinical_library import VitalsPattern
 from sampling.encounter_vitals import (VitalsRequest, _inwards, documented_findings, vital_signs,
                                        vitals_highlights)
@@ -34,8 +34,8 @@ COHORTS = (("patients.json", "emr.json"), ("patient_eval.json", "emr_eval.json")
 @pytest.mark.parametrize("patients_file,emr_file", COHORTS)
 def test_no_two_visits_of_one_record_share_an_abnormal_reading(patients_file, emr_file):
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+                read(DATA_DIR / patients_file)}
+    emr = read(DATA_DIR / emr_file)
     sharing = []
     for mrn, encounters in emr.items():
         patient = patients.get(mrn)
@@ -109,9 +109,9 @@ def test_a_ceiling_finding_is_never_crossed_either(exam, vital, ceiling):
 @pytest.mark.parametrize("patients_file,emr_file", COHORTS)
 def test_the_plan_still_calls_the_moved_readings_what_it_called_them(patients_file, emr_file):
     """A visit's planned vital highlights are what its own examination documents."""
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
+                read(DATA_DIR / patients_file)}
     for mrn, encounters in emr.items():
         timeline = {entry.get("event_index"): entry
                     for entry in (patients.get(mrn) or {}).get("expected_event_timeline") or ()}

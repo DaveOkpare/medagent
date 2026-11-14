@@ -6,12 +6,12 @@ happened.
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_visit_be_coded_and_written_through import (
     AS_THE_INJURY_IS_CODED,
     AS_THE_PASSAGE_READS,
@@ -32,7 +32,7 @@ AN_EXTERNAL_CAUSE = re.compile(r"^[VWXY]\d")
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):

@@ -5,7 +5,6 @@ metric hold a figure for more than one analyte, so every result in the corpus ca
 the range printed beside it.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -14,13 +13,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.lab_values import outside_range
 from sampling.let_each_analyte_be_its_own_line import (
     COHORT_FILES, THE_ANALYTES_SHARING_A_LINE, apart, shares_its_line, the_lines_read_apart,
     the_panel_already_says_it, the_unit_at_the_end_of)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in COHORT_FILES.items()}
 A_RESULT_WORTH_TRUSTING = {"train": 50000, "eval": 10000}
 A_READABLE_ELECTROLYTE = {"Sodium", "Potassium", "Chloride"}

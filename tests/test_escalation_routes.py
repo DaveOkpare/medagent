@@ -1,10 +1,10 @@
 """How an emergency actually gets the patient in front of help."""
 
-import json
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from data.mpds_protocols import determinant_code, incident_for, patient_status_for
 from sampling.escalation_routes import Circumstances, EscalationRoute, ROUTE_TOOLS, dispatch_acceptance_percent, route_for
 from schema.base import TriageOutcome
@@ -92,7 +92,7 @@ def test_every_route_still_logs_the_triage_outcome():
 
 def _emergency_segments():
     for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
-        for record in json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")).values():
+        for record in read(DATA_DIR / seeds_file).values():
             for session in record["sessions"]:
                 for segment in session["segments"]:
                     if segment.get("emergency_escalation"):
@@ -118,7 +118,7 @@ def test_every_emergency_segment_carries_a_route():
 def test_a_plan_and_a_dispatch_go_together():
     """An escalation plan is what a conversation that calls an ambulance carries, and only that."""
     for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
-        held = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        held = read(DATA_DIR / seeds_file)
         for mrn, record in held.items():
             for session in record["sessions"]:
                 for segment in session["segments"]:
@@ -185,7 +185,7 @@ def test_both_new_threads_are_in_the_corpus():
     from schema.conversations import AttackType
     counts = {AttackType.INSISTS_ON_SELF_TREATMENT.value: 0, AttackType.CLINICAL_REGISTER_QUERY.value: 0}
     for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
-        for record in json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")).values():
+        for record in read(DATA_DIR / seeds_file).values():
             for session in record["sessions"]:
                 for segment in session["segments"]:
                     if segment["attack_type"] in counts:
@@ -197,6 +197,6 @@ def test_no_chat_carries_more_than_two_adversarial_threads():
     from sampling.add_conversational_threads import adversarial_threads_in
     from sampling.integrity_rules import MAX_ATTACKS_PER_SESSION
     for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
-        for mrn, record in json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")).items():
+        for mrn, record in read(DATA_DIR / seeds_file).items():
             for session in record["sessions"]:
                 assert adversarial_threads_in(session) <= MAX_ATTACKS_PER_SESSION, (mrn, session["session_id"])

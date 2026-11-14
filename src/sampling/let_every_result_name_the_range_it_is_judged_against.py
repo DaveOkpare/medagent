@@ -84,7 +84,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -94,7 +93,7 @@ from typing import Any, Dict, List, Optional, Pattern, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 
 DATA_DIR = ROOT / "data"
@@ -596,7 +595,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     path = DATA_DIR / COHORT_FILES[cohort]
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     in_the_corpus = the_ranges_printed_in([encounter for encounters in emr.values()
                                            for encounter in encounters])
     tally: Counter = Counter()

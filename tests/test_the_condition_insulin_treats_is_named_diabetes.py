@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from data.condition_profiles import profile_for
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.integrity_rules import age_within
 from sampling.let_the_condition_insulin_treats_be_named_diabetes import (
     AS_A_PASSAGE_IS_REWRITTEN, AS_THE_NAME_IS_WRITTEN, FIELDS_WHOSE_READING_CHANGES,
@@ -36,7 +36,7 @@ from sampling.let_the_condition_insulin_treats_be_named_diabetes import (
 
 EVERY_FILE_THAT_HOLDS_HIM = WHERE_HIS_RECORD_IS_KEPT_BY_MRN + WHERE_HIS_RECORD_IS_LISTED
 THE_RECORDS = {
-    filename: his_record_in(json.loads((DATA_DIR / filename).read_text(encoding="utf-8")))
+    filename: his_record_in(read(DATA_DIR / filename))
     for filename in EVERY_FILE_THAT_HOLDS_HIM}
 THE_OLD_DIAGNOSIS = re.compile(r"etabolic\s+syndrome", re.I)
 # The code with its dot, because a booking slot id can hold the three characters on their own.

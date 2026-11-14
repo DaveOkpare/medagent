@@ -60,7 +60,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -70,7 +69,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.derived_results import MICROMOLES_PER_MG_PER_DL, filtration_rate
 from data.lab_values import outside_range
 
@@ -479,8 +478,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     patient_file, emr_file = COHORT_FILES[cohort]
     roster = {one["mrn_no"]: one
-              for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+              for one in read(DATA_DIR / patient_file)}
+    emr = read(DATA_DIR / emr_file)
     tally: Counter = Counter()
     for mrn, encounters in emr.items():
         patient = roster.get(mrn) or {}

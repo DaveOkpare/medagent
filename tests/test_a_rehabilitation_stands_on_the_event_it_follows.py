@@ -11,11 +11,11 @@ notes that mention an event in order to rule it out -- "no antecedent head injur
 was required" -- and reading them is what let four of these conversations stand.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import Requirement, profile_for
 from sampling.corpus_rebalance.synthesis import _BACKGROUND_FOR_REQUIREMENT
 from sampling.integrity_rules import (
@@ -53,24 +53,24 @@ A_CLINIC = "Outpatient Clinic"
 
 @pytest.fixture(scope="module")
 def seeds():
-    both = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "session_seeds.json")
+    both.update(read(DATA_DIR / "session_seeds_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one for one in
-                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 read(DATA_DIR / "patient_eval.json")})
     return both
 
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 

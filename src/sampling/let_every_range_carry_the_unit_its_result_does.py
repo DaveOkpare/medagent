@@ -48,7 +48,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import BAND, ONE_SIDED, outside_range
 
 DATA_DIR = ROOT / "data"
@@ -128,7 +128,7 @@ def the_range_given_its_unit(metric: Dict[str, Any]) -> bool:
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
     """Give one cohort's bare ranges the units their results carry."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     given = 0
     for events in emr.values():
         for event in events:

@@ -44,7 +44,7 @@ from typing import Any, Dict, Iterator, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = ("emr.json", "emr_eval.json")
@@ -232,7 +232,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    loaded = {name: json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    loaded = {name: read(DATA_DIR / name)
               for name in COHORT_FILES}
     by_scale, by_test = the_units_the_corpus_uses(tuple(loaded.values()))
     report = {}

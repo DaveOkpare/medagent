@@ -13,6 +13,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_note_claim_only_what_its_record_holds import (
     AS_THE_CODE_SHOULD_READ,
     AS_THE_DOSE_SHOULD_READ,
@@ -48,7 +49,7 @@ THE_COURSE_PT000298_WAS_GIVEN = (9, 11)
 @functools.lru_cache(maxsize=None)
 def _read(name):
     """Read one corpus file once: the charts are tens of megabytes each."""
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def the_charts():

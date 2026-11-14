@@ -4,10 +4,10 @@ Five records alternated their third drug between efavirenz and dolutegravir from
 two more held a single stray. Each now has one switch, and no visit orders both anchors at once.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_an_antiretroviral_anchor_switch_once import (
     AS_AN_ANCHOR_IS_DOSED,
     AS_THE_ANCHOR_READS,
@@ -34,7 +34,7 @@ AN_ANCHOR = re.compile(r"^(dolutegravir|efavirenz|nevirapine|lopinavir|atazanavi
 
 
 def _emr(cohort):
-    return json.loads((DATA_DIR / COHORTS[cohort][1]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort][1])
 
 
 def _the_anchors(encounters):

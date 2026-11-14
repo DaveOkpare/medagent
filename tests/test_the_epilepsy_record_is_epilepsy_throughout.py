@@ -4,12 +4,12 @@ Covers `let_the_epilepsy_record_be_epilepsy_throughout`: eight records that carr
 their problem lists and multiple sclerosis in their codes, their summaries and their prose.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_epilepsy_record_be_epilepsy_throughout import (
     AS_THE_CODE_SHOULD_READ,
     AS_THE_PASSAGE_SHOULD_READ,
@@ -47,10 +47,10 @@ A_VITAMIN_D_TARGET = re.compile(r"25[-‑ ]hydroxyvitamin", re.I)
 def the_cohorts():
     """Every cohort as its patients by number, its charts and its conversations."""
     for patient_file, chart_file, seed_file in COHORT_FILES:
-        patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patient_file)
         yield ({patient["mrn_no"]: patient for patient in patients},
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+               read(DATA_DIR / chart_file),
+               read(DATA_DIR / seed_file))
 
 
 def the_coded_diagnoses():

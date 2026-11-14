@@ -18,7 +18,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
@@ -27,7 +26,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.derived_results import filtration_rate
 from sampling.hold_the_kidney_on_its_level import (
     A_FILTRATION_RATE,
@@ -128,8 +127,8 @@ def settle_cohort(cohort: str, dry_run: bool) -> Dict[Tuple[str, int], List[Rest
         Visit to the figures that changed in it.
     """
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     changed: Dict[Tuple[str, int], List[Restated]] = {}
     for patient in patients:
         for event, restatements in settled(patient, emr.get(patient["mrn_no"]) or []):

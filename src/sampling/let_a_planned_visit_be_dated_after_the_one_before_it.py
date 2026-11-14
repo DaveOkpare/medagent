@@ -43,7 +43,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 DATA_DIR = ROOT / "data"
@@ -152,8 +152,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """
     chart_path = DATA_DIR / CHART_FILES[cohort]
     record_path = DATA_DIR / RECORD_FILES[cohort]
-    chart = json.loads(chart_path.read_text(encoding="utf-8"))
-    records = json.loads(record_path.read_text(encoding="utf-8"))
+    chart = read(chart_path)
+    records = read(record_path)
     by_record = {record["mrn_no"]: record for record in records}
     written = 0
     for row in (AS_THE_VISIT_IS_DATED[cohort] + AS_A_CAUSE_IS_DATED_BEFORE_ITS_EFFECT[cohort]

@@ -25,7 +25,7 @@ from typing import Any, Dict, Iterator, List, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 
 DATA_DIR = ROOT / "data"
@@ -200,7 +200,7 @@ def listed(cohort: str) -> List[Dict[str, Any]]:
     Returns:
         One row per visit needing rewriting, patient by patient.
     """
-    emr = json.loads((DATA_DIR / COHORT_FILES[cohort]).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / COHORT_FILES[cohort])
     rows: List[Dict[str, Any]] = []
     for encounters in emr.values():
         for family in FAMILIES:

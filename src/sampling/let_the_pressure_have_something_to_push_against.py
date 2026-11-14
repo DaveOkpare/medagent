@@ -25,7 +25,7 @@ from typing import Any, Dict
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_no_patient_carry_more_than_two_catastrophes import (
     A_REFUSAL_TO_BOOK, NOTHING_TO_PUSH_AGAINST)
 
@@ -56,7 +56,7 @@ def the_attack_settled(segment: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's attacks."""
     name = SEED_FILES[cohort]
-    seeds = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / name)
     changed = sum(the_attack_settled(segment)
                   for record in seeds.values()
                   for session in record.get("sessions") or []

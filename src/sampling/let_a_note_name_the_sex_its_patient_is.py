@@ -48,7 +48,7 @@ from typing import Any, Dict, NamedTuple, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -225,7 +225,7 @@ def the_chart_settled(mrn: str, events: Any) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's notes against the sex each record gives its patient."""
     name = CHART_FILES[cohort]
-    charts = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / name)
     counted = {"sentences a generic rule had named a sex in": 0,
                "sentences a hand row had copied the wrong sex into": 0}
     for mrn, events in charts.items():

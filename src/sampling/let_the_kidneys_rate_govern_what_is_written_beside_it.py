@@ -55,7 +55,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -206,7 +206,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         ValueError: If a measured visit is no longer in the cohort.
     """
     path = DATA_DIR / CHART_FILES[cohort]
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    chart = read(path)
     counted: Dict[str, int] = {}
     for because, table, settle in (
             ("a stage the rate beside it denies", AS_THE_STAGE_IS_READ, read_as_the_stage),

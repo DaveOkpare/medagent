@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_note_assert_only_what_its_record_holds import (
     AN_ACUITY_A_SECOND_EPISODE_TAKES,
     AN_ORDER_THE_INDICATION_REFUTES,
@@ -31,17 +32,17 @@ A_TRADE_A_PERSONA_IS_NOT = 46
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one for one in
-                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 read(DATA_DIR / "patient_eval.json")})
     return both
 
 

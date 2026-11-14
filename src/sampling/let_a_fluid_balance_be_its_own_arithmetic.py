@@ -38,7 +38,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -68,10 +68,10 @@ def the_balance_of(row: Dict[str, Any]) -> Optional[float]:
     Returns:
         The intake less the output.
     """
-    read = [the_figure_in(row.get(field)) for field in WHAT_GOES_IN + WHAT_COMES_OUT]
-    if any(figure is None for figure in read):
+    figures = [the_figure_in(row.get(field)) for field in WHAT_GOES_IN + WHAT_COMES_OUT]
+    if any(figure is None for figure in figures):
         return None
-    went_in, came_out = read[:len(WHAT_GOES_IN)], read[len(WHAT_GOES_IN):]
+    went_in, came_out = figures[:len(WHAT_GOES_IN)], figures[len(WHAT_GOES_IN):]
     return sum(went_in) - sum(came_out) - (the_figure_in(row.get(WHAT_MAY_BE_NOTHING)) or 0.0)
 
 
@@ -109,7 +109,7 @@ def balanced(event: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Make every fluid balance in one cohort the arithmetic of its own figures."""
     path = DATA_DIR / CHART_FILES[cohort]
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    chart = read(path)
     rewritten = sum(balanced(event) for events in chart.values() for event in events)
     if rewritten and not dry_run:
         write(path, chart)

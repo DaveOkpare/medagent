@@ -5,12 +5,12 @@ visit offsets rather than compared with the words in the roster, so a later re-d
 these visits fails here instead of leaving a stale interval behind.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 from sampling.let_an_interval_count_the_days_between_the_visits import (
@@ -35,8 +35,8 @@ A_FIGURE_AND_ITS_UNIT = re.compile(
 
 @pytest.fixture(scope="module")
 def charts():
-    main = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    main.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    main = read(DATA_DIR / "emr.json")
+    main.update(read(DATA_DIR / "emr_eval.json"))
     return main
 
 

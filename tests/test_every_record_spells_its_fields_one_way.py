@@ -10,7 +10,6 @@ balance rows, `role` for `specialty` on four authors, a duplicate `unit` on fort
 `time_hour` for `time` on thirty-seven.
 """
 
-import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -21,14 +20,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_every_record_spell_its_fields_one_way import (
     AS_THE_AUTHOR_IS_FILED, AS_THE_HOUR_BECOMES_A_CLOCK, AS_THE_INTAKE_IS_SPELLED,
     AS_THE_UNIT_IS_DROPPED, CHART_FILES, HOW_AN_HOUR_IS_WRITTEN,
     HOW_THE_AUTHOR_IS_MISFILED, HOW_THE_INTAKE_IS_MISSPELLED, the_clock_at, the_intake_spelled,
     the_units_dropped, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 # The keys each kind of object carries, as (required, optional).
 WHAT_A_KIND_CARRIES = {

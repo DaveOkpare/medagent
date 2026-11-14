@@ -53,7 +53,7 @@ sys.path.insert(0, str(ROOT))
 VIEWER = ROOT.parent / "viz"
 sys.path.insert(0, str(VIEWER))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 import clinical_rules as viewer_rules
 from semantic_checks import same_condition
 
@@ -560,8 +560,8 @@ def _the_background_paragraph(written: str, readings: Sequence[str]) -> str:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Write one cohort's omitted background illnesses into the visits that carry them."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     written = sum(the_background_written_in(patient, emr.get(patient["mrn_no"]) or [])
                   for patient in patients)
     if written and not dry_run:

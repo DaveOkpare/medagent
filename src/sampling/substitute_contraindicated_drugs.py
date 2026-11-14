@@ -25,7 +25,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -40,7 +39,7 @@ import semantic_checks as checks
 
 from sampling.paediatric_prescribing import Order, rewritten_plan, with_dose_restated
 from schema.EMR import DosageUnit, Frequency
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -360,8 +359,8 @@ def substitute_cohort(cohort: str, dry_run: bool) -> Counter:
         Counter of what was swapped.
     """
     patient_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
     tally: Counter = Counter()
     for patient in patients:
         mrn = patient["mrn_no"]

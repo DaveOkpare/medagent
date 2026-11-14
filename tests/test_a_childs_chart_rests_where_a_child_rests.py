@@ -19,7 +19,6 @@ PT000362's visit 15 is the one exemption, and it is named so nobody lifts it: a 
 pulse of 138 and a pressure of 80/50. That is respiratory depression, which is the diagnosis.
 """
 
-import json
 import re
 import statistics
 import sys
@@ -31,12 +30,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 
-THE_CHARTS = {"train": json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8")),
-              "eval": json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))}
-THE_RECORDS = {"train": json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8")),
-               "eval": json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
+THE_CHARTS = {"train": read(DATA_DIR / "emr.json"),
+              "eval": read(DATA_DIR / "emr_eval.json")}
+THE_RECORDS = {"train": read(DATA_DIR / "patients.json"),
+               "eval": read(DATA_DIR / "patient_eval.json")}
 A_FIGURE = re.compile(r"-?\d+(?:\.\d+)?")
 DAYS_PER_YEAR = 365.25
 DAYS_PER_MONTH = 30.44

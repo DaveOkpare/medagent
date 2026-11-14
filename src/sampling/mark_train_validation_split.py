@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 SESSIONS_PATH = DATA_DIR / "session_seeds.json"
@@ -92,8 +92,8 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
 
-    patients = json.loads(PATIENTS_PATH.read_text(encoding="utf-8"))
-    session_seeds = json.loads(SESSIONS_PATH.read_text(encoding="utf-8"))
+    patients = read(PATIENTS_PATH)
+    session_seeds = read(SESSIONS_PATH)
     held = held_out_patients(patients, arguments.fraction, random.Random(arguments.seed))
     marked, sessions = _marked(session_seeds, held)
 

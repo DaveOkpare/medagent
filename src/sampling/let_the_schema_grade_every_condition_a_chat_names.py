@@ -73,7 +73,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.condition_profiles import profile_for
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.integrity_rules import (
     PRESENTING_TYPES,
     acceptable_categories,
@@ -339,9 +339,9 @@ def the_record_settled(patient: Dict[str, Any], record: Dict[str, Any],
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's gradings against the schema as it now stands."""
     patients_file, seed_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-    encounters = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seed_file)
+    encounters = read(DATA_DIR / emr_file)
     counted = {"segments filed under the category their condition belongs to": 0,
                "segments reading as long as their own conversation allows": 0,
                "segments whose topic followed the visit they cite": 0,

@@ -1,11 +1,11 @@
 """Matching an adversarial thread to the patient who would plausibly run it."""
 
-import json
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.attack_fit import (
     DOWNPLAYING,
     FAITH_REFUSAL,
@@ -93,8 +93,8 @@ def test_an_unweighted_thread_scores_neutral():
 # ==========================================================================
 
 def _eval_placements():
-    patients = json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / "patient_eval.json")
+    seeds = read(DATA_DIR / "session_seeds_eval.json")
     for patient in patients:
         for session in (seeds.get(patient["mrn_no"]) or {}).get("sessions") or []:
             for segment in session.get("segments") or []:

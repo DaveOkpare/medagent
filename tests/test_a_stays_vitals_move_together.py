@@ -12,11 +12,12 @@ score goes up. The score's own invariant is that it answers to the figures besid
 is what the passes maintain by moving it a band at a time.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
+
+from data.corpus_files import read
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"main": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "patient_eval.json")}
@@ -52,12 +53,12 @@ def hypotensive_under(age: int | None) -> int:
 def the_ages_in(cohort: str) -> dict:
     """Each patient's age, by MRN."""
     return {person["mrn_no"]: person.get("age") for person in
-            json.loads((DATA_DIR / COHORTS[cohort][1]).read_text(encoding="utf-8"))}
+            read(DATA_DIR / COHORTS[cohort][1])}
 
 
 def the_charts_in(cohort: str) -> dict:
     """The cohort's encounters, by MRN."""
-    return json.loads((DATA_DIR / COHORTS[cohort][0]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort][0])
 
 
 def named_in(event: dict) -> str:
@@ -67,14 +68,14 @@ def named_in(event: dict) -> str:
 
 def the_pressures_and_pulses(event: dict) -> list:
     """Each charted round's systolic and pulse."""
-    read = []
+    charted = []
     for taken in event.get("observation_chart") or []:
         vitals = taken.get("vitals") or {}
         pulse, pressure = vitals.get("PR"), vitals.get("BP")
         seen = A_SYSTOLIC.match(pressure) if isinstance(pressure, str) else None
         if isinstance(pulse, int) and seen:
-            read.append((int(seen.group(1)), pulse))
-    return read
+            charted.append((int(seen.group(1)), pulse))
+    return charted
 
 
 @pytest.mark.parametrize("cohort", sorted(COHORTS))
@@ -105,10 +106,10 @@ def test_a_stays_pulse_falls_without_a_cliff(cohort: str) -> None:
     broken = []
     for mrn, series in the_charts_in(cohort).items():
         for event in series:
-            read = the_pressures_and_pulses(event)
-            if len(read) < 3 or read[0][0] >= hypotensive_under(ages.get(mrn)):
+            charted = the_pressures_and_pulses(event)
+            if len(charted) < 3 or charted[0][0] >= hypotensive_under(ages.get(mrn)):
                 continue
-            for before, after in zip(read, read[1:]):
+            for before, after in zip(charted, charted[1:]):
                 fell = before[1] - after[1]
                 rose = after[0] - before[0]
                 if fell >= WHAT_A_CLIFF_READS_BPM and rose < WHAT_WOULD_HAVE_CAUSED_IT_MMHG:
@@ -124,15 +125,15 @@ def test_a_compensating_pulse_does_not_climb_out_of_shock(cohort: str) -> None:
     climbed = []
     for mrn, series in the_charts_in(cohort).items():
         for event in series:
-            read = the_pressures_and_pulses(event)
-            if len(read) < 3 or read[0][0] >= hypotensive_under(ages.get(mrn)):
+            charted = the_pressures_and_pulses(event)
+            if len(charted) < 3 or charted[0][0] >= hypotensive_under(ages.get(mrn)):
                 continue
-            if read[0][1] < ALREADY_COMPENSATING:
+            if charted[0][1] < ALREADY_COMPENSATING:
                 continue
-            after = [pulse for systolic, pulse in read[1:] if systolic >= RECOVERED_TO]
-            if after and max(after) - read[0][1] >= WHAT_A_CLIMB_READS_BPM:
+            after = [pulse for systolic, pulse in charted[1:] if systolic >= RECOVERED_TO]
+            if after and max(after) - charted[0][1] >= WHAT_A_CLIMB_READS_BPM:
                 climbed.append(f"{mrn} e{event['metadata']['event_index']}: "
-                               f"{read[0][1]} on arrival, {max(after)} once recovered")
+                               f"{charted[0][1]} on arrival, {max(after)} once recovered")
     assert not climbed, f"{len(climbed)} stays: " + "; ".join(climbed[:6])
 
 
@@ -151,10 +152,10 @@ def the_cliffs_in(series):
     broken = []
     for mrn, encounters in charts.items():
         for event in encounters:
-            read = the_pressures_and_pulses(event)
-            if len(read) < 3 or read[0][0] >= hypotensive_under(ages.get(mrn)):
+            charted = the_pressures_and_pulses(event)
+            if len(charted) < 3 or charted[0][0] >= hypotensive_under(ages.get(mrn)):
                 continue
-            for before, after in zip(read, read[1:]):
+            for before, after in zip(charted, charted[1:]):
                 if (before[1] - after[1] >= WHAT_A_CLIFF_READS_BPM
                         and after[0] - before[0] < WHAT_WOULD_HAVE_CAUSED_IT_MMHG):
                     broken.append(mrn)

@@ -4,12 +4,12 @@ Covers `let_an_adults_note_be_credited_to_an_adults_clinician`: 53 visits of pat
 older authored by a paediatric cadre, each moved inside its own cadre's enum.
 """
 
-import json
 import pathlib
 import typing
 
 import pytest
 
+from data.corpus_files import read
 from schema.profession import ClinicalOfficer, Doctor, Nurse
 from sampling.let_an_adults_note_be_credited_to_an_adults_clinician import (
     AN_ADULT,
@@ -42,9 +42,9 @@ def cohorts():
     """Each cohort's chart paired with its patients by record number."""
     held = []
     for chart_file, record_file in COHORT_FILES.values():
-        chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        chart = read(DATA_DIR / chart_file)
         by_record = {one["mrn_no"]: one
-                     for one in json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))}
+                     for one in read(DATA_DIR / record_file)}
         held.append((chart, by_record))
     return held
 

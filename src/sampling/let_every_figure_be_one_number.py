@@ -32,7 +32,7 @@ from typing import Dict
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CORPUS_FILES = ("patients.json", "patient_eval.json", "emr.json", "emr_eval.json",
@@ -98,7 +98,7 @@ def _run(dry_run: bool) -> Dict[str, int]:
     counted: Dict[str, int] = {}
     for name in CORPUS_FILES:
         path = DATA_DIR / name
-        held = json.loads(path.read_text(encoding="utf-8"))
+        held = read(path)
         changed = _repaired(held)
         if changed:
             counted[name] = changed

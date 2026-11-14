@@ -28,10 +28,9 @@ so they don't improvise or drift off the intended scenario -- see
 sampling/add_segment_details.py for how it's built and regenerated.
 """
 
-import json
 import pathlib
 from typing import Any, Dict, List
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_PATH = pathlib.Path(__file__).parent / "session_seeds.json"
 EVAL_DATA_PATH = pathlib.Path(__file__).parent / "session_seeds_eval.json"
@@ -40,14 +39,14 @@ EVAL_DATA_PATH = pathlib.Path(__file__).parent / "session_seeds_eval.json"
 def load_session_seeds() -> Dict[str, List[Dict[str, Any]]]:
     if not DATA_PATH.exists():
         return {}
-    return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    return read(DATA_PATH)
 
 
 def load_session_seeds_eval() -> Dict[str, List[Dict[str, Any]]]:
     """The eval cohort's session seeds, empty when the file has not been built yet."""
     if not EVAL_DATA_PATH.exists():
         return {}
-    return json.loads(EVAL_DATA_PATH.read_text(encoding="utf-8"))
+    return read(EVAL_DATA_PATH)
 
 
 def save_session_seeds(data: Dict[str, List[Dict[str, Any]]]) -> None:

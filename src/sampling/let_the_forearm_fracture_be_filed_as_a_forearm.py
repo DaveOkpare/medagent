@@ -41,7 +41,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -51,7 +50,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_scan_be_the_study_its_view_names import (
     A_PLAIN_FILM, it_was_a_plain_film, the_prose_renamed)
 from schema.base import AcuityLevel
@@ -311,8 +310,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     patient_file, emr_file = COHORT_FILES[cohort]
     patient_path, emr_path = DATA_DIR / patient_file, DATA_DIR / emr_file
-    patients = json.loads(patient_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = read(patient_path)
+    emr = read(emr_path)
     tally: Counter = Counter()
     if the_fractures_refiled(patients, emr, tally) and not dry_run:
         write(emr_path, emr)

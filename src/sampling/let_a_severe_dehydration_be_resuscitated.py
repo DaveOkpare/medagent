@@ -48,7 +48,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"),
@@ -521,8 +521,8 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Resuscitate one cohort's cholera admissions."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         for name, how_many in settled(patient, emr.get(patient["mrn_no"]) or []).items():

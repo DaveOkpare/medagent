@@ -21,6 +21,8 @@ from typing import Any, Dict
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
+from data.corpus_files import read
+
 TRAIN_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds.json"
 EVAL_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds_eval.json"
 TRAIN_PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patients.json"
@@ -164,13 +166,13 @@ def main():
     parser.add_argument("--json", type=Path, help="Optional path to also write the full report as JSON")
     args = parser.parse_args()
 
-    train = json.loads(TRAIN_PATH.read_text(encoding="utf-8"))
-    eval_ = json.loads(EVAL_PATH.read_text(encoding="utf-8"))
+    train = read(TRAIN_PATH)
+    eval_ = read(EVAL_PATH)
 
     train_stats = corpus_stats(train)
     eval_stats = corpus_stats(eval_)
-    train_patients = json.loads(TRAIN_PATIENTS_PATH.read_text(encoding="utf-8"))
-    eval_patients = json.loads(EVAL_PATIENTS_PATH.read_text(encoding="utf-8"))
+    train_patients = read(TRAIN_PATIENTS_PATH)
+    eval_patients = read(EVAL_PATIENTS_PATH)
     train_stats["nationality"] = nationality_stats(train_patients)
     eval_stats["nationality"] = nationality_stats(eval_patients)
     train_stats["conversation_type"] = conversation_type_stats(train_patients)

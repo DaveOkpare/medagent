@@ -4,11 +4,11 @@ Covers `let_a_ketoacidosis_be_coded_for_its_own_diabetes`: 22 diagnoses coded E1
 that name type 2 diabetes and never name type 1, and the three notes that quote the code.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_ketoacidosis_be_coded_for_its_own_diabetes import (
     AS_A_CODE_IS_QUOTED,
     A_KETOACIDOSIS,
@@ -25,7 +25,7 @@ CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
 
 def the_charts(cohort: str) -> dict:
     """Read one cohort's records, keyed by MRN."""
-    return json.loads((DATA_DIR / CHART_FILES[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / CHART_FILES[cohort])
 
 
 def every_ketoacidosis(cohort: str):

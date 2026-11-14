@@ -47,7 +47,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -56,7 +55,7 @@ from typing import Any, Dict, List, NamedTuple, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.draw_the_blood_count_from_its_parts import (
     A_BLOOD_COUNT, the_lines_of, the_red_cells_redrawn)
 from sampling.let_the_highlight_quote_the_figure_the_panel_recorded import (
@@ -187,8 +186,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     chart_file, patient_file = COHORT_FILES[cohort]
-    chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-    roster = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    chart = read(DATA_DIR / chart_file)
+    roster = read(DATA_DIR / patient_file)
     tally: Counter = Counter()
     corrected = sum(the_record_corrected(patient, chart[patient["mrn_no"]], tally)
                     for patient in roster

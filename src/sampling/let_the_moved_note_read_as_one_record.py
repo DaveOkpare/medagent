@@ -53,7 +53,7 @@ from typing import Any, Dict, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_no_patient_carry_more_than_two_catastrophes import the_burden_of, the_tier_for
 
 DATA_DIR = ROOT / "data"
@@ -724,8 +724,8 @@ def the_list_settled(patient: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Finish one cohort's moved notes."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     fields = sum(the_notes_finished(patient["mrn_no"], emr.get(patient["mrn_no"]) or [])
                  for patient in patients)
     coded = sum(the_diagnoses_settled(patient["mrn_no"], emr.get(patient["mrn_no"]) or [])

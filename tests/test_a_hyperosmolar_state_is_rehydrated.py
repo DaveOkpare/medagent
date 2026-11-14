@@ -10,7 +10,6 @@ the order beside it. So the regimen written here is the record's own, not a figu
 and the tests check it against the record rather than against a rule.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -19,15 +18,16 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_a_hyperosmolar_state_be_rehydrated import (
     as_the_report_reads,
     AS_THE_OLD_ORDER_READS, A_SALINE, COHORT_FILES, DATA_DIR, ENOUGH_PER_KILOGRAM, THE_FIRST_HOUR,
     THE_HIGHLIGHTS, THE_HOURS_AFTER, it_is_a_hyperosmolar_state, it_is_already_prescribed_for,
     settled, the_prose_restated, the_rehydration_set, the_saline_orders, the_volume_ordered)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / files[1])
               for cohort, files in COHORT_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / files[0])
                for cohort, files in COHORT_FILES.items()}
 A_HYPEROSMOLAR_VISIT_IN_THE_CORPUS = 54
 A_CHART_WORTH_TRUSTING = 1900

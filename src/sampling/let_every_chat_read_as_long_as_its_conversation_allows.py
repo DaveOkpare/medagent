@@ -63,7 +63,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.condition_profiles import profile_for
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.integrity_rules import PRESENTING_TYPES, acuity_misstated, build_patient_context
 from sampling.let_the_brief_say_what_the_segment_holds import settled as the_briefs_settled
 from sampling.let_the_chat_cite_the_visit_it_is_about import the_severity_clause_settled
@@ -189,9 +189,9 @@ def the_record_settled(patient: Dict[str, Any], record: Dict[str, Any],
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's readings against what each conversation allows."""
     patients_file, seed_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-    encounters = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seed_file)
+    encounters = read(DATA_DIR / emr_file)
     counted = {"conversations reading as long as their own kind allows": 0,
                "clauses of a brief that followed": 0,
                "left because the conversation's own type is the loose end": 0}

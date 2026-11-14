@@ -39,7 +39,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from pathlib import Path
@@ -51,7 +50,7 @@ from schema.base import ClinicalCategory
 from sampling.add_segment_details import build_segment_details
 from sampling.rebalance_corpus_v4 import redistribute_condition
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260914
@@ -148,9 +147,9 @@ def main() -> None:
     emr_path = DATA_DIR / "emr_eval.json"
     sessions_path = DATA_DIR / "session_seeds_eval.json"
 
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    emr = read(emr_path)
+    session_seeds = read(sessions_path)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
 
     # Geriatric conversion runs first: it draws from the same scarce donor pool

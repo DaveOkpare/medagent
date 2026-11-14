@@ -8,7 +8,6 @@ wide, between a visit written "-54 days" and one written "-8 weeks", which is th
 spelled two ways; and no re-dated visit is put inside a ward stay the record already charts.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -17,7 +16,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_a_planned_visit_be_dated_after_the_one_before_it import (
     AS_A_CAUSE_IS_DATED_BEFORE_ITS_EFFECT,
@@ -25,9 +24,9 @@ from sampling.let_a_planned_visit_be_dated_after_the_one_before_it import (
     AS_THE_VISIT_IS_DATED, CHART_FILES, RECORD_FILES, WHERE_THE_PLAN_DATES_IT,
     WHERE_THE_RECORD_DATES_IT, dated, it_runs_backwards, the_plan_item_at, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in RECORD_FILES.items()}
 A_RECORD_WORTH_TRUSTING = 1900
 A_COLLISION_MOVED_FORWARD = [(cohort, row) for cohort, rows in AS_THE_VISIT_IS_DATED.items()

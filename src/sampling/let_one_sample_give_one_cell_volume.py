@@ -25,7 +25,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -36,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.clinical_text import folded
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range, reading
 
 DATA_DIR = ROOT / "data"
@@ -242,7 +241,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     path = DATA_DIR / COHORT_FILES[cohort]
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     tally: Counter = Counter()
     changed = the_count_corrected(emr, tally)
     for events in emr.values():

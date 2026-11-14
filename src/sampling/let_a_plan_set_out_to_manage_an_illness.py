@@ -46,7 +46,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_SEEDS = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
@@ -175,7 +175,7 @@ def the_plans_set_out(record: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Set one cohort's care plans out on the illnesses their topics name."""
     path = DATA_DIR / COHORT_SEEDS[cohort]
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     rewritten = sum(the_plans_set_out(record) for record in seeds.values())
     if not dry_run:
         write(path, seeds)

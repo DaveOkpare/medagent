@@ -1,6 +1,5 @@
 """Every order names a drug rather than its class, by a route that drug comes in."""
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -10,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from data.corpus_files import read
 from sampling.let_an_order_name_a_drug_a_pharmacy_can_dispense import (
     AS_A_REWRITE_IS_REPORTED,
     AS_THE_DRUG_IS_ORDERED,
@@ -42,7 +42,7 @@ AN_ACE_INHIBITOR_STOPS_AT_MG = 150
 
 def _read(filename: str) -> Any:
     """One corpus file."""
-    return json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+    return read(DATA_DIR / filename)
 
 
 THE_RECORDS = {cohort: _read(patients) for cohort, (patients, _emr) in COHORT_FILES.items()}

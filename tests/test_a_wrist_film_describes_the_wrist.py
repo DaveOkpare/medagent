@@ -5,11 +5,11 @@ of the bone they were coded for. Each wrist study now reads as its own impressio
 each visit holds a film of the femur beside it.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_wrist_film_describe_the_wrist import (
     AS_THE_OBJECTIVE_READS,
     RECORDS_THEY_SIT_IN,
@@ -38,8 +38,8 @@ THE_LONG_LEG_FILM_LEFT_ALONE = ("PT001140", 1)
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_wrist_films():

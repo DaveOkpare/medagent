@@ -20,7 +20,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -34,7 +33,7 @@ from clinical_rules import DOSES_PER_DAY
 
 from sampling.paediatric_prescribing import with_dose_restated
 from schema.EMR import DosageUnit, Frequency
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 EMR_FILES = {"train": DATA_DIR / "emr.json", "eval": DATA_DIR / "emr_eval.json"}
@@ -523,9 +522,9 @@ def fix_cohort(name: str, dry_run: bool) -> Counter:
     Returns:
         What was corrected.
     """
-    emr = json.loads(EMR_FILES[name].read_text(encoding="utf-8"))
+    emr = read(EMR_FILES[name])
     weights = {patient["mrn_no"]: patient.get("weight_kg")
-               for patient in json.loads(PATIENT_FILES[name].read_text(encoding="utf-8"))}
+               for patient in read(PATIENT_FILES[name])}
     tally: Counter = Counter()
     for mrn, events in emr.items():
         correct_orders(events, weights.get(mrn), tally)

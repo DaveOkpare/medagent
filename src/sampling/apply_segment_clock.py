@@ -18,7 +18,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -26,7 +25,7 @@ from typing import Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.segment_clock import clock_record, segment_end_points
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -43,7 +42,7 @@ def run_cohort(seeds_file: str, dry_run: bool) -> Counter:
     Returns:
         How many segments changed, and how many fall on a day the clinic is shut.
     """
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seeds_file)
     counts: Counter = Counter()
     for mrn, record in seeds.items():
         for session in record["sessions"]:

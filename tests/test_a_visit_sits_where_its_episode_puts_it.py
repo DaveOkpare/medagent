@@ -6,11 +6,11 @@ earlier one opened as a review of an initial visit that did not exist before it.
 """
 
 import functools
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_visit_sit_where_its_episode_puts_it import (
     AS_THE_DAY_IS_DATED,
     AS_THE_REVIEW_IS_SPACED,
@@ -32,14 +32,14 @@ A_DAY_APART = 1
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 @functools.lru_cache(maxsize=None)
 def _patients(cohort):
     """Read one cohort's patients once."""
     return {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / PATIENTS[cohort]).read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / PATIENTS[cohort])}
 
 
 def _the_visit(row, at=None):

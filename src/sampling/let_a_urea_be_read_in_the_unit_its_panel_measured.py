@@ -44,7 +44,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range, reading
 
 DATA_DIR = ROOT / "data"
@@ -269,7 +269,7 @@ def _as_the_urea_is_redrawn(emr: Dict[str, Any], roster, tally: Dict[str, int]) 
 
 def _cohort(path: Path, cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's ureas, counting what each repair put right."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     tally: Dict[str, int] = {}
     _as_the_panel_reads(emr, AS_THE_PANEL_READS_ITS_UREA[cohort], tally)
     _as_the_urea_is_redrawn(emr, AS_THE_UREA_IS_REDRAWN[cohort], tally)

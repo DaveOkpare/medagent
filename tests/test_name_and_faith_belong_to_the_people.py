@@ -1,11 +1,11 @@
 """Names, peoples, faiths and remedies belong to the people the record names."""
 
-import json
 import re
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_record_name_the_patient_it_belongs_to import (
     every_string_about_the_patient,
 )
@@ -37,9 +37,9 @@ def everyone():
     """Every patient with their visits and conversations."""
     held = []
     for patient_file, emr_file, seed_file in COHORTS:
-        patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patient_file)
+        emr = read(DATA_DIR / emr_file)
+        seeds = read(DATA_DIR / seed_file)
         for patient in patients:
             mrn = patient["mrn_no"]
             held.append((patient, emr.get(mrn) or [], seeds.get(mrn) or {}))

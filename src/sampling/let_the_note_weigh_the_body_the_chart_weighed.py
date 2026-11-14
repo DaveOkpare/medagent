@@ -102,7 +102,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -113,7 +112,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -905,7 +904,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     _, emr_file = COHORT_FILES[cohort]
     path = DATA_DIR / emr_file
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     tally: Counter = Counter()
     if the_notes_settled(emr, tally) and not dry_run:
         write(path, emr)

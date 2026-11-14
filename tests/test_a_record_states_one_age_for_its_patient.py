@@ -5,12 +5,12 @@ weight-computed orders describe, and two elderly lines recited an age a year abo
 sit beside.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from data.paediatric_reference import ADULT_FROM_AGE, median_weight_kg
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_a_record_state_one_age_for_its_patient import (
@@ -38,8 +38,8 @@ AN_INFANT_IS_UNDER = 2
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _held(cohort, mrn):

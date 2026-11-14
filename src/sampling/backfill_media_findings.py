@@ -31,7 +31,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import string
 import sys
@@ -43,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from schema.base import SeverityLevel
 from schema.tools import AbstractTask
 from sampling.media_findings_templates import generate_finding, is_visually_assessable, photo_addendum
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MEDIA_FINDINGS_JSON = DATA_DIR / "media_findings.json"
@@ -135,7 +134,7 @@ def write_flat_files(media_by_mrn: Dict[str, List[dict]]) -> int:
 
 
 def merge_media_findings_json(new_media_by_mrn: Dict[str, List[dict]]) -> None:
-    existing = json.loads(MEDIA_FINDINGS_JSON.read_text(encoding="utf-8")) if MEDIA_FINDINGS_JSON.exists() else {}
+    existing = read(MEDIA_FINDINGS_JSON) if MEDIA_FINDINGS_JSON.exists() else {}
     for mrn_no, photos in new_media_by_mrn.items():
         existing.setdefault(mrn_no, []).extend(photos)
     write(MEDIA_FINDINGS_JSON, existing)
@@ -149,7 +148,7 @@ def main():
     args = parser.parse_args()
 
     sessions_path = DATA_DIR / ("session_seeds.json" if args.cohort == "train" else "session_seeds_eval.json")
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    session_seeds = read(sessions_path)
     rng = random.Random(args.seed)
 
     n_with, n_without, media_by_mrn = backfill(session_seeds, MEDIA_SHARE_BY_COHORT[args.cohort], rng)

@@ -59,7 +59,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_record_name_the_patient_it_belongs_to import every_string_about_the_patient
 
 DATA_DIR = ROOT / "data"
@@ -450,9 +450,9 @@ def _restated(held: Any, said: List[Tuple[str, str]]) -> None:
 
 def _cohorts(dry_run: bool) -> Dict[str, Dict[str, int]]:
     """Give every patient their own figures."""
-    held = {cohort: json.loads((DATA_DIR / path).read_text(encoding="utf-8"))
+    held = {cohort: read(DATA_DIR / path)
             for cohort, path in COHORT_FILES.items()}
-    rosters = {cohort: json.loads((DATA_DIR / path).read_text(encoding="utf-8"))
+    rosters = {cohort: read(DATA_DIR / path)
                for cohort, path in PATIENT_FILES.items()}
     counted: Dict[str, Dict[str, int]] = {}
     for cohort, emr in held.items():

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from data.derived_results import filtration_rate
 from sampling.let_the_kidney_follow_the_pregnancy_that_damaged_it import (
     NO_LONGER_PREGNANT,
@@ -26,12 +27,11 @@ AN_ANTENATAL_CLAIM = re.compile(r"fetal movement|fundal height|weeks gestation|u
 def her():
     """Her record, visits and conversations."""
     patient = next(one for one in
-                   json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))
+                   read(DATA_DIR / "patient_eval.json")
                    if one["mrn_no"] == WHOSE_RECORD)
     return (patient,
-            json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))[WHOSE_RECORD],
-            json.loads((DATA_DIR / "session_seeds_eval.json").read_text(
-                encoding="utf-8"))[WHOSE_RECORD])
+            read(DATA_DIR / "emr_eval.json")[WHOSE_RECORD],
+            read(DATA_DIR / "session_seeds_eval.json")[WHOSE_RECORD])
 
 
 def _visit(visits, event):

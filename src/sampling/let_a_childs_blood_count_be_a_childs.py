@@ -86,7 +86,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 from sampling.draw_the_blood_count_from_its_parts import (
     the_line_restated, the_lines_of, the_red_cells_redrawn)
@@ -438,8 +438,8 @@ def the_prose_restated(event: Dict[str, Any], entry: Optional[Dict[str, Any]],
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Redraw one cohort's children's counts, counting the panels and the quotations."""
     seeds_file, chart_file = COHORT_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
-    chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seeds_file)
+    chart = read(DATA_DIR / chart_file)
     by_record = {patient["mrn_no"]: patient for patient in seeds}
     counts: Dict[str, int] = {}
     for row in AS_THE_COUNT_IS_REDRAWN[cohort]:

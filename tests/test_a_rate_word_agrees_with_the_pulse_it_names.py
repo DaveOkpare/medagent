@@ -5,11 +5,12 @@ against the fever, not against sixty, and a word in a resolution clause describe
 pulse has stopped being, with the figure beside it being what it came down to.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
+
+from data.corpus_files import read
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 CHARTS = {"main": "emr.json", "eval": "emr_eval.json"}
@@ -81,23 +82,23 @@ def the_words_that_deny_their_figure(charts: dict) -> list[str]:
 
 @pytest.mark.parametrize("cohort", sorted(CHARTS))
 def test_a_rate_word_agrees_with_the_pulse_beside_it(cohort: str) -> None:
-    charts = json.loads((DATA_DIR / CHARTS[cohort]).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / CHARTS[cohort])
     denied = the_words_that_deny_their_figure(charts)
     assert not denied, f"{len(denied)} clauses: " + "; ".join(denied[:6])
 
 
 def test_the_guard_reads_the_clauses_it_is_for() -> None:
     """A rate word beside its own figure is common, so a silent guard would mean a broken one."""
-    charts = json.loads((DATA_DIR / CHARTS["main"]).read_text(encoding="utf-8"))
-    read = 0
+    charts = read(DATA_DIR / CHARTS["main"])
+    checked = 0
     for series in charts.values():
         for event in series:
             for said in ((event.get("note") or {}).get("note") or {}).values():
                 if not isinstance(said, str):
                     continue
-                read += sum(the_figure_its_clause_names(said, found) is not None
+                checked += sum(the_figure_its_clause_names(said, found) is not None
                             for found in A_RATE_WORD.finditer(said))
-    assert read > 50, f"only {read} rate words were read with a figure beside them"
+    assert checked > 50, f"only {checked} rate words were read with a figure beside them"
 
 
 @pytest.mark.parametrize("written", [

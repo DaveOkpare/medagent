@@ -5,12 +5,12 @@ measured a drug the record never prescribed, the eighteen sentences around them,
 coded for the wrong drug.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_drug_level_measure_the_drug_prescribed import (
     AS_THE_PANEL_SHOULD_READ,
     AS_THE_PASSAGE_SHOULD_READ,
@@ -57,10 +57,10 @@ A_CONTINGENCY = re.compile(r"\b(consider|if needed|if required|would be consider
 def the_cohorts():
     """Every cohort as its patients by number and its charts."""
     for cohort, (patient_file, chart_file) in COHORT_FILES.items():
-        patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patient_file)
         yield (cohort,
                {patient["mrn_no"]: patient for patient in patients},
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+               read(DATA_DIR / chart_file))
 
 
 def the_monitoring_panels():
@@ -171,7 +171,7 @@ def test_the_toxicity_is_coded_for_the_drug_its_own_note_names():
 
 def test_the_toxicity_agrees_with_its_own_discharge_summary():
     """The note said levetiracetam all along, in three fields, which is why the code answers to it."""
-    charts = json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr_eval.json")
     row = AS_THE_TOXICITY_SHOULD_READ[0]
     note = ((the_visit_of(charts[row.mrn], row.mrn, row.index).get("note") or {}).get("note")) or {}
     for field in ("admission_diagnosis", "discharge_diagnosis"):
@@ -182,8 +182,8 @@ def test_the_toxicity_agrees_with_its_own_discharge_summary():
 def test_the_brief_quoting_the_toxicity_followed_it():
     """The brief that quoted the old summary quotes the repaired one."""
     patients = {patient["mrn_no"]: patient
-                for patient in json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
-    seeds = json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8"))
+                for patient in read(DATA_DIR / "patient_eval.json")}
+    seeds = read(DATA_DIR / "session_seeds_eval.json")
     row = AS_THE_TOXICITY_SHOULD_READ[0]
     written = str(the_summary_of(patients[row.mrn], row.index).get("encounter_summary") or "")
     quoting = [segment for session in seeds[row.mrn].get("sessions") or []
@@ -194,7 +194,7 @@ def test_the_brief_quoting_the_toxicity_followed_it():
 
 def test_no_brief_of_that_record_still_names_the_other_drug():
     """Nor does any other brief of hers mention the drug she was never on."""
-    seeds = json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / "session_seeds_eval.json")
     row = AS_THE_TOXICITY_SHOULD_READ[0]
     for session in seeds[row.mrn].get("sessions") or []:
         for segment in session.get("segments") or []:
@@ -270,7 +270,7 @@ def test_every_repaired_indication_reads_the_new_way():
 def test_the_lithium_result_is_out_of_the_panel_that_held_it():
     """Her metabolic panel no longer reports a lithium level, and still reports the rest."""
     from sampling.let_a_drug_level_measure_the_drug_prescribed import the_panel_named
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     row = AS_THE_METRIC_SHOULD_GO[0]
     panel = the_panel_named(charts[row.mrn], row.mrn, row.index, row.panel)
     names = [str(metric.get("name")) for metric in panel["metrics"]]

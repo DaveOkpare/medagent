@@ -10,11 +10,11 @@ conversations this class does not own are covered by
 `test_an_illness_belongs_where_the_patient_lives`.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import CONDITION_PROFILES, profile_for
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.integrity_rules import (
@@ -67,9 +67,9 @@ def the_segments():
     """Every segment in either cohort, with its patient's rules context and the segment's scope."""
     for patient_file, seed_file, emr_file in COHORTS.values():
         people = {one["mrn_no"]: one
-                  for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+                  for one in read(DATA_DIR / patient_file)}
+        seeds = read(DATA_DIR / seed_file)
+        emr = read(DATA_DIR / emr_file)
         for mrn, record in seeds.items():
             patient = people.get(mrn)
             if patient is None:
@@ -127,7 +127,7 @@ def test_every_filing_the_majority_still_wants_moved_is_one_its_patient_cannot_b
     The one filing the corpus majority still calls an outlier is a diphtheria in a man of
     twenty-six, whose majority home is child health, and the demographic gate refuses it.
     """
-    cohorts = [json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    cohorts = [read(DATA_DIR / seed_file)
                for _, seed_file, _ in COHORTS.values()]
     filed = how_the_corpus_files_each_condition(cohorts)
     for mrn, session, segment, context, _ in the_segments():

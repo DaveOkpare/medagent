@@ -16,7 +16,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -35,7 +34,7 @@ DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
                                        "eval": ("patient_eval.json", "emr_eval.json")}
 from schema.EMR import MAX_EVENT_INDEX
-from data.corpus_files import write
+from data.corpus_files import read, write
 # A routine review of a long-term condition, which is what this visit is.
 REVIEW_SEVERITY = "Stable"
 # Where to date the review: recent enough to be the latest entry, far enough back to be a past visit.
@@ -140,8 +139,8 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         Counts of visits added, by condition.
     """
     patients_file, emr_file = COHORTS[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     roster = ClinicianRoster(emr, {entry["mrn_no"]: entry["nationality"] for entry in patients})
     counts: Counter = Counter()
     for patient in patients:

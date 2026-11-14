@@ -31,7 +31,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -43,7 +42,7 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from semantic_checks import same_condition
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_convalescent_chat_hold_no_crisis import THE_LAST_VISIT_IS_BEHIND_THEM
 
@@ -160,8 +159,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     emr_file, seed_file = COHORT_FILES[cohort]
     seed_path = DATA_DIR / seed_file
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads(seed_path.read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(seed_path)
     tally: Counter = Counter()
     changed = the_citations_settled(emr, seeds, tally)
     if changed and not dry_run:

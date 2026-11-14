@@ -18,7 +18,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -27,7 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.emr_refinement_seeds import canonical_panel
 from data.lab_panels import parameter_named
 from data.lab_values import outside_range, reading
@@ -206,8 +205,8 @@ def scale_cohort(cohort: str, dry_run: bool) -> Counter:
         Counter of what was scaled.
     """
     patient_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
     tally: Counter = Counter()
     for patient in patients:
         scale_panels(patient, emr.get(patient["mrn_no"]) or [], tally)

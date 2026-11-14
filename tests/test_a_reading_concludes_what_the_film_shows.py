@@ -10,12 +10,12 @@ intracranial abnormality" is concluding, and "Left haemopneumothorax" is the ent
 findings measure. Those are named rather than rewritten.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_reading_conclude_what_the_film_shows import (
     AS_THE_FILM_IS_READ,
     AS_THE_STUDY_IS_FILED,
@@ -36,7 +36,7 @@ A_FIGURE = re.compile(r"\d+(?:\.\d+)?")
 
 
 def _studies(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     for mrn, encounters in emr.items():
         for encounter in encounters:
             for study in encounter.get("imaging_results") or ():
@@ -164,7 +164,7 @@ def test_no_finding_holds_a_readings_own_label_or_a_line_of_management(emr_file)
 def test_every_study_this_pass_filled_now_says_something(emr_file):
     filled = {(mrn, event, position) for mrn, rows in AS_THE_STUDY_IS_FILED.items()
               for event, position, _ in rows}
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     for mrn, event, position in sorted(filled):
         encounters = emr.get(mrn)
         if not encounters:

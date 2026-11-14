@@ -89,7 +89,7 @@ from typing import Any, Dict, List, NamedTuple, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 
 DATA_DIR = ROOT / "data"
@@ -504,9 +504,9 @@ def chats_that_suit(patient: Dict[str, Any], record: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's care suit the years of the patients it is written for."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted = {"notes and orders": 0, "planned summaries": 0, "conversation briefs": 0}
     for patient in patients:
         counted["notes and orders"] += notes_that_suit(patient, emr.get(patient["mrn_no"]) or [])

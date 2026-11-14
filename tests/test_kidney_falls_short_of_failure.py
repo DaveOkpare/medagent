@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_kidney_fall_short_of_failure import (
     IS_STAGED,
     THE_RATE_AT_EACH_READING,
@@ -30,8 +31,8 @@ IN_FAILURE_BELOW = 15.0
 def corpus():
     """The training cohort's patients and visits."""
     return ({one["mrn_no"]: one for one in
-             json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))},
-            json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8")))
+             read(DATA_DIR / "patients.json")},
+            read(DATA_DIR / "emr.json"))
 
 
 def _umol(written):

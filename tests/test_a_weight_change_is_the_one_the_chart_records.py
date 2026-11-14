@@ -15,11 +15,12 @@ clinician writing "2.2 kg" are not making the same claim. What no tolerance cove
 direction, which is why `down from` is checked on its own.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
+
+from data.corpus_files import read
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 CHART_FILES = {"main": "emr.json", "eval": "emr_eval.json"}
@@ -51,7 +52,7 @@ WHAT_ROUNDING_COSTS = 0.6
 @pytest.fixture(scope="module")
 def charts():
     """Every cohort's charts, keyed by cohort."""
-    return {cohort: json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return {cohort: read(DATA_DIR / name)
             for cohort, name in CHART_FILES.items()}
 
 

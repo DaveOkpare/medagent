@@ -141,7 +141,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -1338,8 +1338,8 @@ def the_chart_settled(mrn: str, events: Any) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's records against what their own facts allow."""
     chart_file, patient_file = CHART_FILES[cohort], PATIENT_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / chart_file)
+    patients = read(DATA_DIR / patient_file)
     counted = {"passages claiming only what their record holds": 0,
                "coded diagnoses their own visit allows": 0,
                "visit headings their patient's years allow": 0,
@@ -1359,7 +1359,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         counted[keys[6]] += settled["highlights"]
         counted[keys[7]] += settled["summaries"]
         counted[keys[2]] += settled["headings"]
-    seeds = json.loads((DATA_DIR / SEED_FILES[cohort]).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / SEED_FILES[cohort])
     for row in AS_THE_SUMMARY_SHOULD_READ:
         if row.mrn in seeds:
             counted[keys[8]] += the_quotation_of(seeds[row.mrn], row)

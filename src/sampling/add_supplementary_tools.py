@@ -12,7 +12,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -21,7 +20,7 @@ from typing import Any, Dict, Iterable, List, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from sampling.supplementary_tools import context_of, supplementary_tools_for
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES: Tuple[Tuple[str, str, str], ...] = (
@@ -54,7 +53,7 @@ def annotate_cohort(patients: List[Dict[str, Any]], seeds: Dict[str, Any]) -> Co
 
 
 def _load(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _save(name: str, payload: Any) -> None:

@@ -32,11 +32,12 @@ Usage:
     python src/sampling/let_a_recalled_episode_be_one_the_record_holds.py
 """
 
-import json
 from pathlib import Path
 from typing import Any, Dict, NamedTuple, Optional, Tuple
 
 from data import corpus_files
+
+from data.corpus_files import read
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -119,7 +120,7 @@ def _cohort(cohort: str) -> int:
         ValueError: If a measured visit is no longer in the chart.
     """
     path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     settled = 0
     for row in AS_AN_EPISODE_IS_RECALLED[cohort]:
         event = the_visit_at(charts, row.mrn, row.at)

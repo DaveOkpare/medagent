@@ -25,7 +25,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from collections import Counter
@@ -34,7 +33,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.geography import coordinates_for
 from sampling.add_segment_details import build_segment_details
 from sampling.apply_conversation_length import normalised, raw_multiplier, rescale_session
@@ -298,9 +297,9 @@ def settle(dry_run: bool) -> Counter:
     Returns:
         Counter of what was settled.
     """
-    patients = json.loads(PATIENT_FILE.read_text(encoding="utf-8"))
-    emr = json.loads(EMR_FILE.read_text(encoding="utf-8"))
-    seeds = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+    patients = read(PATIENT_FILE)
+    emr = read(EMR_FILE)
+    seeds = read(SEED_FILE)
     shared = Counter(str(patient.get("address")) for patient in patients)
     categories = category_by_condition(seeds)
     tally: Counter = Counter()

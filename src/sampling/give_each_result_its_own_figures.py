@@ -41,7 +41,7 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.draw_the_blood_count_from_its_parts import (
     a_reproducible_fraction,
     within_the_same_rung,
@@ -313,8 +313,8 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
     files = _cohort_files()
-    loaded = {cohort: (json.loads(patients.read_text(encoding="utf-8")),
-                       json.loads(emr.read_text(encoding="utf-8")))
+    loaded = {cohort: (read(patients),
+                       read(emr))
               for cohort, (patients, emr) in files.items()}
     # Sharing is a fact about the corpus, not about one half of it: a panel one training patient and
     # one evaluation patient carry is shared even though neither cohort repeats it.

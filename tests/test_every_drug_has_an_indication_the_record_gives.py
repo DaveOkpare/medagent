@@ -18,15 +18,15 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_every_drug_have_an_indication_the_record_gives import (
     AS_THE_HIGHLIGHT_IS_DROPPED, AS_THE_ORDER_IS_WITHDRAWN, AS_THE_PASSAGE_FOLLOWS, CHART_FILES,
     NOTHING_AT_ALL, RECORD_FILES, dropped, followed, the_passage_holding, the_plan_item_at,
     the_visit_at, withdrawn)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in RECORD_FILES.items()}
 # What each drug this sweep reads is for, and the words the record writes that condition with.
 WHAT_A_DRUG_IS_FOR = {

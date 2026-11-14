@@ -11,12 +11,12 @@ The words are not this pass's business. A description with no figure in it -- "C
 -- is the house phrasing radiology writes its normal reports in, and is left alone.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_no_two_patients_share_a_measurement import (
     A_FILM_THEY_SHARED,
     A_NUMBER,
@@ -134,7 +134,7 @@ def test_no_film_is_listed_under_two_spellings():
 @pytest.mark.parametrize("emr_file", COHORTS)
 def test_every_recognised_film_already_carries_the_measurements_it_is_owed(emr_file):
     """The pass has settled: no record still holds a film's figures as somebody else had them."""
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     unsettled = []
     for mrn, encounters in emr.items():
         for encounter in encounters:
@@ -162,7 +162,7 @@ def _shows_a_pneumonia(described):
 
 @pytest.mark.parametrize("emr_file", COHORTS)
 def test_no_imaging_impression_denies_the_pneumonia_its_own_description_shows(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     contradictions = [f"{mrn} E{encounter['metadata']['event_index']}: {film.get('description')}"
                       for mrn, encounters in emr.items() for encounter in encounters
                       for film in encounter.get("imaging_results") or ()

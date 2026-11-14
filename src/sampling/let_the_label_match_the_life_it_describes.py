@@ -77,7 +77,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.patient_biodata_coherence import VOCATIONAL_MIN_AGE, coherent_education
 from schema.patients import EducationLevel, HealthLiteracy, SocioeconomicStatus
 
@@ -476,8 +476,8 @@ def the_spread_of(patients: Any) -> Dict[str, Dict[str, int]]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
     """Relabel one cohort's patients against the lives their records describe."""
     patient_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    seeds = read(DATA_DIR / seed_file)
     changed: Counter = Counter()
     before = the_spread_of(patients)
     for patient in patients:

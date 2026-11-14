@@ -42,7 +42,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_problem_list_say_what_they_have import the_burden_of, the_tier_for
 
 DATA_DIR = ROOT / "data"
@@ -256,8 +256,8 @@ def the_visit_settled(mrn: str, encounters: List[Dict[str, Any]]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Put one cohort's headers onto what its records treat."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     counted = {"a long-term diagnosis the record establishes, added to the header": 0,
                "a pregnancy status that denied a pregnancy on the record": 0,
                "a header condition now named in the visit that should have": 0}

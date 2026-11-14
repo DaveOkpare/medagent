@@ -33,7 +33,7 @@ from typing import Any, Dict
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_segment_discuss_what_the_record_holds import (
     the_briefs_of_the_sitting_rebuilt,
 )
@@ -125,9 +125,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's triages."""
     patients_file, seeds_file = COHORT_FILES[cohort]
     path = DATA_DIR / seeds_file
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     patients = {patient["mrn_no"]: patient for patient in
-                json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
+                read(DATA_DIR / patients_file)}
     counted = {"a triage read as a triage": the_triages_settled(seeds, patients)}
     counted = {reason: how_many for reason, how_many in counted.items() if how_many}
     if counted and not dry_run:

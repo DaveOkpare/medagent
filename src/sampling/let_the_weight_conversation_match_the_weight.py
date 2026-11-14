@@ -44,7 +44,7 @@ from typing import Any, Dict
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import build_segment_details
 from sampling.let_no_patient_carry_more_than_two_catastrophes import the_burden_of, the_tier_for
 
@@ -160,8 +160,8 @@ def the_list_settled(patient: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's weight conversations."""
     patients_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seed_file)
     lists = sum(the_list_settled(patient) for patient in patients)
     renamed = sum(the_conversations_renamed(patient, seeds.get(patient["mrn_no"]) or {})
                   for patient in patients)

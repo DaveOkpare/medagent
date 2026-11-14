@@ -20,15 +20,15 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_blood_pressure_hold_a_pulse_pressure_a_cuff_can_read import (
     AS_THE_PRESSURE_IS_WIDENED, CHART_FILES, RECORD_FILES, THE_NARROWEST_A_CUFF_REPORTS,
     the_plan_followed, the_plan_item_at, the_pulse_pressure_of, the_visit_at, the_vitals_of,
     widened)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in RECORD_FILES.items()}
 A_READING_IN_PROSE = re.compile(r"(?<!\d)(\d{2,3})\s*/\s*(\d{2,3})(?!\d)")
 A_READING_WORTH_TRUSTING = 20000

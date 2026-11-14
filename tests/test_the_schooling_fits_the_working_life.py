@@ -5,9 +5,9 @@ farming or fishing. The forty-eight younger ones that pair a degree with low-ski
 because graduate underemployment is real; the census of both is held here so neither side drifts.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_the_schooling_fit_the_working_life import (
     A_UNIVERSITY_EDUCATION,
     A_WORKER_TOO_OLD_TO_HAVE_BEEN_A_GRADUATE,
@@ -30,7 +30,7 @@ LITERACIES_PRIMARY_SCHOOLING_IS_PAIRED_WITH = 3
 
 def _cohorts():
     for patients_file in COHORTS:
-        yield json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+        yield read(DATA_DIR / patients_file)
 
 
 def _every_patient():

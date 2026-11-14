@@ -40,7 +40,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -50,7 +49,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from schema.EMR import Frequency
 
 DATA_DIR = ROOT / "data"
@@ -334,7 +333,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     emr_path = DATA_DIR / COHORT_FILES[cohort]
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    emr = read(emr_path)
     tally: Counter = Counter()
     changed = sum(the_infusions_rated(encounters, tally) for encounters in emr.values())
     changed += the_sentences_corrected(emr, tally)

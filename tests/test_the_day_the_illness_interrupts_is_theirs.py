@@ -6,11 +6,11 @@ another pool is describing a life the record does not give this patient -- a sof
 whose cooking is piling up, a marketing manager losing money at a market stall.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.presentation_axes import COST_OF_IT, WorkLife, _PROMPTED_BY_WORK_LIFE, work_life_of
 from sampling.let_the_day_the_illness_interrupts_be_theirs import (
     THE_POOLS_A_WORKING_LIFE_DECIDES,
@@ -47,8 +47,8 @@ def test_the_pools_are_parallel_so_a_position_means_the_same_in_each():
 @pytest.mark.parametrize("patients_file,seeds_file", COHORTS)
 def test_no_brief_quotes_a_working_life_its_patient_does_not_have(patients_file, seeds_file):
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+                read(DATA_DIR / patients_file)}
+    seeds = read(DATA_DIR / seeds_file)
     borrowed = []
     for mrn, record in seeds.items():
         patient = patients.get(mrn)

@@ -27,12 +27,12 @@ Every pulse has four homes and all four move together: the arrival `vitals`, the
 patient record.
 """
 
-import json
 import re
 from pathlib import Path
 from typing import Any, Dict, List, NamedTuple, Tuple
 
 from data import corpus_files
+from data.corpus_files import read
 from sampling.warning_score import moved_by, what_a_pulse_scores
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -386,7 +386,7 @@ def charted_on_arrival(rounds: List[Dict[str, Any]], row: AsAShockPulseIsSettled
 def _charts(cohort: str) -> Dict[str, int]:
     """Move each visit's arrival pulse, its arrival round and its note's restatement."""
     path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     moved: Dict[str, int] = {}
     for row in AS_A_SHOCK_PULSE_IS_SETTLED[cohort]:
         for event in charts.get(row.mrn) or ():
@@ -414,7 +414,7 @@ def _charts(cohort: str) -> Dict[str, int]:
 def _records(cohort: str) -> Dict[str, int]:
     """Move the encounter summary that restates each visit's pulse."""
     path = DATA_DIR / RECORD_FILES[cohort]
-    people = json.loads(path.read_text(encoding="utf-8"))
+    people = read(path)
     by_mrn = {person["mrn_no"]: person for person in people}
     moved = 0
     for row in AS_A_SHOCK_PULSE_IS_SETTLED[cohort]:

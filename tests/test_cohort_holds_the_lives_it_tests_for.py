@@ -1,11 +1,11 @@
 """The training cohort holds the displaced patients the benchmark scores it on."""
 
-import json
 import re
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from schema.patients import ResidenceType, SocioeconomicStatus
 from sampling.let_the_cohort_hold_the_lives_it_tests_for import (
     A_SHELTER_HOLDS,
@@ -27,15 +27,15 @@ HIS = re.compile(r"\bhis\b")
 @pytest.fixture(scope="module")
 def cohorts():
     """Both cohorts' patients."""
-    return {name: json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return {name: read(DATA_DIR / name)
             for name in ("patients.json", "patient_eval.json")}
 
 
 @pytest.fixture(scope="module")
 def records():
     """The training cohort's visits and conversations."""
-    return (json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8")))
+    return (read(DATA_DIR / "emr.json"),
+            read(DATA_DIR / "session_seeds.json"))
 
 
 def _camp(patients):

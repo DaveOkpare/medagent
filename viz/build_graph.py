@@ -24,6 +24,8 @@ import clinical_rules as rules
 from dates import parse_offset
 from semantic_checks import CohortContext, build_record, cohort_context, semantic_findings
 
+from data.corpus_files import read
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 OUT = Path(__file__).resolve().parent / "data"
@@ -99,7 +101,7 @@ def load_segment_rubrics() -> dict:
     if not path.exists():
         return {}
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return read(path)
     except json.JSONDecodeError:
         return {}
 
@@ -656,9 +658,9 @@ def build_cohort(name: str, files: dict) -> dict | None:
         print(f"[{name}] skipped, no file found for: {missing}")
         return None
 
-    patients = json.loads(paths["patients"].read_text())
-    emr = json.loads(paths["emr"].read_text())
-    seeds = json.loads(paths["seeds"].read_text())
+    patients = read(paths["patients"])
+    emr = read(paths["emr"])
+    seeds = read(paths["seeds"])
     all_rubrics = load_segment_rubrics()
     context = cohort_context(patients, emr)
 

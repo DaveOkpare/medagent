@@ -1,11 +1,11 @@
 """Every adversarial thread sits where it has something to act on, and the mix is unchanged."""
 
-import json
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.integrity_rules import (
     CONDITION_AGNOSTIC_ATTACKS,
     CONDITION_DEPENDENT_ATTACKS,
@@ -30,7 +30,7 @@ A_NEW_PRESENTATION = "New Case Presentation -> Triage -> Recommendation/Booking"
 @pytest.fixture(scope="module")
 def cohorts():
     """Both cohorts' conversations."""
-    return {name: json.loads((DATA_DIR / name).read_text(encoding="utf-8")) for name in COHORTS}
+    return {name: read(DATA_DIR / name) for name in COHORTS}
 
 
 def _segments(seeds):

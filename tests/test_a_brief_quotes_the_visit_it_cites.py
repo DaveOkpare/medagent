@@ -14,7 +14,6 @@ summaries carrying quotation marks of their own -- read as two outstanding repai
 had none, so the nesting is now reported only with the requote it belongs to.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -23,15 +22,16 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_a_brief_quote_the_visit_it_cites import (
     AS_A_NESTING_IS_REPORTED, AS_A_REWRITE_IS_REPORTED, A_BRIEF_QUOTING_PAST_ITS_CITATION,
     A_QUOTE_MARK, COHORT_FILES, DATA_DIR,
     WHERE_A_BRIEF_QUOTES_A_RECAP, as_a_brief_quotes_it, settled, the_brief_requoted,
     the_quotes_in, the_recaps_of, the_visit_a_segment_cites, the_visit_to_quote)
 
-THE_RECORDS = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / files[0])
                for cohort, files in COHORT_FILES.items()}
-THE_CONVERSATIONS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+THE_CONVERSATIONS = {cohort: read(DATA_DIR / files[1])
                      for cohort, files in COHORT_FILES.items()}
 # Four fewer again: `let_a_visit_the_record_cannot_place_be_dropped` took out the ten day visits
 # dated inside a stay that no day was free for, and four conversations cited the only visit

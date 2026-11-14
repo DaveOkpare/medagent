@@ -1,10 +1,10 @@
 """The batch provider: the line shape it writes, how far a job has got, and reading a reply back."""
 
-import json
 from dataclasses import dataclass
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.doubleword_batch_client import (
     CHAT_ENDPOINT,
     _progress,
@@ -31,7 +31,7 @@ class Counts:
 def test_every_line_carries_the_route_and_the_model_settings(tmp_path):
     path = tmp_path / "in.jsonl"
     written = write_input(iter([{"custom_id": "a", "messages": [{"role": "user", "content": "hello"}]}]), path, BODY)
-    line = json.loads(path.read_text(encoding="utf-8"))
+    line = read(path)
     assert written == 1
     assert line["method"] == "POST" and line["url"] == CHAT_ENDPOINT
     assert line["body"]["model"] == BODY["model"] and line["body"]["messages"][0]["content"] == "hello"
@@ -46,7 +46,7 @@ def test_an_empty_run_writes_an_empty_file(tmp_path):
 def test_typographic_characters_survive_the_round_trip(tmp_path):
     path = tmp_path / "in.jsonl"
     write_input(iter([{"custom_id": "a", "messages": [{"role": "user", "content": "co‑trimoxazole"}]}]), path, BODY)
-    assert "co‑trimoxazole" in json.loads(path.read_text(encoding="utf-8"))["body"]["messages"][0]["content"]
+    assert "co‑trimoxazole" in read(path)["body"]["messages"][0]["content"]
 
 
 # ---- how far a job has got -----------------------------------------------------------------------

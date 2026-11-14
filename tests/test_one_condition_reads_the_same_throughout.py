@@ -5,7 +5,6 @@ named beside a filtration rate from another band, and a recurrent stroke whose n
 vessel its own imaging rules out.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -13,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_one_condition_read_the_same_throughout import (
     A_PRE_CIRRHOTIC_STAGE, AS_THE_HIGHLIGHTS_READ, AS_THE_LIVER_IS_STAGED, AS_THE_NOTE_READS,
     AS_THE_SUMMARY_READS, THE_BANDS, THE_FIELDS_THAT_NAME_THE_ADMISSION, correct, the_band_of,
@@ -21,8 +20,8 @@ from sampling.let_one_condition_read_the_same_throughout import (
 
 THE_CHARTS = {}
 for _name in ("emr", "emr_eval"):
-    THE_CHARTS.update(json.loads((DATA_DIR / f"{_name}.json").read_text(encoding="utf-8")))
-THE_ROSTERS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    THE_CHARTS.update(read(DATA_DIR / f"{_name}.json"))
+THE_ROSTERS = {name: read(DATA_DIR / f"{name}.json")
                for name in ("patients", "patient_eval")}
 
 

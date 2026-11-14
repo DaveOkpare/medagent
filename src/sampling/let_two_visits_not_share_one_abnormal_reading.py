@@ -25,7 +25,6 @@ Usage:
 
 import argparse
 import collections
-import json
 import re
 import sys
 from pathlib import Path
@@ -34,7 +33,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.encounter_vitals import (ADULT_UNREMARKABLE_MAX_MMHG, UNREMARKABLE_MAX_TEMPERATURE_C,
                                        UNREMARKABLE_PULSE_FRACTIONS, Finding, _inwards,
                                        documented_findings, normal_vitals)
@@ -324,8 +323,8 @@ def correct(cohort: str, dry_run: bool) -> collections.Counter:
         What was corrected.
     """
     patient_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
     tally: collections.Counter = collections.Counter()
     moved = sum(the_record_settled(patient, emr.get(patient["mrn_no"]) or [], tally)
                 for patient in patients)

@@ -83,7 +83,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from dataclasses import dataclass
@@ -93,7 +92,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_highlight_name_the_drug_the_visit_ordered import the_order_as_a_highlight
 
 DATA_DIR = ROOT / "data"
@@ -957,8 +956,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     patient_file, emr_file = COHORT_FILES[cohort]
-    roster = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    roster = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
     moved: List[AnOrderMoved] = []
     passages = 0
     for record in emr.items():
@@ -990,7 +989,7 @@ def the_pilot_corrected(dry_run: bool) -> int:
     path = DATA_DIR / PILOT_EXTRACT
     if not path.exists():
         return 0
-    held = json.loads(path.read_text(encoding="utf-8"))
+    held = read(path)
     corrected = sum(the_highlights_corrected(session["patient"], ())
                     for session in held if (session.get("patient") or {}).get("mrn_no"))
     if corrected and not dry_run:

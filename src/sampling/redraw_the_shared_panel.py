@@ -25,7 +25,6 @@ Usage:
 
 import argparse
 import hashlib
-import json
 import re
 import sys
 from collections import defaultdict
@@ -36,7 +35,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.derived_results import FILTRATION_RATE, recomputed
 from data.emr_refinement_seeds import canonical_panel
 from data.lab_panels import in_canonical_unit, parameter_named
@@ -651,8 +650,8 @@ def redraw_cohort(cohort: str, dry_run: bool) -> Dict[Tuple[str, int], List[Rest
         Visit to the figures that changed in it.
     """
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     shared = shared_fingerprints(patients, emr)
     changed: Dict[Tuple[str, int], List[Restated]] = {}
     for patient in patients:
@@ -686,7 +685,7 @@ def restate_the_pilot_extract(restatements: Dict[Tuple[str, int], List[Restated]
     Returns:
         How many results and passages were restated.
     """
-    extract = json.loads((DATA_DIR / PILOT_EXTRACT).read_text(encoding="utf-8"))
+    extract = read(DATA_DIR / PILOT_EXTRACT)
     restated_here = 0
     for session in extract:
         for event in session.get("emr_timeline") or []:

@@ -6,11 +6,11 @@ the class is then measured over both cohorts, which the audit itself does not re
 """
 
 import functools
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.audit_persona_realism import (
     check_age_occupation,
     check_occupation_education,
@@ -44,7 +44,7 @@ def every_persona():
     """Every persona in both cohorts, keyed by MRN."""
     personas = {}
     for named in COHORT_PATIENTS.values():
-        for patient in json.loads((DATA_DIR / named).read_text(encoding="utf-8")):
+        for patient in read(DATA_DIR / named):
             personas[patient["mrn_no"]] = patient
     return personas
 
@@ -120,7 +120,7 @@ def test_no_occupation_in_either_cohort_belongs_to_another_age():
 
 @pytest.mark.parametrize("cohort", sorted(COHORT_PATIENTS))
 def test_the_pass_settles(cohort):
-    patients = json.loads((DATA_DIR / COHORT_PATIENTS[cohort]).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / COHORT_PATIENTS[cohort])
     assert the_occupations_a_schooling_cannot_reach(patients) == []
 
 

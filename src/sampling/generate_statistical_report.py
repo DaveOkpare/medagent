@@ -11,7 +11,6 @@ Usage:
     python src/sampling/generate_statistical_report.py
 """
 
-import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -24,6 +23,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
+from data.corpus_files import read
 from sampling.report_corpus_stats import (
     EVAL_PATH,
     EVAL_PATIENTS_PATH,
@@ -70,7 +70,7 @@ def audit_counts():
         index = VIZ_DATA / cohort / "index.json"
         if not index.exists():
             return {}
-        payload = json.loads(index.read_text(encoding="utf-8"))
+        payload = read(index)
         found[label] = {"codes": dict(payload["issue_codes"]), "totals": payload["totals"]}
     return found
 
@@ -97,7 +97,7 @@ def laboratory_stats():
              "flags": 0, "unsupported": 0, "per_panel": {}}
     sizes = {panel: [] for panel in LABORATORY_PANELS}
     for filename in ("emr.json", "emr_eval.json"):
-        emr = json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+        emr = read(DATA_DIR / filename)
         for events in emr.values():
             for event in events:
                 reports = event.get("lab_results") or []
@@ -139,8 +139,8 @@ def cohort_sizes():
     sizes = {}
     for label, patients_file, emr_file in (("train", "patients.json", "emr.json"),
                                            ("eval", "patient_eval.json", "emr_eval.json")):
-        patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patients_file)
+        emr = read(DATA_DIR / emr_file)
         sizes[label] = (len(patients), sum(len(events) for events in emr.values()))
     return sizes
 
@@ -153,7 +153,7 @@ def conversation_grounding():
     """
     dispatches = citations = 0
     for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
-        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        seeds = read(DATA_DIR / seeds_file)
         for seed in seeds.values():
             for session in seed.get("sessions") or []:
                 for segment in session.get("segments") or []:
@@ -1400,7 +1400,7 @@ def build():
         ("TRAIN -- session_seeds.json", TRAIN_PATH, TRAIN_PATIENTS_PATH),
         ("EVAL -- session_seeds_eval.json", EVAL_PATH, EVAL_PATIENTS_PATH),
     ):
-        session_seeds = json.loads(path.read_text(encoding="utf-8"))
+        session_seeds = read(path)
         stats = corpus_stats(session_seeds)
         total = stats["segments"]
         story.append(Paragraph(f"{section_num}. {label}", styles["H2c"]))
@@ -1443,7 +1443,7 @@ def build():
             styles["Bodyc"]))
         story.append(Spacer(1, 6))
 
-        patients = json.loads(patients_path.read_text(encoding="utf-8"))
+        patients = read(patients_path)
         nationality = nationality_stats(patients)
         story.append(Paragraph(f"Nationality (all {len(nationality)}, % of {stats['patients']:,} patients)", styles["Bodyc"]))
         story.append(_dist_table(nationality, stats["patients"], "Nationality", max_rows=None))

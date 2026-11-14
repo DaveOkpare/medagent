@@ -5,7 +5,6 @@ neither cohort does an attachment omit a field the rest of them carry, carry a f
 built from its own record, session and segment, or share a filename with another attachment.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,12 +14,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_every_attached_image_be_named_for_its_segment import (
     AS_THE_MEDIA_IS_NAMED, SEED_FILES, THE_KEYS_AN_ATTACHMENT_CARRIES, WHAT_A_JPG_IS,
     WHERE_THE_MEDIA_IS, named, the_segment_at)
 
-THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_SEEDS = {cohort: read(DATA_DIR / filename)
              for cohort, filename in SEED_FILES.items()}
 PILOT_EXTRACT = "eval_pilot_40_sessions.json"
 AN_ATTACHMENT_WORTH_TRUSTING = {"train": 100, "eval": 10}
@@ -84,7 +83,7 @@ def test_every_name_is_the_shape_the_pilot_extract_uses(cohort):
 
 def test_the_pilot_extract_names_its_attachments_the_same_way():
     """The pilot is where the house shape is read off, so it has to keep using it."""
-    held = json.loads((DATA_DIR / PILOT_EXTRACT).read_text(encoding="utf-8"))
+    held = read(DATA_DIR / PILOT_EXTRACT)
     found = []
 
     def walk(carried):

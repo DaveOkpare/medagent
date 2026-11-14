@@ -6,10 +6,10 @@ figure the class was measured at, because a dose that drifts back up should fail
 quiet.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_a_dose_be_one_the_kidney_can_clear import (
     AS_AN_ORDER_IS_REPLACED,
     AS_A_COMBINATION_IS_SEPARATED,
@@ -59,8 +59,8 @@ A_NARROW_NO_BREAK_SPACE = " "
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _every_visit():

@@ -33,7 +33,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import _TOOL_LAY
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 
@@ -133,8 +133,8 @@ def the_record_settled(record: Dict[str, Any]) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's chat-only patients."""
     emr_file, seed_file = COHORT_FILES[cohort]
-    encounters = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    encounters = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted = {"segments no longer demanding a chart read": 0, "demands dropped": 0}
     for mrn, record in seeds.items():
         if encounters.get(mrn):

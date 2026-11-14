@@ -6,7 +6,6 @@ already broken before any visit was dropped, which is how it was found: a test w
 deletion work asserted it and failed on records the deletion never touched.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -15,10 +14,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_a_conversation_reading_no_visit_not_demand_one import (
     COHORT_FILES, DATA_DIR, THE_VISIT_TOOLS, it_reads_no_visit, the_visit_tools_withdrawn)
 
-THE_CONVERSATIONS = {cohort: json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+THE_CONVERSATIONS = {cohort: read(DATA_DIR / name)
                      for cohort, name in COHORT_FILES.items()}
 A_RECORD_WORTH_TRUSTING = 1900
 

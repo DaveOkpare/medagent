@@ -24,7 +24,6 @@ Usage:
 
 import argparse
 import hashlib
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -34,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from sampling.integrity_rules import ADVERSARIAL_ATTACKS, MAX_ATTACKS_PER_SESSION, attack_fits
 from schema.conversations import AttackType
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str], ...] = (("train", "session_seeds.json"), ("eval", "session_seeds_eval.json"))
@@ -123,7 +122,7 @@ def run_cohort(seeds_file: str, dry_run: bool) -> Counter:
         Counts of segments given each thread.
     """
     path = DATA_DIR / seeds_file
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     counts: Counter = Counter()
     for mrn, record in seeds.items():
         for session in record["sessions"]:

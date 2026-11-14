@@ -7,11 +7,10 @@ third case is a recast that moved the conversation's kind and left its destinati
 tool and its brief's closing clause behind.
 """
 
-import json
 from functools import lru_cache
 from typing import Any, Dict, List
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.add_segment_details import _DISCUSSION_OPENER, _destination_note
 from sampling.let_the_chat_name_a_condition_the_record_holds import (
     AN_EDUCATIONAL_INQUIRY,
@@ -67,7 +66,7 @@ def record(*segments: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _loaded(name: str) -> Dict[str, Any]:
-    return json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / f"{name}.json")
 
 
 @lru_cache(maxsize=1)

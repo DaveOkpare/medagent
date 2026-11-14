@@ -28,7 +28,7 @@ from typing import Any, Dict
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.apply_conversation_length import MAX_TOTAL_TURNS, MIN_TOTAL_TURNS
 
 DATA_DIR = ROOT / "data"
@@ -74,7 +74,7 @@ def _run(dry_run: bool) -> Dict[str, int]:
     counted: Dict[str, int] = {}
     for name in SEED_FILES:
         path = DATA_DIR / name
-        seeds = json.loads(path.read_text(encoding="utf-8"))
+        seeds = read(path)
         changed = sum(1 for record in seeds.values()
                       for session in record.get("sessions") or []
                       if the_turns_add_up(session))

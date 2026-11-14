@@ -6,19 +6,18 @@ the patient leading with one -- "on lying down" for reflux, "on endocrine therap
 cancer follow-up.
 """
 
-import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.presentation_axes import complaints_in, is_a_complaint
 from sampling.let_a_lead_complaint_be_something_the_patient_complains_of import (
     the_brief_led_by, the_lead_the_brief_states)
 
-THE_SEEDS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_SEEDS = {name: read(DATA_DIR / f"{name}.json")
              for name in ("session_seeds", "session_seeds_eval")}
 AS_THE_REFLUX_HISTORY_READS = ("heartburn and sour regurgitation after meals and on lying down "
                                "for {duration}")

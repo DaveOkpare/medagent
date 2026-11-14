@@ -60,7 +60,7 @@ from typing import Any, Dict, List, NamedTuple, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import _sibling_note
 from sampling.let_a_recap_name_the_topics_its_session_discussed import the_topics_discussed
 from sampling.let_the_brief_describe_the_record_it_belongs_to import THE_SIBLINGS_NAMED
@@ -236,7 +236,7 @@ def _settle(cohort: str, recaps: Dict[str, Any], dry_run: bool) -> Dict[str, int
     Returns:
         How many copies, positions, budgets, theme lists, briefs and recaps moved.
     """
-    seeds = json.loads((DATA_DIR / COHORT_FILES[cohort]).read_text())
+    seeds = read(DATA_DIR / COHORT_FILES[cohort])
     counted: Dict[str, int] = {}
 
     def count(name: str, by: int = 1) -> None:
@@ -290,7 +290,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    recaps = json.loads((DATA_DIR / RECAP_FILE).read_text())
+    recaps = read(DATA_DIR / RECAP_FILE)
     counted = {cohort: _settle(cohort, recaps, args.dry_run) for cohort in COHORT_FILES}
     if any(counted.values()) and not args.dry_run:
         write(DATA_DIR / RECAP_FILE, recaps)

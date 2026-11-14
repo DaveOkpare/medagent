@@ -21,7 +21,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
@@ -29,7 +28,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.patient_biodata_coherence import coherent_ethnicity, coherent_language
 
 DATA_DIR = ROOT / "data"
@@ -71,7 +70,7 @@ def settle_file(name: str, dry_run: bool) -> Dict[str, List[Tuple[str, str, str]
     Returns:
         Record number to the fields that changed.
     """
-    patients = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / name)
     changed = {}
     for patient in patients:
         fields = settled(patient)

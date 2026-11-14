@@ -6,7 +6,6 @@ it ranks them on are the ones the corpus's own ten thousand four hundred recaps 
 """
 
 import collections
-import json
 import sys
 from pathlib import Path
 
@@ -15,14 +14,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_recap_name_the_topics_its_session_discussed import COHORT_SEEDS, THE_RECAPS
 from sampling.let_a_recap_report_the_outcome_its_session_reached import (
     THE_RUNGS_A_SESSION_REACHES, THE_RUNG_OF, reported, the_furthest_reached,
     the_outcomes_reached, the_recap_of)
 
-THE_RECAPPED = json.loads((DATA_DIR / THE_RECAPS).read_text(encoding="utf-8"))
-THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECAPPED = read(DATA_DIR / THE_RECAPS)
+THE_SEEDS = {cohort: read(DATA_DIR / filename)
              for cohort, filename in COHORT_SEEDS.items()}
 A_SESSION_WORTH_TRUSTING = {"train": 8000, "eval": 1500}
 # A recap may understate an outcome its session really did reach; four do.

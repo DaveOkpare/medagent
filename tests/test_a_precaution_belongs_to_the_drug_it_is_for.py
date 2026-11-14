@@ -5,10 +5,10 @@ order's dose, a metformin was prescribed subcutaneously as a basal insulin, an a
 described as tenofovir, and a normal creatinine sat beside four panels reporting kidney disease.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from data.lab_values import outside_range
 from sampling.let_a_precaution_belong_to_the_drug_it_is_for import (
     AS_THE_FIGURE_READS,
@@ -41,7 +41,7 @@ THE_PENICILLIN_ADVICE_LEFT = ("PT000004", 15)
 
 
 def _emr(cohort):
-    return json.loads((DATA_DIR / COHORTS[cohort][1]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort][1])
 
 
 def test_no_paracetamol_course_claims_to_irritate_the_stomach():

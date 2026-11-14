@@ -26,7 +26,7 @@ from typing import Any, Dict, Iterator, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -225,7 +225,7 @@ def _cohorts(dry_run: bool) -> Iterator[Tuple[str, int, int]]:
     """Walk both cohorts, restating what drifted."""
     for cohort, filename in COHORT_FILES.items():
         path = DATA_DIR / filename
-        emr = json.loads(path.read_text(encoding="utf-8"))
+        emr = read(path)
         restated, left = 0, 0
         for encounters in emr.values():
             for encounter in encounters:

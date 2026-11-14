@@ -1,5 +1,6 @@
 """Giving each patient a name that belongs to one people rather than two."""
 
+from data.corpus_files import read
 from sampling.give_each_name_one_people import (
     renames_for,
     the_name_that_belongs_to_one_people,
@@ -108,10 +109,9 @@ def test_a_plain_rename_still_replaces_every_mention() -> None:
 
 
 def test_no_south_african_surname_is_left_without_its_particle() -> None:
-    import json
     from pathlib import Path
 
     for cohort in ("patients.json", "patient_eval.json"):
-        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for who in read(Path(f"src/data/{cohort}")):
             surname = " ".join(str(who.get("name") or "").split()[1:])
             assert surname not in ("Merwe", "Wyk"), who["mrn_no"]

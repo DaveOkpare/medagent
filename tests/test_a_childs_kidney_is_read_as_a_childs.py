@@ -5,10 +5,10 @@ exceeded what a four-kilogram neonate produces; and five visits recorded a sever
 notes never mentioned.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from data.lab_values import outside_range
 from data.paediatric_reference import ADULT_FROM_AGE, written_range
 from sampling.let_a_childs_kidney_be_read_as_a_childs import (
@@ -36,8 +36,8 @@ IT_MENTIONS_THE_KIDNEY = re.compile(
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def test_no_childs_creatinine_is_judged_against_the_adult_range():

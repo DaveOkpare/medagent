@@ -4,12 +4,12 @@ PT000418 and PT000287 each coded "HIV infection, newly diagnosed" at two admissi
 on the same three drugs and the same CD4 count of 86.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_diagnosis_be_new_only_once import (
     AS_A_SUMMARY_NAMES_IT,
     AsThePassageReads,
@@ -36,8 +36,8 @@ AN_EPISODE_STAYS_THE_FIRST = re.compile(r"first[\s‑-]episode", re.IGNORECASE)
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_visit(cohort, mrn, at):

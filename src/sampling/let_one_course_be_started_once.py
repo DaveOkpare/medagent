@@ -37,7 +37,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -47,7 +46,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from schema.base import AcuityLevel
 
@@ -282,8 +281,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     patient_file, emr_file = COHORT_FILES[cohort]
     patient_path, emr_path = DATA_DIR / patient_file, DATA_DIR / emr_file
-    patients = json.loads(patient_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = read(patient_path)
+    emr = read(emr_path)
     tally: Counter = Counter()
     changed = sum(the_reviews_settled(patient, emr.get(patient["mrn_no"]) or [], tally)
                   for patient in patients)

@@ -10,7 +10,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from collections import Counter
@@ -20,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from schema.base import ClinicalCategory, DISEASES_PER_CLINICAL_CATEGORY
 from sampling.ensure_belief_coverage_v2 import ensure_coverage
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260917
@@ -38,9 +37,9 @@ def main() -> None:
     emr_path = DATA_DIR / "emr.json"
     sessions_path = DATA_DIR / "session_seeds.json"
 
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    emr = read(emr_path)
+    session_seeds = read(sessions_path)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
 
     counts: Counter = Counter()

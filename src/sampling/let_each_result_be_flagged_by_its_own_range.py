@@ -60,7 +60,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -70,7 +69,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 
 DATA_DIR = ROOT / "data"
@@ -296,11 +295,11 @@ def the_flag_a_metric_deserves(metric: Dict[str, Any]) -> Optional[bool]:
         return False
     # Each reader is asked only where the one before it could not read the pair. Falling through
     # on a `False` instead would lose every result a reader found to be inside its own range.
-    for read in (lambda: outside_range(observed, reference),
+    for reader in (lambda: outside_range(observed, reference),
                  lambda: the_answer_found_something(observed, reference),
                  lambda: the_rung_found_something(metric),
                  lambda: the_culture_grew_something(metric)):
-        beyond = read()
+        beyond = reader()
         if beyond is not None:
             return beyond
     return None
@@ -367,7 +366,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     path = DATA_DIR / COHORT_FILES[cohort]
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     tally: Counter = Counter()
     if the_flags_settled(emr, tally) and not dry_run:
         write(path, emr)

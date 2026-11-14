@@ -30,7 +30,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 EMR_FILES = {"main": "emr.json", "eval": "emr_eval.json"}
@@ -151,7 +151,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's unmoved figures. Only the notes are read; a metadata date offset and a
     dispatch determinant code hold numbers that look like measurements."""
     name = EMR_FILES[cohort]
-    emr = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / name)
     changed = 0
     for encounters in emr.values():
         for encounter in encounters:

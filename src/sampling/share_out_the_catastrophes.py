@@ -38,7 +38,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.condition_profiles import CONDITION_PROFILES, ConditionKind, profile_for
 from data.naming_cultures import NAMES_OF_A_PEOPLE, places_the_person
 from jobs.common.date_offsets import parse_date_offset_days_ago
@@ -1167,9 +1167,9 @@ def loaded(cohort: str) -> Corpus:
         The cohort's three files, ready to correct together.
     """
     patients_file, emr_file, seeds_file = COHORTS[cohort]
-    return Corpus(json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-                  json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")),
-                  json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")))
+    return Corpus(read(DATA_DIR / patients_file),
+                  read(DATA_DIR / emr_file),
+                  read(DATA_DIR / seeds_file))
 
 
 def saved(cohort: str, corpus: Corpus) -> None:

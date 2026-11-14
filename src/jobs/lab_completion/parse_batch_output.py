@@ -24,7 +24,7 @@ from sampling.audit_clinical_correlation import (
     incomplete_panels,
 )
 from schema.EMR import LabInvestigationReport
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 MAX_COMPLAINT_CHARS = 90
 
@@ -185,7 +185,7 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
     Returns:
         (how many visits had their report completed, counts of refusals by reason).
     """
-    emr = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+    emr = {cohort: read(DATA_DIR / files[1])
            for cohort, files in COHORTS.items()}
     completed, refused = 0, {}
     for line in output_path.open(encoding="utf-8"):

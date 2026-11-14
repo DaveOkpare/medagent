@@ -5,7 +5,6 @@ neither cohort does a segment that claims the patient's own care or presentation
 life-stage category the patient's age or sex rules out, read at the age the conversation happened.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -14,17 +13,17 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.audit_session_seeds import (
     _age_at, _asks_about_rather_than_has, check_category_demographics)
 from sampling.let_a_segment_be_filed_where_its_patient_belongs import (
     AS_THE_SEGMENT_IS_FILED, COHORT_FILES, filed, the_segment_at)
 
-THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_SEEDS = {cohort: read(DATA_DIR / filename)
              for cohort, filename in COHORT_FILES.items()}
-THE_RECORDS = {"train": json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8")),
-               "eval": json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
+THE_RECORDS = {"train": read(DATA_DIR / "patients.json"),
+               "eval": read(DATA_DIR / "patient_eval.json")}
 A_SEGMENT_WORTH_TRUSTING = {"train": 10000, "eval": 2000}
 # What this pass leaves: the audit's own windows meeting their edges, each argued in its docstring.
 THE_EDGES_LEFT_ALONE = {

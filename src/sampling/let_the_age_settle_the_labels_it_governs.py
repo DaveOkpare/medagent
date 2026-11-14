@@ -47,7 +47,7 @@ from typing import Any, Dict
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.patient_biodata_coherence import (
     MINOR_MAX_AGE,
     _NEEDS_TO_HAVE_LEFT_SCHOOL,
@@ -158,7 +158,7 @@ def settled(patient: Dict[str, Any]) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's age-governed labels."""
     patients_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         for correction, how_many in settled(patient).items():

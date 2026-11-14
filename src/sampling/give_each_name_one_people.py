@@ -32,7 +32,7 @@ from typing import Any, Dict, Optional, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 # The patient record, and every file that refers to a patient by name under their own number.
@@ -227,16 +227,16 @@ def every_name_in_the_corpus() -> Set[str]:
     """Every full name the corpus uses, which a rename has to stay clear of."""
     return {str(person.get("name") or "")
             for patients_file, _ in COHORT_FILES.values()
-            for person in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
+            for person in read(DATA_DIR / patients_file)}
 
 
 def _cohort(cohort: str, taken: Set[str], dry_run: bool) -> Dict[str, int]:
     """Give one cohort's crossed names a single people."""
     patients_file, record_files = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    records = {name: json.loads((DATA_DIR / name).read_text(encoding="utf-8")) for name in record_files}
-    summaries = json.loads((DATA_DIR / SUMMARIES_FILE).read_text(encoding="utf-8"))
-    pilot = json.loads((DATA_DIR / PILOT_FILE).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    records = {name: read(DATA_DIR / name) for name in record_files}
+    summaries = read(DATA_DIR / SUMMARIES_FILE)
+    pilot = read(DATA_DIR / PILOT_FILE)
     renamed = 0
     for index, patient in enumerate(patients):
         renames = renames_for(patient, taken)

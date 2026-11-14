@@ -35,7 +35,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.presentation_axes import COST_OF_IT, WorkLife, _PROMPTED_BY_WORK_LIFE, work_life_of
 
 DATA_DIR = ROOT / "data"
@@ -128,9 +128,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's briefs."""
     patients_file, seeds_file = COHORT_FILES[cohort]
     path = DATA_DIR / seeds_file
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     patients = {patient["mrn_no"]: patient for patient in
-                json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
+                read(DATA_DIR / patients_file)}
     how_many = sum(the_briefs_in_their_own_life(record, patients[mrn])
                    for mrn, record in seeds.items() if mrn in patients)
     if how_many and not dry_run:

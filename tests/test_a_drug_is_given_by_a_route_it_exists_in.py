@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_drug_be_given_by_a_route_it_exists_in import (
     AS_THE_COURSE_IS_COMPLETED,
     AN_ORAL_COURSE_ORDERED,
@@ -44,7 +45,7 @@ BY_MOUTH = re.compile(
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):

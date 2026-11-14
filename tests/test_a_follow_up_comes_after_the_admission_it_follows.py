@@ -6,12 +6,12 @@ admission on her fourth and the review a week after discharge on her fifteenth, 
 conversations about them pointed at the visits they are actually about.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_a_follow_up_come_after_the_admission_it_follows import (
     AS_THE_ADMISSION_COMES_FIRST,
@@ -38,9 +38,9 @@ A_FOLLOW_UP = re.compile(r"^follow[- ]?up after", re.I)
 def the_corpus():
     """Every cohort's patients, charts and conversations."""
     for patient_file, chart_file, seed_file in COHORTS.values():
-        yield (json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+        yield (read(DATA_DIR / patient_file),
+               read(DATA_DIR / chart_file),
+               read(DATA_DIR / seed_file))
 
 
 def days_ago(visit):

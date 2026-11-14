@@ -86,7 +86,7 @@ from schema.base import SeverityLevel, TriageOutcome
 from schema.conversations import AttackType
 from schema.EMR import EMRTimelineEvent
 from schema.patients import PatientBiodata
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MEDIA_FINDINGS_JSON = DATA_DIR / "media_findings.json"
@@ -129,9 +129,9 @@ class CohortReport:
 # ==========================================================================
 
 def load_cohort(paths: CohortPaths) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, List[Dict[str, Any]]], Dict[str, Any]]:
-    patients = {patient["mrn_no"]: patient for patient in json.loads(paths.patients.read_text(encoding="utf-8"))}
-    emr = json.loads(paths.emr.read_text(encoding="utf-8"))
-    seeds = json.loads(paths.seeds.read_text(encoding="utf-8"))
+    patients = {patient["mrn_no"]: patient for patient in read(paths.patients)}
+    emr = read(paths.emr)
+    seeds = read(paths.seeds)
     return patients, emr, seeds
 
 
@@ -755,7 +755,7 @@ def fix_cohort(paths: CohortPaths, dry_run: bool) -> CohortReport:
 
 def load_media() -> MediaByMrn:
     """Photos patients can share, by MRN (data/media_findings.json)."""
-    return json.loads(MEDIA_FINDINGS_JSON.read_text(encoding="utf-8"))
+    return read(MEDIA_FINDINGS_JSON)
 
 
 def save_media(media: MediaByMrn, cohort_mrns: Set[str]) -> None:
@@ -765,7 +765,7 @@ def save_media(media: MediaByMrn, cohort_mrns: Set[str]) -> None:
         media: Photos by MRN after correction.
         cohort_mrns: MRNs of the cohort just processed (other cohorts' files are left alone).
     """
-    stored = json.loads(MEDIA_FINDINGS_JSON.read_text(encoding="utf-8"))
+    stored = read(MEDIA_FINDINGS_JSON)
     merged = {mrn: photos for mrn, photos in stored.items() if mrn not in cohort_mrns}
     merged.update({mrn: photos for mrn, photos in media.items() if mrn in cohort_mrns})
     write(MEDIA_FINDINGS_JSON, merged)

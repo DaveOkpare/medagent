@@ -8,7 +8,6 @@ The reading that justified dropping twenty-two of them is asserted here too: eac
 own words are still accounted for by a study of the same visit, so the relocation lost nothing.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -18,14 +17,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_radiology_report_be_filed_as_a_study import (
     AS_A_FINDING_IS_CARRIED_OVER, AS_A_REPORT_IS_A_DUPLICATE, AS_A_REPORT_IS_RELOCATED,
     CHART_FILES, THE_MODALITY_A_FILM_IS_TAKEN_WITH, THE_SITE_A_CHEST_FILM_NAMES,
     THE_VIEW_A_CHEST_FILM_IS_TAKEN_IN, carried_over, relocated, the_duplicate_dropped,
     the_panel_reporting, the_study_of, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_STUDY_RATHER_THAN_A_SPECIMEN = re.compile(
     r"x[‐‑-]?ray|radiograph|ultrasound|ultrasonogra|tomograph|\bMRI\b|echocardiog|"

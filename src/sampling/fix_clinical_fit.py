@@ -11,7 +11,6 @@ cannot be remembered as an illness it was not.
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -26,7 +25,7 @@ from sampling.emr_encounter_builder import (
     DAYS_PER_YEAR, MENARCHE_AGE, MENOPAUSE_AGE, ClinicianRoster, PatientRecord, build_encounter,
     parse_date_offset_days_ago, recorded_weights,
 )
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 
@@ -199,9 +198,9 @@ def run_cohort(name: str, dry_run: bool) -> Counter:
         Counts of encounters rebuilt, by the diagnosis they used to carry.
     """
     patients_file, emr_file, seeds_file = COHORT_FILES[name]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     roster = ClinicianRoster(emr, {entry["mrn_no"]: entry["nationality"] for entry in patients})
     counts: Counter = Counter()
     for patient in patients:

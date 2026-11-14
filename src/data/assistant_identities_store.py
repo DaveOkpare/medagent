@@ -5,10 +5,9 @@ assigns one identity per patient from. Mirrors patients_store.py / emr_store.py'
 load/save conventions. Assumes `src` is already on sys.path.
 """
 
-import json
 import pathlib
 from typing import Any, Dict, List
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_PATH = pathlib.Path(__file__).parent / "assistant_identities.json"
 
@@ -16,7 +15,7 @@ DATA_PATH = pathlib.Path(__file__).parent / "assistant_identities.json"
 def load_assistant_identities() -> List[Dict[str, Any]]:
     if not DATA_PATH.exists():
         return []
-    return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    return read(DATA_PATH)
 
 
 def save_assistant_identities(data: List[Dict[str, Any]]) -> None:

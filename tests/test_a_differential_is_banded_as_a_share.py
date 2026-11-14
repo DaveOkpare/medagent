@@ -4,9 +4,9 @@ A hundred and forty-four metrics across fifteen visits printed the absolute-coun
 percentage, and a hundred and three normal cell lines were flagged abnormal on that reading.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from data.lab_values import outside_range
 from sampling.let_a_differential_be_banded_as_a_share import (
     AS_A_COUNT_IS_BANDED,
@@ -24,7 +24,7 @@ COHORTS = {"main": "emr.json", "eval": "emr_eval.json"}
 
 
 def _cohort(cohort):
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _panels():

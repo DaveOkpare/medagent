@@ -75,7 +75,7 @@ sys.path.insert(0, str(ROOT))
 import semantic_checks as checks
 from clinical_rules import INCAPACITATING_PRESENTATIONS
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import _DISCUSSION_OPENER
 from sampling.integrity_rules import attack_fits
 from sampling.let_the_brief_say_what_the_segment_holds import (
@@ -182,10 +182,10 @@ def the_illnesses_this_corpus_codes() -> FrozenSet[str]:
     """
     words: set = set()
     for patients_file, emr_file, _ in COHORT_FILES:
-        for patient in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")):
+        for patient in read(DATA_DIR / patients_file):
             for condition in patient.get("medical_conditions") or []:
                 words.add(checks._normalized(str(condition)))
-        for encounters in json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")).values():
+        for encounters in read(DATA_DIR / emr_file).values():
             for encounter in encounters:
                 for diagnosis in (encounter.get("metadata") or {}).get("diagnoses") or []:
                     words.add(checks._normalized(str(diagnosis.get("name"))))
@@ -226,7 +226,7 @@ def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
 def _how_the_corpus_files_each_condition() -> Dict[str, Any]:
     """Where this corpus files each condition, read off its own filings."""
     return how_the_corpus_files_each_condition(
-        [json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+        [read(DATA_DIR / seed_file)
          for _, _, seed_file in COHORT_FILES])
 
 
@@ -582,9 +582,9 @@ def _the_correction_for(segment: Dict[str, Any], against: AsTheRecordStands) -> 
 def _cohort(cohort: tuple, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's conversations claim only what its records hold."""
     patients_file, emr_file, seed_file = cohort
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         for took, how_many in settled(patient, emr.get(patient["mrn_no"]) or [],

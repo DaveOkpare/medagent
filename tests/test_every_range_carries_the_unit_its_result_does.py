@@ -5,7 +5,6 @@ either cohort is written as bare limits beside a result that states its unit, an
 same whichever dash it is written with.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,12 +14,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.lab_values import BAND, ONE_SIDED, outside_range
 from sampling.let_every_range_carry_the_unit_its_result_does import (
     the_limits_without_a_unit, the_range_given_its_unit, the_unit_the_result_carries)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 A_NON_BREAKING_HYPHEN = chr(0x2011)
 # A range that opens with a limit and then the non-breaking hyphen, as against one that carries the

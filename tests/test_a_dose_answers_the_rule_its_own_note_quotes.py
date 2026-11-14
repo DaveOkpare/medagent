@@ -5,12 +5,12 @@ visit's own charted weight rather than compared with the roster's words, so a la
 weight fails here instead of leaving a dose that no longer answers its rule.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_dose_answer_the_rule_its_own_note_quotes import (
     A_DOSE_REWRITTEN,
     A_PASSAGE_REWRITTEN,
@@ -38,17 +38,17 @@ A_WHOLE_TABLET_MG = 600.0
 
 @pytest.fixture(scope="module")
 def charts():
-    main = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    main.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    main = read(DATA_DIR / "emr.json")
+    main.update(read(DATA_DIR / "emr_eval.json"))
     return main
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one
-                 for one in json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 for one in read(DATA_DIR / "patient_eval.json")})
     return both
 
 

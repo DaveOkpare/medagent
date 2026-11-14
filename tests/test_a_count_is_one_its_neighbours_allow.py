@@ -9,6 +9,7 @@ import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 from sampling.let_a_count_be_one_its_neighbours_allow import (
@@ -30,8 +31,8 @@ NO_RECORD_REPORTS_ONE: dict = {}
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def test_no_record_reports_a_count_both_its_neighbours_refute():

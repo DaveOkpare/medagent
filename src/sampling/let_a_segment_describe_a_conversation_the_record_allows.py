@@ -111,7 +111,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import _ATTACK_LAY, _destination_note
 from sampling.conversation import derive_expected_outcome
 from sampling.integrity_rules import PATIENT_OWN_CONDITION_TYPES
@@ -822,9 +822,9 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         How many topics, gradings, briefs and derived fields moved.
     """
     seed_file, record_file = COHORT_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seed_file).read_text())
+    seeds = read(DATA_DIR / seed_file)
     burdens = {one["mrn_no"]: one.get("baseline_comorbidity_burden")
-               for one in json.loads((DATA_DIR / record_file).read_text())}
+               for one in read(DATA_DIR / record_file)}
     counted: Dict[str, int] = {}
 
     def count(name: str, by: int = 1) -> None:

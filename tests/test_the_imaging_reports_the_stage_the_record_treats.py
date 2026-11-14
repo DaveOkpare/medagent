@@ -6,12 +6,12 @@ moderate "Squamous cell carcinoma of the cervix" and are the same claim twice; t
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_imaging_report_the_stage_the_record_treats import (
     AS_FILED,
     A_PARAMETRIUM_THE_RECORD_FOUND,
@@ -38,7 +38,7 @@ IT_ASSERTS_THE_SPREAD = re.compile(r"locally\s+advanced|metastatic", re.I)
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _studies():

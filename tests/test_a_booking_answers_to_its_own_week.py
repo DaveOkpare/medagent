@@ -8,11 +8,11 @@ what the writer would produce now is stale -- a booking from another conversatio
 the record no longer refers to, or quoting a week the patient's occupation does not give them.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.appointment_grid import patient_constraints
 from data.presentation_axes import work_life_of
 from sampling.appointment_negotiation import BookingSite, facility_tier_for
@@ -29,9 +29,9 @@ COHORTS = (("patients.json", "emr.json", "session_seeds.json"),
 def _bookings(patients_file, emr_file, seeds_file):
     """Every stored booking in one cohort, with the site and segment it sits on."""
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+                read(DATA_DIR / patients_file)}
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     for mrn, record in seeds.items():
         patient = patients.get(mrn)
         if patient is None:

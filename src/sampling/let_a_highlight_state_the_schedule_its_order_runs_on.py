@@ -68,7 +68,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent / "viz"))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_highlight_name_the_drug_the_visit_ordered import (
     A_HIGHLIGHT_NAMES_ONE_DRUG, the_drug_a_highlight_names, the_order_as_a_highlight)
 
@@ -307,7 +307,7 @@ def _pilot(dry_run: bool) -> Dict[str, int]:
     path = DATA_DIR / PILOT_EXTRACT
     if not path.exists():
         return {}
-    held = json.loads(path.read_text(encoding="utf-8"))
+    held = read(path)
     changed = sum(the_timeline_settled(session.get("patient") or {}, session.get("emr_timeline"))
                   for session in held)
     if changed and not dry_run:
@@ -318,8 +318,8 @@ def _pilot(dry_run: bool) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's medication highlights."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     changed = sum(the_timeline_settled(patient, emr.get(patient["mrn_no"])) for patient in patients)
     if changed and not dry_run:
         write(DATA_DIR / patients_file, patients)

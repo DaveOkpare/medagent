@@ -18,6 +18,8 @@ import re
 
 import pytest
 
+from data.corpus_files import read
+
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = (("patients.json", "emr.json"), ("patient_eval.json", "emr_eval.json"))
 GROWN_UP_YEARS = 18
@@ -32,8 +34,8 @@ def grown_ups():
     """Every adult's record: their biodata, their visits, and what is written in both."""
     held = []
     for patient_file, emr_file in COHORTS:
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-        for patient in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")):
+        emr = read(DATA_DIR / emr_file)
+        for patient in read(DATA_DIR / patient_file):
             if (patient.get("age") or 0) < GROWN_UP_YEARS:
                 continue
             held.append((patient, emr.get(patient["mrn_no"]) or []))

@@ -18,7 +18,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -28,6 +27,7 @@ from typing import Any, Dict, Iterator, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from data.corpus_files import read
 from data.emr_refinement_seeds import canonical_panel
 from data.clinical_text import as_name
 from data.lab_panels import RELATIONSHIPS, in_canonical_unit, missing_from, parameter_named
@@ -207,7 +207,7 @@ def audit(cohort: str) -> Tuple[Counter, Dict[str, List[str]]]:
         (counts by finding, examples by finding).
     """
     _, emr_file = COHORTS[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     counts: Counter = Counter()
     examples: Dict[str, List[str]] = defaultdict(list)
     for mrn, events in emr.items():

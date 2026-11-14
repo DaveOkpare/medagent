@@ -40,7 +40,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 from sampling.draw_the_blood_count_from_its_parts import (
     A_BLOOD_COUNT,
@@ -216,8 +216,8 @@ def _both_cohorts(dry_run: bool) -> Dict[str, int]:
     held: Dict[str, Dict[str, Any]] = {}
     for cohort, (patients_file, emr_file) in COHORT_FILES.items():
         held[cohort] = {
-            "patients": json.loads((DATA_DIR / patients_file).read_text()),
-            "emr": json.loads((DATA_DIR / emr_file).read_text()),
+            "patients": read(DATA_DIR / patients_file),
+            "emr": read(DATA_DIR / emr_file),
         }
         held[cohort]["by_mrn"] = {str(one["mrn_no"]): one
                                   for one in held[cohort]["patients"]}

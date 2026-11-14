@@ -20,11 +20,11 @@ sixty-nine measured here and no more, so the residue cannot grow unnoticed:
   the reading is the half that is wrong.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import profile_for
 from sampling.integrity_rules import (
     A_CRISIS_IS_RUNNING,
@@ -93,9 +93,9 @@ def the_segments_of(cohort):
     """Every segment of one cohort, with the context and the profile a rule reads it against."""
     patient_file, seed_file, emr_file = COHORTS[cohort]
     people = {one["mrn_no"]: one
-              for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+              for one in read(DATA_DIR / patient_file)}
+    seeds = read(DATA_DIR / seed_file)
+    emr = read(DATA_DIR / emr_file)
     for mrn, record in seeds.items():
         patient = people.get(mrn)
         if patient is None:

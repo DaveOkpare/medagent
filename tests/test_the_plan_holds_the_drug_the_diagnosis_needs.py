@@ -5,7 +5,6 @@ and the two hundred and nineteenth -- a five-month-old with a positive falciparu
 of 45 mg/dL and a coded severe malaria -- ordered paracetamol, ceftriaxone and dextrose.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -13,14 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_the_plan_hold_the_drug_the_diagnosis_needs import (
     AN_ANTIMALARIAL, A_MALARIA, BESIDE_A_FIGURE, MILLIGRAMS_OF_ARTESUNATE_PER_KILOGRAM,
     WHAT_WAS_NEVER_TREATED, the_malaria_visits_with_no_antimalarial)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
-THE_ROSTERS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_ROSTERS = {name: read(DATA_DIR / f"{name}.json")
                for name in ("patients", "patient_eval")}
 # How closely a dose read out of prose has to match the order beside it.
 TO_THE_TENTH_OF_A_MILLIGRAM = 0.05

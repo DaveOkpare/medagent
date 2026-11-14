@@ -11,12 +11,12 @@ forearm fixation. Each log is written from what that note already says, and from
 """
 
 import difflib
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_operative_log_record_the_operation import (
     AS_THE_OPERATION_IS_LOGGED,
     A_NOTE_THAT_IS_AN_OPERATION,
@@ -32,7 +32,7 @@ A_PROCEDURE = re.compile(r"tracheostom|caesarean|excision|graft|fixation|debride
 
 
 def _notes(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     for mrn, encounters in emr.items():
         for encounter in encounters:
             note = encounter.get("note") or {}

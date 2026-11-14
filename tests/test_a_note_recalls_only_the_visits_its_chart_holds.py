@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_a_note_recall_only_the_visits_its_chart_holds import (
     AS_THE_CHART_HOLDS_IT,
@@ -38,7 +39,7 @@ A_CHART_WORTH_TRUSTING = 1900
 def the_charts():
     """Every chart in either cohort, keyed by patient."""
     for chart_file in CHART_FILES:
-        yield json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        yield read(DATA_DIR / chart_file)
 
 
 def days_ago(visit):
@@ -73,7 +74,7 @@ def test_no_note_recalls_an_admission_its_chart_does_not_hold():
 
 
 def test_every_row_has_been_applied_and_its_old_reading_is_gone():
-    charts = {chart_file: json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    charts = {chart_file: read(DATA_DIR / chart_file)
               for chart_file in CHART_FILES}
     for row in AS_THE_CHART_HOLDS_IT:
         events = next((holder[row.mrn] for holder in charts.values() if row.mrn in holder), None)

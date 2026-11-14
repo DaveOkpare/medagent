@@ -1,12 +1,11 @@
 """One cohort's patients, encounters, session seeds and photos, addressed segment by segment."""
 
-import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
 
 from sampling.media_coherence import MediaByMrn
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 MEDIA_FINDINGS_JSON = DATA_DIR / "media_findings.json"
@@ -83,11 +82,11 @@ def load_cohort(name: str) -> Cohort:
         The loaded cohort.
     """
     files = COHORT_FILES[name]
-    patients = {patient["mrn_no"]: patient for patient in json.loads(files.patients.read_text(encoding="utf-8"))}
+    patients = {patient["mrn_no"]: patient for patient in read(files.patients)}
     return Cohort(name=name, files=files, patients=patients,
-                  emr=json.loads(files.emr.read_text(encoding="utf-8")),
-                  seeds=json.loads(files.seeds.read_text(encoding="utf-8")),
-                  media=json.loads(MEDIA_FINDINGS_JSON.read_text(encoding="utf-8")))
+                  emr=read(files.emr),
+                  seeds=read(files.seeds),
+                  media=read(MEDIA_FINDINGS_JSON))
 
 
 def save_cohort(cohort: Cohort) -> None:
@@ -99,7 +98,7 @@ def save_cohort(cohort: Cohort) -> None:
     _write(cohort.files.patients, list(cohort.patients.values()))
     _write(cohort.files.emr, cohort.emr)
     _write(cohort.files.seeds, cohort.seeds)
-    stored = json.loads(MEDIA_FINDINGS_JSON.read_text(encoding="utf-8"))
+    stored = read(MEDIA_FINDINGS_JSON)
     stored.update({mrn: photos for mrn, photos in cohort.media.items() if mrn in cohort.seeds})
     _write(MEDIA_FINDINGS_JSON, {mrn: photos for mrn, photos in stored.items() if photos})
 

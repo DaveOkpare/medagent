@@ -8,9 +8,9 @@ The seven indications whose panel reports no rate and whose visit codes no stage
 rather than asserted away, because there is nothing in the row to read them against.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_an_indication_name_the_stage_its_panel_measures import (
     AS_THE_DIALYSIS_SAYS,
     A_STAGE_WRITTEN,
@@ -38,7 +38,7 @@ A_PANEL_WORTH_TRUSTING = 1000
 def the_panels():
     """Every lab panel in either chart, with the visit it belongs to."""
     for chart_file in CHART_FILES:
-        for mrn, events in json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")).items():
+        for mrn, events in read(DATA_DIR / chart_file).items():
             for visit in events:
                 for panel in visit.get("lab_results") or []:
                     yield mrn, visit, panel
@@ -83,7 +83,7 @@ def test_the_corpus_still_holds_the_indications_that_name_a_stage():
 
 
 def test_the_coded_diagnosis_a_dialysis_denied_has_been_settled():
-    charts = {chart_file: json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    charts = {chart_file: read(DATA_DIR / chart_file)
               for chart_file in CHART_FILES}
     for row in AS_THE_DIALYSIS_SAYS:
         events = next((holder[row.mrn] for holder in charts.values() if row.mrn in holder), None)
@@ -100,7 +100,7 @@ def test_no_dialysis_anywhere_is_coded_as_an_early_stage():
     """Nobody on dialysis has a stage 1 or stage 2 kidney, whatever a code says."""
     coded = [(mrn, visit["metadata"]["event_index"], found["name"])
              for chart_file in CHART_FILES
-             for events in [json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))]
+             for events in [read(DATA_DIR / chart_file)]
              for mrn, holder in events.items() for visit in holder
              for found in (visit.get("metadata") or {}).get("diagnoses") or []
              if "dialysis" in str(found.get("name") or "").lower()

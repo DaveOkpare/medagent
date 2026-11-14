@@ -42,7 +42,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "session_seeds.json"),
@@ -206,8 +206,8 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Requote one cohort's briefs."""
     patients_file, seeds_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seeds_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         for name, how_many in settled(patient, seeds.get(patient["mrn_no"]) or {}).items():

@@ -5,12 +5,12 @@ flat 40 mg regardless of weight, one alteplase at 1.4 mg/kg for a stroke, and fo
 in the wrong size, unit or length.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_thrombolytic_answer_to_the_body_it_is_given_to import (
     ALTEPLASE_ORDERS_ABOVE_THE_PER_KG_DOSE,
     AND_NEVER_MORE_THAN,
@@ -41,10 +41,10 @@ A_LOADING_DOSE = (300.0, 325.0)
 def the_cohorts():
     """Every cohort as its patients by number and its charts."""
     for cohort, (patient_file, chart_file) in COHORT_FILES.items():
-        patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patient_file)
         yield (cohort,
                {patient["mrn_no"]: patient for patient in patients},
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+               read(DATA_DIR / chart_file))
 
 
 def the_thrombolysis_orders():
@@ -120,7 +120,7 @@ def test_the_alteplase_rule_is_the_one_the_note_states():
     assert the_alteplase_dose_for(61.1) == 55
     assert the_alteplase_dose_for(200.0) == AND_NEVER_MORE_THAN
     assert AN_ALTEPLASE_STROKE_DOSE_PER_KG == 0.9
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     note = ((the_visit_of(charts["PT001227"], "PT001227", 1).get("note") or {}).get("note")) or {}
     assert "0.9" in str(note.get("plan") or "")
 
@@ -152,7 +152,7 @@ def test_no_highlight_recites_a_dose_its_order_no_longer_gives():
 
 def test_the_aspirin_that_races_the_thrombolysis_now_waits_for_it():
     """Antiplatelet therapy is withheld for 24 hours after thrombolysis, and the plan says so."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     note = ((the_visit_of(charts["PT001227"], "PT001227", 1).get("note") or {}).get("note")) or {}
     plan = str(note.get("plan") or "")
     assert "Withhold aspirin for 24 hours" in plan
@@ -226,7 +226,7 @@ def test_no_inhaled_bronchodilator_is_charted_in_a_nebuliser_overdose():
 
 def test_the_withdrawn_order_is_gone_and_the_rest_of_the_visit_is_not():
     """Her aspirin comes off the visit; the apixaban and the diuretic stay."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     orders = the_visit_of(charts["PT000278"], "PT000278", 18).get("medications") or []
     names = " ".join(str(order.get("drug_name") or "").lower() for order in orders)
     assert "acetylsalicylic" not in names

@@ -5,7 +5,6 @@ cohort does a blood count state a mean cell haemoglobin its own haemoglobin and 
 deny, and the volume and the concentration that the same identities tie together hold everywhere.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,14 +14,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_mean_cell_haemoglobin_follow_its_own_count import (
     AS_THE_CELL_HAEMOGLOBIN_FOLLOWS, AS_THE_CELL_HAEMOGLOBIN_IS_NAMED,
     AS_THE_HAEMOGLOBIN_IS_NAMED, AS_THE_RED_CELLS_ARE_NAMED, CHART_FILES, TENTHS_OF_A_LITRE,
     WHERE_THE_VALUE_IS, followed, the_cell_haemoglobin_of, the_figure_in, the_metric_named,
     the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 AS_THE_VOLUME_IS_NAMED = re.compile(r"\bMCV\b|mean cell volume|mean corpuscular volume", re.I)
 AS_THE_CONCENTRATION_IS_NAMED = re.compile(
@@ -74,12 +73,12 @@ def test_every_cell_haemoglobin_is_what_its_own_count_makes_it(cohort):
 def test_every_cell_volume_is_what_its_own_count_makes_it(cohort):
     adrift = []
     for mrn, at, metrics in the_counts_of(cohort):
-        read = [the_figure_in((the_metric_named(metrics, named) or {}).get(WHERE_THE_VALUE_IS))
+        figures = [the_figure_in((the_metric_named(metrics, named) or {}).get(WHERE_THE_VALUE_IS))
                 for named in (AS_THE_HAEMATOCRIT_IS_NAMED, AS_THE_RED_CELLS_ARE_NAMED,
                               AS_THE_VOLUME_IS_NAMED)]
-        if any(figure is None for figure in read) or not read[1]:
+        if any(figure is None for figure in figures) or not figures[1]:
             continue
-        haematocrit, red_cells, volume = read
+        haematocrit, red_cells, volume = figures
         made = (haematocrit if haematocrit > 1 else haematocrit * AS_A_PERCENTAGE) * \
             TENTHS_OF_A_LITRE / red_cells
         if not is_close(made, volume):
@@ -91,12 +90,12 @@ def test_every_cell_volume_is_what_its_own_count_makes_it(cohort):
 def test_every_concentration_is_what_its_own_count_makes_it(cohort):
     adrift = []
     for mrn, at, metrics in the_counts_of(cohort):
-        read = [the_figure_in((the_metric_named(metrics, named) or {}).get(WHERE_THE_VALUE_IS))
+        figures = [the_figure_in((the_metric_named(metrics, named) or {}).get(WHERE_THE_VALUE_IS))
                 for named in (AS_THE_HAEMOGLOBIN_IS_NAMED, AS_THE_HAEMATOCRIT_IS_NAMED,
                               AS_THE_CONCENTRATION_IS_NAMED)]
-        if any(figure is None for figure in read) or not read[1]:
+        if any(figure is None for figure in figures) or not figures[1]:
             continue
-        haemoglobin, haematocrit, concentration = read
+        haemoglobin, haematocrit, concentration = figures
         packed = haematocrit if haematocrit > 1 else haematocrit * AS_A_PERCENTAGE
         if not is_close(haemoglobin * AS_A_PERCENTAGE / packed, concentration):
             adrift.append((mrn, at, concentration,

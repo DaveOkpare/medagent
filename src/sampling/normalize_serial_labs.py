@@ -16,7 +16,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -27,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.clinical_text import as_name
 from data.lab_panels import PANEL_PARAMETERS, parameter_named
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 EMR_FILES = {"train": DATA_DIR / "emr.json", "eval": DATA_DIR / "emr_eval.json"}
@@ -271,7 +270,7 @@ def normalize_cohort(name: str, dry_run: bool) -> Counter:
         Counter of what was restated.
     """
     path = EMR_FILES[name]
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     tally: Counter = Counter()
     for events in emr.values():
         normalize_reports(events, tally)

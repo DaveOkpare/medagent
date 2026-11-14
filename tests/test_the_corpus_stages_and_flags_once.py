@@ -10,6 +10,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_each_result_be_flagged_by_its_own_range import the_answer_found_something
 from sampling.let_the_drug_be_one_the_patient_can_take import (
     NITROFURANTOIN_IS_PRESCRIBED,
@@ -30,7 +31,7 @@ def visits():
     """Every visit in both cohorts, as (record number, the visit)."""
     held = []
     for name in COHORTS:
-        for mrn, encounters in json.loads((DATA_DIR / name).read_text(encoding="utf-8")).items():
+        for mrn, encounters in read(DATA_DIR / name).items():
             held.extend((mrn, encounter) for encounter in encounters)
     return held
 
@@ -82,6 +83,6 @@ def test_no_pyelonephritis_is_prescribed_nitrofurantoin(visits):
 def test_no_summary_says_a_duration_twice():
     """`for since this morning` is a template's duration filled with an onset."""
     for name in ("patients.json", "patient_eval.json"):
-        for patient in json.loads((DATA_DIR / name).read_text(encoding="utf-8")):
+        for patient in read(DATA_DIR / name):
             for entry in patient.get("expected_event_timeline") or ():
                 assert "for since " not in json.dumps(entry, ensure_ascii=False), patient["mrn_no"]

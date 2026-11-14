@@ -24,7 +24,7 @@ from sampling.audit_clinical_correlation import (
     incomplete_panels,
 )
 from schema.EMR import GeneratedEncounterNote
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 
 def _generated(refined: Dict[str, Any]) -> Optional[GeneratedEncounterNote]:
@@ -114,8 +114,8 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
     Returns:
         (how many encounters were written, counts of refusals and of outstanding repairs by reason).
     """
-    held = {cohort: (json.loads((DATA_DIR / files[0]).read_text(encoding="utf-8")),
-                     json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8")))
+    held = {cohort: (read(DATA_DIR / files[0]),
+                     read(DATA_DIR / files[1]))
             for cohort, files in COHORTS.items()}
     by_mrn = {mrn: entry for patients, _ in held.values() for entry in patients for mrn in (entry["mrn_no"],)}
     written, refused = 0, {}
@@ -158,7 +158,7 @@ def _take_off_the_list(stored: Dict[str, set]) -> None:
     listing = LISTINGS[1]
     if not stored or not listing.exists():
         return
-    listed = json.loads(listing.read_text(encoding="utf-8"))
+    listed = read(listing)
     for cohort, done in stored.items():
         listed[cohort] = [row for row in listed.get(cohort) or []
                           if (row["mrn_no"], row["event_index"]) not in done]

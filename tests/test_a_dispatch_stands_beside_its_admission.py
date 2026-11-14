@@ -11,7 +11,6 @@ of the admission the patient really was in intensive care with, so the substitut
 the clause that introduces the symptom and the quotation is left to say what happened.
 """
 
-import json
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -20,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "viz"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.add_segment_details import _OUTCOME_LAY, _SEVERITY_LAY, _TOOL_LAY
 from sampling.let_the_dispatch_stand_beside_the_admission_it_sent import (
     AS_THE_ILLNESS_IS_READ, A_ROUTINE_VISIT, LIFE_THREATENING, _as_the_lead_symptom_reads,
@@ -38,7 +37,7 @@ THE_COHORTS = (("patients", "emr", "session_seeds"),
 
 
 def _loaded(name):
-    return json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / f"{name}.json")
 
 
 @lru_cache(maxsize=1)

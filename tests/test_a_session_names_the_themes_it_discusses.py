@@ -5,7 +5,6 @@ cohort does a session list a theme no segment holds, or hold a kind of discussio
 not name.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -14,11 +13,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_session_name_the_themes_it_discusses import (
     COHORT_FILES, named, the_kinds_discussed, the_themes_kept)
 
-THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_SEEDS = {cohort: read(DATA_DIR / filename)
              for cohort, filename in COHORT_FILES.items()}
 A_SESSION_WORTH_TRUSTING = {"train": 8000, "eval": 1500}
 

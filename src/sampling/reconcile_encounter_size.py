@@ -23,7 +23,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import statistics
 import sys
@@ -36,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.body_weight_coherence import body_mass_index, median_size, recorded_weights, size_on
 from schema.EMR import EMRTimelineEvent
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str, str], ...] = (
@@ -226,8 +225,8 @@ def run_cohort(patients_file: str, emr_file: str, dry_run: bool) -> Counter:
     Returns:
         Counts of corrected heights, weights and restated note fields.
     """
-    patients = {patient["mrn_no"]: patient for patient in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = {patient["mrn_no"]: patient for patient in read(DATA_DIR / patients_file)}
+    emr = read(DATA_DIR / emr_file)
     counts: Counter = Counter()
     for mrn, events in emr.items():
         patient = patients.get(mrn)

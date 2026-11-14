@@ -17,11 +17,12 @@ profile's medication highlight. PT000096's highlights name no dose, so that row 
 `None` where there is no highlight to follow it into.
 """
 
-import json
 from pathlib import Path
 from typing import Dict, List, NamedTuple, Optional
 
 from data import corpus_files
+
+from data.corpus_files import read
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -59,7 +60,7 @@ MEDICATION_HIGHLIGHTS = "medication_highlights"
 def _in_the_chart(cohort: str, row: AsADoseIsSettled) -> Dict[str, int]:
     """Move the dose in the order line and in the sentence of the plan that restates it."""
     path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     moved: Dict[str, int] = {}
     for event in charts.get(row.mrn) or ():
         if event["metadata"]["event_index"] != row.at:
@@ -93,7 +94,7 @@ def _in_the_profile(cohort: str, row: AsADoseIsSettled) -> Dict[str, int]:
     if row.in_the_highlight is None:
         return {}
     path = DATA_DIR / PROFILE_FILES[cohort]
-    profiles = json.loads(path.read_text(encoding="utf-8"))
+    profiles = read(path)
     moved: Dict[str, int] = {}
     for profile in profiles:
         if profile.get("mrn_no") != row.mrn:

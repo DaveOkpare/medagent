@@ -5,11 +5,10 @@ deliberately (load/validate/merge, same file layout) so the two stores read
 the same way. Assumes `src` is already on sys.path.
 """
 
-import json
 import pathlib
 from typing import Any, Dict, List
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from schema.EMR import EMRTimelineEvent
 
 DATA_PATH = pathlib.Path(__file__).parent / "emr.json"
@@ -18,7 +17,7 @@ DATA_PATH = pathlib.Path(__file__).parent / "emr.json"
 def load_emr() -> Dict[str, List[Dict[str, Any]]]:
     if not DATA_PATH.exists():
         return {}
-    return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    return read(DATA_PATH)
 
 
 def save_emr(data: Dict[str, List[Dict[str, Any]]]) -> None:

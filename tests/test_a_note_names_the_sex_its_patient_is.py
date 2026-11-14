@@ -15,6 +15,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_note_name_the_sex_its_patient_is import (
     AS_THE_PATIENT_IS,
     A_RULE_NAMED_A_SEX,
@@ -48,8 +49,8 @@ A_GENDERED_WORD = re.compile(r"\b(he|him|his|she|her|hers)\b", re.I)
 def the_charts():
     """Every patient in either cohort with the visits their chart holds."""
     for patient_file, chart_file in COHORTS.values():
-        charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-        for patient in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")):
+        charts = read(DATA_DIR / chart_file)
+        for patient in read(DATA_DIR / patient_file):
             yield patient, charts.get(patient["mrn_no"]) or []
 
 
@@ -113,7 +114,7 @@ def test_the_sentence_without_the_sex_still_sits_where_it_did():
 
 
 def test_every_hand_row_has_been_applied_and_its_old_reading_is_gone():
-    charts = {cohort: json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    charts = {cohort: read(DATA_DIR / chart_file)
               for cohort, (_, chart_file) in COHORTS.items()}
     for row in AS_THE_PATIENT_IS:
         events = next((holder[row.mrn] for holder in charts.values() if row.mrn in holder), None)
@@ -129,7 +130,7 @@ def test_every_hand_row_has_been_applied_and_its_old_reading_is_gone():
 def test_every_hand_row_names_the_sex_its_own_patient_is():
     people = {}
     for patient_file, _ in COHORTS.values():
-        for patient in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")):
+        for patient in read(DATA_DIR / patient_file):
             people[patient["mrn_no"]] = patient
     for row in AS_THE_PATIENT_IS:
         sex = people[row.mrn]["sex"]

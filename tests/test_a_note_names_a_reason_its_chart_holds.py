@@ -17,11 +17,12 @@ out of scope. A return precaution is excluded for the opposite reason: "seek ear
 heavy bleeding" is an instruction to come back, and dates no visit at all.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
+
+from data.corpus_files import read
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 CHART_FILES = {"main": "emr.json", "eval": "emr_eval.json"}
@@ -51,7 +52,7 @@ AN_EARLIER_VISIT_IS_EARLIER_BY_DAYS = 6.0
 @pytest.fixture(scope="module")
 def charts():
     """Every cohort's charts, keyed by cohort."""
-    return {cohort: json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return {cohort: read(DATA_DIR / name)
             for cohort, name in CHART_FILES.items()}
 
 

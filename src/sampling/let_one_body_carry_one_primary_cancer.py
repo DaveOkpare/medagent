@@ -28,6 +28,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from data.corpus_files import read
+
 from data import corpus_files
 
 DATA_DIR = ROOT / "data"
@@ -103,9 +105,9 @@ def the_second_primaries_removed(dry_run: bool) -> Dict[str, int]:
     """
     emr_path, patients_path, seeds_path = (DATA_DIR / name for name in
                                            ("emr.json", "patients.json", "session_seeds.json"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    seeds = json.loads(seeds_path.read_text(encoding="utf-8"))
+    emr = read(emr_path)
+    patients = read(patients_path)
+    seeds = read(seeds_path)
     moved = {"a visit dropped": 0, "a timeline entry dropped": 0, "a segment stopped citing it": 0}
     for mrn, dropped in A_CANCER_THIS_BODY_NEVER_HAD.items():
         encounters = emr.get(mrn) or []

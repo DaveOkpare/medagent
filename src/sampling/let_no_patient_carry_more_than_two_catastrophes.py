@@ -57,7 +57,7 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.clinical_reference import MEDIAN_WEIGHT_BY_AGE
 from data.condition_profiles import CONDITION_PROFILES, ConditionProfile
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.geography import coordinates_for, locality_in, phone_number, street_address
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.apply_conversation_length import (
@@ -1249,9 +1249,9 @@ def _the_repeat_named(encounters: List[Dict[str, Any]]) -> int:
 def _cohort(cohort: str, pools: WhoTheIllnessFits, dry_run: bool) -> Dict[str, int]:
     """Cap one cohort's records and write the people who carry the rest."""
     patients_file, emr_file, seed_file, pattern = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     work: List[Tuple[Dict[str, Any], List[Dict[str, Any]]]] = []
     for patient in list(patients):
         loose = the_unexplained_grave_events(patient, emr.get(patient["mrn_no"]) or [])
@@ -1285,7 +1285,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    pools = the_pools_in([json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    pools = the_pools_in([read(DATA_DIR / name)
                           for name in ("patients.json", "patient_eval.json")])
     print(json.dumps({cohort: _cohort(cohort, pools, arguments.dry_run)
                       for cohort in COHORT_FILES}, indent=1))

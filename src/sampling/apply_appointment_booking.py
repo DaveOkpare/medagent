@@ -21,7 +21,6 @@ Usage:
 
 import argparse
 import hashlib
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -39,7 +38,7 @@ from sampling.appointment_negotiation import (
     plan_booking,
 )
 from sampling.conversation import estimate_segment_turns, negotiation_turns, session_total_turns
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str, str, str], ...] = (
@@ -160,9 +159,9 @@ def run_cohort(patients_file: str, emr_file: str, seeds_file: str, share_percent
         Counts by scenario, plus how many segments changed.
     """
     patients = {patient["mrn_no"]: patient
-                for patient in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+                for patient in read(DATA_DIR / patients_file)}
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     counts: Counter = Counter()
     for mrn, record in seeds.items():
         patient = patients.get(mrn)

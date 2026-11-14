@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_an_analgesic_answer_to_the_labs_at_its_own_visit import (
     AN_ANALGESIC_THE_SAME_VISIT_FORBIDS,
     A_READING_ITS_OWN_SERIES_REFUTES,
@@ -59,17 +60,17 @@ A_MIGRAINOSUS_ADMISSION_KEEPING_ITS_NSAID = {"PT000874 ev1", "PT001272 ev2"}
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one for one in
-                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 read(DATA_DIR / "patient_eval.json")})
     return both
 
 

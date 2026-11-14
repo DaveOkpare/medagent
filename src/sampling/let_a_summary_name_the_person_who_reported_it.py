@@ -44,7 +44,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
@@ -167,9 +167,9 @@ def the_quotes_carried(held: Dict[str, Any], quoted: Dict[str, str]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's summaries name the people who reported them."""
     record_file, chart_file, seed_file = COHORT_FILES[cohort]
-    records = json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))
-    chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    records = read(DATA_DIR / record_file)
+    chart = read(DATA_DIR / chart_file)
+    seeds = read(DATA_DIR / seed_file)
     summaries = carried = 0
     for record in records:
         quoted = {str(item["encounter_summary"]):

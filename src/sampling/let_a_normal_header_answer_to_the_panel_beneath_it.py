@@ -39,7 +39,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import reading
 
 DATA_DIR = ROOT / "data"
@@ -400,8 +400,8 @@ def answered(entry: Dict[str, Any], event: Dict[str, Any], panel_name: str) -> O
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Answer one cohort's headers, counting the grade each one had denied."""
     seeds_file, chart_file = COHORT_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
-    chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seeds_file)
+    chart = read(DATA_DIR / chart_file)
     by_record = {patient["mrn_no"]: patient for patient in seeds}
     counts: Dict[str, int] = {}
     for row in AS_THE_HEADER_ANSWERS[cohort]:

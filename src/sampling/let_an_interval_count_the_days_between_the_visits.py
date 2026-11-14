@@ -44,7 +44,7 @@ from typing import Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": "emr.json", "eval": "emr_eval.json"}
@@ -269,7 +269,7 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         How many claims moved, and in how many records.
     """
     path = DATA_DIR / COHORT_FILES[cohort]
-    charts = json.loads(path.read_text())
+    charts = read(path)
     moved, records = 0, set()
     for row in AN_INTERVAL_MISCOUNTED:
         chart = charts.get(row.mrn)

@@ -43,7 +43,7 @@ from typing import Any, Dict, List, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": "patients.json", "eval": "patient_eval.json"}
@@ -123,7 +123,7 @@ def the_headers_claiming_a_degree_their_work_denies(
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's schooling against the working lives beside it."""
     path = DATA_DIR / COHORT_FILES[cohort]
-    patients = json.loads(path.read_text(encoding="utf-8"))
+    patients = read(path)
     settled = sum(the_schooling_settled(patient) for patient in patients)
     counted = {"a degree the working life and the age deny": settled} if settled else {}
     if counted and not dry_run:

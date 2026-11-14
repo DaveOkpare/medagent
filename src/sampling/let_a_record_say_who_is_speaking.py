@@ -44,7 +44,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
@@ -169,7 +169,7 @@ def _cohort(path: Path, cohort: str, dry_run: bool) -> Dict[str, int]:
     Raises:
         ValueError: If a measured record is no longer in the cohort.
     """
-    patients = json.loads(path.read_text(encoding="utf-8"))
+    patients = read(path)
     by_record = {patient["mrn_no"]: patient for patient in patients}
     counts: Dict[str, int] = {}
     for row in AS_THE_SPEAKER_IS_NAMED[cohort]:

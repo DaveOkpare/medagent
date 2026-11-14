@@ -9,12 +9,12 @@ a figure stated beside it. An inpatient narrative saying a patient was afebrile 
 a contradiction of the arrival temperature in `vitals`, so nothing here reads one against the other.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.encounter_vitals import FEVER_MIN_C
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
@@ -34,7 +34,7 @@ HOTTEST_A_LOW_GRADE_FEVER_RUNS_C = 38.3
 
 
 def _examination_sentences(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     for mrn, encounters in emr.items():
         for encounter in encounters:
             body = (encounter.get("note") or {}).get("note") or {}

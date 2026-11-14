@@ -1,9 +1,9 @@
 """Naming the form of an illness a patient's years allow."""
 
-import json
 from pathlib import Path
 from typing import Any, Dict
 
+from data.corpus_files import read
 from sampling.let_the_illness_take_the_form_the_years_allow import (
     THE_FORM_THE_YEARS_ALLOW,
     TheFormItTakes,
@@ -74,7 +74,7 @@ def test_every_sentence_in_the_table_was_or_is_in_the_corpus() -> None:
     """The narrow no-break space is easy to lose, and a pattern that lost it matches nothing."""
     records = {}
     for cohort in ("emr.json", "emr_eval.json"):
-        records.update(json.loads(Path(f"src/data/{cohort}").read_text()))
+        records.update(read(Path(f"src/data/{cohort}")))
     for (mrn, event), form in THE_FORM_THE_YEARS_ALLOW.items():
         written = " ".join(
             str(value) for encounter in records.get(mrn) or []

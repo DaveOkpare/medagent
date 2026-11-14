@@ -68,7 +68,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.condition_profiles import Disposition, profile_for
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.add_segment_details import _OUTCOME_LAY, _SEVERITY_LAY, as_the_tools_read
 from sampling.let_the_convalescent_chat_hold_no_crisis import without_the_ambulance
@@ -470,9 +470,9 @@ def the_dispatches_settled(patient: Dict[str, Any], encounters: Sequence[Dict[st
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's dispatches."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         mrn = patient["mrn_no"]

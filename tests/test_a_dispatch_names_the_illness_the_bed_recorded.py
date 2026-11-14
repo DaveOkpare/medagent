@@ -6,12 +6,12 @@ forty-seven of those that share the bed's own day, and the two a review named, w
 sides cannot be the same illness.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_the_dispatch_name_the_illness_the_bed_recorded import (
     AS_THE_LEAD_SHOULD_READ,
@@ -49,8 +49,8 @@ A_COHORT_WORTH_TRUSTING = 1900
 def the_cohorts():
     """Every cohort as its charts and its conversations."""
     for chart_file, seed_file in COHORT_FILES:
-        yield (json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+        yield (read(DATA_DIR / chart_file),
+               read(DATA_DIR / seed_file))
 
 
 def the_words_of(name):
@@ -221,7 +221,7 @@ def test_the_coded_incident_is_the_protocol_registrys_and_not_a_hand_choice():
 
 
 def test_every_recap_names_the_topic_its_session_discussed():
-    recaps = json.loads((DATA_DIR / RECAP_FILE).read_text(encoding="utf-8"))
+    recaps = read(DATA_DIR / RECAP_FILE)
     named = 0
     for row in AS_THE_TOPIC_SHOULD_READ:
         for recap in recaps.get(row.mrn) or []:

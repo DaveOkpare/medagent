@@ -43,7 +43,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 from sampling.let_each_result_be_flagged_by_its_own_range import the_answer_found_something
 
@@ -164,12 +164,12 @@ def _reflagged(metric: Dict[str, Any]) -> None:
     A urine glucose answers yes or no rather than with a figure, and `the_answer_found_something`
     is the reading the standardising sweep makes of one.
     """
-    read = outside_range(metric.get("observed_value"), metric.get("reference_range"))
-    if read is None:
-        read = the_answer_found_something(metric.get("observed_value"),
+    flagged = outside_range(metric.get("observed_value"), metric.get("reference_range"))
+    if flagged is None:
+        flagged = the_answer_found_something(metric.get("observed_value"),
                                          metric.get("reference_range"))
-    if read is not None:
-        metric["is_abnormal"] = read
+    if flagged is not None:
+        metric["is_abnormal"] = flagged
 
 
 def the_severity_word_dropped(metric: Dict[str, Any]) -> bool:
@@ -275,7 +275,7 @@ def _every_glucose_settled(emr: Dict[str, Any], tally: Dict[str, int]) -> None:
 
 def _cohort(path: Path, cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's glucoses, counting what each repair put right."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     tally: Dict[str, int] = {}
     _as_the_visit_measured_it(emr, AS_THE_VISIT_MEASURED_IT[cohort], tally)
     _every_glucose_settled(emr, tally)

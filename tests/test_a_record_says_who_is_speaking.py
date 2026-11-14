@@ -6,7 +6,6 @@ consultation without the sentence that names the proxy. The invariant is
 `audit_persona_realism.check_consultation_proxy`'s, and this reads the corpus against it.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -16,13 +15,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.audit_persona_realism import check_consultation_proxy
 from sampling.let_a_record_say_who_is_speaking import (
     AS_AN_ADULT_CHILD_IS_NAMED, AS_A_SPOUSE_IS_NAMED, AS_THE_SPEAKER_IS_NAMED, A_SPOUSE_OR_PARTNER,
     COHORT_FILES, THE_PATIENT_THEMSELVES, spoken_for, the_proxy_named)
 
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in COHORT_FILES.items()}
 A_RECORD_WORTH_TRUSTING = {"train": 1400, "eval": 400}
 

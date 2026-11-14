@@ -25,7 +25,6 @@ Usage:
     python src/sampling/fix_sickle_cell_age_plausibility.py [--dry-run]
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -34,7 +33,7 @@ from typing import Any, Dict, List, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from schema.base import ComorbidityBurden, AcuityLevel, derive_complexity_tier
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -96,7 +95,7 @@ def fix_patients(path: Path, cohort_cfg: Dict[str, Any], mrns: set) -> Tuple[int
     from it, since that's a per-segment function of (acuity, the patient's OWN
     baseline burden), not just of the sickle-cell edit, and must stay correct
     whether or not THIS run is the one that last changed the burden."""
-    patients = json.loads(path.read_text(encoding="utf-8"))
+    patients = read(path)
     fixed = 0
     current_burden: Dict[str, str] = {}
     for p in patients:
@@ -125,7 +124,7 @@ def fix_patients(path: Path, cohort_cfg: Dict[str, Any], mrns: set) -> Tuple[int
 
 
 def fix_emr(path: Path, mrns: set) -> int:
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     fixed = 0
     for mrn in mrns:
         events = emr.get(mrn, [])
@@ -148,7 +147,7 @@ def fix_sessions(path: Path, mrns: set, current_burden: Dict[str, str]) -> Tuple
     baseline_comorbidity_burden, keyed by mrn -- segment-level `complexity` is
     unconditionally re-derived from it, independent of whether this particular
     run is the one that changed it (idempotent across reruns)."""
-    sessions = json.loads(path.read_text(encoding="utf-8"))
+    sessions = read(path)
     fixed = 0
     complexity_fixed = 0
     for mrn in mrns:

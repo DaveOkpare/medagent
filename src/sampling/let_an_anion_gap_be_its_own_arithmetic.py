@@ -36,7 +36,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -221,11 +221,11 @@ def the_metric_named(metrics: Any, named: re.Pattern) -> Optional[Dict[str, Any]
 
 def the_gap_of(metrics: Any) -> Optional[float]:
     """What a panel's own electrolytes make its anion gap, or `None` where one cannot be read."""
-    read = [the_figure_in((the_metric_named(metrics, named) or {}).get(WHERE_THE_VALUE_IS))
+    figures = [the_figure_in((the_metric_named(metrics, named) or {}).get(WHERE_THE_VALUE_IS))
             for named in (AS_SODIUM_IS_NAMED, AS_CHLORIDE_IS_NAMED, AS_BICARBONATE_IS_NAMED)]
-    if any(figure is None for figure in read):
+    if any(figure is None for figure in figures):
         return None
-    sodium, chloride, bicarbonate = read
+    sodium, chloride, bicarbonate = figures
     return sodium - chloride - bicarbonate
 
 
@@ -311,7 +311,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         ValueError: If a measured visit is no longer in the cohort.
     """
     path = DATA_DIR / CHART_FILES[cohort]
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    chart = read(path)
     counts: Dict[str, int] = {}
     for row in AS_THE_GAP_IS_RECOMPUTED[cohort]:
         event = the_visit_at(chart.get(row.mrn) or [], row.at)

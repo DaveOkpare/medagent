@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
@@ -91,7 +91,7 @@ def named(session: Dict[str, Any]) -> Optional[Tuple[int, int]]:
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
     """Name one cohort's themes, counting what each session dropped and gained."""
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     counts: Dict[str, int] = {}
     for record in seeds.values():
         for session in record.get("sessions") or []:

@@ -10,13 +10,14 @@ carry stable ids to embed against.
 What the pages say is somebody else's text. It is quoted and cited, never obeyed.
 """
 
-import json
 import math
 import re
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+from data.corpus_files import read
 
 KNOWLEDGE_BASE = Path(__file__).resolve().parent / "knowledge_base.json"
 # Words too common to tell one passage from another.
@@ -46,7 +47,7 @@ def the_knowledge_base() -> Dict[str, Any]:
     """Everything fetched, read once."""
     if not KNOWLEDGE_BASE.exists():
         return {"documents": [], "failures": []}
-    return json.loads(KNOWLEDGE_BASE.read_text(encoding="utf-8"))
+    return read(KNOWLEDGE_BASE)
 
 
 def _words(text: str) -> List[str]:

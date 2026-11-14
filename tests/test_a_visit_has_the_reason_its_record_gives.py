@@ -9,6 +9,7 @@ import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_a_visit_have_the_reason_its_record_gives import (
     AS_THE_DIAGNOSIS_READS,
     AS_THE_HEADER_READS,
@@ -34,8 +35,8 @@ AN_UNDERWEIGHT_BODY_MASS_INDEX = 18.5
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _every_visit():
@@ -107,7 +108,7 @@ def test_every_renamed_conversation_now_reads_the_way_it_was_asked_to():
     for row in AS_THE_TOPIC_READS:
         seeds_file = ("session_seeds.json" if row.cohort == "main"
                       else "session_seeds_eval.json")
-        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        seeds = read(DATA_DIR / seeds_file)
         session = next(one for one in seeds[row.mrn]["sessions"]
                        if str(one["session_id"]) == row.session)
         segment = next(one for one in session["segments"]
@@ -229,7 +230,7 @@ def test_every_retyped_brief_now_gives_the_speaker_its_header_does():
     for row in AS_THE_SPEAKER_READS:
         seeds_file = ("session_seeds.json" if row.cohort == "main"
                       else "session_seeds_eval.json")
-        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        seeds = read(DATA_DIR / seeds_file)
         session = next(one for one in seeds[row.mrn]["sessions"]
                        if str(one["session_id"]) == row.session)
         segment = next(one for one in session["segments"]

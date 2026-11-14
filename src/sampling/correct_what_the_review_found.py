@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 PATIENT_FILE = DATA_DIR / "patients.json"
@@ -84,9 +84,9 @@ def occupations_put_in_their_country(patients: List[Dict[str, Any]]) -> int:
 
 def _corpus() -> Tuple[List[Dict[str, Any]], Dict[str, Any], Dict[str, Any]]:
     """The patients, their visits and their conversations."""
-    return (json.loads(PATIENT_FILE.read_text(encoding="utf-8")),
-            json.loads(EMR_FILE.read_text(encoding="utf-8")),
-            json.loads(SEED_FILE.read_text(encoding="utf-8")))
+    return (read(PATIENT_FILE),
+            read(EMR_FILE),
+            read(SEED_FILE))
 
 
 def main() -> None:

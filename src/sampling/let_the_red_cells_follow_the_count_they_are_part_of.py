@@ -29,7 +29,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -38,7 +37,7 @@ from typing import Any, Dict, List
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 from sampling.draw_the_blood_count_from_its_parts import (
     A_BLOOD_COUNT, Line, the_line_restated, the_lines_of, to_the_precision_of)
@@ -157,8 +156,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     patient_file, emr_file = COHORT_FILES[cohort]
     patient_path = DATA_DIR / patient_file
     emr_path = DATA_DIR / emr_file
-    patients = json.loads(patient_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = read(patient_path)
+    emr = read(emr_path)
     tally: Counter = Counter()
     changed = sum(the_counts_settled(patient, emr.get(patient["mrn_no"]) or [], tally)
                   for patient in patients)

@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from batch import DATA_DIR, doubleword_api, reasoning
+from data.corpus_files import read
 from batch.batch_input import MODEL, build_request_lines, write_input_files
 from batch.response_format import DEFAULT_SCHEMA, strict_schema
 from batch.stage import DEFAULT_STAGE, Stage, load_stage, stage_names
@@ -65,7 +66,7 @@ def submit(stage: Stage, response_format: dict, limit: int | None) -> None:
 
 
 def collect(run_dir: Path, wait: bool) -> None:
-    state = json.loads((run_dir / "batch_state.json").read_text(encoding="utf-8"))
+    state = read(run_dir / "batch_state.json")
     stage = load_stage(state.get("stage", DEFAULT_STAGE))
     client = doubleword_api.connect()
 

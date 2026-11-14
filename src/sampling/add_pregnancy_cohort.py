@@ -20,7 +20,6 @@ Usage:
     python src/sampling/add_pregnancy_cohort.py [--dry-run]
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -38,7 +37,7 @@ from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import derive_expected_outcome, derive_mandatory_tools
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260913
@@ -203,9 +202,9 @@ def _add_segment(session_seeds: Dict[str, Any], patient: Dict[str, Any], emr: Di
 
 
 def run_cohort(patients_path: Path, emr_path: Path, sessions_path: Path, rng: random.Random, dry_run: bool) -> None:
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    emr = read(emr_path)
+    session_seeds = read(sessions_path)
 
     assigned = backfill_status(patients, rng)
     n_pregnant = sum(1 for v in assigned.values() if v == PregnancyStatus.CURRENTLY_PREGNANT)

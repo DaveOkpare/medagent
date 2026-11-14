@@ -9,12 +9,12 @@ a charted 18 beside a recorded 22 or 23 until this invariant was written.
 The schema supplies the expected type, so this test cannot drift from it as fields are added.
 """
 
-import json
 import pathlib
 from typing import get_args
 
 import pytest
 
+from data.corpus_files import read
 from schema.EMR import VitalSigns
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
@@ -31,7 +31,7 @@ ALSO_ACCEPTABLE = {float: (int, float), int: (int,)}
 
 def the_charts(cohort: str) -> dict:
     """Read one cohort's records, keyed by MRN."""
-    return json.loads((DATA_DIR / CHART_FILES[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / CHART_FILES[cohort])
 
 
 THE_VITALS_A_CHART_ALWAYS_RECORDS = {"PR", "RR", "Temp_celsius", "oxygen_saturation_pct"}

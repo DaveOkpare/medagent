@@ -41,7 +41,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -140,8 +140,8 @@ def the_header_of(patient: Dict[str, Any], row: AsTheHeaderShouldRead) -> bool:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's pregnancies be ones their headers allow."""
     chart_file, patient_file = CHART_FILES[cohort], PATIENT_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / chart_file)
+    patients = read(DATA_DIR / patient_file)
     counted = {"incidental pregnancies nothing in the record rests on": 0,
                "headers the record’s own obstetric prose moved": 0}
     keys = list(counted)

@@ -10,11 +10,12 @@ alongside whatever they are paid for, so a teacher, a tailor, a truck driver and
 stung by bees or bitten by a snake "while farming" are all left alone.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
+
+from data.corpus_files import read
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = (("patients.json", "emr.json"), ("patient_eval.json", "emr_eval.json"))
@@ -41,8 +42,8 @@ def everyone():
     """Every patient with their visits."""
     held = []
     for patient_file, emr_file in COHORTS:
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-        for patient in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")):
+        emr = read(DATA_DIR / emr_file)
+        for patient in read(DATA_DIR / patient_file):
             held.append((patient, emr.get(patient["mrn_no"]) or []))
     return held
 

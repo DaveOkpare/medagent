@@ -10,7 +10,6 @@ or degree qualifier is read as the qualification it is, and a figure has to sit 
 cent past the threshold before the word describing it is wrong.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -20,12 +19,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_nursing_note_answer_to_its_own_row import (
     AS_THE_FINDING_IS_SETTLED, AS_THE_NOTE_ANSWERS, CHART_FILES, WHERE_THE_NOTE_IS, answered,
     settled, the_round_at, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_CHART_WORTH_TRUSTING = {"train": 15000, "eval": 4000}
 

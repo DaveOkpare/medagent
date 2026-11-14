@@ -1,11 +1,11 @@
 """Putting each problem list right, and deriving the fields that summarise it."""
 
-import json
 from pathlib import Path
 from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from schema.base import ComorbidityBurden, ComplexityTier
 from sampling.let_the_problem_list_say_what_they_have import (
     A_QUESTION_AS_A_LINK,
@@ -154,7 +154,7 @@ def test_an_empty_patient_is_no_trouble() -> None:
 
 def test_every_burden_matches_the_list_it_summarises() -> None:
     for cohort in ("patients.json", "patient_eval.json"):
-        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for who in read(Path(f"src/data/{cohort}")):
             listed = who.get("medical_conditions") or []
             assert who["baseline_comorbidity_burden"] == the_burden_of(listed), who["mrn_no"]
             assert who["tier"] == the_tier_for(who["baseline_comorbidity_burden"]), who["mrn_no"]
@@ -162,7 +162,7 @@ def test_every_burden_matches_the_list_it_summarises() -> None:
 
 def test_no_problem_list_holds_a_question_any_more() -> None:
     for cohort in ("patients.json", "patient_eval.json"):
-        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for who in read(Path(f"src/data/{cohort}")):
             for condition in who.get("medical_conditions") or []:
                 assert str(condition) not in A_QUESTION_AS_A_LINK, who["mrn_no"]
 
@@ -170,7 +170,7 @@ def test_no_problem_list_holds_a_question_any_more() -> None:
 def test_no_patient_carries_asthma_and_copd_as_two_diseases() -> None:
     import re
     for cohort in ("patients.json", "patient_eval.json"):
-        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for who in read(Path(f"src/data/{cohort}")):
             listed = [str(c) for c in who.get("medical_conditions") or []]
             asthma = [c for c in listed if re.search(r"\basthma", c, re.I) and THE_OVERLAP != c]
             copd = [c for c in listed if re.search(r"chronic obstructive|\bCOPD\b", c, re.I)

@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.derived_results import (
     CARBONIC_ACID_FACTOR,
     CARBONIC_ACID_PKA,
@@ -377,7 +377,7 @@ def settled(encounters: List[Dict[str, Any]]) -> Dict[str, int]:
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
     """Correct one cohort's results."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     totals: Dict[str, int] = {}
     for encounters in emr.values():
         for what, many in settled(encounters).items():

@@ -1,9 +1,9 @@
 """Reading guideline pages down to their prose, and finding the passages that answer a question."""
 
-import json
 
 import pytest
 
+from data.corpus_files import read
 from data.knowledge_base_store import KNOWLEDGE_BASE, NOT_GUIDANCE, search
 from jobs.knowledge_base.page_text import is_a_bot_check, prose_of, sections_of
 from jobs.knowledge_base.pdf_text import is_a_pdf, prose_of_pdf, sections_of_pdf
@@ -276,7 +276,7 @@ def test_a_guideline_page_is_not_read_as_a_challenge():
 
 def test_every_recorded_challenge_is_one_the_run_will_not_repeat():
     """A host that said no is not asked again, so the record has to say so."""
-    held = json.loads(KNOWLEDGE_BASE.read_text(encoding="utf-8"))
+    held = read(KNOWLEDGE_BASE)
     challenged = [one for one in held["failures"] if "caller is a person" in one["reason"]]
     assert challenged, "no challenge is recorded, so this no longer pins anything"
     for one in challenged:
@@ -284,7 +284,7 @@ def test_every_recorded_challenge_is_one_the_run_will_not_repeat():
 
 
 def test_a_dead_address_is_not_asked_again_either():
-    held = json.loads(KNOWLEDGE_BASE.read_text(encoding="utf-8"))
+    held = read(KNOWLEDGE_BASE)
     for one in held["failures"]:
         if str(one.get("http_status")).startswith("4"):
             assert one["ask_again"] is False, one["url"]
@@ -292,10 +292,9 @@ def test_a_dead_address_is_not_asked_again_either():
 
 def test_every_topic_the_corpus_needs_has_a_document():
     """The coverage that matters: a topic with one dead address among three is still served."""
-    held = json.loads(KNOWLEDGE_BASE.read_text(encoding="utf-8"))
+    held = read(KNOWLEDGE_BASE)
     stored = {one["url"] for one in held["documents"]}
-    listed = json.loads((KNOWLEDGE_BASE.parent / "kb_topics_needed.json")
-                        .read_text(encoding="utf-8"))
+    listed = read(KNOWLEDGE_BASE.parent / "kb_topics_needed.json")
     unserved = [one["topic"] for one in listed
                 if not any(url in stored for url in one.get("url") or [])]
     assert unserved == []

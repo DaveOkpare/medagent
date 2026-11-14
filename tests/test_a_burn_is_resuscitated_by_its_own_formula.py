@@ -18,7 +18,6 @@ instead. The interval is read only from a clause that names the injury -- EV0000
 unrelated dermatitis fourteen months back -- and a range is read at its later end.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -27,6 +26,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_a_burn_be_resuscitated_by_its_own_formula import (
     as_the_report_reads,
     AN_ORDER_NO_LONGER_CLAIMING_IT, AS_A_REWRITE_IS_REPORTED, AS_THE_BURN_IS_DATED,
@@ -37,7 +37,7 @@ from sampling.let_a_burn_be_resuscitated_by_its_own_formula import (
     the_formula_still_governs, the_hours_since_the_injury, the_phases_of, the_prose_of,
     the_volume_ordered, the_window_of)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / files[1])
               for cohort, files in COHORT_FILES.items()}
 A_MAJOR_BURN_IN_THE_CORPUS = 23
 # Of the twenty-four the diagnoses and severities name, three date the injury past the window the

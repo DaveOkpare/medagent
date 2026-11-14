@@ -10,7 +10,6 @@ and thirty-nine notes do exactly that. And an interval is allowed to be round --
 back may be called three months -- so the tolerance is proportional, never under three weeks.
 """
 
-import json
 import pathlib
 import re
 import sys
@@ -20,6 +19,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 DATA_DIR = ROOT / "src" / "data"
@@ -52,7 +52,7 @@ AN_EARLIER_VISIT_IS_EARLIER_BY_DAYS = 1.0
 @pytest.fixture(scope="module")
 def charts():
     """Every cohort's charts, keyed by cohort."""
-    return {cohort: json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return {cohort: read(DATA_DIR / name)
             for cohort, name in CHART_FILES.items()}
 
 

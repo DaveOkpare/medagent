@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import ValidationError
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.answer_vocabulary import in_schema_vocabulary
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.repeat_episode_rewrite.build_batch_input import COHORTS, DATA_DIR, LISTING
@@ -42,7 +42,7 @@ A_SHORT_SECTION = 40
 
 def _loaded() -> Dict[str, Dict[str, List[Dict[str, Any]]]]:
     """Both cohorts' EMR, keyed by cohort."""
-    return {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+    return {cohort: read(DATA_DIR / files[1])
             for cohort, files in COHORTS.items()}
 
 
@@ -118,7 +118,7 @@ def _the_acuity_after(repair: str, metadata: Dict[str, Any]) -> str:
 
 def _rows() -> Dict[Tuple[str, str, int], Dict[str, Any]]:
     """Every listed visit, keyed by the request id it answers to."""
-    listing = json.loads(LISTING.read_text(encoding="utf-8"))
+    listing = read(LISTING)
     return {(cohort, row["mrn_no"], row["event_index"]): row
             for cohort, rows in listing.items() for row in rows}
 

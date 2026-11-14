@@ -1,10 +1,10 @@
 """Every patient's current conversation is the one happening today."""
 
-import json
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_current_conversation_be_today import (
     A_CITATION_READ_BY_HAND,
     A_CURRENT_CONVERSATION_IS_WITHIN_DAYS,
@@ -21,7 +21,7 @@ SEEDS = ("session_seeds.json", "session_seeds_eval.json")
 @pytest.fixture(scope="module")
 def cohorts():
     """Both cohorts' conversations."""
-    return {name: json.loads((DATA_DIR / name).read_text(encoding="utf-8")) for name in SEEDS}
+    return {name: read(DATA_DIR / name) for name in SEEDS}
 
 
 def _current(sessions):

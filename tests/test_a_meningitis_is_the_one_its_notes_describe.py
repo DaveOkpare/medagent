@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_meningitis_be_the_one_its_notes_describe import (
     AS_THE_NOTE_READS,
     A_SEGMENT_READ_AS_SPORADIC,
@@ -39,24 +40,24 @@ CHEMOPROPHYLAXIS = re.compile(r"chemoprophylaxis|prophylactic antibiotic|rifampi
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one
-                 for one in json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 for one in read(DATA_DIR / "patient_eval.json")})
     return both
 
 
 @pytest.fixture(scope="module")
 def seeds():
-    both = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "session_seeds.json")
+    both.update(read(DATA_DIR / "session_seeds_eval.json"))
     return both
 
 

@@ -25,7 +25,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -35,7 +34,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from schema.base import PregnancyStatus
 
@@ -146,8 +145,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     patient_file, emr_file = COHORT_FILES[cohort]
     patient_path = DATA_DIR / patient_file
-    patients = json.loads(patient_path.read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(patient_path)
+    emr = read(DATA_DIR / emr_file)
     tally: Counter = Counter()
     if the_statuses_settled(patients, emr, tally) and not dry_run:
         write(patient_path, patients)

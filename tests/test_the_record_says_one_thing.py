@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "viz"))
 
 import semantic_checks as checks
+from data.corpus_files import read
 from sampling.redraw_the_shared_panel import _unit_pattern
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_background_list_only_what_the_record_holds import (
@@ -171,7 +172,7 @@ def the_serology_is_reactive(encounter):
 
 @pytest.fixture(scope="module")
 def cohorts():
-    return [tuple(json.loads((DATA_DIR / name).read_text(encoding="utf-8")) for name in files)
+    return [tuple(read(DATA_DIR / name) for name in files)
             for files in COHORTS]
 
 
@@ -1448,7 +1449,7 @@ def test_a_mention_a_marker_empties_is_not_an_assertion():
 
 def test_every_anchored_replacement_still_names_a_field():
     """A row pointing at a field that does not exist is a mistake in the table."""
-    emr = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / "emr.json")
     for mrn, event_index, field, _, _ in (A_DIAGNOSIS_THAT_LEAKED_BACKWARDS
                                           + AS_THE_PROGRESSION_READS):
         note = the_note_of(the_visit_of(emr.get(mrn) or [], event_index))
@@ -1457,7 +1458,7 @@ def test_every_anchored_replacement_still_names_a_field():
 
 def test_no_leaked_order_survives():
     """The four insulin orders written before the diabetes diagnosis are gone."""
-    emr = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / "emr.json")
     for mrn, event_index, drug in AN_ORDER_THAT_LEAKED_BACKWARDS:
         orders = the_visit_of(emr.get(mrn) or [], event_index).get("medications") or []
         assert not any(drug in str(order.get("drug_name") or "").lower() for order in orders), \
@@ -1706,7 +1707,7 @@ def test_no_visit_orders_two_standing_beta_blockers(cohorts):
 
 def test_no_hormone_survives_in_the_record_whose_plan_refuses_it():
     """"hormone replacement is not offered" and an order for it cannot both stand."""
-    emr = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / "emr.json")
     for encounter in emr.get("PT000197") or []:
         names = " ".join(str(order.get("drug_name") or "")
                          for order in encounter.get("medications") or ())

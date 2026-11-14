@@ -5,12 +5,12 @@ earlier one on the same chart, the five of those that are second episodes callin
 first, and the fifteen notes that date an episode at their own visit's date.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_a_note_place_the_episode_its_record_is_on import (
     AN_EPILEPSY_CODE,
@@ -52,7 +52,7 @@ A_CHART_WORTH_TRUSTING = 1900
 def the_charts():
     """Every chart in either cohort, keyed by patient."""
     for chart_file in CHART_FILES:
-        yield json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        yield read(DATA_DIR / chart_file)
 
 
 def days_ago(visit):
@@ -101,7 +101,7 @@ def test_the_census_the_docstring_states_adds_up():
 
 
 def test_the_note_that_was_a_day_out_counts_from_the_day_it_was_written():
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     said = str(the_note_of(the_visit_at(charts["PT000019"], 4)).get("subjective") or "")
     assert "the episode five days ago" in said
 
@@ -142,7 +142,7 @@ def test_a_second_herpes_attendance_becomes_a_recurrent_episode():
 
 def test_the_visit_heading_is_left_as_what_the_visit_was_for():
     """The heading names the attendance, not which episode of the illness it is."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     headings = {(row.mrn, row.index): (the_visit_at(charts.get(row.mrn), row.index) or {})
                 for row in AS_THE_EPISODE_IS_CODED if row.mrn in charts}
     for (mrn, index), visit in headings.items():
@@ -162,7 +162,7 @@ def test_no_passage_the_roster_rewrote_still_reads_the_old_way():
 
 
 def test_the_one_note_holding_both_readings_now_holds_one():
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     said = str(the_note_of(the_visit_at(charts["PT000127"], 10)).get("assessment") or "")
     assert "first episode" in said
     assert "recurrence" not in said

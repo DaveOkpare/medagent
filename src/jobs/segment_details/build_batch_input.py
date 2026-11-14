@@ -16,10 +16,10 @@ Segments already carrying a hand-written addendum from another pass are still re
 the addendum is re-attached when the results are merged, not sent to the model.
 """
 
-import json
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
 
+from data.corpus_files import read
 from jobs.common.config import BatchJobConfig
 from jobs.common.openai_batch_client import build_chat_request
 from jobs.common.prompt_utils import split_system_user
@@ -79,7 +79,7 @@ def parse_custom_id(value: str) -> Tuple[str, str, str, str]:
 
 
 def _load(name: str) -> Any:
-    return json.loads((_DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(_DATA_DIR / name)
 
 
 def segment_prompts(cohort: str, patients_file: str, emr_file: str, seeds_file: str,

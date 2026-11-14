@@ -6,7 +6,6 @@ criterion a chart does not hold as a figure, so a stated score is read against t
 the floor it cannot go below and that floor plus one as its ceiling.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -14,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_score_count_what_the_chart_shows import (
     AS_THE_LANGUAGE_READS, AS_THE_SCALE_IS_WRITTEN, AS_THE_SCORE_READS, CURB,
     the_score_the_chart_shows, the_stated_score, the_urea_in)
@@ -23,7 +22,7 @@ THE_COHORTS = (("patients", "emr"), ("patient_eval", "emr_eval"))
 
 
 def _loaded(name):
-    return json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / f"{name}.json")
 
 
 def _the_scored_visits():

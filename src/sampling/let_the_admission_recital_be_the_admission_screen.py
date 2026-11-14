@@ -47,7 +47,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import BAND, reading
 
 DATA_DIR = ROOT / "data"
@@ -263,7 +263,7 @@ def _the_visit_at(events: List[Dict[str, Any]], at: int) -> Optional[Dict[str, A
 
 def _cohort(path: Path, cohort: str, dry_run: bool) -> Dict[str, int]:
     """Rebuild one cohort's recitals, counting what each repair put right."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     exempt = {(row.mrn, row.at) for row in AS_THE_RECITAL_IS_EXEMPT[cohort]}
     tally: Dict[str, int] = {}
     for mrn, events in emr.items():

@@ -26,7 +26,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -214,8 +214,8 @@ def _as_the_paediatric_tablet(encounter: Dict[str, Any], order: Dict[str, Any], 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Hold one cohort's paediatric prescriptions to the children's own weights."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     tally = {"children": 0, "doses recomputed": 0, "adult tablets replaced": 0, "passages restated": 0}
     for patient in patients:
         done = doses_held(patient, emr.get(patient["mrn_no"]) or [])

@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Dict, Iterator
 
+from data.corpus_files import read
 from jobs.common.doubleword_batch_client import download, status, submit, write_input
 from jobs.repeat_episode_rewrite.build_batch_input import COHORTS, requests_for
 from jobs.repeat_episode_rewrite.parse_batch_output import merge
@@ -55,12 +56,12 @@ def start(arguments: argparse.Namespace) -> Dict:
 
 def report(arguments: argparse.Namespace) -> Dict:
     """Where the batch has got to."""
-    return status(json.loads((RUN_DIR / STATE_NAME).read_text(encoding="utf-8"))["job_id"])
+    return status(read(RUN_DIR / STATE_NAME)["job_id"])
 
 
 def collect(arguments: argparse.Namespace) -> Dict:
     """Download the answers, check them, and put the ones that hold up in place."""
-    job_id = json.loads((RUN_DIR / STATE_NAME).read_text(encoding="utf-8"))["job_id"]
+    job_id = read(RUN_DIR / STATE_NAME)["job_id"]
     lines = download(job_id, RUN_DIR / OUTPUT_NAME)
     written, refused = merge(RUN_DIR / OUTPUT_NAME)
     return {"answers": lines, "rewritten": written, "refused": refused}

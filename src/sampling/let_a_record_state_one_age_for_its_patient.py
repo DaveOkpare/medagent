@@ -58,7 +58,7 @@ from typing import Any, Dict, NamedTuple, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES: Dict[str, str] = {"main": "patients.json", "eval": "patient_eval.json"}
@@ -177,7 +177,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         What moved, by reason.
     """
     patients_path = DATA_DIR / COHORT_FILES[cohort]
-    patients = json.loads(patients_path.read_text())
+    patients = read(patients_path)
     held = {str(one["mrn_no"]): one for one in patients}
     counted = {
         "a stated age its own chart contradicts":

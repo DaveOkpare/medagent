@@ -9,7 +9,6 @@ label while its own illness is one nobody has chronically.
 chronic condition to be stable about".
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -18,16 +17,16 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_an_acuity_say_what_kind_of_presentation_it_is import (
     ACUTE_NEW, AS_THE_PLAN_IS_SETTLED, AS_THE_RECORD_IS_SETTLED, AS_THE_SUMMARY_FOLLOWS,
     CHRONIC_DECOMPENSATED, CHRONIC_STABLE, SUBACUTE, WHERE_THE_ACUITY_IS, settled,
     the_plan_item_at, the_summary_settled, the_visit_at)
 
-THE_CHARTS = {"train": json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8")),
-              "eval": json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))}
-THE_RECORDS = {"train": json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8")),
-               "eval": json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
+THE_CHARTS = {"train": read(DATA_DIR / "emr.json"),
+              "eval": read(DATA_DIR / "emr_eval.json")}
+THE_RECORDS = {"train": read(DATA_DIR / "patients.json"),
+               "eval": read(DATA_DIR / "patient_eval.json")}
 A_VISIT_WORTH_TRUSTING = {"train": 7000, "eval": 2000}
 THE_FOUR_READINGS = (ACUTE_NEW, SUBACUTE, CHRONIC_STABLE, CHRONIC_DECOMPENSATED)
 

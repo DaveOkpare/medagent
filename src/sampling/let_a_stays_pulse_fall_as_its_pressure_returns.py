@@ -32,12 +32,12 @@ drifting upward, which is no recovery at all, and PT000088's myxoedema coma is t
 of a fault -- a pulse of 55 rising to 72 is what thyroxine does.
 """
 
-import json
 import re
 from pathlib import Path
 from typing import Any, Dict, List, NamedTuple, Tuple
 
 from data import corpus_files
+from data.corpus_files import read
 from sampling.warning_score import moved_by, what_a_pulse_scores
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,17 +147,17 @@ def the_pressures_and_pulses(rounds: List[Dict[str, Any]]) -> List[Tuple[int, in
     Returns:
         One `(systolic, pulse, index)` for every round that records both.
     """
-    read = []
+    charted = []
     for where, taken in enumerate(rounds):
         vitals = taken.get("vitals") or {}
         pulse, pressure = vitals.get("PR"), vitals.get("BP")
         seen = A_SYSTOLIC.match(pressure) if isinstance(pressure, str) else None
         if isinstance(pulse, int) and seen:
-            read.append((int(seen.group(1)), pulse, where))
-    return read
+            charted.append((int(seen.group(1)), pulse, where))
+    return charted
 
 
-def as_a_trajectory(read: List[Tuple[int, int, int]]) -> Dict[int, int]:
+def as_a_trajectory(charted: List[Tuple[int, int, int]]) -> Dict[int, int]:
     """The pulse each round should read, placed by that round's own pressure.
 
     The arrival pulse is kept as the measurement it is, and the stay closes either on its own
@@ -165,22 +165,22 @@ def as_a_trajectory(read: List[Tuple[int, int, int]]) -> Dict[int, int]:
     stays close at.
 
     Args:
-        read: Each round's systolic, pulse and index, in chart order.
+        charted: Each round's systolic, pulse and index, in chart order.
 
     Returns:
         The pulse for each round index that should change.
     """
-    arrival_systolic, arrival_pulse, _ = read[0]
-    final_systolic, final_pulse, final_where = read[-1]
+    arrival_systolic, arrival_pulse, _ = charted[0]
+    final_systolic, final_pulse, final_where = charted[-1]
     closes_at = final_pulse if final_pulse < STILL_COMPENSATING else A_RECOVERED_PULSE
     # A child rests faster than an adult, and the stay's own lowest charted pulse is a figure
     # the corpus already accepts for this patient, so no rebuilt round goes under it.
-    rests_no_slower_than = min(pulse for _, pulse, _ in read)
+    rests_no_slower_than = min(pulse for _, pulse, _ in charted)
     closes_at = max(closes_at, rests_no_slower_than)
     span = final_systolic - arrival_systolic
     settled = {}
     best_so_far = arrival_systolic
-    for systolic, pulse, where in read[1:]:
+    for systolic, pulse, where in charted[1:]:
         best_so_far = max(best_so_far, systolic)
         if where == final_where:
             instead = closes_at
@@ -191,7 +191,7 @@ def as_a_trajectory(read: List[Tuple[int, int, int]]) -> Dict[int, int]:
             answers_to = (systolic if best_so_far - systolic >= WHAT_A_DETERIORATION_READS_MMHG
                           else best_so_far)
             share = ((answers_to - arrival_systolic) / span if span
-                     else where / max(1, len(read) - 1))
+                     else where / max(1, len(charted) - 1))
             share = max(0.0, min(1.0, share))
             instead = int(round(arrival_pulse + (closes_at - arrival_pulse) * share))
         instead = max(instead, rests_no_slower_than)
@@ -203,17 +203,17 @@ def as_a_trajectory(read: List[Tuple[int, int, int]]) -> Dict[int, int]:
 def _cohort(cohort: str) -> Dict[str, int]:
     """Rebuild each listed stay's pulse series and report how many rounds moved."""
     path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     rebuilt, rounds_moved = 0, 0
     for row in AS_A_TRAJECTORY_IS_SETTLED[cohort]:
         for event in charts.get(row.mrn) or ():
             if event["metadata"]["event_index"] != row.at:
                 continue
             rounds = event.get("observation_chart") or []
-            read = the_pressures_and_pulses(rounds)
-            if len(read) < 3:
+            charted = the_pressures_and_pulses(rounds)
+            if len(charted) < 3:
                 continue
-            settled = as_a_trajectory(read)
+            settled = as_a_trajectory(charted)
             for where, instead in settled.items():
                 taken = rounds[where]
                 was = taken["vitals"]["PR"]

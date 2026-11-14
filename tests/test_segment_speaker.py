@@ -1,9 +1,9 @@
 """Who speaks for a patient, settled at two levels."""
 
-import json
 from pathlib import Path
 
 from clinical_rules import INCAPACITATING_PRESENTATIONS as INCAPACITATING
+from data.corpus_files import read
 from schema.base import ConsultationType
 from schema.conversations import SegmentSpeaker
 
@@ -15,8 +15,8 @@ PRESENTING = ("New Case Presentation", "New Presentation Contextually Grounded")
 def _cohorts():
     for patients_file, seeds_file in (("patients.json", "session_seeds.json"),
                                       ("patient_eval.json", "session_seeds_eval.json")):
-        patients = {p["mrn_no"]: p for p in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-        yield patients, json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        patients = {p["mrn_no"]: p for p in read(DATA_DIR / patients_file)}
+        yield patients, read(DATA_DIR / seeds_file)
 
 
 def _segments():

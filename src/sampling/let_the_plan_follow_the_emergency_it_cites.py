@@ -47,7 +47,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_convalescent_chat_hold_no_crisis import THE_ADMISSION_IS_BEHIND_THEM
 
 DATA_DIR = ROOT / "data"
@@ -181,8 +181,8 @@ def the_condition_settled(mrn: str, record: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's care plans."""
     emr_file, seed_file = COHORT_FILES[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     reframed = sum(the_plans_settled(mrn, emr.get(mrn), record) for mrn, record in seeds.items())
     renamed = sum(the_condition_settled(mrn, record) for mrn, record in seeds.items())
     counted = {"a plan written as the recovery from the emergency it cites": reframed,

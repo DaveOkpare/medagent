@@ -5,7 +5,6 @@ in either cohort carries a unit its own range does not, no urea is reported in m
 urea in millimoles is judged against a band in milligrams or the other way about.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,14 +14,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.lab_values import outside_range
 from sampling.let_a_urea_be_read_in_the_unit_its_panel_measured import (
     AS_THE_PANEL_READS_ITS_UREA, AS_THE_UREA_IS_REDRAWN, A_HYPHEN, MILLIGRAMS, MILLIMOLES,
     _the_unit_after_the_figure, is_a_band_for_a_urea_in_millimoles, is_a_urea, the_bounds_of,
     the_urea_judged_in_milligrams, the_urea_read_in_millimoles)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 # A band's two limits, however they are spaced, so what follows them is the unit it carries.
 THE_LIMITS = re.compile(r"^\s*\d[\d,]*(?:\.\d+)?\s*-\s*\d[\d,]*(?:\.\d+)?\s*")

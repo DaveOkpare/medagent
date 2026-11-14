@@ -66,7 +66,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.condition_profiles import profile_for
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.integrity_rules import acceptable_categories, build_patient_context, segment_scope
 from sampling.let_the_schema_grade_every_condition_a_chat_names import the_category_settled
 
@@ -134,9 +134,9 @@ def the_record_settled(patient: Dict[str, Any], record: Dict[str, Any],
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """File one cohort's conversations under the categories their conditions allow."""
     patients_file, seed_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-    encounters = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seed_file)
+    encounters = read(DATA_DIR / emr_file)
     moved = sum(the_record_settled(patient, seeds.get(patient["mrn_no"]) or {},
                                    encounters.get(patient["mrn_no"]))
                 for patient in patients)

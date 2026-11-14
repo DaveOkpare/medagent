@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_the_record_fit_the_person_it_is_about import (
     AS_THE_ANTIBIOTIC_IS_CHOSEN, AS_THE_CEFTRIAXONE_READS, AS_THE_CONVERSATION_READS,
     AS_THE_HOUSEHOLD_READS, AS_THE_OCCUPATION_READS, WHERE_THE_HOUSEHOLD_IS,
@@ -29,11 +29,11 @@ from sampling.let_the_record_fit_the_person_it_is_about import (
 
 AN_OCCUPATION_ONLY_A_NEWBORN_HAS = "None (newborn)"
 A_NEWBORN_IS_UNDER = 1
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
-THE_ROSTERS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_ROSTERS = {name: read(DATA_DIR / f"{name}.json")
                for name in ("patients", "patient_eval")}
-THE_CONVERSATIONS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CONVERSATIONS = {name: read(DATA_DIR / f"{name}.json")
                      for name in ("session_seeds", "session_seeds_eval")}
 # Whose country the Lord's Resistance Army actually fought in.
 WHOSE_WAR_IT_WAS = "Ugandan"

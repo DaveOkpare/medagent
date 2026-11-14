@@ -41,7 +41,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 THE_RECORD = "PT001205"
@@ -266,9 +266,9 @@ def the_segment_at(seeds: Dict[str, Any], mrn: str,
 
 def _settle(dry_run: bool) -> Dict[str, int]:
     """Write the visit down, renumber what follows it, and regrade the walkthrough."""
-    patients = json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / "patients.json")
+    emr = read(DATA_DIR / "emr.json")
+    seeds = read(DATA_DIR / "session_seeds.json")
     counted = {"a visit the chart asserted and did not hold": 0,
                "a walkthrough regraded by the visit it explains": 0,
                "a summary and the brief quoting it brought back into step": 0,

@@ -29,7 +29,7 @@ from typing import Any, Dict, List
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -178,8 +178,8 @@ def _with_the_primary(written: str, primary: str) -> str:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Name one cohort's palliated cancers."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     tally = {"patients": 0, "problem lists": 0, "diagnoses named": 0, "passages named": 0}
     for patient in patients:
         done = named(patient, emr.get(patient["mrn_no"]) or [])

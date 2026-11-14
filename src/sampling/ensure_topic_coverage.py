@@ -22,7 +22,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import re
 import sys
@@ -43,7 +42,7 @@ from sampling.conversation import (
     derive_expected_outcome,
     derive_mandatory_tools,
 )
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DEFAULT_SEED = 20260910
 PATIENTS_EVAL_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
@@ -166,8 +165,8 @@ def main():
         print("  wrote session_seeds.json")
 
     print("=== EVAL (session_seeds_eval.json) ===")
-    session_seeds_eval = json.loads(SESSIONS_EVAL_PATH.read_text(encoding="utf-8"))
-    patients_eval_by_mrn = {p["mrn_no"]: PatientBiodata.model_validate(p) for p in json.loads(PATIENTS_EVAL_PATH.read_text(encoding="utf-8"))}
+    session_seeds_eval = read(SESSIONS_EVAL_PATH)
+    patients_eval_by_mrn = {p["mrn_no"]: PatientBiodata.model_validate(p) for p in read(PATIENTS_EVAL_PATH)}
     n = ensure_coverage(session_seeds_eval, patients_eval_by_mrn, rng)
     print(f"  added {n} checklist items that were missing")
     if not args.dry_run:

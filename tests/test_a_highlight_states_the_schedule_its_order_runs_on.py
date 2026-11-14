@@ -4,11 +4,11 @@ Covers `let_a_highlight_state_the_schedule_its_order_runs_on`: 965 highlights ac
 charting a single dose, a loading dose or an infusion as a drug taken every twenty-four hours.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_highlight_state_the_schedule_its_order_runs_on import (
     HIGHLIGHTS_STATING_A_SCHEDULE_THEIR_ORDER_DENIES,
     MEDICATION_HIGHLIGHTS,
@@ -48,11 +48,11 @@ def an_entry(*highlights):
 def the_timelines():
     """Every cohort's patients paired with their charts, and the pilot extract's own copies."""
     for cohort, (patient_file, chart_file) in COHORT_FILES.items():
-        patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-        charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patient_file)
+        charts = read(DATA_DIR / chart_file)
         for patient in patients:
             yield cohort, patient, charts.get(patient["mrn_no"]) or []
-    for session in json.loads((DATA_DIR / PILOT_EXTRACT).read_text(encoding="utf-8")):
+    for session in read(DATA_DIR / PILOT_EXTRACT):
         yield "pilot", session.get("patient") or {}, session.get("emr_timeline") or []
 
 

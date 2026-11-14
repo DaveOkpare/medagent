@@ -19,6 +19,7 @@ import zlib
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
+from data.corpus_files import read
 from data.emr_refinement_seeds import (
     RECOVERY_TIMES,
     cadre_habit,
@@ -51,9 +52,9 @@ MAX_PRIOR = 6
 def _load(cohort: str) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
     """The patients, EMR and session seeds of one cohort."""
     patients_file, emr_file, seeds_file = COHORTS[cohort]
-    patients = {entry["mrn_no"]: entry for entry in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    return (patients, json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")))
+    patients = {entry["mrn_no"]: entry for entry in read(DATA_DIR / patients_file)}
+    return (patients, read(DATA_DIR / emr_file),
+            read(DATA_DIR / seeds_file))
 
 
 def is_admission(event: Dict[str, Any]) -> bool:

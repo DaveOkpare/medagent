@@ -21,7 +21,6 @@ Usage:
 import argparse
 import copy
 import hashlib
-import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -39,7 +38,7 @@ from data.derived_results import derived_parameters, recomputed
 from data.lab_panels import in_canonical_unit, parameter_named
 from data.lab_values import outside_range, reading
 from sampling.audit_clinical_correlation import failing_relationships
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -290,8 +289,8 @@ def vary_cohorts(dry_run: bool) -> Counter:
     stores: Dict[str, Dict[str, Any]] = {}
     pooled: Dict[str, Any] = {}
     for cohort, (patient_file, emr_file) in COHORT_FILES.items():
-        patients += json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-        stores[emr_file] = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+        patients += read(DATA_DIR / patient_file)
+        stores[emr_file] = read(DATA_DIR / emr_file)
         pooled.update(stores[emr_file])
     by_mrn = {row["mrn_no"]: row for row in patients}
     tally: Counter = Counter()

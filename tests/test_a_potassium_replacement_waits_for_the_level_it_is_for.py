@@ -4,12 +4,12 @@ Three orders in diabetic emergencies were told to run "until" the serum potassiu
 which is the level that starts replacement rather than the one that stops it.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_potassium_replacement_wait_for_the_level_it_is_for import (
     AS_THE_GATE_READS,
     AS_THE_PASSAGE_READS,
@@ -32,7 +32,7 @@ A_FIGURE = re.compile(r"\s*(\d+(?:\.\d+)?)")
 
 
 def _cohort(cohort):
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _orders():

@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_heart_exam_hear_the_defect_the_record_found import (
     A_HEART_EXAM_SETTLED,
     AHeartExamSettled,
@@ -31,7 +32,7 @@ CLOSED = re.compile(r"surgically closed|device closure|closure of the", re.I)
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):
@@ -90,7 +91,7 @@ def test_the_closure_comes_before_every_note_that_hears_no_murmur():
 
 def test_the_defect_stays_on_the_problem_list():
     """A repaired defect is still congenital heart disease, so the listing does not move."""
-    records = json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
+    records = read(DATA_DIR / "patients.json")
     record = next(one for one in records if one["mrn_no"] == "PT000369")
     assert "Congenital heart disease" in record["medical_conditions"]
 

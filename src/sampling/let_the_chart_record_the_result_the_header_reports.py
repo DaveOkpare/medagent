@@ -28,7 +28,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -38,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.clinical_text import folded
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range, reading
 from sampling.let_the_header_name_the_panel_the_chart_ran import (
     IT_STATES_NO_RESULT, the_panels_the_chart_ran, the_test_named)
@@ -251,8 +250,8 @@ def correct(cohort: str, dry_run: bool, templates: Dict[str, Template]) -> Count
     """
     patient_file, emr_file = COHORT_FILES[cohort]
     emr_path = DATA_DIR / emr_file
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(emr_path)
     tally: Counter = Counter()
     filed = sum(the_results_recorded(patient, emr.get(patient["mrn_no"]) or [], templates, tally)
                 for patient in patients)
@@ -263,7 +262,7 @@ def correct(cohort: str, dry_run: bool, templates: Dict[str, Template]) -> Count
 
 def the_corpus() -> Dict[str, List[Dict[str, Any]]]:
     """Every cohort's EMR, by cohort, for the templates to be read from all of it."""
-    return {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+    return {cohort: read(DATA_DIR / files[1])
             for cohort, files in COHORT_FILES.items()}
 
 

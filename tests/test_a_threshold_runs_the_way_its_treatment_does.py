@@ -6,7 +6,6 @@ replacement is what raises it, or on it being above a ceiling the same sentence 
 to.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -16,11 +15,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_threshold_run_the_way_its_treatment_does import (
     AS_THE_DOSE_FOLLOWS, AS_THE_THRESHOLD_TURNS, COHORT_FILES, followed, the_visit_at, turned)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in COHORT_FILES.items()}
 # A replacement gated on the analyte rising, inside one clause of one sentence.
 A_REPLACEMENT_GATED_UPWARD = re.compile(

@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.floor_the_blood_glucose import (
     MG_PER_MMOL,
     _as_mmol,
@@ -139,8 +139,8 @@ def meet_cohort(cohort: str, dry_run: bool) -> Counter:
         Counts of readings lifted, by patient.
     """
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     tally: Counter = Counter()
     for patient in patients:
         lifted = meet(patient, emr.get(patient["mrn_no"]) or [])

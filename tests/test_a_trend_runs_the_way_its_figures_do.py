@@ -6,7 +6,6 @@ cohort states a direction and then states two figures that go the other way.
 
 import copy
 import re
-import json
 import sys
 from pathlib import Path
 
@@ -15,7 +14,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_trend_run_the_way_its_figures_do import (
     THE_SCALES_A_WORD_IS_READ_ON, the_scale_its_word_denies,
     AS_THE_TREND_IS_REDRAWN, BESIDE, FROM_ONE_FIGURE_TO_ANOTHER, THE_COURSE_OF_THE_STAY,
@@ -30,7 +29,7 @@ A_READING_WORTH_TRUSTING = {"train": 400, "eval": 60}
 
 def the_chart(cohort):
     """One cohort's charts, as the corpus holds them."""
-    return json.loads((DATA_DIR / f"{THE_CHARTS[cohort]}.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / f"{THE_CHARTS[cohort]}.json")
 
 
 def the_courses_of(chart):
@@ -47,9 +46,9 @@ def test_no_trend_claims_a_direction_its_own_figures_deny(cohort):
     denied = []
     for mrn, at, body in the_courses_of(the_chart(cohort)):
         for sentence in the_sentences_of(body[THE_COURSE_OF_THE_STAY]):
-            read = the_direction_its_figures_deny(sentence)
-            if read is not None:
-                denied.append((mrn, at, read))
+            found = the_direction_its_figures_deny(sentence)
+            if found is not None:
+                denied.append((mrn, at, found))
     assert denied == []
 
 
@@ -120,13 +119,13 @@ def test_a_word_that_is_not_a_unit_keeps_its_ordinary_space():
 
 
 def test_a_fall_its_figures_deny_is_read_as_one():
-    read = the_direction_its_figures_deny("Creatinine fell from 23 umol/L to 37 umol/L.")
-    assert read is not None and read[0] == "a fall"
+    found = the_direction_its_figures_deny("Creatinine fell from 23 umol/L to 37 umol/L.")
+    assert found is not None and found[0] == "a fall"
 
 
 def test_a_rise_its_figures_deny_is_read_as_one():
-    read = the_direction_its_figures_deny("Haemoglobin rose from 10.8 g/dL to 10.7 g/dL.")
-    assert read is not None and read[0] == "a rise"
+    found = the_direction_its_figures_deny("Haemoglobin rose from 10.8 g/dL to 10.7 g/dL.")
+    assert found is not None and found[0] == "a rise"
 
 
 def test_a_direction_its_figures_bear_out_is_not_read_as_a_contradiction():
@@ -201,10 +200,10 @@ def the_sentences_written_of(chart):
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
 def test_the_audit_reads_the_scales_rather_than_finding_none(cohort):
-    read = sum(1 for _, _, sentence in the_sentences_written_of(the_chart(cohort))
+    found = sum(1 for _, _, sentence in the_sentences_written_of(the_chart(cohort))
                for scale in THE_SCALES_A_WORD_IS_READ_ON
                if re.search(scale.named, sentence, re.I) and "from" in sentence.lower())
-    assert read >= A_SCALE_WORTH_TRUSTING[cohort]
+    assert found >= A_SCALE_WORTH_TRUSTING[cohort]
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))

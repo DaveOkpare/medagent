@@ -7,7 +7,6 @@ two patients except the eclampsia delivery protocol, which is the same care whoe
 """
 
 import hashlib
-import json
 import re
 import sys
 from collections import defaultdict
@@ -18,12 +17,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_delivery_plan_belong_to_the_delivery_it_followed import (
     AS_A_CAESAREAN_DELIVERS, AS_A_SHOULDER_IS_DELIVERED, AS_THE_PLAN_FOLLOWS_THE_DELIVERY,
     CHART_FILES, WHERE_THE_PLAN_IS, followed, it_was_a_caesarean, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_DELIVERY = re.compile(r"caesarean|cesarean|vaginal delivery", re.I)
 WHAT_ONLY_A_VAGINAL_BIRTH_HAS = re.compile(

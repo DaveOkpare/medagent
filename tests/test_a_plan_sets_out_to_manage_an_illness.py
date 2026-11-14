@@ -13,12 +13,12 @@ asserted here rather than trusted, because a hand table is exactly where a word 
 in.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_plan_set_out_to_manage_an_illness import (
     HOW_A_PLAN_SETS_OUT,
     PLANS_BUILT_FOR_A_TOPIC_INSTEAD,
@@ -51,7 +51,7 @@ def the_words_of(phrase):
 def the_segments():
     """Every segment of both cohorts, with the record and session it belongs to."""
     for seeds_file in COHORT_SEEDS:
-        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        seeds = read(DATA_DIR / seeds_file)
         for mrn, record in seeds.items():
             for session in record.get("sessions") or ():
                 for segment in session.get("segments") or ():

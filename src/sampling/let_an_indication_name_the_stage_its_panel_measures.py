@@ -40,7 +40,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_kidneys_rate_govern_what_is_written_beside_it import the_stage_of
 
 DATA_DIR = ROOT / "data"
@@ -211,7 +211,7 @@ def the_chart_settled(mrn: str, events: Any) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's indications against the stage each panel's own row supports."""
     name = CHART_FILES[cohort]
-    charts = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / name)
     counted = {"indications naming the stage their own panel measures": 0,
                "coded diagnoses whose stage their own visit denied": 0}
     for mrn, events in charts.items():

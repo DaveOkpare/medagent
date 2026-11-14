@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent / "viz"))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 import semantic_checks as checks
 
 DATA_DIR = ROOT / "data"
@@ -332,8 +332,8 @@ def the_conditions_the_record_accounts_for(patient: Dict[str, Any],
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
     """Settle one cohort's background clauses."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     changed = 0
     emptied: Dict[str, List[str]] = {}
     for patient in patients:

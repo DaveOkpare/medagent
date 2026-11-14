@@ -1,12 +1,12 @@
 """Stopping two records describing the same person."""
 
 import collections
-import json
 from pathlib import Path
 from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_no_two_records_be_one_person import (
     _the_body_of,
     _the_household_of,
@@ -214,7 +214,7 @@ def test_a_visit_that_charted_a_different_body_is_left_alone() -> None:
 
 def stored() -> List[Dict[str, Any]]:
     return [person for name in COHORTS
-            for person in json.loads((DATA_DIR / name).read_text(encoding="utf-8"))]
+            for person in read(DATA_DIR / name)]
 
 
 def shared(field: str) -> Dict[Any, List[str]]:

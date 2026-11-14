@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "viz"))
 
+from data.corpus_files import read
 from sampling.let_one_body_carry_one_primary_cancer import A_CANCER_THIS_BODY_NEVER_HAD
 from sampling.let_one_clinic_day_hold_one_set_of_readings import (AS_SHE_IS_PRESCRIBED,
                                                                   AS_THE_DAY_MEASURED,
@@ -29,7 +30,7 @@ DATA_DIR = ROOT / "src" / "data"
 
 
 def _load(name: str):
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 @pytest.fixture(scope="module")

@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_adult_record_dose_the_adult_body import (
     AS_THE_ADULT_BODY_MEASURES,
     AS_THE_ADULT_IS_PRESCRIBED,
@@ -31,15 +32,15 @@ A_RECORD_AGES_BY = 3
 
 
 def _charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 
 def _profiles():
     held = {}
     for name in ("patients.json", "patient_eval.json"):
-        for record in json.loads((DATA_DIR / name).read_text(encoding="utf-8")):
+        for record in read(DATA_DIR / name):
             held[record["mrn_no"]] = record
     return held
 

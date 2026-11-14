@@ -38,7 +38,7 @@ from typing import Any, Dict, FrozenSet, NamedTuple, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.conversation import category_condition_demographic_issue
 from sampling.integrity_rules import DAYS_PER_YEAR
@@ -159,8 +159,8 @@ def _cohort(cohort: str, filed: Dict[str, Tuple[str, FrozenSet[str]]],
             dry_run: bool) -> Dict[str, int]:
     """File one cohort's segments where their conditions belong."""
     patients_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seed_file)
     changed = sum(the_filing_settled(seeds.get(patient["mrn_no"]) or {}, filed, patient)
                   for patient in patients)
     if changed and not dry_run:
@@ -173,7 +173,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    cohorts = [json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    cohorts = [read(DATA_DIR / seed_file)
                for _, seed_file in COHORT_FILES.values()]
     filed = how_the_corpus_files_each_condition(cohorts)
     print(json.dumps({cohort: _cohort(cohort, filed, arguments.dry_run)

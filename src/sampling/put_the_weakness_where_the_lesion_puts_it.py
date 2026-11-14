@@ -26,7 +26,7 @@ from typing import Any, Dict, Iterable, Iterator, List, Optional, Set
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("emr.json", "session_seeds.json"),
@@ -149,8 +149,8 @@ def sides_settled(encounters: List[Dict[str, Any]], seed: Dict[str, Any]) -> int
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's weak sides."""
     emr_file, seed_file = COHORT_FILES[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     passages = people = 0
     for mrn, encounters in emr.items():
         corrected = sides_settled(encounters, seeds.get(mrn) or {})

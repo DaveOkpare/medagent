@@ -4,10 +4,10 @@ Nine plans stated the patient's own age as the threshold, two recommended honey 
 ground that the infant was over a year old, and one narrative called a crust its own crust.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_a_notes_honey_be_the_one_it_means import (
     AS_AN_INFANTS_PLAN_READS,
@@ -37,8 +37,8 @@ DAYS_PER_YEAR = 365.25
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _age_at(age, encounter):

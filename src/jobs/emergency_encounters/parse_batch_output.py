@@ -16,7 +16,7 @@ import semantic_checks as checks
 
 from jobs.emergency_encounters.build_batch_input import COHORTS, DATA_DIR, targets
 from schema.EMR import EncounterPlanItem
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 # Where the visits still needing a note are listed for the encounter stage to pick up.
 TO_WRITE = DATA_DIR / "encounters_to_write.json"
@@ -124,7 +124,7 @@ def _store(held: Dict[str, List[Any]], to_write: Dict[str, List[Dict[str, Any]]]
         patients, _, seeds = held[cohort]
         _write(files[0], patients)
         _write(files[2], seeds)
-    listed = json.loads(TO_WRITE.read_text(encoding="utf-8")) if TO_WRITE.exists() else {}
+    listed = read(TO_WRITE) if TO_WRITE.exists() else {}
     for cohort, rows in to_write.items():
         keyed = {(row["mrn_no"], row["event_index"]): row for row in (listed.get(cohort) or []) + rows}
         listed[cohort] = sorted(keyed.values(), key=lambda row: (row["mrn_no"], row["event_index"]))
@@ -132,7 +132,7 @@ def _store(held: Dict[str, List[Any]], to_write: Dict[str, List[Dict[str, Any]]]
 
 
 def _read(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _write(name: str, payload: Any) -> None:

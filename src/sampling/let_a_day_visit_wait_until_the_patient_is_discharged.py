@@ -66,7 +66,7 @@ from typing import Any, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, T
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.past_session_summaries_store import (load_past_session_summaries,
                                                save_past_session_summaries)
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
@@ -650,9 +650,9 @@ def the_day_visits_settled(encounters: List[Dict[str, Any]], patient: Dict[str, 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
     """Move one cohort's day visits out of the stays they fall inside."""
     patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     moved = re_derived = carried = 0
     crowded: Dict[str, List[str]] = {}
     for patient in patients:
@@ -697,7 +697,7 @@ def the_recaps_dated_as_their_sessions(dry_run: bool) -> int:
     summaries = load_past_session_summaries()
     dated = 0
     for seeds_file in (file for _, _, file in COHORT_FILES.values()):
-        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        seeds = read(DATA_DIR / seeds_file)
         for mrn, record in seeds.items():
             stands = {str(session.get("session_id")): session.get("date_offset")
                       for session in record.get("sessions") or ()}

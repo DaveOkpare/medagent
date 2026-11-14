@@ -9,7 +9,6 @@ each fraction as its share of their own sum; the count here is kept at nought as
 eyes on that.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -19,13 +18,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_an_anion_gap_be_its_own_arithmetic import (
     AS_THE_GAP_IS_NAMED, AS_THE_GAP_IS_RECOMPUTED, AS_THE_QUOTE_FOLLOWS, CHART_FILES,
     WHERE_THE_VALUE_IS, recomputed, the_figure_in, the_gap_of, the_metric_named, the_visit_at,
     the_quotes_followed)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_GAP_WORTH_TRUSTING = 100
 CLOSE_ENOUGH = 2.0

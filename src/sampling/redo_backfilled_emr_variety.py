@@ -32,7 +32,7 @@ from sampling.add_segment_details import build_segment_details
 from sampling.backfill_missing_emr_links import _build_encounter
 from sampling.conversation import derive_mandatory_tools
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -55,9 +55,9 @@ def _added_indices(rel_path: str, current: Dict[str, Any]) -> Dict[str, Set[int]
 
 def redo_cohort(patients_path: Path, emr_rel: str, sessions_path: Path, rng: random.Random, dry_run: bool) -> None:
     emr_path = DATA_DIR / emr_rel
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    emr = read(emr_path)
+    session_seeds = read(sessions_path)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
 
     added = _added_indices(f"src/data/{emr_rel}", emr)

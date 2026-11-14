@@ -43,7 +43,7 @@ from typing import Any, Dict, NamedTuple, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_epilepsy_record_be_epilepsy_throughout import the_one_span
 
 DATA_DIR = ROOT / "data"
@@ -248,8 +248,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """
     patients_file, emr_file = COHORT_FILES[cohort]
     patients_path, emr_path = DATA_DIR / patients_file, DATA_DIR / emr_file
-    patients = json.loads(patients_path.read_text())
-    emr = json.loads(emr_path.read_text())
+    patients = read(patients_path)
+    emr = read(emr_path)
     held = {str(one["mrn_no"]): one for one in patients}
     counted: Dict[str, int] = {}
 

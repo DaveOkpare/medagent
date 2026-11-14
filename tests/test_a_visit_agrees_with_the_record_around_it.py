@@ -10,6 +10,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 from sampling.let_a_visit_agree_with_the_record_around_it import (
@@ -50,18 +51,18 @@ AS_THE_EPISODE_READS = ((12, 142, 86000), (13, 145, 82000), (15, 141, 90000))
 
 @pytest.fixture(scope="module")
 def chart():
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "emr.json")
 
 
 @pytest.fixture(scope="module")
 def records():
     return {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
 
 
 @pytest.fixture(scope="module")
 def seeds():
-    return json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "session_seeds.json")
 
 
 def the_figure_in(written):
@@ -71,7 +72,7 @@ def the_figure_in(written):
 
 @pytest.fixture(scope="module")
 def eval_chart():
-    return json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "emr_eval.json")
 
 
 def test_every_passage_row_reads_the_new_way(chart, records, eval_chart):
@@ -109,10 +110,10 @@ def test_the_suppressed_visit_now_sits_between_its_neighbours(chart):
 def test_the_failure_visits_keep_their_own_readings(chart):
     for at, count, load in AS_THE_EPISODE_READS:
         visit = the_visit_at(chart["PT000223"], at)
-        read = {one["name"]: one["observed_value"]
+        values = {one["name"]: one["observed_value"]
                 for found in visit["lab_results"] for one in found["metrics"]}
-        assert the_figure_in(read["CD4 count"]) == count
-        assert the_figure_in(read["HIV-1 viral load"]) == load
+        assert the_figure_in(values["CD4 count"]) == count
+        assert the_figure_in(values["HIV-1 viral load"]) == load
 
 
 def test_the_refill_visit_gives_the_third_drug_its_episode_gives(chart):
@@ -154,8 +155,7 @@ def test_the_neuropathy_visits_glucose_sits_with_the_records_others(chart):
 
 def test_no_copy_of_the_neuropathy_visit_still_calls_it_diabetic(chart, records, seeds):
     for held in (chart["PT000297"], records["PT000297"], seeds["PT000297"],
-                 json.loads((DATA_DIR / "past_session_summaries.json").read_text(
-                     encoding="utf-8"))["PT000297"]):
+                 read(DATA_DIR / "past_session_summaries.json")["PT000297"]):
         written = json.dumps(held, ensure_ascii=False)
         assert "Diabetic peripheral neuropathy" not in written
         assert "Diabetic Peripheral Neuropathy" not in written
@@ -172,7 +172,7 @@ def test_every_highlight_row_reads_the_new_way(records):
 
 
 def test_the_past_session_topics_match_their_segments(seeds):
-    past = json.loads((DATA_DIR / "past_session_summaries.json").read_text(encoding="utf-8"))
+    past = read(DATA_DIR / "past_session_summaries.json")
     by_session = {one["session_id"]: one["topics"] for one in past["PT000297"]}
     for session in seeds["PT000297"]["sessions"]:
         named = [one["specific_condition_name"] for one in session["segments"]]

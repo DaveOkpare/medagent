@@ -47,7 +47,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_no_two_stays_hold_the_same_night import A_BED, A_DAY_AFTER_DISCHARGE, _nights
 
@@ -177,8 +177,8 @@ def the_visits_dated(patient: Dict[str, Any], encounters: Any) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Give one cohort's visits days of their own."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     moved = sum(the_visits_dated(patient, emr.get(patient["mrn_no"])) for patient in patients)
     if moved and not dry_run:
         write(DATA_DIR / patients_file, patients)

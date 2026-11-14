@@ -5,11 +5,11 @@ ordinal, the eighty-three numbers in the middle of a field whose whole content w
 number, and the one item the record recovers.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_every_number_in_a_note_hold_an_item import (
     AN_ITEMS_NUMBER,
     AS_THE_ITEM_SHOULD_READ,
@@ -41,7 +41,7 @@ A_CHART_WORTH_TRUSTING = 1900
 def the_charts():
     """Every chart in either cohort, keyed by patient."""
     for chart_file in CHART_FILES:
-        yield json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        yield read(DATA_DIR / chart_file)
 
 
 def the_fields_holding_a_number_with_no_item():
@@ -75,7 +75,7 @@ def test_the_census_the_docstring_states_adds_up():
 
 def test_every_item_the_record_recovers_is_written():
     assert len(AS_THE_ITEM_SHOULD_READ) == ITEMS_THE_RECORD_RECOVERS
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     for row in AS_THE_ITEM_SHOULD_READ:
         visit = the_visit_at(charts.get(row.mrn), row.index)
         assert row.instead in str(the_note_of(visit).get(row.field) or "")
@@ -83,7 +83,7 @@ def test_every_item_the_record_recovers_is_written():
 
 def test_every_recovered_item_names_a_diagnosis_its_own_visit_codes():
     """Each written item is the visit's own coded diagnosis, not an invention."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     for row in AS_THE_ITEM_SHOULD_READ:
         visit = the_visit_at(charts.get(row.mrn), row.index)
         coded = " ".join(str(one.get("name") or "")
@@ -94,7 +94,7 @@ def test_every_recovered_item_names_a_diagnosis_its_own_visit_codes():
 
 
 def test_the_field_the_closing_would_have_left_blank_is_not_blank():
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     blank = [row for row in AS_THE_ITEM_SHOULD_READ
              if not row.was.replace(".", "").replace(" ", "").isalpha()
              and row.was.strip().replace(".", "").replace(" ", "").isdigit()]

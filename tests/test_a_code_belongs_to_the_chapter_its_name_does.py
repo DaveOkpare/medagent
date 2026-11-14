@@ -11,6 +11,7 @@ import pathlib
 import re
 from collections import defaultdict
 
+from data.corpus_files import read
 from sampling.let_a_code_belong_to_the_chapter_its_name_does import (
     ACUTE_KIDNEY_FAILURE,
     AS_NEEDED_FOR_PAIN,
@@ -46,8 +47,8 @@ IT_IS_SICKLE_CELL = re.compile(r"sickle|HbSS|vaso[‐-―\- ]?occlusive", re.IGN
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_names_coded_in_two_chapters():

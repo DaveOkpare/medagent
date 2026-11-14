@@ -8,6 +8,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "viz"))
 
+from data.corpus_files import read
+
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = (("patients.json", "emr.json", "session_seeds.json"),
            ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json"))
@@ -15,7 +17,7 @@ COHORTS = (("patients.json", "emr.json", "session_seeds.json"),
 
 def _read(filename: str) -> Any:
     """One corpus file."""
-    return json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+    return read(DATA_DIR / filename)
 
 
 def test_no_record_carries_more_than_two_unexplained_catastrophes():

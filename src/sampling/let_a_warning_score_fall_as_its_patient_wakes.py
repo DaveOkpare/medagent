@@ -59,7 +59,7 @@ from typing import Any, Dict, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -109,12 +109,12 @@ def the_vitals_score(vitals: Dict[str, Any]) -> Optional[int]:
         The points the five vitals score.
     """
     pressure = str(vitals.get("BP") or "")
-    read = (the_figure_in(vitals.get("RR")), the_figure_in(vitals.get("oxygen_saturation_pct")),
+    figures = (the_figure_in(vitals.get("RR")), the_figure_in(vitals.get("oxygen_saturation_pct")),
             the_figure_in(pressure.split("/")[0]) if "/" in pressure else None,
             the_figure_in(vitals.get("PR")), the_figure_in(vitals.get("Temp_celsius")))
-    if any(figure is None for figure in read):
+    if any(figure is None for figure in figures):
         return None
-    respiration, saturation, systolic, pulse, temperature = read
+    respiration, saturation, systolic, pulse, temperature = figures
     return (the_rung_of(respiration, THE_RESPIRATION_RUNGS)
             + the_rung_of(saturation, THE_SATURATION_RUNGS)
             + the_rung_of(systolic, THE_SYSTOLIC_RUNGS)
@@ -232,7 +232,7 @@ def _cohort(path: Path, cohort: str, dry_run: bool) -> Dict[str, int]:
     Raises:
         ValueError: If a measured visit is no longer in the cohort.
     """
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    chart = read(path)
     counts: Dict[str, int] = {}
     for row in AS_THE_SCORE_IS_HELD[cohort]:
         event = the_visit_at(chart.get(row.mrn) or [], row.at)

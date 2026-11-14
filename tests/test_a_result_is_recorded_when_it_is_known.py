@@ -7,11 +7,11 @@ named their organism on the day the blood was drawn, and four narrative figures 
 
 import collections
 import functools
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_result_be_recorded_when_it_is_known import (
     AS_A_CULTURE_READS_BEFORE_IT_GROWS,
     SERIES_LEFT_BECAUSE_EVERY_READING_IS_TIMED,
@@ -34,7 +34,7 @@ COHORTS = {"main": "emr.json", "eval": "emr_eval.json"}
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):

@@ -28,7 +28,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -37,7 +36,7 @@ from typing import Any, Dict, NamedTuple, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from schema.base import AcuityLevel, ComorbidityBurden, SeverityLevel, derive_complexity_tier
 
 DATA_DIR = ROOT / "data"
@@ -140,9 +139,9 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     seed_file, patient_file = COHORT_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seed_file)
     roster = {patient["mrn_no"]: patient
-              for patient in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
+              for patient in read(DATA_DIR / patient_file)}
     tally: Counter = Counter()
     corrected = sum(the_record_corrected(record, roster[mrn], tally)
                     for mrn, record in seeds.items() if mrn in AS_THE_VISIT_IS_EXPLAINED)

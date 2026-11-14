@@ -9,7 +9,6 @@ the chart's own and not a NEWS2 score -- so that nobody re-derives twenty thousa
 NEWS2's table. A derived field does not lose its derivation as the figure grows, and this one does.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -18,12 +17,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_warning_score_fall_as_its_patient_wakes import (
     AS_THE_SCORE_IS_HELD, A_GLASGOW_SCORE, COHORT_FILES, WHERE_THE_SCORE_IS, held, the_figure_in,
     the_round_at, the_vitals_score, the_visit_at, they_are_conscious)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in COHORT_FILES.items()}
 A_CHART_WORTH_TRUSTING = {"train": 15000, "eval": 4000}
 # Where the five vitals score this high, NEWS2 and the corpus agree on fewer than one row in ten.

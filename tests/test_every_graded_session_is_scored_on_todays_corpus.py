@@ -11,7 +11,6 @@ symmetrically in both directions, which is a re-rank rather than a drift. The ce
 is recorded here so a future re-score can be compared with this one.
 """
 
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -21,17 +20,15 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.harden_eval_corpus import DIFFICULTY_BANDS
 from sampling.let_every_graded_session_be_scored_on_todays_corpus import (
     RECORD_FILES, SEED_FILES, THE_COHORT_THAT_IS_GRADED, THE_FIELD_THE_SCORE_FOLLOWS,
     THE_PLACES_A_SCORE_CARRIES, WHERE_THE_BAND_IS, WHERE_THE_FLAG_IS, WHERE_THE_SCORE_IS,
     scored_as, the_bands_cut_from, the_graded_sessions, the_scores_of)
 
-THE_SEEDS = json.loads(
-    (DATA_DIR / SEED_FILES[THE_COHORT_THAT_IS_GRADED]).read_text(encoding="utf-8"))
-THE_RECORDS = json.loads(
-    (DATA_DIR / RECORD_FILES[THE_COHORT_THAT_IS_GRADED]).read_text(encoding="utf-8"))
+THE_SEEDS = read(DATA_DIR / SEED_FILES[THE_COHORT_THAT_IS_GRADED])
+THE_RECORDS = read(DATA_DIR / RECORD_FILES[THE_COHORT_THAT_IS_GRADED])
 # What the re-score settled on, so a later one can be compared with it.
 GRADED = 1558
 UNGRADED = 139

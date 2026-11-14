@@ -21,7 +21,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import build_segment_details
 
 DATA_DIR = ROOT / "data"
@@ -219,9 +219,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's topics."""
     patients_file, seeds_file = COHORT_FILES[cohort]
     path = DATA_DIR / seeds_file
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     patients = {patient["mrn_no"]: patient for patient in
-                json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
+                read(DATA_DIR / patients_file)}
     counted = {"a topic brought to what the cited visit is about":
                the_topics_settled(seeds, patients),
                "a presentation read against the visit that already records it":

@@ -20,7 +20,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -30,7 +29,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": "patients.json", "eval": "patient_eval.json"}
@@ -118,7 +117,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was renamed.
     """
     patient_path = DATA_DIR / COHORT_FILES[cohort]
-    patients = json.loads(patient_path.read_text(encoding="utf-8"))
+    patients = read(patient_path)
     tally: Counter = Counter()
     if the_trades_renamed(patients, tally) and not dry_run:
         write(patient_path, patients)

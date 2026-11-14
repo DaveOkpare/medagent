@@ -33,7 +33,7 @@ from typing import Any, Dict, List, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
@@ -132,7 +132,7 @@ def _cohort(cohort: str, renamed: Dict[str, str], dry_run: bool) -> Dict[str, in
     changed = 0
     written = []
     for name in COHORT_FILES[cohort]:
-        held = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+        held = read(DATA_DIR / name)
         moved = the_labels_renamed(held, renamed)
         changed += moved
         if moved:
@@ -148,7 +148,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    cohorts = [tuple(json.loads((DATA_DIR / name).read_text(encoding="utf-8")) for name in files)
+    cohorts = [tuple(read(DATA_DIR / name) for name in files)
                for files in COHORT_FILES.values()]
     renamed = the_name_each_illness_keeps(cohorts)
     print(json.dumps({"illnesses written under more than one name": len(set(renamed.values())),

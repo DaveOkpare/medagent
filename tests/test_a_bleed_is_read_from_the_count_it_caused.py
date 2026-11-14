@@ -18,15 +18,15 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "viz"))
 
 import clinical_rules
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_bleed_be_read_from_the_count_it_caused import (
     AS_A_TRANSFUSION_IS_HIGHLIGHTED, AS_A_TRANSFUSION_IS_ORDERED, AS_THE_NOTE_READS,
     AS_THE_TIMELINE_READS, WHERE_THE_TRANSFUSION_WAS_GIVEN, the_transfusion_highlighted,
     the_transfusion_ordered)
 
-THE_CHART = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+THE_CHART = read(DATA_DIR / "emr.json")
 THE_ROSTER = {patient["mrn_no"]: patient for patient in
-              json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+              read(DATA_DIR / "patients.json")}
 BESIDE = chr(0x202F)
 STATES_A_HAEMOGLOBIN = re.compile(
     r"(?:Ha?emoglobin|\bHb|haemoglobin)[^0-9a-zA-Z]{0,14}(\d+(?:\.\d+)?)[\s" + BESIDE + r"]*g/dL")

@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 COHORTS = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -29,8 +30,8 @@ def flag(code, detail):
     if len(examples[code]) < 3: examples[code].append(detail)
 
 for cohort, (pf, ef) in COHORTS.items():
-    patients = {p["mrn_no"]: p for p in json.loads((ROOT/"src/data"/pf).read_text())}
-    emr = json.loads((ROOT/"src/data"/ef).read_text())
+    patients = {p["mrn_no"]: p for p in read(ROOT/"src/data"/pf)}
+    emr = read(ROOT/"src/data"/ef)
     for mrn, events in emr.items():
         patient = patients.get(mrn) or {}
         seen_vitals, seen_labs = collections.Counter(), collections.Counter()
@@ -102,7 +103,7 @@ for cohort, (pf, ef) in COHORTS.items():
 
 # --- corpus-wide naming consistency
 for cohort, (pf, ef) in COHORTS.items():
-    emr = json.loads((ROOT/"src/data"/ef).read_text())
+    emr = read(ROOT/"src/data"/ef)
     drugs = collections.Counter(o["drug_name"] for evs in emr.values() for e in evs for o in e.get("medications") or [])
     folded = collections.defaultdict(set)
     for name in drugs: folded[name.lower()].add(name)

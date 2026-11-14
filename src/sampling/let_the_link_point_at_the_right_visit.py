@@ -47,7 +47,7 @@ sys.path.insert(0, str(ROOT))
 
 import semantic_checks as checks
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.what_a_chat_topic_is_coded_as import (
     Learned,
@@ -588,8 +588,8 @@ def what_each_segment_cites(record: Dict[str, Any]) -> Tuple:
 
 def _loaded() -> Dict[str, Tuple[Dict[str, Any], Dict[str, Any]]]:
     """Every cohort's visits and conversations."""
-    return {cohort: (json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")),
-                     json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+    return {cohort: (read(DATA_DIR / emr_file),
+                     read(DATA_DIR / seed_file))
             for cohort, (emr_file, seed_file) in COHORT_FILES.items()}
 
 

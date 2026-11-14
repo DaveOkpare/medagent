@@ -32,7 +32,7 @@ from typing import Any, Dict, Iterator, List, Optional, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
@@ -62,7 +62,7 @@ def the_first_names_of(*patient_files: str) -> Set[str]:
     """
     called = set()
     for patients_file in patient_files:
-        for patient in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")):
+        for patient in read(DATA_DIR / patients_file):
             named = str(patient.get("name") or "").split()
             if named:
                 called.add(named[0])
@@ -210,9 +210,9 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]], record: D
 def _cohort(cohort: str, dry_run: bool, first_names: Set[str]) -> Dict[str, int]:
     """Give one cohort's records back their own patients' names."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         mrn = patient["mrn_no"]

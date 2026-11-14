@@ -4,10 +4,10 @@ Thirteen panels in three records reported Schwartz's rate on the median height f
 header, implying a constant of 51 to 57 rather than 36.5.
 """
 
-import json
 import pathlib
 
 import clinical_rules as viewer_rules
+from data.corpus_files import read
 from data.lab_values import outside_range
 from data.paediatric_reference import ADULT_FROM_AGE, SCHWARTZ_CONSTANT, filtration_rate
 from sampling.let_a_childs_filtration_rate_answer_to_its_own_height import (
@@ -32,8 +32,8 @@ WHAT_ROUNDING_TO_A_WHOLE_RATE_ALLOWS = 1.0
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _children():

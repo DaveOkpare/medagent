@@ -42,7 +42,7 @@ from typing import Any, Dict, List, NamedTuple, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES: Dict[str, str] = {"main": "emr.json", "eval": "emr_eval.json"}
@@ -253,8 +253,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """
     emr_path = DATA_DIR / COHORT_FILES[cohort]
     patient_path = DATA_DIR / PATIENT_FILES[cohort]
-    emr = json.loads(emr_path.read_text())
-    patients = json.loads(patient_path.read_text())
+    emr = read(emr_path)
+    patients = read(patient_path)
     held = {patient["mrn_no"]: patient for patient in patients}
     counted: Dict[str, int] = {}
 

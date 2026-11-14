@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
 
+from data.corpus_files import read
 from jobs.common.answer_vocabulary import KNOWN_FREQUENCIES, KNOWN_ROUTES
 from jobs.common.patient_fields import flatten_patient_for_prompt
 from jobs.common.prompt_utils import split_system_user
@@ -77,8 +78,8 @@ THE_BRIEF = {
 def _load(cohort: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, List[Dict[str, Any]]]]:
     """One cohort's patients, keyed by MRN, and its EMR."""
     patients_file, emr_file = COHORTS[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     return {entry["mrn_no"]: entry for entry in patients}, emr
 
 
@@ -131,7 +132,7 @@ def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], Dict[str, Any], Dict[
         (patient, the visit, the listing row that says what is wrong with it).
     """
     patients, emr = _load(cohort)
-    listing = json.loads(LISTING.read_text(encoding="utf-8")).get(cohort) or []
+    listing = read(LISTING).get(cohort) or []
     for row in listing:
         patient, encounters = patients.get(row["mrn_no"]), emr.get(row["mrn_no"])
         if patient is None or not encounters:

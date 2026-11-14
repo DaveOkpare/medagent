@@ -12,11 +12,11 @@ One is left: PT000572's red-flag headache screen begins at eight and his episode
 years -- eight days under the five per cent slack the checker already allows.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import profile_for
 from sampling.integrity_rules import (build_patient_context, condition_age, condition_fit_issues,
                                       segment_scope)
@@ -36,9 +36,9 @@ A_BOUNDARY_THE_RECORD_FALLS_JUST_UNDER = {("PT000572", "S-001", "SEG-01")}
 def _segments(cohort):
     patient_file, seed_file, emr_file = cohort
     people = {patient["mrn_no"]: patient
-              for patient in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+              for patient in read(DATA_DIR / patient_file)}
+    seeds = read(DATA_DIR / seed_file)
+    emr = read(DATA_DIR / emr_file)
     for mrn, record in seeds.items():
         patient = people.get(mrn)
         if patient is None:

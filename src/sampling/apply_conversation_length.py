@@ -15,7 +15,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -28,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from sampling.conversation import negotiation_turns
 from schema.conversations import MAX_TOTAL_TURNS, MIN_TOTAL_TURNS
 from sampling.conversation_length import length_note, normalised, raw_multiplier, session_turns
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES: Tuple[Tuple[str, str, str], ...] = (
@@ -115,7 +114,7 @@ def apply_cohort(patients: List[Dict[str, Any]], seeds: Dict[str, Any]) -> Tuple
 
 
 def _load(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _save(name: str, payload: Any) -> None:

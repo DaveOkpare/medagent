@@ -46,7 +46,7 @@ from typing import Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILE = "emr.json"
@@ -271,9 +271,9 @@ def _settle(dry_run: bool) -> Dict[str, int]:
     Returns:
         How many diagnoses, passages and highlights moved.
     """
-    charts = json.loads((DATA_DIR / CHART_FILE).read_text())
+    charts = read(DATA_DIR / CHART_FILE)
     records = {one["mrn_no"]: one
-               for one in json.loads((DATA_DIR / RECORD_FILE).read_text())}
+               for one in read(DATA_DIR / RECORD_FILE)}
     diagnoses, passages, highlights = 0, 0, 0
     for row in A_SUBTYPE_RECODED:
         visit = the_visit_at(charts.get(row.mrn) or [], row.at)

@@ -5,9 +5,9 @@ a comorbidity line, because not one of them holds a visit whose own reason is th
 twelfth was a different fault and gained the illness its list never named.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_a_failed_kidney_have_a_plan_the_record_states import (
     AS_THE_DECISION_READS,
     A_FAILED_KIDNEY,
@@ -30,8 +30,8 @@ WHOSE_FAILURE_IS_TOO_NEW_TO_PLAN_FOR = {WHOSE_NEPHRITIS_IS_UNNAMED}
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def test_no_record_with_a_settled_failure_says_nothing_about_it():

@@ -22,7 +22,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -36,7 +35,7 @@ from schema.EMR import EMRTimelineEvent
 from schema.patients import PatientBiodata
 from sampling.audit_session_seeds import audit_and_fix
 from sampling.harden_eval_corpus import DIFFICULTY_BANDS
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 # How far a band may sit from the share it was cut to before it is worth reporting. The cut is by
 # rank, so a band lands within a session or two of its share and drifts only if sessions are added.
@@ -49,9 +48,9 @@ SESSIONS_PATH = DATA_DIR / "session_seeds_eval.json"
 
 
 def main(dry_run: bool = False) -> None:
-    patients = json.loads(PATIENTS_PATH.read_text(encoding="utf-8"))
-    emr = json.loads(EMR_PATH.read_text(encoding="utf-8"))
-    session_seeds = json.loads(SESSIONS_PATH.read_text(encoding="utf-8"))
+    patients = read(PATIENTS_PATH)
+    emr = read(EMR_PATH)
+    session_seeds = read(SESSIONS_PATH)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
 
     print("=== 1. Schema validation ===")

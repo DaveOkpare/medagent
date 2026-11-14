@@ -80,7 +80,7 @@ from typing import Any, Dict, Iterator, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_a_trend_run_the_way_its_figures_do import (
     AS_THE_NOTES_SPELL_IT, A_FIGURE, BESIDE, the_visit_at)
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
@@ -586,7 +586,7 @@ def the_finding_answered(event: Dict[str, Any], row: AsTheFindingAnswers) -> boo
 
 def _cohort(path: Path, cohort: str, dry_run: bool) -> Dict[str, Any]:
     """Settle one cohort's named findings, counting what changed."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     answered: List[str] = []
     for row in AS_THE_FINDING_ANSWERS_TO_ITS_FIGURE[cohort]:
         event = the_visit_at(emr.get(row.mrn) or [], row.at)

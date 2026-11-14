@@ -10,7 +10,6 @@ The tests hold both halves -- that no claim restates its note's own offset any m
 claim matching a gap the record does hold is left alone.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -19,12 +18,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_a_note_not_date_a_past_visit_from_today import (
     A_VISIT_RECALLED, COHORT_FILES, DATA_DIR, DAYS_IN, OLD_ENOUGH_TO_TELL, _when,
     it_matches_no_gap_the_record_holds, it_restates_the_notes_own_offset, the_gaps_behind, the_interval_dropped, the_note_settled,
     the_recap_of)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / files[1])
               for cohort, files in COHORT_FILES.items()}
 A_CHART_WORTH_TRUSTING = 1900
 

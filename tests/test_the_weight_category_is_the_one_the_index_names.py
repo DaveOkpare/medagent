@@ -6,12 +6,12 @@ problem list and three compute the category from the index alone.
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_weight_category_be_the_one_the_index_names import (
     A_CATEGORY_SETTLED,
     WHERE_THE_PLAN_SUMS_IT_UP,
@@ -48,8 +48,8 @@ A_WORD_MEANS = {"obesity": "obese", "obese": "obese", "overweight": "overweight"
 def _cohort(cohort):
     """Read one cohort's charts and profiles once: each chart is tens of megabytes."""
     chart_file, profile_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / profile_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / chart_file),
+            read(DATA_DIR / profile_file))
 
 
 def _conditions(cohort, mrn):

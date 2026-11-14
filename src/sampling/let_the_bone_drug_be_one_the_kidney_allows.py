@@ -30,7 +30,7 @@ from typing import Any, Dict, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 DATA_DIR = ROOT / "data"
@@ -240,7 +240,7 @@ def _the_readings_applied(encounter: Dict[str, Any], readings: Sequence[Tuple[st
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's bone drugs."""
     path = DATA_DIR / COHORT_FILES[cohort]
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     named = swapped = withdrawn = 0
     for encounters in emr.values():
         named += sum(the_names_corrected(encounter) for encounter in encounters)

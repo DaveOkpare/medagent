@@ -51,7 +51,7 @@ from typing import Any, Dict, List, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from schema.base import AcuityLevel
 
 DATA_DIR = ROOT / "data"
@@ -179,8 +179,8 @@ def correct(dry_run: bool) -> Counter:
     Returns:
         What was corrected.
     """
-    patients = json.loads(PATIENT_FILE.read_text(encoding="utf-8"))
-    emr = json.loads(EMR_FILE.read_text(encoding="utf-8"))
+    patients = read(PATIENT_FILE)
+    emr = read(EMR_FILE)
     tally: Counter = Counter()
     encounter = the_visit_of(emr.get(THE_RECORD) or [], THE_VISIT)
     patient = next((one for one in patients if one["mrn_no"] == THE_RECORD), None)

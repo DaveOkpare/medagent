@@ -8,6 +8,7 @@ rather than hiding among them.
 import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_a_chronic_illness_be_one_the_dates_allow import (
     AS_THE_LABEL_READS,
     AS_THE_LINK_READS,
@@ -32,8 +33,8 @@ THE_RESIDUE_LEFT_BY_DESIGN = {("PT000073", 7)}
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def test_every_failure_the_dates_deny_is_one_left_by_design():

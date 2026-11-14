@@ -54,7 +54,7 @@ from typing import Any, Dict, NamedTuple, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 PATIENT_FILE = "patients.json"
@@ -548,9 +548,9 @@ def the_summary_settled(patient: Dict[str, Any], seeds: Dict[str, Any],
 
 def the_corpus_settled(dry_run: bool) -> Dict[str, int]:
     """Let the eight records be epilepsy throughout."""
-    patients = json.loads((DATA_DIR / PATIENT_FILE).read_text(encoding="utf-8"))
-    charts = json.loads((DATA_DIR / CHART_FILE).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / SEED_FILE).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / PATIENT_FILE)
+    charts = read(DATA_DIR / CHART_FILE)
+    seeds = read(DATA_DIR / SEED_FILE)
     by_mrn = {patient["mrn_no"]: patient for patient in patients}
     counted = {"coded names tidied in passing": the_names_tidied(charts),
                "coded diagnoses carrying multiple sclerosis's code": 0,

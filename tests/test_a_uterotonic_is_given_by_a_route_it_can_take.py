@@ -1,6 +1,5 @@
 """Oxytocin runs by a route it can run by, and follows the birth it is given for."""
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -10,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from data.corpus_files import read
 from sampling.let_a_uterotonic_be_given_by_a_route_it_can_take import (
     AS_A_REWRITE_IS_REPORTED,
     AS_THE_BOLUS_IS_READ,
@@ -39,7 +39,7 @@ AN_OBSTRUCTED_LABOUR_MOVED = {"PT000805", "PT000811", "PT001255"}
 
 def _read(filename: str) -> Any:
     """One corpus file."""
-    return json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+    return read(DATA_DIR / filename)
 
 
 THE_RECORDS = {cohort: _read(patients) for cohort, (patients, _emr) in COHORT_FILES.items()}

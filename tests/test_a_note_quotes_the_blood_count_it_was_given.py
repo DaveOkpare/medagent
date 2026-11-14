@@ -16,15 +16,15 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_note_quote_the_blood_count_it_was_given import (
     AS_THE_NOTE_READS, AS_THE_TIMELINE_READS, AsTheNoteReads, AsTheTimelineReads,
     the_highlight_corrected, the_note_corrected)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 THE_ROSTERS = {name: {patient["mrn_no"]: patient for patient in
-                      json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))}
+                      read(DATA_DIR / f"{name}.json")}
                for name in ("patients", "patient_eval")}
 BESIDE = chr(0x202F)
 STATES_A_HAEMOGLOBIN = re.compile(

@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_stated_baseline_be_a_weight_the_record_holds import (
     ARGUES_FROM_THE_MOVED_FIGURE,
     CITES_A_VISIT_THE_CHART_LACKS,
@@ -44,7 +45,7 @@ A_FALL = re.compile(r"^(?:down|reduced|fallen|decreased)", re.I)
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):

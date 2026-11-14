@@ -5,7 +5,6 @@ Covers `let_a_persona_hold_together`, and carries the audit itself: in neither c
 age, or its occupation against the education recorded behind it.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -14,12 +13,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.audit_persona_realism import check_age_marital_status, check_household_age
 from sampling.let_a_persona_hold_together import (
     AS_THE_PERSONA_HOLDS_TOGETHER, COHORT_FILES, holds_together)
 
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in COHORT_FILES.items()}
 A_RECORD_WORTH_TRUSTING = {"train": 1400, "eval": 400}
 A_SECONDARY_SCHOOL_STUDENT = "Secondary school student"

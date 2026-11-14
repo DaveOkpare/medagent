@@ -11,11 +11,11 @@ and twenty-five segments muted `fix_session_integrity`'s derived-field audit for
 thousand seven hundred.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.conversation import _BASE_TOOLS_PER_DISCUSSION_TYPE, derive_mandatory_tools
 from sampling.let_a_segment_name_the_discussion_type_the_schema_has import (
     AS_THE_DISCUSSION_TYPE_IS_NAMED,
@@ -29,7 +29,7 @@ SEED_FILES = ("session_seeds.json", "session_seeds_eval.json")
 
 
 def _sessions(seed_file):
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seed_file)
     for mrn, record in seeds.items():
         for session in record.get("sessions") or ():
             yield mrn, session

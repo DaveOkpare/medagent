@@ -10,6 +10,7 @@ import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_a_pregnancy_last_as_long_as_a_pregnancy import (
     AS_THE_CITATION_READS,
     AS_THE_DIAGNOSIS_READS,
@@ -37,9 +38,9 @@ A_RECORD_WITH_NO_CERVICAL_CANCER = "PT000082"
 
 def _cohort(cohort):
     patients_file, emr_file, seeds_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file),
+            read(DATA_DIR / seeds_file))
 
 
 def test_only_the_records_dating_more_than_one_pregnancy_still_span_more_than_one():

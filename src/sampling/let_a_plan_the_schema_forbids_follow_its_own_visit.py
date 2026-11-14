@@ -46,7 +46,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.condition_profiles import CONDITION_PROFILES
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_a_recap_name_the_topics_its_session_discussed import (
     THE_RECAPS,
     recapped,
@@ -240,9 +240,9 @@ def the_recap_followed(recaps: Dict[str, Any], record: Dict[str, Any],
 def _cohort(cohort: str, recaps: Dict[str, Any], dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's forbidden care plans."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    encounters = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    encounters = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted = {"plans opening on the visit they recover from": 0,
                "plans pointed at a condition the record holds": 0,
                "recaps following the plan they are about": 0}
@@ -269,7 +269,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
     path = DATA_DIR / THE_RECAPS
-    recaps = json.loads(path.read_text(encoding="utf-8"))
+    recaps = read(path)
     counted = {cohort: _cohort(cohort, recaps, arguments.dry_run) for cohort in COHORT_FILES}
     if not arguments.dry_run:
         write(path, recaps)

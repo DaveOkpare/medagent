@@ -12,6 +12,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import CONDITION_PROFILES
 from sampling.conversation import derive_expected_outcome
 from sampling.let_a_conversation_belong_to_this_record import (
@@ -25,10 +26,10 @@ DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 
 @pytest.fixture(scope="module")
 def corpus():
-    seeds = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / "session_seeds.json")
+    emr = read(DATA_DIR / "emr.json")
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+                read(DATA_DIR / "patients.json")}
     return seeds, emr, patients
 
 

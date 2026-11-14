@@ -27,12 +27,12 @@ No encounter summary states a breathing rate. The rate has three homes -- the ar
 `vitals`, the first `observation_chart` round, and the note's own restatement of it.
 """
 
-import json
 import re
 from pathlib import Path
 from typing import Dict, List, NamedTuple, Tuple, Any
 
 from data import corpus_files
+from data.corpus_files import read
 from sampling.warning_score import (
     moved_by, what_a_breathing_rate_scores)
 
@@ -410,7 +410,7 @@ def charted_on_arrival(rounds: List[Dict[str, Any]], row: AsABreathingRateIsSett
 def _cohort(cohort: str) -> Dict[str, int]:
     """Move each visit's arrival rate, its arrival round and its note's restatement."""
     path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     moved: Dict[str, int] = {}
 
     def count(key: str, by: int = 1) -> None:

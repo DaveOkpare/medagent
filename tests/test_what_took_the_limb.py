@@ -1,12 +1,12 @@
 """Saying what took the limb, in records that show an amputation and never explain it."""
 
-import json
 import re
 from pathlib import Path
 from typing import Any, Dict
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_record_say_what_took_the_limb import (
     A_LISTING_OF_THE_LIMB,
     WHAT_TOOK_IT,
@@ -85,7 +85,7 @@ def test_every_cause_reads_as_a_cause_not_a_diagnosis() -> None:
 
 def test_the_epilepsy_causes_belong_to_patients_with_epilepsy() -> None:
     listed = {p["mrn_no"]: " | ".join(p.get("medical_conditions") or [])
-              for p in json.loads(Path("src/data/patients.json").read_text())}
+              for p in read(Path("src/data/patients.json"))}
     for mrn, took_it in WHAT_TOOK_IT.items():
         if "during a seizure" in took_it.because:
             assert re.search(r"epilep|seizure", listed.get(mrn, ""), re.I), mrn
@@ -93,7 +93,7 @@ def test_the_epilepsy_causes_belong_to_patients_with_epilepsy() -> None:
 
 def test_the_sickle_cell_cause_belongs_to_a_patient_with_sickle_cell_disease() -> None:
     listed = {p["mrn_no"]: " | ".join(p.get("medical_conditions") or [])
-              for p in json.loads(Path("src/data/patients.json").read_text())}
+              for p in read(Path("src/data/patients.json"))}
     for mrn, took_it in WHAT_TOOK_IT.items():
         if "sickle" in took_it.because:
             assert "Sickle" in listed.get(mrn, ""), mrn
@@ -101,7 +101,7 @@ def test_the_sickle_cell_cause_belongs_to_a_patient_with_sickle_cell_disease() -
 
 def test_a_diabetic_foot_is_only_given_to_a_patient_old_enough_for_one() -> None:
     ages = {p["mrn_no"]: float(p.get("age") or 0) for p in
-            json.loads(Path("src/data/patients.json").read_text())}
+            read(Path("src/data/patients.json"))}
     for mrn, took_it in WHAT_TOOK_IT.items():
         if "diabetic foot" in took_it.because:
             assert ages.get(mrn, 0) >= 45.0, f"{mrn} is {ages.get(mrn)}"
@@ -109,7 +109,7 @@ def test_a_diabetic_foot_is_only_given_to_a_patient_old_enough_for_one() -> None
 
 def test_every_patient_named_here_really_lost_a_limb() -> None:
     for cohort in ("patients.json", "patient_eval.json"):
-        for p in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for p in read(Path(f"src/data/{cohort}")):
             if p["mrn_no"] in WHAT_TOOK_IT:
                 assert any(A_LISTING_OF_THE_LIMB.search(c)
                            for c in p.get("medical_conditions") or []), p["mrn_no"]

@@ -11,7 +11,6 @@ district hospital gives where the fentanyl the guidelines prefer is stocked twic
 corpus. The three that were written at five milligrams six-hourly are the ones this pass changed.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -21,14 +20,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_kidneys_rate_govern_what_is_written_beside_it import (
     AS_THE_PASSAGE_FOLLOWS, AS_THE_SCHEDULE_IS_READ, AS_THE_STAGE_IS_READ, CHART_FILES,
     WHEN_A_FAILING_KIDNEY_ALLOWS_AN_OPIOID, read_as_the_schedule, read_as_the_stage, the_stage_of,
     the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_FIGURE = re.compile(r"-?\d+(?:\.\d+)?")
 A_FILTRATION_RATE = re.compile(r"glomerular|egfr", re.I)

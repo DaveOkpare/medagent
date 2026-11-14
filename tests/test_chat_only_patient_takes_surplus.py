@@ -1,12 +1,12 @@
 """Giving a conversation its own patient where one visit was answering for too many."""
 
 import collections
-import json
 from pathlib import Path
 from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_chat_only_patient_take_the_surplus import (
     ANOTHER_SIDE_OF_IT,
     A_KNOWN_CONDITION_IS_FOLLOWED_UP,
@@ -256,7 +256,7 @@ def test_two_patients_minted_from_one_record_are_two_different_people() -> None:
 
 @pytest.mark.parametrize("names", COHORTS)
 def test_no_session_in_the_corpus_is_empty(names: tuple) -> None:
-    seeds = json.loads((DATA_DIR / names[1]).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / names[1])
     for mrn, record in seeds.items():
         for held in record.get("sessions") or []:
             assert held.get("segments"), f"{mrn} {held.get('session_id')} holds nothing"

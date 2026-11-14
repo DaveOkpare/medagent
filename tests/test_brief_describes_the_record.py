@@ -1,11 +1,11 @@
 """A conversation's brief describes the record it belongs to."""
 
-import json
 import re
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_brief_describe_the_record_it_belongs_to import (
     NOTHING_CHRONIC,
     the_list_as_recited,
@@ -26,8 +26,8 @@ def cohorts():
     held = []
     for patient_file, seed_file in COHORTS:
         patients = {p["mrn_no"]: p for p in
-                    json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+                    read(DATA_DIR / patient_file)}
+        seeds = read(DATA_DIR / seed_file)
         held.append((patient_file, patients, seeds))
     return held
 

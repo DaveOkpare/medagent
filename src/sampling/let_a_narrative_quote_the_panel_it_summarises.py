@@ -48,7 +48,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -250,7 +250,7 @@ def quoted(encounter: Dict[str, Any]) -> int:
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Make one cohort's narratives quote the panels they summarise."""
-    emr = json.loads((DATA_DIR / COHORT_FILES[cohort]).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / COHORT_FILES[cohort])
     counted: Dict[str, int] = {}
     for encounters in emr.values():
         for encounter in encounters:

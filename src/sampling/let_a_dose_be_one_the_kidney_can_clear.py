@@ -64,7 +64,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_epilepsy_record_be_epilepsy_throughout import the_one_span
 
@@ -852,8 +852,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's doses against the clearance each visit measured."""
     patients_file, emr_file = COHORT_FILES[cohort]
     patients_path, emr_path = DATA_DIR / patients_file, DATA_DIR / emr_file
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    emr = read(emr_path)
     counted = {"a combination tablet given as its separate drugs": 0,
                "an order put on the dose its clearance allows": 0,
                "a passage put on the backbone and dose its clearance allows": 0,

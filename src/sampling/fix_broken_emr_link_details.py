@@ -21,7 +21,6 @@ Usage:
     python src/sampling/fix_broken_emr_link_details.py [--dry-run]
 """
 
-import json
 import sys
 from pathlib import Path
 from typing import Any, Dict
@@ -29,15 +28,15 @@ from typing import Any, Dict
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from sampling.add_segment_details import build_segment_details
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 BROKEN_PHRASE = "isn't tied to one single logged record here"
 
 
 def run_cohort(sessions_path: Path, patients_path: Path, dry_run: bool) -> int:
-    session_seeds: Dict[str, Any] = json.loads(sessions_path.read_text(encoding="utf-8"))
-    patients_by_mrn = {p["mrn_no"]: p for p in json.loads(patients_path.read_text(encoding="utf-8"))}
+    session_seeds: Dict[str, Any] = read(sessions_path)
+    patients_by_mrn = {p["mrn_no"]: p for p in read(patients_path)}
 
     fixed = 0
     for mrn, record in session_seeds.items():

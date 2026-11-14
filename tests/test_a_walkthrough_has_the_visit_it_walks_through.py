@@ -12,6 +12,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.integrity_rules import build_patient_context, emr_link_issues
 from sampling.let_a_walkthrough_have_the_visit_it_walks_through import (
@@ -35,10 +36,10 @@ METFORMIN_STOPS_BELOW = 30.0
 @functools.lru_cache(maxsize=1)
 def the_record():
     """The patient, their chart and their conversations, for the one record this pass touches."""
-    patients = json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / "patients.json")
     patient = next(row for row in patients if row["mrn_no"] == THE_RECORD)
-    chart = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))[THE_RECORD]
-    seeds = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+    chart = read(DATA_DIR / "emr.json")[THE_RECORD]
+    seeds = read(DATA_DIR / "session_seeds.json")
     return patient, chart, seeds
 
 
@@ -143,7 +144,7 @@ def test_the_brief_no_longer_quotes_the_admission():
 
 def test_the_recap_names_the_topic_the_session_discusses():
     _patient, _chart, seeds = the_record()
-    recaps = json.loads((DATA_DIR / "past_session_summaries.json").read_text(encoding="utf-8"))
+    recaps = read(DATA_DIR / "past_session_summaries.json")
     discussed = {segment["specific_condition_name"]
                  for session in seeds[THE_RECORD]["sessions"]
                  for segment in session["segments"]}

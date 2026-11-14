@@ -14,11 +14,11 @@ from it. Every stored value is plain digits, so the conversion is lossless, and 
 in the round moves.
 """
 
-import json
 from pathlib import Path
 from typing import Any, Callable, Dict, List, get_args
 
 from data import corpus_files
+from data.corpus_files import read
 from schema.EMR import VitalSigns
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,7 +70,7 @@ def as_the_schema_declares(rounds: List[Dict[str, Any]]) -> int:
 def _chart(name: str) -> int:
     """Convert one cohort's charted vitals and report how many moved."""
     path = DATA_DIR / name
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     converted = sum(as_the_schema_declares(event.get("observation_chart") or [])
                     for series in charts.values() for event in series)
     if converted:

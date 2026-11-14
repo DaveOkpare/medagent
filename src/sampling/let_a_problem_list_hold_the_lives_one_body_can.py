@@ -56,7 +56,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_no_patient_carry_more_than_two_catastrophes import _the_turns_add_up
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 
@@ -520,9 +520,9 @@ def the_lives_over_the_cap(patients: List[Dict[str, Any]]) -> List[Tuple[str, in
 def _settle(cohort: str, recaps: Dict[str, Any], dry_run: bool) -> Dict[str, int]:
     """Thin one cohort's stacked problem lists and everything written from them."""
     patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     counted: Dict[str, int] = {}
 
     def count(name: str, by: int = 1) -> None:
@@ -565,7 +565,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     recaps_path = DATA_DIR / WHERE_THE_RECAPS_ARE_KEPT
-    recaps = json.loads(recaps_path.read_text(encoding="utf-8"))
+    recaps = read(recaps_path)
     counted = {cohort: _settle(cohort, recaps, args.dry_run) for cohort in COHORT_FILES}
     if not args.dry_run:
         write(recaps_path, recaps)

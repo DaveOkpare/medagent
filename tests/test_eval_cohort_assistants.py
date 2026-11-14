@@ -7,6 +7,7 @@ from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_eval_cohort_have_its_own_assistants import (
     exchanged_for_their_own,
     given_their_own_assistants,
@@ -93,7 +94,7 @@ def test_a_cohort_with_nothing_shared_does_not_move() -> None:
 
 @pytest.fixture(scope="module")
 def stored() -> List[Dict[str, Any]]:
-    return [json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return [read(DATA_DIR / name)
             for name in ("session_seeds.json", "session_seeds_eval.json")]
 
 

@@ -9,7 +9,6 @@ A day after the last charted one is not a fault, because that is the discharge m
 EV000065's "Day 7 (outpatient continuation not required)" is a plan for after discharge.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -19,11 +18,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_narrative_number_its_days_as_its_chart_does import (
     AS_THE_DAY_IS_NUMBERED, CHART_FILES, WHERE_THE_NARRATIVE_IS, numbered, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_DAY = re.compile(r"\bDay[\s  ]*(\d{1,2})\b")
 A_NARRATIVE_WORTH_TRUSTING = {"train": 700, "eval": 100}

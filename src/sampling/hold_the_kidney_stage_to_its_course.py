@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.hold_the_failing_kidney_to_its_course import AN_INJURY_ON_TOP
 from sampling.hold_the_kidney_label_to_its_rate import (
@@ -215,7 +215,7 @@ def stages_held(encounters: List[Dict[str, Any]]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Hold one cohort's kidney stages to their course."""
     emr_file = COHORT_FILES[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     passages = people = 0
     for encounters in emr.values():
         held = stages_held(encounters)

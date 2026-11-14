@@ -60,7 +60,7 @@ from typing import Any, Dict, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -428,9 +428,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     emr_name, patients_name, seeds_name = COHORT_FILES[cohort]
     emr_path, patients_path, seeds_path = (DATA_DIR / emr_name, DATA_DIR / patients_name,
                                            DATA_DIR / seeds_name)
-    emr = json.loads(emr_path.read_text())
-    patients = json.loads(patients_path.read_text())
-    seeds = json.loads(seeds_path.read_text())
+    emr = read(emr_path)
+    patients = read(patients_path)
+    seeds = read(seeds_path)
     by_mrn = {patient["mrn_no"]: patient for patient in patients}
     counted: Dict[str, int] = {}
 

@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
 
+from data.corpus_files import read
 from data.lab_panels import PANEL_PARAMETERS, RELATIONSHIPS
 from sampling.audit_clinical_correlation import incomplete_panels
 from jobs.common.patient_fields import flatten_patient_for_prompt
@@ -58,8 +59,8 @@ COMPLETE_PANELS = _complete_panels_brief()
 def _load(cohort: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, List[Dict[str, Any]]]]:
     """One cohort's patients, keyed by MRN, and its EMR."""
     patients_file, emr_file = COHORTS[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     return {entry["mrn_no"]: entry for entry in patients}, emr
 
 
@@ -115,7 +116,7 @@ def _listed(cohort: str) -> Iterator[Tuple[Dict[str, Any], bool]]:
         if not path.exists():
             continue
         queued = path == LISTINGS[1]
-        for row in json.loads(path.read_text(encoding="utf-8")).get(cohort) or []:
+        for row in read(path).get(cohort) or []:
             yield row, queued
 
 

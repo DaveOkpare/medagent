@@ -31,11 +31,12 @@ unit and to have "increased" to 3.2 after the second, before reaching 10.0 on da
 A unit of packed cells is worth about a gram, which is the ladder the two figures take.
 """
 
-import json
 from pathlib import Path
 from typing import Any, Dict, NamedTuple, Tuple
 
 from data import corpus_files
+
+from data.corpus_files import read
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -139,7 +140,7 @@ def settled(body: Dict[str, Any], row: AsAWordIsSettled) -> bool:
 def _cohort(cohort: str) -> Dict[str, int]:
     """Settle one cohort's notes and report what moved."""
     chart_path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(chart_path.read_text(encoding="utf-8"))
+    charts = read(chart_path)
     moved = 0
     for row in AS_A_WORD_IS_SETTLED[cohort]:
         for event in charts.get(row.mrn) or ():

@@ -21,7 +21,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -34,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 import semantic_checks as checks
 
 from data.clinical_text import folded
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {
@@ -205,9 +204,9 @@ def reground_cohort(cohort: str, dry_run: bool) -> Counter:
         Counter of what was corrected.
     """
     patient_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     tally: Counter = Counter()
     for patient in patients:
         seed = seeds.get(patient["mrn_no"])

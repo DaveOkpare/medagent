@@ -52,7 +52,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 DATA_DIR = ROOT / "data"
@@ -511,8 +511,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's pregnancies, diagnoses and citations."""
     _, emr_file = COHORT_FILES[cohort]
     emr_path, seeds_path = DATA_DIR / emr_file, DATA_DIR / SEED_FILES[cohort]
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
-    seeds = json.loads(seeds_path.read_text(encoding="utf-8"))
+    emr = read(emr_path)
+    seeds = read(seeds_path)
     counted: Dict[str, int] = {}
     for reason, rows in (("a pregnancy the calendar does not allow", AS_THE_PREGNANCY_READS),
                          ("a diagnosis nothing but the prose holds", AS_THE_DIAGNOSIS_READS)):

@@ -29,7 +29,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.conversation import derive_expected_outcome
 from sampling.let_the_segment_discuss_what_the_record_holds import (
     IT_IS_GROUNDED_IN_A_PAST_VISIT,
@@ -219,9 +219,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's conversations."""
     patients_file, seeds_file = COHORT_FILES[cohort]
     path = DATA_DIR / seeds_file
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     patients = {patient["mrn_no"]: patient for patient in
-                json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
+                read(DATA_DIR / patients_file)}
     how_many = the_conversations_settled(seeds, patients)
     if how_many and not dry_run:
         write(path, seeds)

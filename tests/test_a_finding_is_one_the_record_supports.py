@@ -10,6 +10,7 @@ import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_a_finding_be_one_the_record_supports import (
     EVERY_READING,
@@ -45,8 +46,8 @@ VISITS_DENYING_THE_STIGMATA = 40
 
 def _cohorts():
     for cohort, (patients_file, emr_file) in COHORTS.items():
-        yield (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+        yield (read(DATA_DIR / patients_file),
+               read(DATA_DIR / emr_file))
 
 
 def _every_visit():

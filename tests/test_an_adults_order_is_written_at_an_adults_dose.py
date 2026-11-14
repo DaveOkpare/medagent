@@ -1,12 +1,12 @@
 """The adult orders that carried a child's dose now carry an adult's."""
 
-import json
 import re
 from pathlib import Path
 from typing import Any, Dict, Iterator, Optional, Tuple
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_an_adults_order_be_written_at_an_adults_dose import (
     ADULT_ORDERS_BELOW_THEIR_DRUGS_LOWEST_ADULT_STRENGTH,
     AS_THE_ORDER_READS,
@@ -64,8 +64,8 @@ def cohorts() -> Dict[str, Tuple[Dict[str, Any], Dict[str, Any]]]:
     """Each cohort's chart keyed by record number, and its roster keyed the same way."""
     loaded = {}
     for cohort, (patient_file, emr_file) in COHORT_FILES.items():
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-        roster = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+        emr = read(DATA_DIR / emr_file)
+        roster = read(DATA_DIR / patient_file)
         loaded[cohort] = (emr, {patient["mrn_no"]: patient for patient in roster})
     return loaded
 
@@ -370,7 +370,7 @@ def test_every_moved_highlight_renders_an_order_of_its_visit(cohorts) -> None:
 
 def test_the_pilot_extract_holds_the_same_highlights() -> None:
     """The extract keeps its own copy of each timeline, so the moved highlights moved there too."""
-    held = json.loads((DATA_DIR / PILOT_EXTRACT).read_text(encoding="utf-8"))
+    held = read(DATA_DIR / PILOT_EXTRACT)
     stale, current = 0, 0
     for session in held:
         patient = session.get("patient") or {}

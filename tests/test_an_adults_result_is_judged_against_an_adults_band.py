@@ -4,12 +4,12 @@ Covers `let_an_adults_result_be_judged_against_an_adults_band`: 136 results in 3
 a child's band beside an adult's figure.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_an_adults_kidney_be_measured_as_an_adults import (
     AN_ADULTS_FLOOR_IS_AT_LEAST as AN_ADULTS_CREATININE_FLOOR,
 )
@@ -41,9 +41,9 @@ def cohorts():
     """Each cohort's chart paired with its patients by record number."""
     held = []
     for chart_file, record_file in COHORT_FILES.values():
-        chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        chart = read(DATA_DIR / chart_file)
         by_record = {one["mrn_no"]: one
-                     for one in json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))}
+                     for one in read(DATA_DIR / record_file)}
         held.append((chart, by_record))
     return held
 

@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_chat_come_after_the_admission_it_recaps import (
     LANDS_ON_THE_VISIT,
@@ -195,8 +195,8 @@ def settled(mrn: str, encounters: List[Dict[str, Any]], record: Dict[str, Any]) 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Put one cohort's briefs into the tense the day they are on allows."""
     emr_file, seed_file = COHORT_FILES[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted = Counter()
     for mrn, record in seeds.items():
         counted.update(settled(mrn, emr.get(mrn) or [], record))

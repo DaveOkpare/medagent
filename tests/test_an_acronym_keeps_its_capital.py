@@ -15,13 +15,13 @@ directly, because a pass that started reading the prose instead of the templates
 unit off sixty thousand lab results.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
 import data.encounter_templates  # noqa: F401  importing the package registers every template
+from data.corpus_files import read
 from data.encounter_clinical_library import CLINICAL_TEMPLATES
 from sampling.emr_encounter_builder import _sentence_continuation
 from sampling.let_an_acronym_keep_its_capital import (
@@ -79,7 +79,7 @@ def test_no_file_holds_a_lowercased_acronym_of_the_class(path):
     """Both faults are read off one parse of the file, because `emr.json` is 57 MB."""
     was, _ = AS_A_DOSE_WAS_MISTYPED
     faulted = []
-    for at, held in the_strings_in(json.loads(path.read_text(encoding="utf-8"))):
+    for at, held in the_strings_in(read(path)):
         opened = A_LOWERCASED_HEAD.search(held)
         if opened:
             faulted.append(f"{path.name}{at}: {opened.group(0)}")

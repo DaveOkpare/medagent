@@ -35,7 +35,7 @@ from typing import Any, Dict, List, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_an_illness_had_once_be_had_once import said_everywhere, the_event_index_of
 
 DATA_DIR = ROOT / "data"
@@ -150,9 +150,9 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let no two of one cohort's visits read word for word."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         mrn = patient["mrn_no"]

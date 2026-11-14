@@ -14,7 +14,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -28,7 +27,7 @@ import clinical_rules as rules
 import semantic_checks as checks
 
 from data.clinical_text import folded
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {
@@ -126,8 +125,8 @@ def settle_cohort(cohort: str, dry_run: bool) -> Counter:
         Counter of what was corrected.
     """
     patient_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    seeds = read(DATA_DIR / seed_file)
     tally: Counter = Counter()
     for patient in patients:
         settle(patient, seeds.get(patient["mrn_no"]) or {}, tally)

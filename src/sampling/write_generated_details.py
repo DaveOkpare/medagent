@@ -14,11 +14,10 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 from typing import Any, Dict
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -29,7 +28,7 @@ def load_generated(paths: list[Path]) -> Dict[str, Dict[str, str]]:
     """Returns {cohort: {"mrn|session|segment": details_text}}."""
     by_cohort: Dict[str, Dict[str, str]] = {"train": {}, "eval": {}}
     for path in paths:
-        entries = json.loads(path.read_text(encoding="utf-8"))
+        entries = read(path)
         for entry in entries:
             cohort = entry["cohort"]
             key = f"{entry['mrn_no']}|{entry['session_id']}|{entry['segment_id']}"
@@ -38,7 +37,7 @@ def load_generated(paths: list[Path]) -> Dict[str, Dict[str, str]]:
 
 
 def apply_cohort(sessions_path: Path, generated: Dict[str, str], dry_run: bool) -> int:
-    sessions = json.loads(sessions_path.read_text(encoding="utf-8"))
+    sessions = read(sessions_path)
     applied = 0
     for mrn, record in sessions.items():
         for session in record["sessions"]:

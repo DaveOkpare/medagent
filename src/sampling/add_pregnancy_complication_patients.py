@@ -16,7 +16,6 @@ Usage:
     python src/sampling/add_pregnancy_complication_patients.py [--dry-run]
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -36,7 +35,7 @@ from sampling.add_segment_details import build_segment_details
 from sampling.build_session_seeds import build_seeds_for_patient
 from sampling.conversation import derive_expected_outcome, derive_mandatory_tools
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260913
@@ -248,9 +247,9 @@ def main() -> None:
     emr_path = DATA_DIR / "emr.json"
     sessions_path = DATA_DIR / "session_seeds.json"
 
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    emr = read(emr_path)
+    session_seeds = read(sessions_path)
     identity_pool = load_assistant_identities()
 
     new_patients = [_patient_a(), _patient_b()]

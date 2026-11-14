@@ -1,11 +1,11 @@
 """Naming the chronic kidney disease a record measures and never diagnoses."""
 
-import json
 from pathlib import Path
 from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_record_name_the_kidney_it_measures import (
     IT_IS_CHRONIC_AFTER_DAYS,
     RECOVERED,
@@ -142,9 +142,9 @@ def test_the_thresholds_leave_room_between_reduced_and_recovered() -> None:
 def test_no_record_in_the_corpus_still_measures_it_without_naming_it() -> None:
     for patient_file, emr_file in (("patients.json", "emr.json"),
                                    ("patient_eval.json", "emr_eval.json")):
-        emr = json.loads(Path(f"src/data/{emr_file}").read_text())
+        emr = read(Path(f"src/data/{emr_file}"))
         unnamed: List[str] = []
-        for who in json.loads(Path(f"src/data/{patient_file}").read_text()):
+        for who in read(Path(f"src/data/{patient_file}")):
             if names_a_kidney(who):
                 continue
             since = the_visits_it_never_came_back_from(emr.get(who["mrn_no"]))

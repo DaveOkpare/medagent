@@ -5,12 +5,12 @@ it -- a model handing a narrative back under `report`, a modality named the way 
 it, a flag written as the word `abnormal`. This is the check that would have caught it.
 """
 
-import json
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
+from data.corpus_files import read
 from schema.EMR import EMRTimelineEvent
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -19,7 +19,7 @@ COHORT_FILES = ("emr.json", "emr_eval.json")
 
 def stored(filename: str):
     """Every encounter in one cohort, with the patient it belongs to."""
-    held = json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+    held = read(DATA_DIR / filename)
     return [(mrn, event) for mrn, events in held.items() for event in events]
 
 

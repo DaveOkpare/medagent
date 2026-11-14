@@ -1,12 +1,12 @@
 """Each visit's summary is its own, not a copy of an earlier visit's."""
 
-import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_each_visit_tell_its_own_story import AS_ITS_OWN_NOTE_READS, settled
 
 A_COPIED_SUMMARY = "Hanna was seen in clinic with an asthma review."
@@ -47,7 +47,7 @@ def test_every_summary_written_is_distinct_from_every_other():
 def test_every_summary_written_names_the_patient_it_belongs_to():
     first_names = {}
     for name in ("patients.json", "patient_eval.json"):
-        for patient in json.loads((ROOT / "src" / "data" / name).read_text()):
+        for patient in read(ROOT / "src" / "data" / name):
             first_names[patient["mrn_no"]] = str(patient["name"]).split()[0]
     for (mrn, _index), summary in AS_ITS_OWN_NOTE_READS.items():
         assert first_names[mrn] in summary, mrn
@@ -59,8 +59,8 @@ def test_no_two_cited_visits_of_one_patient_still_share_a_summary():
 
     for patients_file, seed_file in (("patients.json", "session_seeds.json"),
                                      ("patient_eval.json", "session_seeds_eval.json")):
-        seeds = json.loads((ROOT / "src" / "data" / seed_file).read_text())
-        for patient in json.loads((ROOT / "src" / "data" / patients_file).read_text()):
+        seeds = read(ROOT / "src" / "data" / seed_file)
+        for patient in read(ROOT / "src" / "data" / patients_file):
             cited = collections.Counter(
                 index for session in (seeds.get(patient["mrn_no"]) or {}).get("sessions") or []
                 for segment in session["segments"]

@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.naming_cultures import places_the_person, the_same_people
 
 DATA_DIR = ROOT / "data"
@@ -73,7 +73,7 @@ def settled(patient: Dict[str, Any]) -> Optional[Tuple[str, str, str]]:
 
 def _cohort(path: Path, dry_run: bool) -> List[Tuple[str, str, str]]:
     """Settle one cohort, returning what moved."""
-    patients = json.loads(path.read_text(encoding="utf-8"))
+    patients = read(path)
     moved = [move for move in (settled(patient) for patient in patients) if move]
     if not dry_run:
         write(path, patients)

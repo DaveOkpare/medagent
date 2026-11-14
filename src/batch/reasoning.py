@@ -9,6 +9,8 @@ from pathlib import Path
 
 from batch import DATA_DIR
 
+from data.corpus_files import read
+
 
 def sidecar_path(stage_name: str) -> Path:
     return DATA_DIR / f"{stage_name}_reasoning.json"
@@ -21,7 +23,7 @@ def save_traces(output_path: Path, stage_name: str) -> int:
         return 0
 
     path = sidecar_path(stage_name)
-    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    saved = read(path) if path.exists() else {}
     saved.update(traces)
     path.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
     return len(traces)

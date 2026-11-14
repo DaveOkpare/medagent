@@ -50,7 +50,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 
 DATA_DIR = ROOT / "data"
@@ -166,7 +166,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
         What changed.
     """
     path = DATA_DIR / SEED_FILES[cohort]
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     changed: Counter = Counter()
     for mrn, record in seeds.items():
         changed.update(the_live_conversation_of(mrn, record.get("sessions") or []))

@@ -46,7 +46,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import BAND, NUMBER, outside_range, reading
 
 DATA_DIR = ROOT / "data"
@@ -283,7 +283,7 @@ def restated(metric: Dict[str, Any]) -> Optional[str]:
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
     """Restate one cohort's ranges, counting what each repair put right."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     counts: Dict[str, int] = {}
     for events in emr.values():
         for event in events:

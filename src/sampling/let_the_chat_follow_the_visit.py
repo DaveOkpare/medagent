@@ -37,7 +37,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 
 DATA_DIR = ROOT / "data"
@@ -208,9 +208,9 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
 def _cohort(cohort: Tuple[str, str, str], dry_run: bool) -> List[str]:
     """Settle one cohort, returning what moved."""
     patients_file, emr_file, seeds_file = cohort
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     moved = []
     for patient in patients:
         mrn = patient["mrn_no"]

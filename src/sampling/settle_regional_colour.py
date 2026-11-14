@@ -28,7 +28,7 @@ from typing import Any, Dict, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
@@ -123,9 +123,9 @@ def settle_cohort(cohort: str, dry_run: bool) -> Counter:
         Counts of strings rewritten, by patient.
     """
     patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     by_mrn = {seed["mrn_no"]: seed for seed in seeds} if isinstance(seeds, list) else seeds
     tally: Counter = Counter()
     for patient in patients:

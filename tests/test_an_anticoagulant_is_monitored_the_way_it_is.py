@@ -6,12 +6,12 @@ nothing else called the drug a direct oral anticoagulant.
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_an_anticoagulant_be_monitored_the_way_it_is import (
     AS_THE_DOSE_READS,
     AS_THE_PANEL_IS_ORDERED,
@@ -37,7 +37,7 @@ A_WARFARIN_BAND = re.compile(r"2\.0\s*[-‐-―]\s*3\.0")
 @functools.lru_cache(maxsize=None)
 def _charts():
     """Read the training charts once: the file is tens of megabytes."""
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "emr.json")
 
 
 def _fields(encounter):

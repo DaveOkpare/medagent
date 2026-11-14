@@ -5,7 +5,6 @@ held to within forty per cent of some reading the visit made, with a guard that 
 threshold to watch for, a baseline from the history, and a measurement repeated later in the day.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,11 +14,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_figure_be_a_reading_its_visit_took import (
     AS_THE_NOTE_READS, AsTheNoteReads, the_note_corrected)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 BESIDE = chr(0x202F)
 A_NUMBER = re.compile(r"-?\d+(?:\.\d+)?")

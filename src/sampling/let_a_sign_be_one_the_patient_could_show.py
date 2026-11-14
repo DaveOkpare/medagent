@@ -51,7 +51,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -184,7 +184,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         ValueError: Where a listed visit is no longer in the cohort.
     """
     path = DATA_DIR / CHART_FILES[cohort]
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    chart = read(path)
 
     def note_of(mrn: str, at: int) -> Dict[str, Any]:
         visit = the_visit_at(chart.get(mrn), at)

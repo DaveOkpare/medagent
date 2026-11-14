@@ -16,13 +16,12 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Callable, Dict, Tuple
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -425,8 +424,8 @@ def fix_cohort(name: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     patient_path, emr_path = COHORT_FILES[name]
-    patients = {entry["mrn_no"]: entry for entry in json.loads(patient_path.read_text(encoding="utf-8"))}
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = {entry["mrn_no"]: entry for entry in read(patient_path)}
+    emr = read(emr_path)
     tally: Counter = Counter()
     for mrn, events in emr.items():
         patient = patients.get(mrn)

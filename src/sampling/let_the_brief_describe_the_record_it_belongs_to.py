@@ -47,7 +47,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "session_seeds.json"),
@@ -210,9 +210,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
         What changed.
     """
     patient_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
     path = DATA_DIR / seed_file
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     changed: Counter = Counter()
     for patient in patients:
         mrn = str(patient.get("mrn_no") or "")

@@ -21,7 +21,7 @@ from data.emr_refinement_seeds import NOT_STATED, canonical_panel, settled_imagi
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_NOTE, is_admission
 from schema.EMR import FluidBalance, ImagingInvestigationReport, LabInvestigationReport, ObservationRound
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 # A chart with fewer rounds than this is not a chart.
 MIN_ROUNDS_PER_DAY = 2
@@ -331,8 +331,8 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int], int]:
         (how many encounters were refined, counts of refusals by reason, how many planned events were
         refreshed to match the record that grew under them).
     """
-    emr = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8")) for cohort, files in COHORTS.items()}
-    patients = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-8")) for cohort, files in COHORTS.items()}
+    emr = {cohort: read(DATA_DIR / files[1]) for cohort, files in COHORTS.items()}
+    patients = {cohort: read(DATA_DIR / files[0]) for cohort, files in COHORTS.items()}
     by_mrn = {entry["mrn_no"]: entry for cohort in patients for entry in patients[cohort]}
     index = {(cohort, event["metadata"]["mrn_no"], event["metadata"]["event_index"]): event
              for cohort, cohort_emr in emr.items() for events in cohort_emr.values() for event in events}

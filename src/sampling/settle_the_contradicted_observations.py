@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.hold_the_note_to_its_observations import (
     HOW_A_NOTE_WRITES_IT,
     _prose_of,
@@ -99,7 +99,7 @@ def main() -> None:
     report = {}
     for cohort, filename in COHORT_FILES.items():
         path = DATA_DIR / filename
-        emr = json.loads(path.read_text(encoding="utf-8"))
+        emr = read(path)
         restated, corrected = _settled(cohort, emr)
         if not arguments.dry_run:
             write(path, emr)

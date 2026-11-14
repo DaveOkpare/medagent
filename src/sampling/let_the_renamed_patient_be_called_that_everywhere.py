@@ -34,7 +34,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
@@ -132,7 +132,7 @@ def the_correction_carried(held: Dict[str, Any], mrn: str,
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Carry every correction through one cohort's records."""
-    files = {name: json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    files = {name: read(DATA_DIR / name)
              for name in COHORT_FILES[cohort]}
     moved = 0
     touched = set()

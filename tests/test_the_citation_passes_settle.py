@@ -7,7 +7,6 @@ stripped the admission a severe presentation rested on, and the other put it bac
 corpus never settled and whichever pass ran last decided what the data said.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -19,6 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "viz"))
 
 import clinical_rules as viewer_rules
+from data.corpus_files import read
 from sampling.let_the_presentation_and_its_plan_stand_where_they_belong import (
     A_CHAT_FROM_THE_WARD_IS_AFTER_ARRIVAL, the_admission_it_produced)
 from sampling.appointment_negotiation import is_urgent
@@ -42,7 +42,7 @@ COHORTS = (("patients.json", "emr.json", "session_seeds.json"),
 
 
 def _load(name: str):
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 @pytest.fixture(scope="module")

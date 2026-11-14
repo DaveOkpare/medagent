@@ -6,10 +6,10 @@ each with the salt raised until it landed on a count no visit in either cohort h
 """
 
 import copy
-import json
 import pathlib
 from collections import defaultdict
 
+from data.corpus_files import read
 from data.lab_values import outside_range
 from sampling.draw_the_blood_count_from_its_parts import A_BLOOD_COUNT, the_lines_of
 from sampling.let_no_two_visits_share_one_blood_count import (
@@ -30,8 +30,8 @@ COHORTS = {"main": ("patients.json", "emr.json"),
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_signatures():

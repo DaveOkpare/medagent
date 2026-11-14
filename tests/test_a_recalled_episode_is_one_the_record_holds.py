@@ -6,12 +6,12 @@ checkable against it. One that lands inside the window is: of the 19 the detecto
 records it, and four were wrong.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_recalled_episode_be_one_the_record_holds import AS_AN_EPISODE_IS_RECALLED
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
@@ -34,7 +34,7 @@ AN_ILLNESS_NOT_A_DRUG = ("pulmonary",)
 
 def the_charts(cohort: str) -> dict:
     """Read one cohort's records, keyed by MRN."""
-    return json.loads((DATA_DIR / CHART_FILES[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / CHART_FILES[cohort])
 
 
 def in_days(offset: str) -> float:

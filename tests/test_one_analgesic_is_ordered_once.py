@@ -1,6 +1,5 @@
 """One analgesic stands once in each list, under one name and under its own ceiling."""
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -10,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from data.corpus_files import read
 from sampling.let_one_analgesic_be_ordered_once import (
     AS_A_DUPLICATE_ORDER_IS_DROPPED,
     AS_A_REWRITE_IS_REPORTED,
@@ -42,7 +42,7 @@ AS_NEEDED = re.compile(r"as needed|prn\b|when required", re.I)
 
 def _read(filename: str) -> Any:
     """One corpus file."""
-    return json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+    return read(DATA_DIR / filename)
 
 
 THE_RECORDS = {cohort: _read(patients) for cohort, (patients, _emr) in COHORT_FILES.items()}

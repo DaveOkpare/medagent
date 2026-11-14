@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.geography import phone_number
 from data.name_pools import candidate_names
 
@@ -221,8 +221,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    patients = json.loads(PATIENTS_FILE.read_text(encoding="utf-8"))
-    seeds = json.loads(SEEDS_FILE.read_text(encoding="utf-8"))
+    patients = read(PATIENTS_FILE)
+    seeds = read(SEEDS_FILE)
     done = moved(patients, seeds)
     if not arguments.dry_run and done:
         write(PATIENTS_FILE, patients)

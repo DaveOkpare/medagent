@@ -1,11 +1,11 @@
 """Holding a note's scene-setting sentence to the admission it names."""
 
-import json
 import pathlib
 from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_the_record_stop_citing_what_it_lost import (
     AN_ADMISSION_IS_CITED,
@@ -122,7 +122,7 @@ def visits():
     """Every visit in both cohorts, as (record number, the visit, the record's admissions)."""
     held = []
     for name in ("emr.json", "emr_eval.json"):
-        for mrn, encounters in json.loads((DATA_DIR / name).read_text(encoding="utf-8")).items():
+        for mrn, encounters in read(DATA_DIR / name).items():
             admissions = the_admissions_in(encounters)
             held.extend((mrn, encounter, admissions) for encounter in encounters)
     return held

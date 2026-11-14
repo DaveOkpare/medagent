@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_the_eye_drop_be_one_the_eye_can_take import (
     A_BETA_BLOCKER,
     AS_IT_SHOULD_BE_ORDERED,
@@ -43,8 +44,8 @@ def test_the_triple_drop_regimen_avoids_timolol_too():
 
 
 def test_the_corpus_record_names_no_beta_blocker_anywhere():
-    emr = json.loads((ROOT / "src" / "data" / "emr.json").read_text())
-    seeds = json.loads((ROOT / "src" / "data" / "session_seeds.json").read_text())
+    emr = read(ROOT / "src" / "data" / "emr.json")
+    seeds = read(ROOT / "src" / "data" / "session_seeds.json")
     for held in (emr.get(WHOSE_RECORD) or [], seeds.get(WHOSE_RECORD) or {}):
         said = json.dumps(held).lower()
         assert A_BETA_BLOCKER not in said

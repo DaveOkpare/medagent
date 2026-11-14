@@ -14,7 +14,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from pathlib import Path
@@ -28,7 +27,7 @@ from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import derive_expected_outcome, derive_mandatory_tools
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260913
@@ -67,9 +66,9 @@ def main() -> None:
     sessions_path = DATA_DIR / "session_seeds.json"
     patients_path = DATA_DIR / "patients.json"
     emr_path = DATA_DIR / "emr.json"
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
-    patients_by_mrn = {p["mrn_no"]: p for p in json.loads(patients_path.read_text(encoding="utf-8"))}
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    session_seeds = read(sessions_path)
+    patients_by_mrn = {p["mrn_no"]: p for p in read(patients_path)}
+    emr = read(emr_path)
 
     current = sum(1 for rec in session_seeds.values() for s in rec["sessions"] for seg in s["segments"]
                   if seg["expected_outcome"] == "EMERGENCY_DISPATCH")

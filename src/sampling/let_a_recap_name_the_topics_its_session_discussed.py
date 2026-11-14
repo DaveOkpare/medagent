@@ -53,7 +53,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 THE_RECAPS = "past_session_summaries.json"
@@ -124,7 +124,7 @@ def redated(recap: Dict[str, Any], session: Dict[str, Any]) -> Optional[Tuple[st
 
 def _cohort(cohort: str, recaps: Dict[str, Any], dry_run: bool) -> Dict[str, int]:
     """Name one cohort's recaps, counting what each had said instead."""
-    seeds = json.loads((DATA_DIR / COHORT_SEEDS[cohort]).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / COHORT_SEEDS[cohort])
     counts: Dict[str, int] = {}
     for mrn, record in seeds.items():
         for session in record.get("sessions") or []:
@@ -149,7 +149,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
     path = DATA_DIR / THE_RECAPS
-    recaps = json.loads(path.read_text(encoding="utf-8"))
+    recaps = read(path)
     counted = {cohort: _cohort(cohort, recaps, arguments.dry_run) for cohort in COHORT_SEEDS}
     if not arguments.dry_run:
         write(path, recaps)

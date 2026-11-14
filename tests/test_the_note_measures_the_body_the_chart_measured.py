@@ -10,12 +10,12 @@ Two statures go the other way: a note that records a four-centimetre loss beside
 measurement, and the chart still holding the height before it is the stale side.
 """
 
-import json
 import re
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_note_weigh_the_body_the_chart_weighed import (
     AS_THE_LINE_RESTATES_THE_CHART_ROW,
     AS_THE_RATE_FOLLOWS_THE_BODY,
@@ -41,7 +41,7 @@ COHORTS = ("emr.json", "emr_eval.json")
 
 
 def _measured_visits(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     for mrn, encounters in emr.items():
         if mrn in A_CHILDS_CASE_IN_AN_ADULT_RECORD:
             continue
@@ -142,8 +142,8 @@ IT_RESTATES_THE_ROW_AT = 5
 
 
 def _every_chart():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 

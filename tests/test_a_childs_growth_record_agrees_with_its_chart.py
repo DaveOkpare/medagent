@@ -6,12 +6,12 @@ carried the profile's current height into a visit months earlier.
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from data.lab_values import outside_range
 from sampling.let_a_childs_growth_record_agree_with_its_chart import (
     A_CLAIM_SETTLED,
@@ -52,8 +52,8 @@ A_WEIGHT_BELOW_A_CENTILE = re.compile(
 def _cohort(cohort):
     """Read one cohort's charts and profiles once: each chart is tens of megabytes."""
     chart_file, profile_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / profile_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / chart_file),
+            read(DATA_DIR / profile_file))
 
 
 def _days_back(offset):

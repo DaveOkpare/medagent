@@ -46,7 +46,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.the_plan_beside_each_visit import the_planned_event
 
@@ -274,8 +274,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
         What was renamed.
     """
     patient_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
     changed: Counter = Counter()
     for patient in patients:
         changed.update(renamed_for(emr.get(patient["mrn_no"]),

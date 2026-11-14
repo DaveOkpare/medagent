@@ -5,7 +5,6 @@ course narrative in either cohort still recites the template's white cell count,
 names a finding the screen beside it denies.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,14 +14,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_the_admission_recital_be_the_admission_screen import (
     AS_THE_RECITAL_IS_EXEMPT, A_CLAUSE_IS_ABOUT, A_NORMAL_SCREEN, BESIDE, ON_ONE_LINE,
     THE_TEMPLATE_COUNT, as_the_prose_spells_it, the_admission_screen_of, the_recital_in,
     the_recital_rebuilt, the_side_of_the_range, what_the_screen_found)
 
 THE_CHARTS = {"emr": "train", "emr_eval": "eval"}
-A_CHART = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+A_CHART = {name: read(DATA_DIR / f"{name}.json")
            for name in THE_CHARTS}
 
 

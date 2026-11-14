@@ -5,10 +5,10 @@ highlighted six haemoglobins their visits did not hold and credited four caesare
 shoulder.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from data.lab_values import outside_range
 from sampling.let_a_ward_note_be_written_in_the_wards_own_shape import (
     AN_OUTPATIENT_NOTE,
@@ -38,8 +38,8 @@ A_HIGHLIGHTED_HAEMOGLOBIN = re.compile(r"Haemoglobin ([\d.]+) g/dL after the bir
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_visit(cohort, mrn, at):

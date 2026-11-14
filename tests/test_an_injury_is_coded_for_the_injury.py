@@ -5,9 +5,9 @@ carry the code for the injury their own record describes. The four left are fall
 no injury, so an external cause is all their records support.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_an_injury_be_coded_for_the_injury import (
     AS_THE_CODE_READS,
     AN_EXTERNAL_CAUSE,
@@ -25,8 +25,8 @@ COHORTS = {"main": ("patients.json", "emr.json"),
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def _the_external_cause_rows():

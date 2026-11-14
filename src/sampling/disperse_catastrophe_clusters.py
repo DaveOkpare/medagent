@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 
 import semantic_checks as checks
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.geography import coordinates_for, locality_in, phone_number, street_address
 from sampling.apply_conversation_length import normalised, raw_multiplier, rescale_session
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
@@ -353,9 +353,9 @@ def disperse(dry_run: bool) -> Counter:
     Returns:
         Counter of what moved.
     """
-    patients = json.loads(PATIENT_FILE.read_text(encoding="utf-8"))
-    emr = json.loads(EMR_FILE.read_text(encoding="utf-8"))
-    seeds = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+    patients = read(PATIENT_FILE)
+    emr = read(EMR_FILE)
+    seeds = read(SEED_FILE)
     tally = transfer(TRANSFERS, patients, emr, seeds)
     if not dry_run and tally:
         write(PATIENT_FILE, patients)

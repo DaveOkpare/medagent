@@ -14,11 +14,11 @@ wrong.
 """
 
 import copy
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import profile_for, severity_rank
 from sampling.add_segment_details import _SEVERITY_LAY
 from sampling.integrity_rules import (
@@ -57,9 +57,9 @@ SESSION = {"session_id": "S-001", "date_offset": "-6 months"}
 def the_cohort(cohort):
     """One cohort's patients, visits and conversations."""
     patient_file, emr_file, seed_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patient_file),
+            read(DATA_DIR / emr_file),
+            read(DATA_DIR / seed_file))
 
 
 def the_look_backs():

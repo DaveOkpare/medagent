@@ -31,7 +31,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from schema.patients import Language
 
 DATA_DIR = ROOT / "data"
@@ -110,7 +110,7 @@ def _run(dry_run: bool) -> Dict[str, int]:
     """Give every record the value its own schema holds."""
     counted: Dict[str, int] = {}
     for name in CORPUS_FILES:
-        held = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+        held = read(DATA_DIR / name)
         held, moved = the_value_renamed(held)
         if isinstance(held, list):
             moved += sum(the_connectivity_banded(patient) for patient in held

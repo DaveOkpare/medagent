@@ -1,11 +1,11 @@
 """Settling the places where a patient's biodata contradicts itself."""
 
-import json
 from pathlib import Path
 from typing import Any, Dict
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_biodata_agree_with_itself import (
     AS_THE_SURNAME_NAMES_ITS_PEOPLE,
     AN_AFRIKANER,
@@ -166,7 +166,7 @@ def test_settling_twice_changes_nothing_the_second_time() -> None:
 
 def test_no_camp_resident_is_left_without_a_displacement() -> None:
     for cohort in ("patients.json", "patient_eval.json"):
-        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for who in read(Path(f"src/data/{cohort}")):
             society = who.get("sociocultural") or {}
             if "amp" in str(society.get("residence_type") or ""):
                 assert society.get("displacement_status"), who["mrn_no"]
@@ -174,7 +174,7 @@ def test_no_camp_resident_is_left_without_a_displacement() -> None:
 
 def test_no_patient_is_left_without_a_pregnancy_status() -> None:
     for cohort in ("patients.json", "patient_eval.json"):
-        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for who in read(Path(f"src/data/{cohort}")):
             assert who.get("pregnancy_status"), who["mrn_no"]
 
 
@@ -213,7 +213,7 @@ def test_every_surname_this_pass_moves_names_a_people_it_knows() -> None:
     """A row naming a surname the table has no people for would raise on the patient it names."""
     for mrn in WHOSE_NAME_IS_NOT_THE_PEOPLE_RECORDED:
         for cohort in ("patients.json", "patient_eval.json"):
-            for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+            for who in read(Path(f"src/data/{cohort}")):
                 if who["mrn_no"] != mrn:
                     continue
                 surname = str(who["name"]).split()[-1]
@@ -225,7 +225,7 @@ def test_no_fully_african_name_is_recorded_as_afrikaner() -> None:
     """The five the pass names, read back off the corpus."""
     african = set(AS_THE_SURNAME_NAMES_ITS_PEOPLE)
     for cohort in ("patients.json", "patient_eval.json"):
-        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for who in read(Path(f"src/data/{cohort}")):
             if who["mrn_no"] not in WHOSE_NAME_IS_NOT_THE_PEOPLE_RECORDED:
                 continue
             assert str(who["name"]).split()[-1] in african
@@ -239,7 +239,7 @@ def test_no_child_lives_in_student_lodgings():
 
     adrift = [(patient["mrn_no"], patient["age"])
               for name in ("patients.json", "patient_eval.json")
-              for patient in json.loads(Path(f"src/data/{name}").read_text())
+              for patient in read(Path(f"src/data/{name}"))
               if float(patient.get("age") or 99) < NOBODY_THIS_YOUNG_LIVES_IN_STUDENT_LODGINGS
               and A_HOUSEHOLD_OF_A_STUDENT.search(
                   str((patient.get("sociocultural") or {}).get("household_structure") or ""))]
@@ -251,7 +251,7 @@ def test_a_student_household_is_left_to_the_students_who_have_one():
 
     kept = [float(patient.get("age") or 0)
             for name in ("patients.json", "patient_eval.json")
-            for patient in json.loads(Path(f"src/data/{name}").read_text())
+            for patient in read(Path(f"src/data/{name}"))
             if A_HOUSEHOLD_OF_A_STUDENT.search(
                 str((patient.get("sociocultural") or {}).get("household_structure") or ""))]
     assert all(age >= 18 for age in kept), kept

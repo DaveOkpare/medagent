@@ -6,7 +6,6 @@ ran for, which is one day past the nights -- a stay of N nights discharges on th
 N+1, and eighteen pre-discharge samples are drawn then.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -15,11 +14,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_sample_be_drawn_on_a_day_of_the_stay import (
     AS_THE_SAMPLE_IS_DATED, COHORT_FILES, dated, the_last_day_charted, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in COHORT_FILES.items()}
 A_DATED_SAMPLE_WORTH_TRUSTING = {"train": 400, "eval": 100}
 # A sample may be drawn on the morning after the last night, which is the stay's own last day.

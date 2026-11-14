@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional, Sequence
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": "emr.json", "eval": "emr_eval.json"}
@@ -177,7 +177,7 @@ def the_stage_never_improving(encounters: Sequence[Dict[str, Any]]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's staging."""
     path = DATA_DIR / COHORT_FILES[cohort]
-    records: Dict[str, List[Dict[str, Any]]] = json.loads(path.read_text(encoding="utf-8"))
+    records: Dict[str, List[Dict[str, Any]]] = read(path)
     counted = {"a code written from the stage its name states":
                sum(the_codes_written_from_their_names(one) for one in records.values()),
                "a stage raised to the one the record had reached":

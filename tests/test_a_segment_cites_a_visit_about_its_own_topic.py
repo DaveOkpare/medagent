@@ -10,7 +10,6 @@ beside it. A hundred and thirty-five do, fifty-four of them a dyslipidaemia besi
 or a diabetes review, which is one consultation rather than two citations.
 """
 
-import json
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -19,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "viz"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.add_segment_details import as_the_tools_read
 from sampling.let_the_segment_cite_a_visit_about_its_own_topic import (
     A_CONVALESCENT_OPENING, THE_VISIT_TOOLS, WHAT_IS_LEFT_FOR_JUDGMENT, the_citation_dropped,
@@ -39,7 +38,7 @@ A_PLAIN_CARE_PLAN_OPENS = "collaboratively building an ongoing care/lifestyle pl
 
 
 def _loaded(name):
-    return json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / f"{name}.json")
 
 
 @lru_cache(maxsize=1)

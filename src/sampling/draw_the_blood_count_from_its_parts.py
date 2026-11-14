@@ -42,7 +42,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.redraw_the_shared_panel import Restated, _restate_the_timeline, _restate_throughout
 
 DATA_DIR = ROOT / "data"
@@ -109,9 +109,9 @@ def _line(metrics: Sequence[Dict[str, Any]], named: Tuple[re.Pattern, Tuple[str,
     pattern, aliases = named
     for metric in metrics:
         if pattern.match(str(metric.get("name") or "")):
-            read = _figure_and_unit(metric)
-            if read is not None:
-                return Line(read[0], read[1], read[2], metric, aliases)
+            reading = _figure_and_unit(metric)
+            if reading is not None:
+                return Line(reading[0], reading[1], reading[2], metric, aliases)
     return None
 
 
@@ -333,8 +333,8 @@ def redrawn(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Redraw one cohort's blood counts."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     panels = people = 0
     for patient in patients:
         found = redrawn(patient, emr.get(patient["mrn_no"]) or [])

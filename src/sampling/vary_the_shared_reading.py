@@ -28,7 +28,6 @@ Usage:
 
 import argparse
 import hashlib
-import json
 import re
 import sys
 from pathlib import Path
@@ -37,7 +36,7 @@ from typing import Any, Dict, FrozenSet, Iterator, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.derived_results import FILTRATION_RATE, recomputed
 from data.emr_refinement_seeds import canonical_panel
 from data.lab_panels import in_canonical_unit, parameter_named
@@ -559,8 +558,8 @@ def vary_cohort(cohort: str, dry_run: bool,
         Visit to the figures that changed in it.
     """
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     shared = _only_the_wanted(shared_figures(emr), wanted)
     changed: Dict[Tuple[str, int], List[Restated]] = {}
     for patient in patients:

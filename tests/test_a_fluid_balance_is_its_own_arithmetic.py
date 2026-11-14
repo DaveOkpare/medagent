@@ -17,7 +17,6 @@ in days against a chart that runs longer. `let_a_sample_be_drawn_on_a_day_of_the
 samples to the same bound, for the same reason.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -27,13 +26,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_fluid_balance_be_its_own_arithmetic import (
     CHART_FILES, CLOSE_ENOUGH, WHAT_COMES_OUT, WHAT_GOES_IN, WHAT_MAY_BE_NOTHING,
     WHERE_THE_BALANCE_IS, balanced, it_is_its_own_arithmetic, the_balance_of, the_figure_in,
     the_rows_that_are_not_their_own_arithmetic)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_ROW_WORTH_TRUSTING = {"train": 4000, "eval": 900}
 # A chart may hold a ledger for the morning after the last night, which is the stay's own last day.

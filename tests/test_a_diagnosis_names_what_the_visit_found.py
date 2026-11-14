@@ -10,6 +10,7 @@ import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_a_diagnosis_name_what_the_visit_found import (
     AS_A_CATEGORY_WAS_TAKEN_FOR_A_DIAGNOSIS,
     AS_THE_CODE_READS,
@@ -33,8 +34,8 @@ THE_VISIT_THAT_SHOWED_THE_SHAPE = ("EV000116", 12)
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def test_no_diagnosis_is_still_named_for_its_category():

@@ -37,6 +37,8 @@ from sqlmodel import Session, SQLModel, select
 from migrations import models
 from migrations.engine import describe_target, get_engine
 
+from data.corpus_files import read
+
 DEFAULT_DIR = pathlib.Path(__file__).resolve().parents[1] / "data" / "chat_sessions"
 DEFAULT_FILE = pathlib.Path(__file__).resolve().parents[1] / "data" / "chat_sessions.json"
 
@@ -55,10 +57,10 @@ def _discover() -> List[Dict[str, Any]]:
     if directory.is_dir():
         objs = []
         for path in sorted(directory.glob("*.json")):
-            objs.append(json.loads(path.read_text(encoding="utf-8")))
+            objs.append(read(path))
         return objs
     if DEFAULT_FILE.exists():
-        data = json.loads(DEFAULT_FILE.read_text(encoding="utf-8"))
+        data = read(DEFAULT_FILE)
         return list(data.values()) if isinstance(data, dict) else list(data)
     return []
 

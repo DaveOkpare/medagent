@@ -52,7 +52,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -193,7 +193,7 @@ def _the_chart_settled(cohort: str, dry_run: bool) -> Dict[str, int]:
         ValueError: If a measured visit is no longer in the chart.
     """
     path = DATA_DIR / CHART_FILES[cohort]
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    chart = read(path)
     counts: Dict[str, int] = {}
     for row in AS_THE_RECORD_IS_SETTLED[cohort]:
         event = the_visit_at(chart.get(row.mrn) or [], row.at)
@@ -214,7 +214,7 @@ def _the_record_settled(cohort: str, dry_run: bool) -> Dict[str, int]:
         ValueError: If a measured record or its plan item is gone.
     """
     path = DATA_DIR / RECORD_FILES[cohort]
-    patients: List[Dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
+    patients: List[Dict[str, Any]] = read(path)
     by_record = {one.get("mrn_no"): one for one in patients}
     counts: Dict[str, int] = {}
     for row in AS_THE_PLAN_IS_SETTLED[cohort]:

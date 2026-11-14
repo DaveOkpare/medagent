@@ -15,7 +15,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from pathlib import Path
@@ -24,7 +23,7 @@ from typing import Any, Dict
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from sampling.add_segment_details import build_segment_details
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260920
@@ -33,8 +32,8 @@ CONFIRMED_SHARE = 0.5
 
 
 def run_cohort(patients_path: Path, sessions_path: Path, rng: random.Random, dry_run: bool) -> None:
-    patients_by_mrn: Dict[str, Dict[str, Any]] = {p["mrn_no"]: p for p in json.loads(patients_path.read_text(encoding="utf-8"))}
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    patients_by_mrn: Dict[str, Dict[str, Any]] = {p["mrn_no"]: p for p in read(patients_path)}
+    session_seeds = read(sessions_path)
 
     n_true = n_false = 0
     for mrn, record in session_seeds.items():

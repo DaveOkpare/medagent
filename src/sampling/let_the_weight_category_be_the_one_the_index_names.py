@@ -54,7 +54,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("emr.json", "patients.json"),
@@ -199,8 +199,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """
     chart_file, record_file = COHORT_FILES[cohort]
     chart_path, record_path = DATA_DIR / chart_file, DATA_DIR / record_file
-    chart = json.loads(chart_path.read_text(encoding="utf-8"))
-    roster = json.loads(record_path.read_text(encoding="utf-8"))
+    chart = read(chart_path)
+    roster = read(record_path)
     by_record = {record["mrn_no"]: record for record in roster}
     written = 0
     for row in A_CATEGORY_SETTLED:

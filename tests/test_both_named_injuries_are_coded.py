@@ -5,12 +5,12 @@ coded only the spleen.
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_both_named_injuries_be_coded import (
     AS_THE_FRACTURE_IS_NAMED,
     AS_THE_POLYTRAUMA_IS_NAMED,
@@ -31,7 +31,7 @@ NAMES_A_FRACTURE = re.compile(r"fracture", re.IGNORECASE)
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):

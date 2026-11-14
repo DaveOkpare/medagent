@@ -13,11 +13,11 @@ which is different prose rather than wrong prose. And two briefs carry no note a
 hand wrote them.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.presentation_axes import _INQUIRY_PREFACE, _PRESENTATION_PREFACE
 from sampling.add_segment_details import _diversity_note
 from sampling.integrity_rules import DT, PRESENTING_TYPES
@@ -52,8 +52,8 @@ def the_segments():
     """Every segment in either cohort, with the patient and the sitting it belongs to."""
     for patient_file, seed_file in COHORTS.values():
         people = {one["mrn_no"]: one
-                  for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+                  for one in read(DATA_DIR / patient_file)}
+        seeds = read(DATA_DIR / seed_file)
         for mrn, record in seeds.items():
             patient = people.get(mrn)
             if patient is None:

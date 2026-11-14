@@ -5,12 +5,12 @@ coding an incidental pregnancy, the eleven orders across seven of those records 
 pregnancy forbids, and the one the dose form answers for.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_order_respect_the_pregnancy_it_is_written_in import (
     AS_THE_ANALGESIC_SHOULD_READ,
     AS_THE_ANTIHYPERTENSIVE_SHOULD_READ,
@@ -56,8 +56,8 @@ A_COHORT_WORTH_TRUSTING = 1900
 def the_cohorts():
     """Every cohort as its patients and their charts."""
     for patient_file, chart_file in COHORT_FILES:
-        yield (json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+        yield (read(DATA_DIR / patient_file),
+               read(DATA_DIR / chart_file))
 
 
 def the_visits_coding_a_pregnancy():
@@ -147,7 +147,7 @@ def test_every_held_order_is_off_the_visit_that_wrote_it():
 
 def test_the_sickle_cell_record_keeps_its_hydroxyurea_outside_the_pregnancy():
     """The drug is held for the pregnancy, not taken out of the record."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     giving = [visit["metadata"]["event_index"] for visit in charts["PT000355"]
               if any("hydroxyurea" in str(one.get("drug_name") or "").lower()
                      for one in visit.get("medications") or [])]
@@ -157,7 +157,7 @@ def test_the_sickle_cell_record_keeps_its_hydroxyurea_outside_the_pregnancy():
 
 
 def test_the_heart_failure_record_keeps_the_rest_of_its_regimen():
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     for row in (one for one in AS_THE_ORDER_IS_HELD if one.mrn == "PT000061"):
         visit = the_visit_of(row.mrn, charts[row.mrn], row.index)
         drugs = {str(one.get("drug_name") or "").lower()
@@ -170,7 +170,7 @@ def _every_chart():
     """Both cohorts' charts merged, since a roster row may name either."""
     held = {}
     for _, chart_file in COHORT_FILES:
-        held.update(json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+        held.update(read(DATA_DIR / chart_file))
     return held
 
 
@@ -179,7 +179,7 @@ def _every_patient():
     held = {}
     for patient_file, _ in COHORT_FILES:
         held.update({one["mrn_no"]: one for one in
-                     json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))})
+                     read(DATA_DIR / patient_file)})
     return held
 
 
@@ -204,7 +204,7 @@ def test_every_highlight_the_roster_names_now_reads_the_new_way():
 
 def test_the_briefs_that_quoted_a_summary_followed_it():
     """A third brief of hers already said it, quoting a visit whose analgesic never moved."""
-    seeds = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / "session_seeds.json")
     counted = {"says it": 0, "still says the old way": 0}
     for row in AS_THE_SUMMARY_SHOULD_READ:
         for session in seeds.get(row.mrn, {}).get("sessions") or []:

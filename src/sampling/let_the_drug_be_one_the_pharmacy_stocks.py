@@ -57,7 +57,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_drug_be_one_the_patient_can_take import (
     InsteadGive,
     is_refused_at,
@@ -201,10 +201,10 @@ def the_dose_the_plan_states(mrn: str, encounter: Dict[str, Any]) -> int:
         How many orders changed.
     """
     event = int((encounter.get("metadata") or {}).get("event_index") or 0)
-    read = A_DOSE_READ_ON_ITS_OWN.get((mrn, event))
-    if read is None:
+    named = A_DOSE_READ_ON_ITS_OWN.get((mrn, event))
+    if named is None:
         return 0
-    drug, dosage = read
+    drug, dosage = named
     changed = 0
     for order in encounter.get("medications") or []:
         if str(order.get("drug_name") or "").lower() == drug and order.get("dosage") != dosage:
@@ -259,8 +259,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
         What changed.
     """
     patient_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
     changed: Counter = Counter()
     for patient in patients:
         changed.update(stocked_for(patient, emr.get(patient["mrn_no"])))

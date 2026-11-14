@@ -23,6 +23,8 @@ from typing import Any, Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
+from data.corpus_files import read
+
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
@@ -84,8 +86,8 @@ def segment_packet(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[s
 
 
 def extract_cohort(sessions_path: Path, patients_path: Path) -> List[Dict[str, Any]]:
-    sessions = json.loads(sessions_path.read_text(encoding="utf-8"))
-    patients = {p["mrn_no"]: p for p in json.loads(patients_path.read_text(encoding="utf-8"))}
+    sessions = read(sessions_path)
+    patients = {p["mrn_no"]: p for p in read(patients_path)}
     packets = []
     for mrn, record in sessions.items():
         patient = patients.get(mrn)

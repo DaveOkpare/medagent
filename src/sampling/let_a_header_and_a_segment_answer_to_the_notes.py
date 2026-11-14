@@ -60,7 +60,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -377,10 +377,10 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     record_path = DATA_DIR / RECORD_FILES[cohort]
     seed_path = DATA_DIR / SEED_FILES[cohort]
     past_path = DATA_DIR / PAST_SESSIONS
-    chart = json.loads(chart_path.read_text(encoding="utf-8"))
-    records = json.loads(record_path.read_text(encoding="utf-8"))
-    seeds = json.loads(seed_path.read_text(encoding="utf-8"))
-    past = json.loads(past_path.read_text(encoding="utf-8")) if cohort == "train" else {}
+    chart = read(chart_path)
+    records = read(record_path)
+    seeds = read(seed_path)
+    past = read(past_path) if cohort == "train" else {}
     by_record = {one["mrn_no"]: one for one in records}
 
     def visit_of(mrn: str, at: int) -> Dict[str, Any]:

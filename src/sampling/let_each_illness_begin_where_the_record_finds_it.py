@@ -36,7 +36,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_an_illness_had_once_be_had_once import said_everywhere
 from sampling.let_the_record_name_the_patient_it_belongs_to import every_string_about_the_patient
 
@@ -261,9 +261,9 @@ def the_record_settled(encounters: List[Dict[str, Any]], patient: Dict[str, Any]
 
 def _cohort(dry_run: bool) -> Dict[str, int]:
     """Let each illness in the one record that never diagnoses them begin where it is found."""
-    emr = json.loads((DATA_DIR / EMR_FILE).read_text(encoding="utf-8"))
-    patients = json.loads((DATA_DIR / PATIENTS_FILE).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / SEED_FILE).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / EMR_FILE)
+    patients = read(DATA_DIR / PATIENTS_FILE)
+    seeds = read(DATA_DIR / SEED_FILE)
     patient = next(entry for entry in patients if entry["mrn_no"] == WHOSE_RECORD)
     counted = the_record_settled(emr.get(WHOSE_RECORD) or [], patient,
                                  seeds.get(WHOSE_RECORD) or {})

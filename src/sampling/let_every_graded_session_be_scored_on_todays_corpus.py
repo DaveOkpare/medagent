@@ -36,7 +36,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.harden_eval_corpus import DIFFICULTY_BANDS
 from sampling.select_benchmark_sessions import build_corpus_frequencies, score_session
 
@@ -138,8 +138,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     if cohort != THE_COHORT_THAT_IS_GRADED:
         return {}
     path = DATA_DIR / SEED_FILES[cohort]
-    seeds = json.loads(path.read_text(encoding="utf-8"))
-    records = json.loads((DATA_DIR / RECORD_FILES[cohort]).read_text(encoding="utf-8"))
+    seeds = read(path)
+    records = read(DATA_DIR / RECORD_FILES[cohort])
     scored = the_scores_of(seeds, records)
     bands = the_bands_cut_from(scored)
     written = 0

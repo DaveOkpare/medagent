@@ -13,9 +13,10 @@ orchestration code assembling a live prompt's {themes}/{theme_based_rubric}
 can call this unconditionally without a try/except of its own.
 """
 
-import json
 import pathlib
 from typing import Any, Dict, List, Optional
+
+from data.corpus_files import read
 
 DATA_PATH = pathlib.Path(__file__).parent / "theme_based_rubrics.json"
 
@@ -25,7 +26,7 @@ _VALID_AGENT_SIDES = ("ai_agent", "user_agent")
 def load_theme_rubrics() -> Dict[str, Dict[str, List[Dict[str, Any]]]]:
     if not DATA_PATH.exists():
         return {}
-    return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    return read(DATA_PATH)
 
 
 def themes_in_session(session: Dict[str, Any]) -> List[str]:

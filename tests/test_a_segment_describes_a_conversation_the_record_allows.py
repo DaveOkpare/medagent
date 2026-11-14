@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import ConditionKind, profile_for
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from semantic_checks import same_condition
@@ -60,24 +61,24 @@ SHE_IS_NOT_BREASTFEEDING = "History of prior pregnancy (not currently pregnant o
 
 @pytest.fixture(scope="module")
 def seeds():
-    both = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "session_seeds.json")
+    both.update(read(DATA_DIR / "session_seeds_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one for one in
-                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 read(DATA_DIR / "patient_eval.json")})
     return both
 
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 

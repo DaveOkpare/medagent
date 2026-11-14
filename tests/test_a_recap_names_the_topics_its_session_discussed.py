@@ -5,7 +5,6 @@ neither cohort does a recap's topic list share nothing with the topics its own s
 name, and every session still has exactly one recap, dated as the session is.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -14,12 +13,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_recap_name_the_topics_its_session_discussed import (
     COHORT_SEEDS, THE_RECAPS, recapped, redated, the_recap_of, the_topics_discussed)
 
-THE_RECAPPED = json.loads((DATA_DIR / THE_RECAPS).read_text(encoding="utf-8"))
-THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECAPPED = read(DATA_DIR / THE_RECAPS)
+THE_SEEDS = {cohort: read(DATA_DIR / filename)
              for cohort, filename in COHORT_SEEDS.items()}
 A_SESSION_WORTH_TRUSTING = {"train": 8000, "eval": 1500}
 

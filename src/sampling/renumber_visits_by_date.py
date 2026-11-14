@@ -18,7 +18,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -28,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str, str]] = {
@@ -150,9 +149,9 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         Visits renumbered per patient.
     """
     patients_file, emr_file, seeds_file = COHORTS[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     moved: Counter = Counter()
     settled_by_patient: Dict[str, Dict[int, int]] = {}
     for patient in patients:
@@ -184,7 +183,7 @@ def _recite_visit_lists(cohort: str, settled_by_patient: Dict[str, Dict[int, int
         path = DATA_DIR / filename
         if not path.exists():
             continue
-        listed = json.loads(path.read_text(encoding="utf-8"))
+        listed = read(path)
         for row in listed.get(cohort) or []:
             settled = settled_by_patient.get(row.get("mrn_no")) or {}
             row["event_index"] = settled.get(row.get("event_index"), row.get("event_index"))
@@ -200,7 +199,7 @@ def _recite_pilot_extract(settled_by_patient: Dict[str, Dict[int, int]]) -> None
     path = DATA_DIR / PILOT_EXTRACT
     if not path.exists():
         return
-    rows = json.loads(path.read_text(encoding="utf-8"))
+    rows = read(path)
     for row in rows:
         settled = settled_by_patient.get(row.get("mrn_no"))
         if not settled:

@@ -5,11 +5,11 @@ against the panels of its own visit; the rest are built from synthetic visits, b
 hold is which quotes the pass declines to move.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_narrative_quote_the_panel_it_summarises import (
     CLOSE_ENOUGH,
     HOW_A_NARRATIVE_WRITES_IT,
@@ -31,8 +31,8 @@ A_POTASSIUM_CALLED_NORMAL = ("PT000908", 1, "3.6")
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 

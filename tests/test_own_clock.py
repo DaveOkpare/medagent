@@ -1,11 +1,11 @@
 """Keeping a record's sense of time to the corpus's own clock."""
 
-import json
 from pathlib import Path
 from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_the_record_keep_its_own_clock import (
     AND_MOVES_NO_FURTHER_BACK_THAN,
@@ -133,7 +133,7 @@ def test_a_record_the_shift_can_settle_is_left_to_the_shift() -> None:
 
 @pytest.mark.parametrize("name", SEEDS)
 def test_every_conversation_sits_inside_the_window(name: str) -> None:
-    seeds = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / name)
     for mrn, record in seeds.items():
         for held in record.get("sessions") or []:
             when = parse_date_offset_days_ago(str(held.get("date_offset") or ""))

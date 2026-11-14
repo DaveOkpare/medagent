@@ -54,7 +54,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from schema.profession import Doctor
 
 DATA_DIR = ROOT / "data"
@@ -257,9 +257,9 @@ def _settle(dry_run: bool) -> Dict[str, int]:
     """Credit every adult's visit to a clinician an adult would see."""
     charts, rosters = {}, {}
     for cohort, (chart_file, record_file) in COHORT_FILES.items():
-        charts[cohort] = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        charts[cohort] = read(DATA_DIR / chart_file)
         rosters[cohort] = {record["mrn_no"]: record for record in
-                           json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))}
+                           read(DATA_DIR / record_file)}
     by_condition, by_setting = the_specialties_the_corpus_gives(
         [(charts[cohort], rosters[cohort]) for cohort in COHORT_FILES])
     counted: Counter = Counter()

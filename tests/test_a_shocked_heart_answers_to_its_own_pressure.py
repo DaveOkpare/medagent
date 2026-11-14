@@ -6,11 +6,12 @@ child is hypotensive below seventy plus twice her age, so an adult's ninety woul
 normal pressure shock.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
+
+from data.corpus_files import read
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"main": ("emr.json", "patients.json"), "eval": ("emr_eval.json", "patient_eval.json")}
@@ -64,12 +65,12 @@ def the_ages_in(cohort: str) -> dict:
     """Each patient's age, by MRN."""
     _, records = COHORTS[cohort]
     return {person["mrn_no"]: person.get("age")
-            for person in json.loads((DATA_DIR / records).read_text(encoding="utf-8"))}
+            for person in read(DATA_DIR / records)}
 
 
 @pytest.mark.parametrize("cohort", sorted(COHORTS))
 def test_a_shocked_heart_has_answered_to_the_pressure(cohort: str) -> None:
-    charts = json.loads((DATA_DIR / COHORTS[cohort][0]).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / COHORTS[cohort][0])
     unanswered = the_shock_a_pulse_has_not_answered(charts, the_ages_in(cohort))
     assert not unanswered, f"{len(unanswered)} visits: " + "; ".join(unanswered[:6])
 
@@ -77,7 +78,7 @@ def test_a_shocked_heart_has_answered_to_the_pressure(cohort: str) -> None:
 @pytest.mark.parametrize("cohort", sorted(COHORTS))
 def test_the_arrival_round_holds_the_arrival_pulse(cohort: str) -> None:
     """The chart's first round is the arrival observation, so it cannot read differently."""
-    charts = json.loads((DATA_DIR / COHORTS[cohort][0]).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / COHORTS[cohort][0])
     apart = []
     for mrn, series in charts.items():
         for event in series:
@@ -101,13 +102,13 @@ def test_a_child_is_read_against_a_childs_threshold(age, threshold) -> None:
 
 def test_the_guard_reads_a_population() -> None:
     """Shock is common in the corpus, so a silent guard would mean a broken one."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     ages = the_ages_in("main")
-    read = 0
+    checked = 0
     for mrn, series in charts.items():
         for event in series:
             pressure = (event.get("vitals") or {}).get("BP")
             seen = A_SYSTOLIC.match(pressure) if isinstance(pressure, str) else None
             if seen and int(seen.group(1)) < hypotensive_under(ages.get(mrn)):
-                read += 1
-    assert read > 200, f"only {read} visits record a shock pressure"
+                checked += 1
+    assert checked > 200, f"only {checked} visits record a shock pressure"

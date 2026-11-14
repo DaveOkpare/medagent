@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Iterable, Iterator
 
+from data.corpus_files import read
+
 if TYPE_CHECKING:
     from agentinstruct.agents import JudgeAgent
     from agentinstruct.llm import CompletionClient, LLM
@@ -62,7 +64,7 @@ def segment_from(stored: dict) -> Segment:
 
 
 def _stored(path: Path) -> dict:
-    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload = read(path)
     if not isinstance(payload, dict):
         msg = f"{path}: task file must contain a JSON object"
         raise ValueError(msg)

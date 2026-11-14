@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_note_agree_with_the_history_its_record_keeps import (
     AN_ILLNESS_ITS_OWN_FIGURES_DENY,
     A_DURATION_THE_DELIVERY_DATE_REFUTES,
@@ -39,12 +40,12 @@ A_CHILD_IS_UNDER = 18
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 @functools.lru_cache(maxsize=None)
 def _records(cohort):
-    rows = json.loads((DATA_DIR / RECORD_FILES[cohort]).read_text(encoding="utf-8"))
+    rows = read(DATA_DIR / RECORD_FILES[cohort])
     return {row["mrn_no"]: row for row in rows}
 
 

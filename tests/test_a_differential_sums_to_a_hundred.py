@@ -8,7 +8,6 @@ A differential names the five kinds as shares of the whole, so a panel reading 8
 not one, and a panel reading 4.5, 3.5, 0.6, 0.3, 0.1 is a count rather than a share.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -18,12 +17,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_differential_sum_to_a_hundred import (
     AS_THE_DIFFERENTIAL_SUMS_TO_A_HUNDRED, AS_THE_QUOTE_FOLLOWS, A_WHOLE_DIFFERENTIAL,
     CHART_FILES, WHERE_THE_VALUE_IS, summed, the_quotes_followed, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_SHARE = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 AS_THE_KINDS_ARE_NAMED = (r"\bneutrophil", r"\blymphocyte", r"\bmonocyte", r"\beosinophil",

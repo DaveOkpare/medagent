@@ -43,7 +43,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_link_point_at_the_right_visit import WHO_IS_SPEAKING
 
@@ -308,9 +308,9 @@ def settled(patient: Dict[str, Any], encounters: Any, record: Dict[str, Any]) ->
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Say who is speaking across one cohort wherever the patient could not be."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted: Dict[str, int] = {}
     for patient in patients:
         for correction, how_many in settled(patient, emr.get(patient["mrn_no"]),

@@ -8,7 +8,6 @@ A record states an age today and dates every visit by an offset, so the age at a
 and the prose is answerable to it.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -18,17 +17,17 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_note_give_the_age_the_patient_was import (
     AS_THE_AGE_IS_GIVEN, CHART_FILES, RECORD_FILES, given, the_age_at, the_figure_in,
     the_visit_at, the_years_of)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in RECORD_FILES.items()}
-THE_SEEDS = {"train": json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8")),
-             "eval": json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8"))}
+THE_SEEDS = {"train": read(DATA_DIR / "session_seeds.json"),
+             "eval": read(DATA_DIR / "session_seeds_eval.json")}
 AN_AGE_IN_YEARS = re.compile(r"\b(\d{1,3})[\s‑‐-]*(?:year|yr)[\s‑‐-]*old\b",
                              re.I)
 AN_AGE_IN_MONTHS = re.compile(r"\b(\d{1,2})[\s‑‐-]*month[\s‑‐-]*old\b", re.I)

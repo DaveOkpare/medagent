@@ -65,7 +65,7 @@ from typing import Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_highlight_name_the_drug_the_visit_ordered import the_order_as_a_highlight
 
 DATA_DIR = ROOT / "data"
@@ -336,8 +336,8 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         How many orders, passages and highlights moved.
     """
     chart_file, record_file = COHORT_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text())
-    records = {one["mrn_no"]: one for one in json.loads((DATA_DIR / record_file).read_text())}
+    charts = read(DATA_DIR / chart_file)
+    records = {one["mrn_no"]: one for one in read(DATA_DIR / record_file)}
     orders_moved, passages_moved, highlights_moved = 0, 0, 0
     for row in A_DOSE_REWRITTEN:
         chart = charts.get(row.mrn)

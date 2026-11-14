@@ -9,7 +9,6 @@ here: of the rows that call a balance mild or slight and agree with their own ar
 ninetieth percentile is 600 mL, so no row this pass rewrote calls a bigger balance mild.
 """
 
-import json
 import re
 import statistics
 import sys
@@ -20,13 +19,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_fluid_balance_note_read_the_balance_beside_it import (
     AS_THE_BALANCE_IS_READ, CHART_FILES, THE_MOST_A_MILD_BALANCE_HOLDS, WHERE_THE_NOTE_IS,
     it_denies_its_own_figures, read_as_the_balance, the_balance_of, the_direction_named_in,
     the_row_at, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
 A_SMALL_BALANCE = re.compile(r"\b(?:mild|slight|slightly|marginal)\w*\b", re.I)
 # Words that read the balance rather than observing the patient, so they go with the claim. An

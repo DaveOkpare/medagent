@@ -42,7 +42,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -56,7 +55,7 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 from semantic_checks import same_condition
 
 from data.condition_profiles import profile_for
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.integrity_rules import names_itself_a_second_episode
 
@@ -368,8 +367,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     """
     patient_file, emr_file = COHORT_FILES[cohort]
     patient_path, emr_path = DATA_DIR / patient_file, DATA_DIR / emr_file
-    patients = json.loads(patient_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = read(patient_path)
+    emr = read(emr_path)
     tally: Counter = Counter()
     if the_notes_told_apart(emr, tally) and not dry_run:
         write(emr_path, emr)

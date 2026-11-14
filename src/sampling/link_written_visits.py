@@ -15,7 +15,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -27,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 import semantic_checks as checks
 
 from jobs.common.date_offsets import parse_date_offset_days_ago
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 LISTED = DATA_DIR / "encounters_to_write.json"
@@ -52,7 +51,7 @@ def link_cohort(cohort: str, dry_run: bool) -> Counter:
     patient_file, seed_file = COHORT_FILES[cohort]
     patients = {row["mrn_no"]: row for row in _read(patient_file)}
     seeds = _read(seed_file)
-    listed = (json.loads(LISTED.read_text(encoding="utf-8")).get(cohort) or []) if LISTED.exists() else []
+    listed = (read(LISTED).get(cohort) or []) if LISTED.exists() else []
     tally: Counter = Counter()
     for row in listed:
         patient, seed = patients.get(row["mrn_no"]), seeds.get(row["mrn_no"])
@@ -89,7 +88,7 @@ def _remember_the_segments(cohort: str, listed: List[Dict[str, Any]]) -> None:
     """Write the segment each visit was written for back into the list, so planning can skip it."""
     if not LISTED.exists():
         return
-    whole = json.loads(LISTED.read_text(encoding="utf-8"))
+    whole = read(LISTED)
     whole[cohort] = listed
     write(LISTED, whole)
 
@@ -151,7 +150,7 @@ def _visit_days(patient: Dict[str, Any], event_index: int) -> Optional[float]:
 
 
 def _read(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def _write(name: str, payload: Any) -> None:

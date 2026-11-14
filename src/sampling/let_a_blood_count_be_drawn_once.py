@@ -54,7 +54,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 
 DATA_DIR = ROOT / "data"
@@ -270,7 +270,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         What moved, by reason.
     """
     emr_path = DATA_DIR / COHORT_FILES[cohort]
-    emr = json.loads(emr_path.read_text())
+    emr = read(emr_path)
     counted: Dict[str, int] = {}
 
     def tally(reason: str, how_many: int) -> None:

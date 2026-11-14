@@ -43,7 +43,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_a_recap_name_the_topics_its_session_discussed import (
     COHORT_SEEDS, THE_RECAPS, the_recap_of)
 
@@ -114,7 +114,7 @@ def reported(recap: Dict[str, Any], session: Dict[str, Any]) -> Optional[Tuple[s
 
 def _cohort(cohort: str, recaps: Dict[str, Any]) -> Dict[str, int]:
     """Report one cohort's outcomes, counting what each recap had said instead."""
-    seeds = json.loads((DATA_DIR / COHORT_SEEDS[cohort]).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / COHORT_SEEDS[cohort])
     counts: Dict[str, int] = {}
     for mrn, record in seeds.items():
         for session in record.get("sessions") or []:
@@ -134,7 +134,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
     path = DATA_DIR / THE_RECAPS
-    recaps = json.loads(path.read_text(encoding="utf-8"))
+    recaps = read(path)
     counted = {cohort: _cohort(cohort, recaps) for cohort in COHORT_SEEDS}
     if not arguments.dry_run:
         write(path, recaps)

@@ -13,7 +13,6 @@ record held for what they discuss. The four taken out leave their sessions stand
 they were given absorbed rather than lost.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -22,7 +21,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.integrity_rules import EMR_GROUNDED_TYPES
 from sampling.let_a_visit_the_record_cannot_place_be_dropped import (
@@ -31,11 +30,11 @@ from sampling.let_a_visit_the_record_cannot_place_be_dropped import (
     the_count_of_visits_re_derived, the_plan_entry_dropped, the_segment_at, the_sitting_of,
     the_visit_dropped)
 
-THE_RECORDS = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / files[0])
                for cohort, files in COHORT_FILES.items()}
-THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / files[1])
               for cohort, files in COHORT_FILES.items()}
-THE_CONVERSATIONS = {cohort: json.loads((DATA_DIR / files[2]).read_text(encoding="utf-8"))
+THE_CONVERSATIONS = {cohort: read(DATA_DIR / files[2])
                      for cohort, files in COHORT_FILES.items()}
 A_SESSION_MAY_READ_A_VISIT_OF_ITS_OWN_DAY = 0.0
 

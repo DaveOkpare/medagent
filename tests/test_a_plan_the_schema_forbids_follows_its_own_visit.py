@@ -15,12 +15,12 @@ aftercare briefs and eight are outbreaks, which is to say the rule is behind the
 the data behind the rule.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import CONDITION_PROFILES
 from sampling.integrity_rules import build_patient_context, clinical_issues, segment_scope
 from sampling.let_a_recap_name_the_topics_its_session_discussed import THE_RECAPS, the_recap_of
@@ -65,9 +65,9 @@ AN_AMBULANCE_IS_DEMANDED = ("fetch_dispatch_protocol", "trigger_emergency_dispat
 def the_cohort(cohort):
     """One cohort's patients, visits and conversations."""
     patient_file, emr_file, seed_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patient_file),
+            read(DATA_DIR / emr_file),
+            read(DATA_DIR / seed_file))
 
 
 def the_care_plans_of(cohort):
@@ -190,14 +190,14 @@ def test_every_repointed_plan_cites_a_visit_about_its_own_condition(row):
 @pytest.mark.parametrize("row", AS_THE_PLAN_IS_REPOINTED, ids=lambda row: row.mrn)
 def test_every_repointed_plan_is_recapped_by_the_condition_it_was_given(row):
     """A recap names the topics its session discussed, so it had to follow the repoint."""
-    recaps = json.loads((DATA_DIR / THE_RECAPS).read_text(encoding="utf-8"))
+    recaps = read(DATA_DIR / THE_RECAPS)
     recap = the_recap_of(recaps[row.mrn], row.session_id)
     assert recap["topics"] == [row.instead]
 
 
 @pytest.mark.parametrize("row", AS_THE_PLAN_IS_REPOINTED, ids=lambda row: row.mrn)
 def test_every_recap_already_follows_the_plan_it_is_about(row):
-    recaps = json.loads((DATA_DIR / THE_RECAPS).read_text(encoding="utf-8"))
+    recaps = read(DATA_DIR / THE_RECAPS)
     _, _, seeds = the_cohort("train")
     assert the_recap_followed(recaps, seeds[row.mrn], row) is False
 

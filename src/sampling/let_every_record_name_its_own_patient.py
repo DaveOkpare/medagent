@@ -42,7 +42,7 @@ from typing import Any, Dict, List, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 # Each cohort's patients, and the conversations that quote their planned summaries back.
@@ -176,8 +176,8 @@ def named_for_themselves(patient: Dict[str, Any], record: Dict[str, Any], in_use
 def _cohort(cohort: Tuple[str, str], in_use: Set[str], dry_run: bool) -> Dict[str, int]:
     """Make one cohort's records name their own patients."""
     patients_file, seed_file = cohort
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seed_file)
     passages = people = 0
     for patient in patients:
         rewritten = named_for_themselves(patient, seeds.get(patient["mrn_no"]) or {}, in_use)
@@ -198,7 +198,7 @@ def main() -> None:
     # A given name is only somebody else's if the corpus hands it to somebody, and a cohort on its
     # own does not know the other cohort's names.
     everyone = [patient for patients_file, _ in COHORT_FILES
-                for patient in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))]
+                for patient in read(DATA_DIR / patients_file)]
     in_use = the_given_names_in_use(everyone)
     print(json.dumps({cohort[0]: _cohort(cohort, in_use, arguments.dry_run)
                       for cohort in COHORT_FILES}, indent=1))

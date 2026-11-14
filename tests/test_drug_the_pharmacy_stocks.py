@@ -1,12 +1,12 @@
 """Letting every order name a drug a pharmacy in these countries sells."""
 
-import json
 import re
 from pathlib import Path
 from typing import Any, Dict
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_drug_be_one_the_pharmacy_stocks import (
     ALSO_SAYS,
     A_DOSE_READ_ON_ITS_OWN,
@@ -129,7 +129,7 @@ def test_an_empty_record_is_no_trouble() -> None:
 
 def test_no_order_in_the_corpus_names_a_drug_no_pharmacy_sells() -> None:
     for cohort in ("emr.json", "emr_eval.json"):
-        for encounters in json.loads(Path(f"src/data/{cohort}").read_text()).values():
+        for encounters in read(Path(f"src/data/{cohort}")).values():
             for encounter in encounters:
                 for given in encounter.get("medications") or []:
                     assert what_the_pharmacy_stocks(str(given.get("drug_name") or "")) is None, \

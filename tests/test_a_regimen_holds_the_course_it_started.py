@@ -6,11 +6,11 @@ named the other. No note anywhere gave a reason for any of it.
 """
 
 import functools
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_regimen_hold_the_course_it_started import (
     AS_THE_COURSE_IS_GIVEN,
     AS_THE_ORDER_READS,
@@ -30,7 +30,7 @@ A_STATIN = {"atorvastatin", "simvastatin", "rosuvastatin"}
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):

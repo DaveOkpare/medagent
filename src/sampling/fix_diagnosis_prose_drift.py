@@ -31,7 +31,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -416,8 +416,8 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    patients = json.loads(PATIENTS_PATH.read_text(encoding="utf-8"))
-    emr = json.loads(EMR_PATH.read_text(encoding="utf-8"))
+    patients = read(PATIENTS_PATH)
+    emr = read(EMR_PATH)
 
     n_patients_fixed = fix_patients_json(patients)
     n_events_fixed = fix_emr(emr)

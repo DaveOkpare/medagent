@@ -11,11 +11,11 @@ for a lifelong condition is never stale and thirty-seven of those visits now say
 chronic. One citation reaching five hundred and seventy days back is left in that class on purpose.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import CONDITION_PROFILES, SEVERITY_ORDER, profile_for, severity_rank
 from sampling.integrity_rules import (
     IssueCode,
@@ -51,9 +51,9 @@ def the_segments():
     """Every segment in either cohort, with the patient's rules context and the segment's scope."""
     for patient_file, seed_file, emr_file in COHORTS.values():
         people = {one["mrn_no"]: one
-                  for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+                  for one in read(DATA_DIR / patient_file)}
+        seeds = read(DATA_DIR / seed_file)
+        emr = read(DATA_DIR / emr_file)
         for mrn, record in seeds.items():
             patient = people.get(mrn)
             if patient is None:

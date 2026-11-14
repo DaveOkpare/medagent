@@ -186,7 +186,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_a_segment_describe_a_conversation_the_record_allows import (
     the_segment_at,
     the_session_at,
@@ -979,10 +979,10 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         How many passages, results, header fields and summaries moved.
     """
     chart_file, record_file = COHORT_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text())
-    records = json.loads((DATA_DIR / record_file).read_text())
+    charts = read(DATA_DIR / chart_file)
+    records = read(DATA_DIR / record_file)
     headers = {one["mrn_no"]: one for one in records}
-    seeds = json.loads((DATA_DIR / SEED_FILES[cohort]).read_text())
+    seeds = read(DATA_DIR / SEED_FILES[cohort])
     counted: Dict[str, int] = {}
 
     def count(name: str, by: int = 1) -> None:

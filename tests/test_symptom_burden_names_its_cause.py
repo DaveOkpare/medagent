@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_symptom_burden_name_the_disease_it_causes_it import (
     AS_THE_CONVERSATIONS_CALL_IT,
     THE_DISEASE_BEHIND_IT,
@@ -22,9 +23,9 @@ A_FAILED_REGIMEN = re.compile(r"despite (?:multiple|being on several) ART regime
 def corpus():
     """The training cohort's patients, visits and conversations."""
     return ({p["mrn_no"]: p for p in
-             json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))},
-            json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8")))
+             read(DATA_DIR / "patients.json")},
+            read(DATA_DIR / "emr.json"),
+            read(DATA_DIR / "session_seeds.json"))
 
 
 def test_no_visit_claims_advanced_disease_beside_a_suppressed_count(corpus):

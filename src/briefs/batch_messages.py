@@ -18,7 +18,6 @@ This module builds dicts and never imports the SDK, so the requests can be writt
 without a key or a network.
 """
 
-import json
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -27,6 +26,7 @@ from typing import Any, Dict, Iterator, List, Optional
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from briefs import DATA_DIR
+from data.corpus_files import read
 from briefs.quoted_recap import (AS_THE_QUOTE_IS_HANDED_OVER, AS_THE_RULE_IS_GIVEN,
                                  the_quote_a_rewrite_owes)
 from data.segment_details import as_a_details_id, every_brief_of
@@ -102,7 +102,7 @@ def every_brief_by_cohort() -> Dict[str, Dict[str, str]]:
         The briefs, under the cohort names the brief stage uses.
     """
     return {cohort: every_brief_of(
-                json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")))
+                read(DATA_DIR / seeds_file))
             for cohort, _patients_file, _emr_file, seeds_file in COHORTS}
 
 

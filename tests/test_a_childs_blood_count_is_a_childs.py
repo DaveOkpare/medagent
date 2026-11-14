@@ -15,7 +15,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.lab_values import outside_range, reading
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.draw_the_blood_count_from_its_parts import the_lines_of
@@ -24,9 +24,9 @@ from sampling.let_a_childs_blood_count_be_a_childs import (
     the_band_brought_to_the_child, the_count_redrawn, the_entry_at, the_prose_restated,
     the_visit_at)
 
-THE_RECORDS = {cohort: json.loads((DATA_DIR / seeds).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / seeds)
                for cohort, (seeds, _) in COHORT_FILES.items()}
-THE_CHARTS = {cohort: json.loads((DATA_DIR / chart).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / chart)
               for cohort, (_, chart) in COHORT_FILES.items()}
 DAYS_PER_YEAR = 365.25
 A_HAEMOGLOBIN = ("hemoglobin", "haemoglobin", "hb")

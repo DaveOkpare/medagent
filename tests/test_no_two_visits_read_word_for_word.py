@@ -1,13 +1,13 @@
 """No two visits of one patient share a summary word for word."""
 
 import collections
-import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_no_two_visits_read_word_for_word import (
     THE_ORDINALS,
     as_a_list,
@@ -56,7 +56,7 @@ def test_the_first_visit_keeps_its_summary_and_the_second_does_not():
 
 def test_no_patient_in_the_corpus_has_two_visits_reading_alike():
     for name in ("patients.json", "patient_eval.json"):
-        for patient in json.loads((ROOT / "src" / "data" / name).read_text()):
+        for patient in read(ROOT / "src" / "data" / name):
             said = collections.Counter(
                 str(entry.get("encounter_summary") or "")
                 for entry in patient.get("expected_event_timeline") or []

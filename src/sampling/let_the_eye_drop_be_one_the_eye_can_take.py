@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_record_name_the_patient_it_belongs_to import every_string_about_the_patient
 
 DATA_DIR = ROOT / "data"
@@ -125,8 +125,8 @@ def the_prose_settled(held: Any) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Take the beta-blocker out of the one record that should never have had it."""
     emr_file, seed_file = COHORT_FILES[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     encounters = emr.get(WHOSE_RECORD) or []
     counted = {"an oral beta-blocker replaced by the drop that was meant":
                the_orders_settled(encounters)}

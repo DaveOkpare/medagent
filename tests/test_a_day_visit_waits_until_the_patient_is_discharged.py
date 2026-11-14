@@ -24,7 +24,6 @@ the visit the record holds under that name and compared with what the note says.
 """
 
 import inspect
-import json
 import re
 import sys
 from pathlib import Path
@@ -34,7 +33,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_a_day_visit_wait_until_the_patient_is_discharged import (
     AMove, AMovingVisit, A_BED, A_RECALLED_ADMISSION, COHORT_FILES, DAYS_IN, THE_ONSET_A_NOTE_DATES,
@@ -44,11 +43,11 @@ from sampling.let_a_day_visit_wait_until_the_patient_is_discharged import (
     the_chats_on_the_day, the_day_a_visit_may_take, the_diagnoses_of, the_other_visits_in,
     the_recalls_re_derived, the_room_before, the_stays_in, the_visit_counted_from, why_it_stays)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / files[1])
               for cohort, files in COHORT_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / files[0])
                for cohort, files in COHORT_FILES.items()}
-THE_CONVERSATIONS = {cohort: json.loads((DATA_DIR / files[2]).read_text(encoding="utf-8"))
+THE_CONVERSATIONS = {cohort: read(DATA_DIR / files[2])
                      for cohort, files in COHORT_FILES.items()}
 A_CHART_WORTH_TRUSTING = 1900
 AN_INTERVAL_IN_THE_CORPUS = 9

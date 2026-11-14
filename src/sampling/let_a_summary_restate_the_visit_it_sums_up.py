@@ -59,7 +59,7 @@ from typing import Dict, List, NamedTuple, Optional, Tuple, Union
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("emr.json", "patients.json"),
@@ -304,8 +304,8 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         How many readings, summaries, vitals, observation rows and orders moved.
     """
     chart_file, record_file = COHORT_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text())
-    records = {one["mrn_no"]: one for one in json.loads((DATA_DIR / record_file).read_text())}
+    charts = read(DATA_DIR / chart_file)
+    records = {one["mrn_no"]: one for one in read(DATA_DIR / record_file)}
     counted = dict.fromkeys(
         ("a weight restated as the chart has it", "a summary written from its own note",
          "a vital brought to the note that measured it", "an observation row brought with it",

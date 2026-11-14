@@ -30,7 +30,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from pathlib import Path
@@ -44,7 +43,7 @@ from sampling.conversation import derive_mandatory_tools
 from sampling.rebalance_corpus_v4 import redistribute_condition
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 from schema.patients import PatientBiodata
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260915
@@ -136,9 +135,9 @@ def rederive_all_mandatory_tools(session_seeds: Dict[str, Any], patients_by_mrn:
 
 
 def migrate_cohort(patients_path: Path, emr_path: Path, sessions_path: Path, rng: random.Random, dry_run: bool) -> None:
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    emr = read(emr_path)
+    session_seeds = read(sessions_path)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
 
     n_renamed = rename_followup_condition(session_seeds, patients_by_mrn)

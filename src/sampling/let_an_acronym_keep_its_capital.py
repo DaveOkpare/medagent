@@ -66,12 +66,11 @@ Usage:
 """
 
 import argparse
-import json
 from collections import Counter
 from typing import Any, Dict, Tuple
 
 import data.encounter_templates  # noqa: F401  importing the package registers every template
-from data.corpus_files import DATA_DIR, write
+from data.corpus_files import DATA_DIR, read, write
 from data.encounter_clinical_library import CLINICAL_TEMPLATES
 
 # What was measured, as the docstring sets it out. A second run reports zero.
@@ -174,7 +173,7 @@ def the_files_restored(dry_run: bool) -> Dict[str, Counter]:
     """
     restored: Dict[str, Counter] = {}
     for path in sorted(DATA_DIR.rglob("*.json")):
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = read(path)
         _, counted = the_record_restored(payload)
         if not counted:
             continue

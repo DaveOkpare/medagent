@@ -1,10 +1,10 @@
 """Each social label matches the life the record describes beside it."""
 
-import json
 from pathlib import Path
 
 import pytest
 
+from data.corpus_files import read
 from schema.patients import EducationLevel, HealthLiteracy, SocioeconomicStatus
 from sampling.patient_biodata_coherence import education_for_occupation  # noqa: F401
 from sampling.let_the_label_match_the_life_it_describes import (
@@ -31,13 +31,13 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
 @pytest.fixture(scope="module")
 def patients():
     """The training cohort."""
-    return json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "patients.json")
 
 
 @pytest.fixture(scope="module")
 def seeds():
     """The training cohort's session seeds."""
-    return json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "session_seeds.json")
 
 
 def _social(patient):
@@ -207,8 +207,8 @@ def test_the_rule_moves_a_lawyer_and_leaves_a_farmer(patients):
 
 # --- the top income bracket, on both sides of the corpus
 def _eval_patients():
-    return json.loads((Path(__file__).resolve().parents[1] / "src" / "data"
-                       / "patient_eval.json").read_text(encoding="utf-8"))
+    return read(Path(__file__).resolve().parents[1] / "src" / "data"
+                       / "patient_eval.json")
 
 
 def test_the_evaluation_cohort_holds_no_upper_income_patient():
@@ -220,8 +220,8 @@ def test_the_evaluation_cohort_holds_no_upper_income_patient():
 
 def test_the_training_cohort_still_holds_the_bracket_it_was_given():
     """Which is why demoting the evaluation side does not take the bracket out of the corpus."""
-    patients = json.loads((Path(__file__).resolve().parents[1] / "src" / "data"
-                           / "patients.json").read_text(encoding="utf-8"))
+    patients = read(Path(__file__).resolve().parents[1] / "src" / "data"
+                           / "patients.json")
     held = [one["mrn_no"] for one in patients
             if _social(one).get("socioeconomic_status") == SocioeconomicStatus.UPPER_INCOME.value]
     assert sorted(held) == sorted(THE_UPPER_BRACKET)
@@ -236,9 +236,7 @@ def test_each_demoted_patient_holds_the_band_its_work_reaches(mrn, band):
 def test_every_band_written_here_is_one_the_corpus_gives_that_work():
     """No band is invented: each is the commonest among other patients doing the same work."""
     from collections import Counter
-    everyone = _eval_patients() + json.loads(
-        (Path(__file__).resolve().parents[1] / "src" / "data" / "patients.json").read_text(
-            encoding="utf-8"))
+    everyone = _eval_patients() + read(Path(__file__).resolve().parents[1] / "src" / "data" / "patients.json")
     by_work = {}
     for one in everyone:
         band = _social(one).get("socioeconomic_status")

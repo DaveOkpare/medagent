@@ -5,9 +5,9 @@ draw. PT000294's haematocrit decided which copy was the draw; PT000495's dischar
 the total, and two of her surviving readings hid a flag behind a band of "Not stated".
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from data.lab_values import outside_range
 from sampling.let_a_blood_count_be_drawn_once import (
     AS_A_COUNT_IS_BANDED,
@@ -35,7 +35,7 @@ IT_STATES_NO_BAND = ("not stated", "none", "not applicable", "")
 
 
 def _cohort(cohort):
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _panels():

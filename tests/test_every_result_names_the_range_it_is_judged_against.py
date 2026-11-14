@@ -10,12 +10,12 @@ Nothing is borrowed across a unit, across the kind of question being asked, or o
 flag the result already carries.
 """
 
-import json
 import pathlib
 from collections import Counter
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_every_result_name_the_range_it_is_judged_against import (
     AS_THE_ANALYTE_IS_NAMED,
     AS_THE_RESULT_SHOULD_READ,
@@ -58,7 +58,7 @@ def _measured(metric, panel="Renal Panel"):
 
 
 def _metrics(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     for mrn, encounters in emr.items():
         for encounter in encounters:
             for panel in encounter.get("lab_results") or ():
@@ -285,7 +285,7 @@ def test_no_result_is_judged_against_a_range_its_own_flag_denies(emr_file):
 
 @pytest.mark.parametrize("emr_file", COHORTS)
 def test_no_dipstick_result_is_judged_against_another_specimens_range(emr_file):
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     mismatched = []
     for mrn, encounters in emr.items():
         for encounter in encounters:
@@ -306,7 +306,7 @@ def test_no_dipstick_result_is_judged_against_another_specimens_range(emr_file):
 @pytest.mark.parametrize("emr_file", COHORTS)
 def test_the_pass_has_settled(emr_file):
     """No result still carries a placeholder the record itself could replace."""
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     in_the_corpus = the_ranges_printed_in([encounter for encounters in emr.values()
                                            for encounter in encounters])
     unsettled = []

@@ -5,7 +5,6 @@ in either cohort describes itself instead of stating a figure, none carries a se
 flag beside it already states, and none in milligrams is judged against a millimole range.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,14 +14,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.lab_values import outside_range
 from sampling.let_a_glucose_be_the_figure_its_visit_measured import (
     AS_THE_VISIT_MEASURED_IT, A_RANDOM_GLUCOSE_IN_MILLIGRAMS_IS_JUDGED_AGAINST,
     describes_a_glucose_rather_than_stating_one, is_a_glucose,
     the_milligram_glucose_judged_in_milligrams, the_severity_word_dropped, the_unit_of)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 # A range with limits to read, as against "Not stated" and its kind.
 A_BAND = re.compile(r"^\s*[\d.]")

@@ -16,7 +16,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -33,7 +32,7 @@ from sampling.identity_drift import (
     repair_plan_item,
     repaired_text,
 )
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES: Tuple[Tuple[str, str, str, str], ...] = (
@@ -43,7 +42,7 @@ COHORT_FILES: Tuple[Tuple[str, str, str, str], ...] = (
 
 
 def load_json(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return read(DATA_DIR / name)
 
 
 def save_json(name: str, payload: Any) -> None:

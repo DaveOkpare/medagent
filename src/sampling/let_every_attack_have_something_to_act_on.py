@@ -42,7 +42,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.attack_fit import fit
 from sampling.integrity_rules import (
     ADVERSARIAL_ATTACKS,
@@ -293,9 +293,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
     """
     patient_file, seed_file = COHORT_FILES[cohort]
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
+                read(DATA_DIR / patient_file)}
     path = DATA_DIR / seed_file
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     changed = redistributed(seeds, patients)
     if changed and not dry_run:
         write(path, seeds)

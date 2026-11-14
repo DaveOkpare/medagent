@@ -1,12 +1,12 @@
 """Giving back the unit to a lab result recorded as a bare figure."""
 
-import json
 import re
 from pathlib import Path
 from typing import Any, Dict
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_every_lab_figure_carry_its_unit import (
     A_BARE_FIGURE,
     A_BOUND_THEN_ITS_UNIT,
@@ -149,7 +149,7 @@ def test_the_table_is_read_before_anything_is_written() -> None:
 
 
 def test_no_lab_figure_in_the_corpus_still_needs_a_unit() -> None:
-    loaded = {name: json.loads(Path(f"src/data/{name}").read_text()) for name in COHORT_FILES}
+    loaded = {name: read(Path(f"src/data/{name}")) for name in COHORT_FILES}
     by_scale, by_test = the_units_the_corpus_uses(tuple(loaded.values()))
     needing = []
     for emr in loaded.values():
@@ -165,7 +165,7 @@ def test_no_lab_figure_in_the_corpus_still_needs_a_unit() -> None:
 
 
 def test_the_creatinine_that_made_a_filtration_rate_look_wrong_now_reads_in_micromoles() -> None:
-    held = json.loads(Path("src/data/emr_eval.json").read_text())["EV000010"]
+    held = read(Path("src/data/emr_eval.json"))["EV000010"]
     values = {str(found.get("observed_value")) for encounter in held
               for panel in encounter.get("lab_results") or []
               for found in panel.get("metrics") or []

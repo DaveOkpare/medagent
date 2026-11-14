@@ -5,9 +5,9 @@ and four were not. The detector keeps the distinction, and the records whose des
 right stay named here so a change to either side shows up.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_an_injury_be_to_a_limb_the_record_has import (
     AS_THE_SIDE_READS,
     THE_CODED_NAME,
@@ -30,8 +30,8 @@ WHOSE_DESCRIPTION_PRECEDES_THE_AMPUTATION = {"PT000093", "PT000284", "PT000475"}
 
 def _cohort(cohort):
     patients_file, emr_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file))
 
 
 def test_no_visit_injures_a_limb_the_record_had_already_removed():

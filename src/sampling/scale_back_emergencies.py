@@ -27,7 +27,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from collections import Counter
@@ -36,7 +35,7 @@ from typing import Any, Dict, List, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from schema.base import TriageOutcome, derive_triage_category
 from schema.patients import PatientBiodata
@@ -186,8 +185,8 @@ def scale_cohort(cohort: str, dry_run: bool) -> Counter:
         Counter of what was scaled back.
     """
     patient_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    seeds = read(DATA_DIR / seed_file)
     tally: Counter = Counter()
     for patient in patients:
         seed = seeds.get(patient["mrn_no"])

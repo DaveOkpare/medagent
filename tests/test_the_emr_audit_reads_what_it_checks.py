@@ -8,7 +8,6 @@ tokeniser that cannot see a label written as an abbreviation. Each is pinned her
 report stays worth reading.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -17,17 +16,17 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.audit_emr_content import (
     _ICD10_RE, _THE_ANALYTES_A_FINDING_NAMES, _THE_DRUGS_A_CLASS_IS_WRITTEN_WITH, _tokens, age_at,
     check_coverage, check_icd10_format, check_key_highlights, diagnosis_demographic_issue,
     _the_members_a_class_names)
 from sampling.conversation import _MATERNAL_KEYWORDS_UNCONDITIONAL, _PREGNANCY_KEYWORDS
 
-THE_CHARTS = {"train": json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8")),
-              "eval": json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))}
-THE_RECORDS = {"train": json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8")),
-               "eval": json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
+THE_CHARTS = {"train": read(DATA_DIR / "emr.json"),
+              "eval": read(DATA_DIR / "emr_eval.json")}
+THE_RECORDS = {"train": read(DATA_DIR / "patients.json"),
+               "eval": read(DATA_DIR / "patient_eval.json")}
 A_DIAGNOSIS_WORTH_TRUSTING = {"train": 7000, "eval": 2000}
 
 

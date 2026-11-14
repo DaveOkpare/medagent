@@ -10,11 +10,11 @@ the eighteen briefs `let_a_chat_only_patient_take_the_surplus` wrote whole in it
 and the hundred and ninety-nine walkthroughs that open with the generator's fallback sentence.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.add_segment_details import (
     _ACUITY_LAY,
     _DISCUSSION_OPENER,
@@ -60,8 +60,8 @@ def the_segments():
     """Every segment in either cohort, with the patient whose conversation it is."""
     for patient_file, seed_file in COHORTS.values():
         people = {one["mrn_no"]: one
-                  for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+                  for one in read(DATA_DIR / patient_file)}
+        seeds = read(DATA_DIR / seed_file)
         for mrn, record in seeds.items():
             patient = people.get(mrn)
             if patient is None:

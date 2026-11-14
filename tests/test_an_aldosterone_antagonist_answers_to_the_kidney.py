@@ -5,12 +5,12 @@ giving spironolactone to a kidney the same chart measures as failed, the three c
 the prose alone, and the three orders the creatinine acquits.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_aldosterone_antagonist_answer_to_the_kidney import (
     AN_ALDOSTERONE_ANTAGONIST,
     AS_THE_HIGHLIGHT_SHOULD_READ,
@@ -54,8 +54,8 @@ A_COHORT_WORTH_TRUSTING = 1900
 def the_cohorts():
     """Every cohort as its patients and their charts."""
     for patient_file, chart_file in COHORT_FILES:
-        yield (json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+        yield (read(DATA_DIR / patient_file),
+               read(DATA_DIR / chart_file))
 
 
 def the_orders_a_failed_kidney_forbids():
@@ -117,7 +117,7 @@ def test_no_passage_the_roster_rewrote_still_reads_the_old_way():
 
 def test_every_highlight_naming_the_drug_is_off_a_visit_that_no_longer_orders_it():
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+                read(DATA_DIR / "patients.json")}
     for row in AS_THE_HIGHLIGHT_SHOULD_READ:
         planned = the_planned_visit_of(patients[row.mrn], row.index)
         highlights = (planned.get("key_highlights") or {}).get("medication_highlights") or []
@@ -158,7 +158,7 @@ def test_the_class_level_highlights_are_left_because_their_conditional_covers_it
 def test_the_three_orders_the_creatinine_acquits_are_still_there():
     """Both records carry a stage 5 on their list, and both measure a working kidney at the visit that
     orders the drug -- a rate of 102 and 106 beside a creatinine of 89 and 69."""
-    charts = json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr_eval.json")
     kept = 0
     for mrn, indices in (("EV000055", (1, 2)), ("EV000154", (1,))):
         for index in indices:

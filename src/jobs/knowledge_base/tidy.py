@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.knowledge_base.page_text import NOT_A_WEB_PAGE, is_the_guidance, tidied
 from jobs.knowledge_base.run import A_SECTION_IS_AT_LEAST, KNOWLEDGE_BASE
 
@@ -84,7 +84,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    held = json.loads(KNOWLEDGE_BASE.read_text(encoding="utf-8"))
+    held = read(KNOWLEDGE_BASE)
     cleaned, counts = tidy(held)
     if not arguments.dry_run:
         write(KNOWLEDGE_BASE, cleaned)

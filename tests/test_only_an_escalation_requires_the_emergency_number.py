@@ -7,7 +7,6 @@ rule offers the tool to a session that triages someone, so it moved to the suppl
 another segment of the session does and left the namespace where none does.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -16,14 +15,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.add_segment_details import as_the_tools_read
 from sampling.let_only_an_escalation_require_the_emergency_number import (
     THE_EMERGENCY_NUMBER, the_brief_without_the_number, the_namespace_offering_the_number)
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 from sampling.supplementary_tools import OFFERED_IN_ORDER
 
-THE_SEEDS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_SEEDS = {name: read(DATA_DIR / f"{name}.json")
              for name in ("session_seeds", "session_seeds_eval")}
 AS_THE_NUMBER_IS_READ = "find the emergency number that applies where the patient actually is"
 # The triage categories of a conversation that sends someone somewhere today.

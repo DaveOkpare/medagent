@@ -36,7 +36,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 
 DATA_DIR = ROOT / "data"
@@ -143,7 +143,7 @@ def apart(panel: Dict[str, Any]) -> Optional[str]:
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
     """Read one cohort's composite lines apart, counting what each one was."""
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    chart = read(path)
     counts: Dict[str, int] = {}
     for events in chart.values():
         for event in events:

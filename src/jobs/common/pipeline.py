@@ -29,6 +29,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 from .config import BatchJobConfig
 from .io_utils import new_run_dir, read_jsonl, write_jsonl
+from data.corpus_files import read
 from .openai_batch_client import (
     download_batch_errors,
     download_batch_output,
@@ -146,7 +147,7 @@ def retry_stage(stage_name: str, stage_dir: Path, run_dir: Path,
     if not unresolved_path.exists():
         print(f"[{stage_name}] {unresolved_path} does not exist -- run `collect` on this run first.")
         return None
-    wanted = {entry["custom_id"] for entry in json.loads(unresolved_path.read_text(encoding="utf-8"))}
+    wanted = {entry["custom_id"] for entry in read(unresolved_path)}
     if not wanted:
         print(f"[{stage_name}] Nothing unresolved in {run_dir}.")
         return None
@@ -174,7 +175,7 @@ def collect_stage(run_dir: Path, parse_and_merge_fn: Callable[[Path], Tuple[int,
                    poll_interval_seconds: int = 30) -> None:
     config = config or BatchJobConfig()
     run_dir = Path(run_dir)
-    state = json.loads((run_dir / "batch_state.json").read_text(encoding="utf-8"))
+    state = read(run_dir / "batch_state.json")
     client = get_client(config)
 
     batch = poll_batch(client, state["batch_id"], poll_interval_seconds=poll_interval_seconds) if wait \

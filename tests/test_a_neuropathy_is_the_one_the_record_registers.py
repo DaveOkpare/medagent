@@ -13,6 +13,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_neuropathy_be_the_one_the_record_registers import (
     AS_A_DIAGNOSIS_NAMES_IT,
     AS_A_RESULT_IS_READ,
@@ -41,21 +42,20 @@ THE_DIABETIC_KIND = re.compile(r"(?<!non-)(?<!non\u2011)diabetic", re.I)
 @functools.lru_cache(maxsize=None)
 def _chart():
     """Read the one record's chart once."""
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))[WHOSE_RECORD_IT_IS]
+    return read(DATA_DIR / "emr.json")[WHOSE_RECORD_IT_IS]
 
 
 @functools.lru_cache(maxsize=None)
 def _patient():
     """Read the one record's header once."""
-    return next(one for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
+    return next(one for one in read(DATA_DIR / "patients.json")
                 if one["mrn_no"] == WHOSE_RECORD_IT_IS)
 
 
 @functools.lru_cache(maxsize=None)
 def _seed():
     """Read the one record's sessions once."""
-    return json.loads((DATA_DIR / "session_seeds.json").read_text(
-        encoding="utf-8"))[WHOSE_RECORD_IT_IS]
+    return read(DATA_DIR / "session_seeds.json")[WHOSE_RECORD_IT_IS]
 
 
 def _visit(at):

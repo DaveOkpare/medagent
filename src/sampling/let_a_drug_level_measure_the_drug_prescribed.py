@@ -67,7 +67,7 @@ from typing import Any, Dict, NamedTuple, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_epilepsy_record_be_epilepsy_throughout import loosely, the_one_span
 
 DATA_DIR = ROOT / "data"
@@ -538,9 +538,9 @@ def the_metric_removed(events: Any, row: AsTheMetricShouldGo) -> bool:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's drug levels measure the drugs prescribed."""
     patient_file, chart_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    charts = read(DATA_DIR / chart_file)
+    seeds = read(DATA_DIR / seed_file)
     by_mrn = {patient["mrn_no"]: patient for patient in patients}
     counted = {"levels measuring a drug nobody prescribed": 0,
                "passages arguing from them": 0,

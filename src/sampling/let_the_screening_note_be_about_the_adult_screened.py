@@ -34,7 +34,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -44,7 +43,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"),
@@ -272,8 +271,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     patient_file, emr_file = COHORT_FILES[cohort]
     patient_path = DATA_DIR / patient_file
     emr_path = DATA_DIR / emr_file
-    patients = json.loads(patient_path.read_text(encoding="utf-8"))
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    patients = read(patient_path)
+    emr = read(emr_path)
     tally: Counter = Counter()
     in_the_chart = (the_readings_applied(emr, tally) + the_diagnoses_renamed(emr, tally)
                     + the_child_measures_cleared(patients, emr, tally))

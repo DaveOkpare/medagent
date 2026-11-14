@@ -49,7 +49,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from functools import lru_cache
@@ -65,7 +64,7 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 from semantic_checks import condition_tokens
 
 from data.condition_profiles import CONDITION_PROFILES
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 DATA_DIR = ROOT / "data"
@@ -849,8 +848,8 @@ def correct(dry_run: bool) -> Counters:
     Returns:
         What was corrected, and any row that could not be anchored at all.
     """
-    patients = json.loads(PATIENT_FILE.read_text(encoding="utf-8"))
-    emr = json.loads(EMR_FILE.read_text(encoding="utf-8"))
+    patients = read(PATIENT_FILE)
+    emr = read(EMR_FILE)
     counted = Counters(Counter(), Counter())
     changed = the_prose_corrected(emr, A_DIAGNOSIS_THAT_LEAKED_BACKWARDS,
                                   "a condition named before the chart diagnosed it", counted)

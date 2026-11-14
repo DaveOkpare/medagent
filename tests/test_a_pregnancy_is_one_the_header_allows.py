@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_a_pregnancy_be_one_the_header_allows import (
     AS_THE_HEADER_SHOULD_READ,
@@ -40,8 +41,8 @@ A_COHORT_WORTH_TRUSTING = 1900
 def the_cohorts():
     """Every cohort as its patients and their charts."""
     for patient_file, chart_file in COHORT_FILES:
-        yield (json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+        yield (read(DATA_DIR / patient_file),
+               read(DATA_DIR / chart_file))
 
 
 def the_visits_coding_an_incidental_pregnancy():
@@ -93,7 +94,7 @@ def test_the_census_the_docstring_states_adds_up():
 
 
 def test_the_withdrawn_pregnancy_is_off_the_visit_that_coded_it():
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     for row in AS_THE_PREGNANCY_IS_WITHDRAWN:
         visit = the_visit_at(charts.get(row.mrn), row.index)
         names = [str(one.get("name") or "")
@@ -104,10 +105,10 @@ def test_the_withdrawn_pregnancy_is_off_the_visit_that_coded_it():
 
 def test_the_withdrawn_pregnancy_was_named_nowhere_else_in_its_record():
     """The phrase is a shared template, so the reading is of that record and not of the corpus."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
-    seeds = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+                read(DATA_DIR / "patients.json")}
+    seeds = read(DATA_DIR / "session_seeds.json")
     for row in AS_THE_PREGNANCY_IS_WITHDRAWN:
         for held in (charts.get(row.mrn), patients.get(row.mrn), seeds.get(row.mrn)):
             said = json.dumps(held, ensure_ascii=False).lower()
@@ -117,7 +118,7 @@ def test_the_withdrawn_pregnancy_was_named_nowhere_else_in_its_record():
 
 def test_the_moved_header_says_she_is_pregnant():
     patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+                read(DATA_DIR / "patients.json")}
     for row in AS_THE_HEADER_SHOULD_READ:
         assert patients[row.mrn]["pregnancy_status"] == row.instead
         assert row.instead == A_HEADER_SAYING_SHE_IS_PREGNANT
@@ -125,7 +126,7 @@ def test_the_moved_header_says_she_is_pregnant():
 
 def test_the_moved_header_belongs_to_the_record_whose_prose_rests_on_it():
     """Three sentences of her admission rest on the gestation, which is why the header moved."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     for row in AS_THE_HEADER_SHOULD_READ:
         said = json.dumps(charts[row.mrn], ensure_ascii=False).lower()
         assert "gestation" in said

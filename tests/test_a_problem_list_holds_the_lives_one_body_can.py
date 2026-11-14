@@ -12,10 +12,10 @@ twelve records hold three and none holds more. The diabetic fold that lets the s
 stand is held to the one record it was measured on, so it cannot quietly start excusing others.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from sampling.let_a_problem_list_hold_the_lives_one_body_can import (
     AN_ILLNESS_THE_RECORD_LETS_GO,
     AT_MOST_THIS_MANY_LIVES,
@@ -42,9 +42,9 @@ THE_LIVES_EACH_THINNED_RECORD_KEEPS = {"PT000220": 2, "PT000428": 2}
 
 def _cohort(cohort):
     patients_file, emr_file, seeds_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / patients_file),
+            read(DATA_DIR / emr_file),
+            read(DATA_DIR / seeds_file))
 
 
 def _every_patient():
@@ -145,7 +145,7 @@ def test_no_session_still_discusses_a_topic_the_record_let_go():
 
 
 def test_no_recap_names_a_topic_its_session_no_longer_discusses():
-    recaps = json.loads((DATA_DIR / "past_session_summaries.json").read_text(encoding="utf-8"))
+    recaps = read(DATA_DIR / "past_session_summaries.json")
     for row in A_SEGMENT_THAT_GOES:
         for summary in recaps.get(row.mrn) or ():
             if str(summary["session_id"]) != row.session:
@@ -173,7 +173,7 @@ def test_a_session_that_lost_a_conversation_counts_the_turns_it_has_left():
 
 
 def test_no_recap_names_a_session_its_record_no_longer_has():
-    recaps = json.loads((DATA_DIR / "past_session_summaries.json").read_text(encoding="utf-8"))
+    recaps = read(DATA_DIR / "past_session_summaries.json")
     for cohort in COHORTS:
         _, _, seeds = _cohort(cohort)
         for mrn, record in seeds.items():

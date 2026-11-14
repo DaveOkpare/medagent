@@ -48,7 +48,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_PATIENTS = {"main": "patients.json", "eval": "patient_eval.json"}
@@ -211,7 +211,7 @@ def the_occupations_a_schooling_cannot_reach(patients: List[Dict[str, Any]]) -> 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Restate one cohort's disagreeing pairs, counting each by the field that moved."""
     path = DATA_DIR / COHORT_PATIENTS[cohort]
-    patients = json.loads(path.read_text(encoding="utf-8"))
+    patients = read(path)
     by_mrn = {patient["mrn_no"]: patient for patient in patients}
     counted = {"a schooling raised to the post it states": 0,
                "an occupation caught up with the school the child is in": 0}

@@ -1,12 +1,12 @@
 """A visit's background is its own patient's, and no segment describes the impossible."""
 
-import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from sampling.let_the_background_be_the_patients_own import (
     SOMEBODY_ELSE_S_BACKGROUND,
     THEIR_OWN_BACKGROUND,
@@ -67,7 +67,7 @@ def test_pre_eclampsia_for_a_woman_who_is_not_pregnant_becomes_a_question():
 
 def test_no_record_in_the_corpus_borrows_that_background_without_the_disease():
     for patients_file in ("patients.json", "patient_eval.json"):
-        for patient in json.loads((ROOT / "src" / "data" / patients_file).read_text()):
+        for patient in read(ROOT / "src" / "data" / patients_file):
             has = any("alzheim" in named.lower()
                       for named in patient.get("medical_conditions") or [])
             for entry in patient.get("expected_event_timeline") or []:

@@ -52,7 +52,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 WHOSE_WEIGHT_IT_IS = "PT000454"
@@ -418,8 +418,8 @@ def the_profile_settled(profiles: List[Dict[str, Any]]) -> Dict[str, int]:
 def _settle(dry_run: bool) -> Dict[str, Dict[str, int]]:
     """Let the preterm chart and its profile follow the birth weight the note states."""
     chart_path, profile_path = DATA_DIR / CHART_FILE, DATA_DIR / PROFILE_FILE
-    chart = json.loads(chart_path.read_text(encoding="utf-8"))
-    profiles = json.loads(profile_path.read_text(encoding="utf-8"))
+    chart = read(chart_path)
+    profiles = read(profile_path)
     charted, profiled = the_chart_settled(chart), the_profile_settled(profiles)
     if not dry_run:
         if charted:

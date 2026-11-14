@@ -12,6 +12,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_recap_quote_the_illness_its_visit_recorded import (
     AS_THE_RECAP_SHOULD_READ,
     A_RECAP_QUOTES_IT,
@@ -38,11 +39,11 @@ A_NAME_THE_RECORD_HOLDS_ABOVE = 0.72
 def the_cohorts():
     """Every cohort as its patients by number, its charts and its conversations."""
     for cohort, (patient_file, chart_file, seed_file) in COHORT_FILES.items():
-        patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patient_file)
         yield (cohort,
                {patient["mrn_no"]: patient for patient in patients},
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+               read(DATA_DIR / chart_file),
+               read(DATA_DIR / seed_file))
 
 
 def the_diagnoses_of(patient, events):

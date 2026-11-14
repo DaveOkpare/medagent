@@ -6,7 +6,6 @@ panels hold something else -- including four creatinines an audit had suppressed
 analyte printed before them carried a comparator of its own.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -16,11 +15,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_the_renal_line_read_the_panel_it_sits_under import (
     AS_THE_NOTE_READS, AsTheNoteReads, the_note_corrected)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 BESIDE = chr(0x202F)
 STATES_A_CREATININE = re.compile(

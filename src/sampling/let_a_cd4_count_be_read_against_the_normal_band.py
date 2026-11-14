@@ -30,7 +30,7 @@ from typing import Any, Dict, NamedTuple, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 
 DATA_DIR = ROOT / "data"
@@ -100,7 +100,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         What moved, by reason.
     """
     emr_path = DATA_DIR / COHORT_FILES[cohort]
-    emr = json.loads(emr_path.read_text())
+    emr = read(emr_path)
     moved = sum(the_band_settled(emr[row.mrn], row) for row in AS_THE_BAND_READS
                 if row.cohort == cohort and row.mrn in emr)
     if moved and not dry_run:

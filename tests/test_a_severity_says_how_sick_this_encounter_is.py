@@ -18,18 +18,18 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_severity_say_how_sick_this_encounter_is import (
     AS_THE_ENCOUNTER_IS_READ, AS_THE_SUMMARY_IS_REWRITTEN, CHART_FILES, RECORD_FILES, SEED_FILES,
     WHERE_THE_ACUITY_IS, WHERE_THE_BRIEF_IS, WHERE_THE_SEVERITY_IS, WHERE_THE_SUMMARY_IS,
     planned_as_the_encounter, quoted, read_as_the_encounter, rewritten, the_plan_item_at,
     the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in RECORD_FILES.items()}
-THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_SEEDS = {cohort: read(DATA_DIR / filename)
              for cohort, filename in SEED_FILES.items()}
 A_VISIT_WORTH_TRUSTING = {"train": 7000, "eval": 2000}
 # Where a patient too sick for a clinic cannot be managed.

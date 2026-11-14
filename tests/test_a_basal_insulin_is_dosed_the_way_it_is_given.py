@@ -6,12 +6,12 @@ one of those records orders the drug in units once daily, so the order settled e
 """
 
 import functools
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_basal_insulin_be_dosed_the_way_it_is_given import (
     AS_THE_DOSE_IS_WRITTEN,
     AS_THE_LADDER_READS,
@@ -34,7 +34,7 @@ ITS_OWN_DOSE = re.compile(rf"{THE_DRUG}\b[^,;.\n]{{0,45}}", re.I)
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _the_visit(row):

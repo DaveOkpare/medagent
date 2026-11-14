@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_speech_record_name_the_life_the_patient_has import (
     AS_THE_HISTORY_SHOULD_READ,
     AS_THE_SUMMARY_SHOULD_READ,
@@ -51,11 +52,11 @@ A_GROWN_UP_IS = 18.0
 def the_cohorts():
     """Every cohort as its patients by number, its charts and its conversations."""
     for cohort, (patient_file, chart_file, seed_file) in COHORT_FILES.items():
-        patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+        patients = read(DATA_DIR / patient_file)
         yield (cohort,
                {patient["mrn_no"]: patient for patient in patients},
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+               read(DATA_DIR / chart_file),
+               read(DATA_DIR / seed_file))
 
 
 def the_speech_summaries():
@@ -215,7 +216,7 @@ def test_a_service_offered_in_either_setting_is_left_alone():
 
 def test_the_toddlers_visit_no_longer_reads_as_an_older_childs():
     """Isaac is three: no reading aloud, no school, and no history longer than he has spoken."""
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     note = the_note_of(charts["PT000408"], "PT000408", 16)
     written = " ".join(str(value) for value in note.values())
     assert "read aloud" not in written

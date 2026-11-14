@@ -34,7 +34,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -43,7 +42,7 @@ from typing import Any, Dict, List, Sequence
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import as_the_tools_read
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 from sampling.supplementary_tools import OFFERED_IN_ORDER, TRIAGE_DISCUSSIONS
@@ -203,7 +202,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
         What was corrected.
     """
     seed_file = SEED_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seed_file)
     tally: Counter = Counter()
     if sum(the_record_corrected(record, tally) for record in seeds.values()) and not dry_run:
         write(DATA_DIR / seed_file, seeds)

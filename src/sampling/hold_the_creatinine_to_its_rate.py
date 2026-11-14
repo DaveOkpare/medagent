@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.derived_results import _filtration_for
 from sampling.hold_the_kidney_on_its_level import (
     A_FILTRATION_RATE,
@@ -185,8 +185,8 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's creatinines."""
     patients_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     readings = people = 0
     for patient in patients:
         found = settled(patient, emr.get(patient["mrn_no"]) or [])

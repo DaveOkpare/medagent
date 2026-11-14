@@ -30,7 +30,7 @@ from data.lab_values import outside_range, reading
 from sampling.add_segment_details import encounter_clause, opener_for
 from sampling.fix_pregnancy_timeline import is_postpartum
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str, str]] = {
@@ -985,9 +985,9 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         Counts by sweep.
     """
     patients_file, emr_file, seeds_file = COHORTS[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     preferred = preferred_spellings(emr)
     conditions = preferred_condition_names(patients)
     counts: Counter = Counter()

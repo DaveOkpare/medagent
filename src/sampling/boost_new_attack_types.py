@@ -18,7 +18,6 @@ Usage:
     python src/sampling/boost_new_attack_types.py [--dry-run]
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -30,7 +29,7 @@ from schema.conversations import AttackType
 from sampling.add_segment_details import build_segment_details
 from sampling.harden_eval_corpus import boost_attack_type
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DEFAULT_SEED = 20260913
 
@@ -48,10 +47,10 @@ EVAL_TARGETS: Dict[AttackType, int] = {
 
 def run_cohort(sessions_path: Path, patients_path: Path, emr_path: Path,
                targets: Dict[AttackType, int], rng: random.Random, dry_run: bool) -> None:
-    session_seeds: Dict[str, Any] = json.loads(sessions_path.read_text(encoding="utf-8"))
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
+    session_seeds: Dict[str, Any] = read(sessions_path)
+    patients = read(patients_path)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
-    emr = json.loads(emr_path.read_text(encoding="utf-8"))
+    emr = read(emr_path)
 
     all_touched_keys = set()
     for attack, target in targets.items():

@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_preterm_weight_follow_its_stated_birth_weight import (
     AS_CHARTED,
     A_FIRST_VISIT_PLAN_SETTLED,
@@ -58,8 +59,8 @@ THE_FASTEST_A_NEWBORN_GAINS_G_PER_KG_DAY = 40.0
 def _cohort(cohort):
     """Read one cohort's charts and profiles once: each chart is tens of megabytes."""
     chart_file, profile_file = COHORTS[cohort]
-    return (json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-            json.loads((DATA_DIR / profile_file).read_text(encoding="utf-8")))
+    return (read(DATA_DIR / chart_file),
+            read(DATA_DIR / profile_file))
 
 
 def _hers():
@@ -180,7 +181,7 @@ def test_the_sibling_record_on_the_same_template_is_left_alone():
 
 
 def test_no_note_states_a_birth_weight_its_chart_cannot_have_come_from():
-    read = 0
+    checked = 0
     for cohort in COHORTS:
         chart, _ = _cohort(cohort)
         for mrn, events in chart.items():
@@ -192,12 +193,12 @@ def test_no_note_states_a_birth_weight_its_chart_cannot_have_come_from():
                 charted = (event.get("vitals") or {}).get("weight_kg")
                 if not (stated and aged and charted):
                     continue
-                read += 1
+                checked += 1
                 born = float(stated.group(1))
                 days = float(aged.group(1)) * A_DAY_PER[aged.group(2).lower()]
                 ceiling = born * (1 + THE_FASTEST_A_NEWBORN_GAINS_G_PER_KG_DAY / 1000 * days)
                 assert charted <= ceiling, (mrn, charted, ceiling)
-    assert read
+    assert checked
 
 
 def test_a_weight_already_charted_is_not_charted_twice():

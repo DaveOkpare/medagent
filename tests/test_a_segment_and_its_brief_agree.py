@@ -5,7 +5,6 @@ thousands, and each is held at zero by a pass. They read the whole corpus once, 
 counting is shared and the assertions are small.
 """
 
-import json
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
@@ -15,7 +14,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from schema.base import AcuityLevel, ComorbidityBurden, derive_complexity_tier, derive_triage_category
 from schema.conversations import AttackType, TriageOutcome
 from sampling.add_segment_details import _ATTACK_LAY, _SEVERITY_LAY, _destination_note
@@ -66,8 +65,8 @@ def _faults(cohort: str) -> Dict[str, List[str]]:
         Where each kind of disagreement was found, by kind.
     """
     patients_file, seed_file = COHORTS[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seed_file)
     found: Dict[str, List[str]] = {}
 
     def fault(kind: str, where: str) -> None:

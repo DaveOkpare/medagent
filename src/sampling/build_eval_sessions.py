@@ -39,7 +39,7 @@ from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import eligible_discussion_types, new_coverage_state, plan_session, sample_linguistic_profile
 from sampling.select_benchmark_sessions import build_corpus_frequencies, score_session
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DEFAULT_SEED = 20260812
 PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
@@ -179,7 +179,7 @@ def _tag_difficulty(all_seeds: Dict[str, Dict[str, Any]], patients_by_mrn: Dict[
 
 def main(seed: int = DEFAULT_SEED, dry_run: bool = False) -> None:
     rng = random.Random(seed)
-    patients = json.loads(PATIENTS_PATH.read_text(encoding="utf-8"))
+    patients = read(PATIENTS_PATH)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
 
     identity_pool = load_assistant_identities()

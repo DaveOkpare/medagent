@@ -10,6 +10,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_sign_be_one_the_patient_could_show import (
     AS_AN_ADULT_IS_WARNED,
     AS_THE_CHEST_IS_EXAMINED,
@@ -38,10 +39,8 @@ def years_before(offset):
 def the_charts():
     """Every cohort's chart and the ages its visits were at."""
     for cohort, chart_file in CHART_FILES.items():
-        chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-        patients = json.loads(
-            (DATA_DIR / ("patients.json" if cohort == "train" else "patient_eval.json")
-             ).read_text(encoding="utf-8"))
+        chart = read(DATA_DIR / chart_file)
+        patients = read(DATA_DIR / ("patients.json" if cohort == "train" else "patient_eval.json"))
         ages = {one["mrn_no"]: float(one.get("age") or 0) for one in patients}
         yield cohort, chart, ages
 
@@ -59,7 +58,7 @@ def every_adult_note():
 
 @pytest.fixture(scope="module")
 def charts():
-    return {cohort: json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return {cohort: read(DATA_DIR / name)
             for cohort, name in CHART_FILES.items()}
 
 

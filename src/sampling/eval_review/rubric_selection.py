@@ -11,11 +11,12 @@ tool was called with a particular argument. Those are ours to verify, not a doct
 including them would spend reviewer attention on the wrong thing.
 """
 
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+
+from data.corpus_files import read
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 GENERAL_ASSISTANT = DATA_DIR / "general_rubrics_ai_agent.json"
@@ -70,7 +71,7 @@ def _is_clinical(entry: Dict[str, Any]) -> bool:
 
 def assistant_rubrics() -> List[RubricSet]:
     """The criteria that judge the assistant's clinical conduct, grouped by what they cover."""
-    general = clinical_criteria(json.loads(GENERAL_ASSISTANT.read_text(encoding="utf-8")))
+    general = clinical_criteria(read(GENERAL_ASSISTANT))
     return _grouped_by_category(general)
 
 
@@ -83,7 +84,7 @@ def rubrics_by_conversation_type(agent: str) -> List[RubricSet]:
     Returns:
         One set per conversation type that has any clinical criteria.
     """
-    themes = json.loads(THEME_RUBRICS.read_text(encoding="utf-8"))
+    themes = read(THEME_RUBRICS)
     sets = []
     for theme, lists in themes.items():
         criteria = clinical_criteria(lists.get(agent, []))

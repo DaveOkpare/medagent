@@ -38,10 +38,9 @@ E11.9, which is what the corpus's other 660 records of type 2 diabetes are coded
 """
 
 import argparse
-import json
 from typing import Any, Dict, NamedTuple, Tuple
 
-from data.corpus_files import DATA_DIR, write
+from data.corpus_files import DATA_DIR, read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 THE_PATIENT_BEING_RENAMED = "EV000127"
@@ -202,7 +201,7 @@ def the_files_renamed(dry_run: bool) -> Dict[str, int]:
     moved: Dict[str, int] = {}
     for filename in WHERE_HIS_RECORD_IS_KEPT_BY_MRN + WHERE_HIS_RECORD_IS_LISTED:
         path = DATA_DIR / filename
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = read(path)
         _, counted = the_record_renamed(his_record_in(payload))
         moved[filename] = counted
         if counted and not dry_run:

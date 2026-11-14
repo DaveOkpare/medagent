@@ -4,6 +4,7 @@ from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_link_point_at_the_right_visit import (
     A_NEW_PRESENTATION,
     A_VISIT_IS_CITED_BY_AT_MOST,
@@ -243,7 +244,6 @@ def test_what_a_record_cites_is_one_comparable_value() -> None:
 
 # ---- the invariants, asserted against the stored cohorts -----------------------------------------
 
-import json
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -252,8 +252,8 @@ COHORTS = (("emr.json", "session_seeds.json"), ("emr_eval.json", "session_seeds_
 
 @pytest.fixture(scope="module")
 def stored() -> List[tuple]:
-    return [(json.loads((DATA_DIR / emr).read_text(encoding="utf-8")),
-             json.loads((DATA_DIR / seeds).read_text(encoding="utf-8")))
+    return [(read(DATA_DIR / emr),
+             read(DATA_DIR / seeds))
             for emr, seeds in COHORTS]
 
 

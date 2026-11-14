@@ -39,7 +39,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range, reading
 from sampling.hold_the_kidney_on_its_level import CREATININE, LEADING_NUMBER, _value_of
 from sampling.let_the_note_name_only_the_illnesses_the_record_holds import the_visit
@@ -592,8 +592,8 @@ def the_passages_corrected(encounters: Dict[str, Any], cohort: str) -> Dict[str,
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's ureas and the passages built on them."""
     emr_file, patient_file = COHORT_FILES[cohort]
-    encounters = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    encounters = read(DATA_DIR / emr_file)
+    patients = read(DATA_DIR / patient_file)
     changed: Dict[str, int] = {}
     for patient in patients:
         for name, found in settled(patient, encounters.get(patient["mrn_no"]) or []).items():

@@ -1,9 +1,9 @@
 """The guideline documents attached to each topic a segment can need at run time."""
 
-import json
 
 import pytest
 
+from data.corpus_files import read
 from sampling.curate_kb_documents import (
     KB_TOPICS_PATH,
     STATPEARLS_CHAPTERS,
@@ -15,7 +15,7 @@ from sampling.curate_kb_documents import (
 
 @pytest.fixture(scope="module")
 def worklist():
-    return json.loads(KB_TOPICS_PATH.read_text(encoding="utf-8"))
+    return read(KB_TOPICS_PATH)
 
 
 def test_a_who_topic_gets_its_fact_sheet():

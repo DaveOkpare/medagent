@@ -19,7 +19,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from pathlib import Path
@@ -34,7 +33,7 @@ from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import derive_mandatory_tools
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260922
@@ -100,8 +99,8 @@ def _regenerate_one(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[
 
 
 def run_cohort(patients_path: Path, sessions_path: Path, rng: random.Random, dry_run: bool) -> None:
-    patients = json.loads(patients_path.read_text(encoding="utf-8"))
-    session_seeds = json.loads(sessions_path.read_text(encoding="utf-8"))
+    patients = read(patients_path)
+    session_seeds = read(sessions_path)
     patients_by_mrn = {p["mrn_no"]: p for p in patients}
 
     n_rederived = rederive_all(session_seeds, patients_by_mrn, rng)

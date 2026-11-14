@@ -52,7 +52,7 @@ from typing import Any, Dict, FrozenSet, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.add_segment_details import _SEVERITY_LAY
 from sampling.integrity_rules import RETRIEVAL_TYPES
 from sampling.let_the_brief_say_what_the_segment_holds import the_severity_reading
@@ -219,9 +219,9 @@ def the_record_graded(mrn: str, encounters: Any, record: Dict[str, Any]) -> Dict
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Grade one cohort's look-backs by the visits they are about."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    encounters = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    encounters = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted = {"look-backs graded by the visit they are about": 0,
                "briefs whose severity clause followed the field": 0,
                "left by hand because the segment under-names its visit": 0}

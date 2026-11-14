@@ -40,7 +40,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.integrity_rules import repeated_one_off_events
 
 DATA_DIR = ROOT / "data"
@@ -272,7 +272,7 @@ def the_record_settled(mrn: str, encounters: List[Dict[str, Any]]) -> Dict[str, 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Make one cohort's second episodes say they are second episodes."""
     emr_file = COHORT_FILES[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
     counted: Dict[str, int] = {}
     for mrn, encounters in emr.items():
         for name, how_many in the_record_settled(mrn, encounters).items():

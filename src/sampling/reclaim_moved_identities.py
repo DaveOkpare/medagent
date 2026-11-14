@@ -21,7 +21,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter
@@ -30,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 PATIENT_FILE = DATA_DIR / "patients.json"
@@ -181,9 +180,9 @@ def reclaim_cohort(dry_run: bool) -> Counter:
     Returns:
         Counter of what was corrected.
     """
-    patients = json.loads(PATIENT_FILE.read_text(encoding="utf-8"))
-    emr = json.loads(EMR_FILE.read_text(encoding="utf-8"))
-    seeds = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+    patients = read(PATIENT_FILE)
+    emr = read(EMR_FILE)
+    seeds = read(SEED_FILE)
     by_mrn = {row["mrn_no"]: row for row in patients}
     tally: Counter = Counter()
     to_write = reclaim(by_mrn, emr, seeds, tally)
@@ -196,7 +195,7 @@ def reclaim_cohort(dry_run: bool) -> Counter:
 
 def _list_for_writing(rows: List[Dict[str, Any]]) -> None:
     """Add these visits to the list the encounter stage reads."""
-    listed = json.loads(TO_WRITE.read_text(encoding="utf-8")) if TO_WRITE.exists() else {}
+    listed = read(TO_WRITE) if TO_WRITE.exists() else {}
     keyed = {(row["mrn_no"], row["event_index"]): row for row in (listed.get("train") or []) + rows}
     listed["train"] = sorted(keyed.values(), key=lambda row: (row["mrn_no"], row["event_index"]))
     write(TO_WRITE, listed)

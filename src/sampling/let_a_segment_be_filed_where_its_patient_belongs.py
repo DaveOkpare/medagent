@@ -41,7 +41,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
@@ -161,7 +161,7 @@ def _cohort(path: Path, cohort: str, dry_run: bool) -> Dict[str, int]:
     Raises:
         ValueError: If a measured segment is no longer in the cohort.
     """
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     counts: Dict[str, int] = {}
     for row in AS_THE_SEGMENT_IS_FILED[cohort]:
         segment = the_segment_at(seeds.get(row.mrn) or {}, row.session, row.segment)

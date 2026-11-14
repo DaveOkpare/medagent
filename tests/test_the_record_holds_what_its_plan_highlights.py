@@ -13,7 +13,6 @@ The two chest films highlighted as repeated through a stay are not in the pass: 
 them as lab panels, which `let_a_radiology_report_be_filed_as_a_study` relocates.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -23,7 +22,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.audit_emr_content import check_key_highlights
 from sampling.let_the_record_hold_what_its_plan_highlights import (
     AN_ORDER_IS_RECORDED, AS_A_COUNT_IS_RECORDED, AS_A_FIGURE_IS_RECOMPUTED,
@@ -32,9 +31,9 @@ from sampling.let_the_record_hold_what_its_plan_highlights import (
     it_is_outside, order_recorded, panel_recorded, recomputed, rewritten, settled, the_count_of,
     the_panel_at, the_plan_item_at, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / filename)
                for cohort, filename in RECORD_FILES.items()}
 A_FIGURE = re.compile(r"-?\d+(?:\.\d+)?")
 A_RANGE = re.compile(r"(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)")

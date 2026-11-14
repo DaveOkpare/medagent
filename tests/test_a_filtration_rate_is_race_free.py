@@ -8,7 +8,6 @@ The 128 rates left for a corpus-level decision are counted here rather than asse
 figure in the report stays answerable to the corpus.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -18,17 +17,17 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.derived_results import MICROMOLES_PER_MG_PER_DL, filtration_rate
 from sampling.let_a_filtration_rate_be_race_free import (
     AS_THE_QUOTE_FOLLOWS, AS_THE_RATE_IS_RECOMPUTED, AS_THE_READING_FOLLOWS, CHART_FILES,
     THE_COEFFICIENT_THAT_WAS_REMOVED, WHERE_THE_VALUE_IS, recomputed, the_metric_at,
     the_quotes_followed, the_reading_followed, the_visit_at)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / filename)
               for cohort, filename in CHART_FILES.items()}
-THE_RECORDS = {"train": json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8")),
-               "eval": json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
+THE_RECORDS = {"train": read(DATA_DIR / "patients.json"),
+               "eval": read(DATA_DIR / "patient_eval.json")}
 A_FIGURE = re.compile(r"-?\d+(?:\.\d+)?")
 A_CREATININE = re.compile(r"\bcreatinine\b", re.I)
 A_FILTRATION_RATE = re.compile(r"\begfr\b|glomerular filtration", re.I)

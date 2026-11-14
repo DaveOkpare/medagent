@@ -15,11 +15,11 @@ citation was the wrong half: the brief quotes the visit it cites, so what the co
 is written into its prose.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from data.condition_profiles import profile_for
 from sampling.add_segment_details import A_SEVERITY_CLAUSE_OPENS, _ACUITY_LAY, _SEVERITY_LAY
 from sampling.integrity_rules import (
@@ -64,9 +64,9 @@ def the_segments():
     """Every segment in either cohort, with its patient and the rules context."""
     for patient_file, seed_file, emr_file in COHORTS.values():
         people = {one["mrn_no"]: one
-                  for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
-        seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+                  for one in read(DATA_DIR / patient_file)}
+        seeds = read(DATA_DIR / seed_file)
+        emr = read(DATA_DIR / emr_file)
         for mrn, record in seeds.items():
             patient = people.get(mrn)
             if patient is None:

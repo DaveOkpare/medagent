@@ -4,7 +4,6 @@ Covers `let_a_panel_carry_the_name_its_indication_gives`, and carries the audit 
 cohort is a panel left without a name, and no panel is listed with neither a name nor a result.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -13,14 +12,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_panel_carry_the_name_its_indication_gives import (
     COHORT_FILES, has_no_name, named, the_highlights_that_name_a_test, the_name_and_when,
     the_panels_that_were_run)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / chart).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / chart)
               for cohort, (_, chart) in COHORT_FILES.items()}
-THE_RECORDS = {cohort: json.loads((DATA_DIR / seeds).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / seeds)
                for cohort, (seeds, _) in COHORT_FILES.items()}
 A_PANEL_WORTH_TRUSTING = {"train": 10000, "eval": 2000}
 

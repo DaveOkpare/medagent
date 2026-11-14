@@ -6,7 +6,6 @@ or against one that names its unit and not its scale, and every flag agrees with
 it.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -15,14 +14,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.lab_values import outside_range
 from sampling.let_a_range_be_written_in_the_unit_its_result_is import (
     THE_BANDS_THAT_CONVERT, restated, the_analyte_of, the_band_restated,
     the_conversion_the_record_settles, the_result_restated, the_scale_the_record_settles,
     the_unit_the_range_carries, the_unit_the_result_carries)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 MICROMOLES, GRAMS_PER_LITRE, A_FRACTION = THE_BANDS_THAT_CONVERT
 
@@ -114,9 +113,9 @@ A_BAND_WORTH_TRUSTING = {"emr": 15000, "emr_eval": 3000}
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
 def test_the_audit_reads_the_bands_rather_than_finding_none(cohort):
-    read = [metric for _, _, metric in the_results_of(THE_CHARTS[cohort])
+    found = [metric for _, _, metric in the_results_of(THE_CHARTS[cohort])
             if the_analyte_of(metric) is not None]
-    assert len(read) >= A_BAND_WORTH_TRUSTING[cohort]
+    assert len(found) >= A_BAND_WORTH_TRUSTING[cohort]
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))

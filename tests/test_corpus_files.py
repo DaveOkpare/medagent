@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from data.corpus_files import as_rows, rewrite, write
+from data.corpus_files import as_rows, read, rewrite, write
 
 
 def test_a_record_keyed_store_gets_a_line_per_patient():
@@ -43,7 +43,7 @@ def test_rewriting_a_file_keeps_what_it_holds(tmp_path):
     payload = {"PT1": [{"a": 1}], "PT2": [{"b": [1, 2, 3]}]}
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     saved = rewrite(path)
-    assert json.loads(path.read_text(encoding="utf-8")) == payload
+    assert read(path) == payload
     assert saved > 0
 
 

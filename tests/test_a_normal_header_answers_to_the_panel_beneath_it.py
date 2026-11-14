@@ -6,7 +6,6 @@ a haemoglobin that is transfused, a creatinine or urea of renal failure, a filtr
 stage four kidney disease or a bicarbonate of metabolic acidosis.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -15,15 +14,15 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_normal_header_answer_to_the_panel_beneath_it import (
     AS_THE_HEADER_ANSWERS, AS_THE_PANEL_IS_SUMMARISED, COHORT_FILES,
     THE_GRADES_A_SUMMARY_CANNOT_HOLD, answered, the_entry_at, the_grade_denied,
     the_grade_reached, the_header_restated, the_reading_a_summary_denies, the_visit_at)
 
-THE_RECORDS = {cohort: json.loads((DATA_DIR / seeds).read_text(encoding="utf-8"))
+THE_RECORDS = {cohort: read(DATA_DIR / seeds)
                for cohort, (seeds, _) in COHORT_FILES.items()}
-THE_CHARTS = {cohort: json.loads((DATA_DIR / chart).read_text(encoding="utf-8"))
+THE_CHARTS = {cohort: read(DATA_DIR / chart)
               for cohort, (_, chart) in COHORT_FILES.items()}
 # A floor under the audit, so that a run reading no headers cannot report no faults.
 A_HEADER_WORTH_TRUSTING = {"train": 2000, "eval": 600}

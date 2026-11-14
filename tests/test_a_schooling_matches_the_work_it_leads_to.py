@@ -5,12 +5,12 @@ screen is the workplace for, the two floors that a lecture hall and a technical 
 and the age gates a promotion now answers to.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.patient_biodata_coherence import (
     TERTIARY_MIN_AGE,
     VOCATIONAL_MIN_AGE,
@@ -40,7 +40,7 @@ A_TRAINEE = re.compile(r"\bjunior\b", re.I)
 def the_patients():
     """Every patient in both cohorts."""
     for name in PATIENT_FILES:
-        for patient in json.loads((DATA_DIR / name).read_text(encoding="utf-8")):
+        for patient in read(DATA_DIR / name):
             yield patient
 
 

@@ -63,7 +63,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.past_session_summaries_store import (load_past_session_summaries,
                                                save_past_session_summaries)
 from sampling.let_a_session_walk_a_visit_through_once import (the_positions_renumbered,
@@ -345,9 +345,9 @@ def the_segment_dropped(record: Dict[str, Any], recaps: Dict[str, Any],
 def _settle(cohort: str, recaps: Dict[str, Any], dry_run: bool) -> Dict[str, int]:
     """Drop one cohort's unplaceable visits and settle what cited them."""
     patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     by_mrn = {one["mrn_no"]: one for one in patients}
     counted: Dict[str, int] = {}
 

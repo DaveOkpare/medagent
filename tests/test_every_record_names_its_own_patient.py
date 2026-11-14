@@ -5,11 +5,11 @@ both cohorts; the rest pin each exception, because this corpus hands out given n
 also ordinary words and a detector without those exceptions rewrote twenty-nine correct passages.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_every_record_name_its_own_patient import (
     COHORT_FILES,
     as_the_patients_own,
@@ -27,7 +27,7 @@ IN_USE = frozenset({"Mukamana", "Alpha", "Friday", "Divine", "Joy", "Sarah", "Je
 def everyone():
     people = []
     for patients_file, _seeds in COHORT_FILES:
-        people += json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+        people += read(DATA_DIR / patients_file)
     return people
 
 
@@ -108,8 +108,8 @@ def test_a_record_holding_no_timeline_and_no_sessions_rewrites_nothing() -> None
 def test_no_record_in_the_corpus_names_somebody_else(cohort: int, names_in_use) -> None:
     """The invariant the pass closes, read back off the corpus."""
     patients_file, seeds_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seeds_file)
     off = [patient["mrn_no"] for patient in patients
            if named_for_themselves(patient, seeds.get(patient["mrn_no"]) or {}, names_in_use)]
     assert off == []

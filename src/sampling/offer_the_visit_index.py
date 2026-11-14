@@ -27,7 +27,7 @@ from typing import Any, Dict, Iterator, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
@@ -112,7 +112,7 @@ def offered_the_index(session: Dict[str, Any]) -> int:
 
 def _cohort(path: Path, dry_run: bool) -> Tuple[int, int]:
     """Walk one cohort, returning (segments changed, sessions whose namespace changed)."""
-    seeds = json.loads(path.read_text(encoding="utf-8"))
+    seeds = read(path)
     segments = sessions = 0
     for entry in seeds.values():
         for session in entry.get("sessions") or []:

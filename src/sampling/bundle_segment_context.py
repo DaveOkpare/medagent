@@ -22,7 +22,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -32,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from data.cultural_health_context import cultural_context_for
 from data.patients_store import load_patients
 from data.session_seeds_store import load_session_seeds
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 _EVAL_PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
 _EVAL_SEEDS_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds_eval.json"
@@ -172,8 +171,8 @@ def main():
         seeds = load_session_seeds()
         patients_by_mrn = {p["mrn_no"]: p for p in load_patients()}
     else:
-        seeds = json.loads(_EVAL_SEEDS_PATH.read_text(encoding="utf-8"))
-        patients_by_mrn = {p["mrn_no"]: p for p in json.loads(_EVAL_PATIENTS_PATH.read_text(encoding="utf-8"))}
+        seeds = read(_EVAL_SEEDS_PATH)
+        patients_by_mrn = {p["mrn_no"]: p for p in read(_EVAL_PATIENTS_PATH)}
 
     mrns = [m for m in seeds if m in patients_by_mrn]
     missing = [m for m in seeds if m not in patients_by_mrn]

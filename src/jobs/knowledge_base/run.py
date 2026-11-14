@@ -45,7 +45,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.knowledge_base.page_text import (is_a_bot_check, is_a_web_page, is_the_guidance,
                                            sections_of, tidied)
 from jobs.knowledge_base.pdf_text import is_a_pdf, sections_of_pdf
@@ -192,7 +192,7 @@ def _held(out: Path) -> Dict[str, Any]:
     """What an earlier run stored, or an empty shelf."""
     if not out.exists():
         return {"documents": [], "failures": []}
-    return json.loads(out.read_text(encoding="utf-8"))
+    return read(out)
 
 
 def gather(listed: List[Dict[str, Any]], already: Dict[str, Any], limit: int,
@@ -274,7 +274,7 @@ def main() -> None:
     parser.add_argument("--retry-failed", action="store_true",
                         help="ask again for the pages that did not answer last time")
     arguments = parser.parse_args()
-    listed = json.loads(TOPICS_LISTED.read_text(encoding="utf-8"))
+    listed = read(TOPICS_LISTED)
     built = gather(listed, _held(arguments.out), arguments.limit, arguments.retry_failed)
     write(arguments.out, built)
     print(json.dumps({"out": str(arguments.out), "pages_listed": built["pages_listed"],

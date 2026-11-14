@@ -9,6 +9,7 @@ import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_summary_name_the_person_who_reported_it import (
     AN_AGE_THAT_ATTENDS_ALONE,
     AS_THE_CORPUS_WRITES_IT,
@@ -37,9 +38,9 @@ def the_cohorts():
     """Every cohort's records, charts and seeds."""
     for cohort, (record_file, chart_file, seed_file) in COHORT_FILES.items():
         yield (cohort,
-               json.loads((DATA_DIR / record_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8")))
+               read(DATA_DIR / record_file),
+               read(DATA_DIR / chart_file),
+               read(DATA_DIR / seed_file))
 
 
 def every_summary():

@@ -59,7 +59,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -349,7 +349,7 @@ def the_chart_settled(mrn: str, events: Any) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Place one cohort's episodes where their own records are."""
     chart_file = CHART_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / chart_file)
     counted = {"coded diagnoses naming the episode their chart is on": 0,
                "passages placing the episode their record is on": 0}
     keys = list(counted)

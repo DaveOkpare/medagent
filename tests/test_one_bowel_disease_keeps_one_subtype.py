@@ -10,6 +10,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_one_bowel_disease_keep_one_subtype import (
     A_SUBTYPE_RECODED,
     A_SUBTYPE_RENAMED,
@@ -34,13 +35,13 @@ A_BOWEL_DIAGNOSIS = re.compile(r"crohn|colitis|inflammatory bowel", re.I)
 
 @pytest.fixture(scope="module")
 def charts():
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "emr.json")
 
 
 @pytest.fixture(scope="module")
 def records():
     return {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
 
 
 @pytest.mark.parametrize("mrn", sorted(WHAT_THE_RECORD_SHOWS))

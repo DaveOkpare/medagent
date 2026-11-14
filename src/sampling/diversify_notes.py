@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 import semantic_checks as checks
 
 from jobs.common import doubleword_batch_client as batch
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 WORK_DIR = Path(os.environ.get("NOTE_DIVERSITY_DIR") or "/tmp/note_diversity")
@@ -131,9 +131,9 @@ def duplicate_targets(cohort: str) -> List[Tuple[str, int]]:
         (mrn, event_index) pairs, in cohort order.
     """
     patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     context = checks.cohort_context(patients, emr)
     targets = []
     for patient in patients:
@@ -203,9 +203,9 @@ def tasks_for(cohort: str) -> Iterator[NoteTask]:
         One task per repeated note.
     """
     patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
-    patients = {entry["mrn_no"]: entry for entry in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    patients = {entry["mrn_no"]: entry for entry in read(DATA_DIR / patients_file)}
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seeds_file)
     position: Dict[str, int] = {}
     for mrn, event_index in duplicate_targets(cohort):
         events = emr.get(mrn) or []
@@ -377,7 +377,7 @@ def build() -> int:
 
 def _job_id() -> str:
     """The id of the batch this stage started."""
-    return json.loads((WORK_DIR / JOB_FILE).read_text(encoding="utf-8"))["job_id"]
+    return read(WORK_DIR / JOB_FILE)["job_id"]
 
 
 def submit() -> str:
@@ -442,8 +442,8 @@ def collect() -> Dict[str, Any]:
     Returns:
         Counts of notes replaced and of answers refused, by reason.
     """
-    index = json.loads((WORK_DIR / INDEX_FILE).read_text(encoding="utf-8"))
-    emr = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
+    index = read(WORK_DIR / INDEX_FILE)
+    emr = {cohort: read(DATA_DIR / files[1])
            for cohort, files in COHORT_FILES.items()}
     # The corpus can move while a batch runs, so a note is only replaced while it is still a copy.
     still_copies = {f"{cohort}:{mrn}:{index_}" for cohort in COHORT_FILES

@@ -69,7 +69,7 @@ from typing import Any, Dict, NamedTuple, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.let_the_epilepsy_record_be_epilepsy_throughout import loosely, the_one_span
 
@@ -371,9 +371,9 @@ def the_summary_settled(patient: Dict[str, Any], seeds: Dict[str, Any],
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's notes state the people their headers record."""
     patient_file, chart_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    charts = read(DATA_DIR / chart_file)
+    seeds = read(DATA_DIR / seed_file)
     by_mrn = {patient["mrn_no"]: patient for patient in patients}
     counted = {"notes stating an age above the header": 0,
                "passages describing another person": 0,

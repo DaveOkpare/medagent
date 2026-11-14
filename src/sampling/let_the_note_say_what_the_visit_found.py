@@ -36,7 +36,7 @@ from typing import Any, Dict, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 EMR_FILE = "emr_eval.json"
@@ -143,7 +143,7 @@ def _report(dry_run: bool) -> Dict[str, Any]:
     Returns:
         What changed and what was already complete.
     """
-    emr = json.loads((DATA_DIR / EMR_FILE).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / EMR_FILE)
     mrn, event = THE_VISIT
     written = 0
     for encounter in emr.get(mrn) or []:
@@ -167,7 +167,7 @@ def counted_across(cohort_files: Tuple[str, ...]) -> Dict[str, int]:
     tally = {"discharge summaries, complete in their own shape": 0,
              "notes that should hold an assessment and hold none": 0}
     for emr_file in cohort_files:
-        for encounters in json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")).values():
+        for encounters in read(DATA_DIR / emr_file).values():
             for encounter in encounters:
                 note = (encounter.get("note") or {}).get("note") or {}
                 if is_a_discharge_summary(note):

@@ -21,7 +21,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from collections import Counter
@@ -38,7 +37,7 @@ from sampling.media_findings_templates import (
     read_image,
 )
 from schema.base import SeverityLevel
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MEDIA_JSON = DATA_DIR / "media_findings.json"
@@ -55,7 +54,7 @@ def segment_by_photo() -> Dict[Tuple[str, str], Dict[str, Any]]:
     """
     owners: Dict[Tuple[str, str], Dict[str, Any]] = {}
     for seeds_file in SEEDS_FILES:
-        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        seeds = read(DATA_DIR / seeds_file)
         for mrn, record in seeds.items():
             for session in record["sessions"]:
                 for segment in session["segments"]:
@@ -144,7 +143,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     arguments = parser.parse_args()
-    media = json.loads(MEDIA_JSON.read_text(encoding="utf-8"))
+    media = read(MEDIA_JSON)
     counts = refresh(media, segment_by_photo())
     print(f"{counts['rewritten']} image analyses rewritten as a full reading "
           f"({counts['unchanged']} already current, {counts['orphaned']} photos with no owning segment, "

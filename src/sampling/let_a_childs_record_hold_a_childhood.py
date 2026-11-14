@@ -38,7 +38,7 @@ from typing import Any, Dict, List, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.condition_profiles import profile_for
 from sampling.each_catastrophe_helpers import A_CHILD_IS_UNDER
 from sampling.let_no_patient_carry_more_than_two_catastrophes import (
@@ -132,9 +132,9 @@ def the_illnesses_a_childhood_does_not_hold(patient: Dict[str, Any],
 def _cohort(cohort: str, pools: Any, commonness: Counter, dry_run: bool) -> Dict[str, int]:
     """Thin one cohort's overloaded childhoods."""
     patients_file, emr_file, seed_file, pattern = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     work: List[Tuple[Dict[str, Any], List[Dict[str, Any]]]] = []
     for patient in list(patients):
         surplus = the_illnesses_a_childhood_does_not_hold(
@@ -162,8 +162,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    cohorts = [(json.loads((DATA_DIR / patients).read_text(encoding="utf-8")),
-                json.loads((DATA_DIR / emr).read_text(encoding="utf-8")))
+    cohorts = [(read(DATA_DIR / patients),
+                read(DATA_DIR / emr))
                for patients, emr, _seeds, _pattern in COHORT_FILES.values()]
     pools = the_pools_in([patients for patients, _emr in cohorts])
     commonness = how_often_a_child_has_it(cohorts)

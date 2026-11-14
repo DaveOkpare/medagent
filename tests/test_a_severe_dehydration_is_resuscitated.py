@@ -5,12 +5,12 @@ timeline of every cholera visit in the corpus, not the roster, because the rule 
 a list: severe dehydration takes a hundred millilitres per kilogram inside three hours.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_severe_dehydration_be_resuscitated import (
     AN_ADULT_DOSE_FROM,
     A_CRYSTALLOID,
@@ -64,11 +64,11 @@ def a_flat_crystalloid_volume(written):
 @pytest.fixture(scope="module")
 def corpus():
     patients = {one["mrn_no"]: one
-                for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+                for one in read(DATA_DIR / "patients.json")}
     patients.update({one["mrn_no"]: one for one in
-                     json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    charts.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+                     read(DATA_DIR / "patient_eval.json")})
+    charts = read(DATA_DIR / "emr.json")
+    charts.update(read(DATA_DIR / "emr_eval.json"))
     return patients, charts
 
 

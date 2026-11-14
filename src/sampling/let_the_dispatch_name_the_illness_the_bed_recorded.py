@@ -56,7 +56,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.mpds_protocols import determinant_code, incident_for
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
@@ -338,7 +338,7 @@ def the_record_settled(mrn: str, record: Dict[str, Any]) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's dispatches against the admissions they produced."""
     seed_file = SEED_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seed_file)
     counted = {"dispatches naming the illness their bed recorded": 0,
                "dispatches filed where the corpus files their illness": 0,
                "briefs naming the illness their segment holds": 0,
@@ -365,7 +365,7 @@ def _recaps(dry_run: bool) -> int:
     Returns:
         How many recaps changed.
     """
-    recaps = json.loads((DATA_DIR / RECAP_FILE).read_text(encoding="utf-8"))
+    recaps = read(DATA_DIR / RECAP_FILE)
     counted = sum(the_recap_of(recaps[row.mrn], row) for row in AS_THE_TOPIC_SHOULD_READ
                   if row.mrn in recaps)
     if not dry_run:

@@ -7,7 +7,6 @@ pronoun, and one whose replacement would have scored a CURB-65 by a criterion th
 have. This reads every row against the corpus so neither kind can sit unnoticed again.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -16,12 +15,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_the_urea_follow_the_creatinine_beside_it import (
     A_PASSAGE_THE_PANEL_DENIES, the_visit)
 
-THE_CHARTS = {"main": json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8")),
-              "eval": json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))}
+THE_CHARTS = {"main": read(DATA_DIR / "emr.json"),
+              "eval": read(DATA_DIR / "emr_eval.json")}
 A_ROW_WORTH_TRUSTING = 30
 
 

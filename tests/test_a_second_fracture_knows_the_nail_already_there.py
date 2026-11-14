@@ -6,9 +6,9 @@ already held one. Four passages now follow the implant, and the first visit's di
 the fracture its own name leads with.
 """
 
-import json
 import pathlib
 
+from data.corpus_files import read
 from sampling.let_a_second_fracture_know_the_nail_already_there import (
     AS_THE_CODE_READS,
     AS_THE_PASSAGE_READS,
@@ -27,7 +27,7 @@ DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 
 
 def _emr():
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / "emr.json")
 
 
 def _the_visit(encounters, at):

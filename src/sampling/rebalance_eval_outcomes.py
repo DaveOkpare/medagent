@@ -30,7 +30,6 @@ Usage:
 """
 
 import argparse
-import json
 import random
 import sys
 from collections import Counter
@@ -58,7 +57,7 @@ from sampling.rebalance_train_corpus_v2 import (
     REMOVED_CONDITIONS,
     _sample_condition_in_category,
 )
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DEFAULT_SEED = 20260909
 PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
@@ -66,11 +65,11 @@ SESSIONS_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds_ev
 
 
 def load_patients_eval() -> List[Dict[str, Any]]:
-    return json.loads(PATIENTS_PATH.read_text(encoding="utf-8"))
+    return read(PATIENTS_PATH)
 
 
 def load_session_seeds_eval() -> Dict[str, Any]:
-    return json.loads(SESSIONS_PATH.read_text(encoding="utf-8"))
+    return read(SESSIONS_PATH)
 
 
 def save_session_seeds_eval(data: Dict[str, Any]) -> None:

@@ -1,12 +1,12 @@
 """Giving away the illnesses one life cannot plausibly carry all at once."""
 
-import json
 import re
 from pathlib import Path
 from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_one_life_carry_one_illness_at_a_time import (
     A_LIFE_CARRIES_AT_MOST,
     A_RECITATION,
@@ -236,7 +236,7 @@ A_FOURTH_SYSTEM_IS_CARRIED_BY = 19
 def test_almost_nobody_carries_more_than_three_independent_illnesses() -> None:
     over = []
     for cohort in ("patients.json", "patient_eval.json"):
-        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+        for who in read(Path(f"src/data/{cohort}")):
             if len(the_systems_in(who.get("medical_conditions") or [])) > A_LIFE_CARRIES_AT_MOST:
                 over.append(who["mrn_no"])
     assert len(over) <= A_FOURTH_SYSTEM_IS_CARRIED_BY, over
@@ -245,8 +245,8 @@ def test_almost_nobody_carries_more_than_three_independent_illnesses() -> None:
 def test_no_note_recites_an_illness_its_patient_does_not_have() -> None:
     for patient_file, emr_file in (("patients.json", "emr.json"),
                                    ("patient_eval.json", "emr_eval.json")):
-        emr = json.loads(Path(f"src/data/{emr_file}").read_text())
-        for who in json.loads(Path(f"src/data/{patient_file}").read_text()):
+        emr = read(Path(f"src/data/{emr_file}"))
+        for who in read(Path(f"src/data/{patient_file}")):
             encounters = emr.get(who["mrn_no"]) or []
             theirs = set(the_systems_in(who.get("medical_conditions") or []))
             for encounter in encounters:

@@ -10,7 +10,6 @@ four by-design facts as problems. The counts are printed plainly now, and the on
 each band against the share `harden_eval_corpus` cut it to.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -19,9 +18,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 
-THE_SEEDS = json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8"))
+THE_SEEDS = read(DATA_DIR / "session_seeds_eval.json")
 # The bands the corpus-wide re-score cut, read off the sessions it labelled. They moved when every
 # graded session was scored again on today's frequencies, which is what made them comparable.
 # The cut points the cohort's own ranking produces, with a tenth of tolerance either side: the

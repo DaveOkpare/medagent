@@ -5,7 +5,6 @@ creatinine for a patient in kidney failure, several of them in the same sentence
 three to eight that no normal creatinine produces.
 """
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,13 +14,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_note_state_the_renal_figures_its_panel_holds import (
     AS_THE_NOTE_READS, AS_THE_TIMELINE_READS, AsTheNoteReads, the_note_corrected)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
-THE_ROSTERS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_ROSTERS = {name: read(DATA_DIR / f"{name}.json")
                for name in ("patients", "patient_eval")}
 BESIDE = chr(0x202F)
 STATES_A_CREATININE = re.compile(

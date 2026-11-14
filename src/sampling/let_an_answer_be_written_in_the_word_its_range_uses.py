@@ -30,7 +30,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -75,7 +75,7 @@ def answered(metric: Dict[str, Any]) -> Optional[str]:
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
     """Write one cohort's dash answers, counting what each put right."""
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    chart = read(path)
     counts: Dict[str, int] = {}
     for events in chart.values():
         for event in events:

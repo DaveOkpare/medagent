@@ -16,11 +16,11 @@ ground truth demands, and that list is hand-held rather than derived. The figure
 so the decision is visible.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_no_chat_demand_a_record_the_patient_has_none_of import (
     ALONG_THE_WAY,
     DEMANDS_DROPPED,
@@ -47,8 +47,8 @@ AS_THE_CLAUSE_READS = _TOOL_LAY["fetch_emr_visit"]
 def the_chat_only_patients(cohort):
     """Every patient of one cohort whose chart file entry is empty, with their conversations."""
     emr_file, seed_file = COHORTS[cohort]
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     for mrn, record in seeds.items():
         if not emr.get(mrn):
             yield mrn, record

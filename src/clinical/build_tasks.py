@@ -8,6 +8,7 @@ import logging
 from pathlib import Path
 from typing import Iterator
 
+from data.corpus_files import read
 from clinical.task import AGENT_JUDGE, ASSISTANT, TRACE_JUDGE, USER, USER_JUDGE
 from data.cultural_health_context import render_cultural_health_beliefs_hint
 from data.patients_store import load_patients
@@ -63,7 +64,7 @@ def load_generic_criteria(agent_side: str) -> list[RubricCriterion]:
         agent_side: Rubric side, either `user_agent` or `ai_agent`.
     """
     path = DATA_DIR / f"general_rubrics_{agent_side}.json"
-    return [RubricCriterion(**entry) for entry in json.loads(path.read_text(encoding="utf-8"))]
+    return [RubricCriterion(**entry) for entry in read(path)]
 
 
 def load_focused_criteria(name: str) -> dict[str, list[RubricCriterion]]:
@@ -72,7 +73,7 @@ def load_focused_criteria(name: str) -> dict[str, list[RubricCriterion]]:
     Args:
         name: Stem of the rubric file under `src/data`.
     """
-    raw = json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    raw = read(DATA_DIR / f"{name}.json")
     return {side: [RubricCriterion(**entry) for entry in raw[side]] for side in (USER_SIDE, AI_SIDE)}
 
 

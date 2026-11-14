@@ -27,6 +27,7 @@ from typing import Any, Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
+from data.corpus_files import read
 from data.patients_store import load_patients
 from data.session_seeds_store import load_session_seeds, save_session_seeds
 from schema.base import SeverityLevel, derive_triage_category
@@ -44,10 +45,9 @@ COHORT_PATHS = {
 
 
 def _load(cohort: str):
-    import json
     seeds_path, patients_path = COHORT_PATHS[cohort]
     seeds_path, patients_path = Path(seeds_path), Path(patients_path)
-    return json.loads(seeds_path.read_text(encoding="utf-8")), json.loads(patients_path.read_text(encoding="utf-8")), seeds_path
+    return read(seeds_path), read(patients_path), seeds_path
 
 
 def main() -> None:

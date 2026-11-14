@@ -1,6 +1,5 @@
 """A rewritten brief hands back the quote it owes, and the requests are built right."""
 
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -10,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from data.corpus_files import read
 from briefs.batch_messages import (
     AS_A_BRIEF_IS_RETURNED,
     MAX_OUTPUT_TOKENS,
@@ -42,7 +42,7 @@ A_RECAP = "Seen in clinic with four weeks of itchy ring-shaped lesions. KOH posi
 
 def _read(filename: str) -> Any:
     """One corpus file."""
-    return json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+    return read(DATA_DIR / filename)
 
 
 def _as_requests(how_many: int) -> List[Dict[str, Any]]:

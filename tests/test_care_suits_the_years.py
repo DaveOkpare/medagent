@@ -4,6 +4,7 @@ from typing import Any, Dict, List
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_care_suit_the_patients_years import (
     AN_ADULTS_INSTEAD,
     as_it_suits,
@@ -275,7 +276,6 @@ def test_a_toddler_is_not_given_an_adults_paracetamol_ceiling() -> None:
 
 def _the_cohorts() -> List[Dict[str, Any]]:
     """Each cohort's roster, chart and conversations, read once."""
-    import json
     from pathlib import Path
 
     from data.corpus_files import DATA_DIR
@@ -283,7 +283,7 @@ def _the_cohorts() -> List[Dict[str, Any]]:
     held = []
     for roster, chart, conversations in (("patients", "emr", "session_seeds"),
                                          ("patient_eval", "emr_eval", "session_seeds_eval")):
-        held.append({name: json.loads((DATA_DIR / f"{file}.json").read_text(encoding="utf-8"))
+        held.append({name: read(DATA_DIR / f"{file}.json")
                      for name, file in (("roster", roster), ("chart", chart),
                                         ("conversations", conversations))})
     return held

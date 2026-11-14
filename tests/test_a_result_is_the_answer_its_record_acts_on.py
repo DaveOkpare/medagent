@@ -12,6 +12,7 @@ import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_result_be_the_answer_its_record_acts_on import (
     AS_A_RESULT_IS_READ,
     AS_A_SUMMARY_READS,
@@ -33,14 +34,14 @@ NAMES_HIV = re.compile(r"antiretroviral|\bART\b|dolutegravir|efavirenz|nevirapin
 @functools.lru_cache(maxsize=None)
 def _cohort(cohort):
     """Read one cohort's charts once: each is tens of megabytes."""
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 @functools.lru_cache(maxsize=None)
 def _patients(cohort):
     """Read one cohort's headers once."""
     return {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / PATIENTS[cohort]).read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / PATIENTS[cohort])}
 
 
 def _the_visit(cohort, mrn, at):
@@ -168,8 +169,8 @@ def test_a_summary_and_the_brief_quoting_it_read_alike(row):
     entry = next(one for one in patient["expected_event_timeline"]
                  if one.get("event_index") == row.at)
     assert row.instead in entry["encounter_summary"]
-    seeds = json.loads((DATA_DIR / ("session_seeds.json" if row.cohort == "main"
-                                    else "session_seeds_eval.json")).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / ("session_seeds.json" if row.cohort == "main"
+                                    else "session_seeds_eval.json"))
     briefs = [segment.get("details") or ""
               for session in seeds[row.mrn].get("sessions") or ()
               for segment in session.get("segments") or ()]

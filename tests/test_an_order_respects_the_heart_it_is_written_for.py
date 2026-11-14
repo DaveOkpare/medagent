@@ -6,12 +6,12 @@ anti-inflammatories and one an oestrogen, and everything the swap leaves behind 
 the highlights, the planned summaries, a brief and a ward's fluid chart.
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_order_respect_the_heart_it_is_written_for import (
     AS_THE_FLUID_NOTE_SHOULD_READ,
     AS_THE_HIGHLIGHT_SHOULD_READ,
@@ -66,8 +66,8 @@ A_COHORT_WORTH_TRUSTING = 1900
 def the_cohorts():
     """Every cohort as its patients and their charts."""
     for patient_file, chart_file in COHORT_FILES:
-        yield (json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")),
-               json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+        yield (read(DATA_DIR / patient_file),
+               read(DATA_DIR / chart_file))
 
 
 def the_records_a_failing_heart_lives_in():
@@ -218,7 +218,7 @@ def test_no_note_argues_that_a_failing_heart_allows_a_course():
 
 def test_the_duration_carries_the_dose_of_the_drug_it_names():
     assert len(AS_THE_DURATION_SHOULD_READ) == DURATIONS_THAT_KEPT_AN_OLD_DOSE
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / "emr.json")
     for row in AS_THE_DURATION_SHOULD_READ:
         visit = the_visit_at(charts.get(row.mrn), row.index)
         durations = [str(order.get("duration") or "")
@@ -229,7 +229,7 @@ def test_the_duration_carries_the_dose_of_the_drug_it_names():
 
 
 def test_the_brief_that_quoted_a_summary_followed_it():
-    seeds = json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / "session_seeds_eval.json")
     quoted = sum(1 for row in AS_THE_SUMMARY_SHOULD_READ if row.mrn in seeds
                  for session in seeds[row.mrn].get("sessions") or []
                  for segment in session.get("segments") or []

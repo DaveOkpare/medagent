@@ -30,7 +30,7 @@ from typing import Any, Dict, List
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_segment_cite_a_visit_about_its_own_topic import THE_VISIT_TOOLS
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 
@@ -82,7 +82,7 @@ def the_visit_tools_withdrawn(record: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Withdraw one cohort's unusable visit tools."""
     seeds_file = COHORT_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    seeds = read(DATA_DIR / seeds_file)
     withdrawn = sum(the_visit_tools_withdrawn(record) for record in seeds.values())
     if withdrawn and not dry_run:
         write(DATA_DIR / seeds_file, seeds)

@@ -50,7 +50,7 @@ from typing import Any, Dict, Iterator, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import outside_range
 from data.paediatric_reference import ADULT_FROM_AGE, SCHWARTZ_CONSTANT, filtration_rate
 
@@ -191,9 +191,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """
     patients_file, emr_file = COHORT_FILES[cohort]
     emr_path = DATA_DIR / emr_file
-    emr = json.loads(emr_path.read_text())
+    emr = read(emr_path)
     moved = 0
-    for patient in json.loads((DATA_DIR / patients_file).read_text()):
+    for patient in read(DATA_DIR / patients_file):
         mrn, age = str(patient["mrn_no"]), patient.get("age")
         if mrn not in emr or not isinstance(age, (int, float)):
             continue

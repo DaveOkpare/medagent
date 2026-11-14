@@ -4,10 +4,10 @@ Three counts just above 500 were banded 200-500 and flagged abnormal, while thei
 them normal in the same visit.
 """
 
-import json
 import pathlib
 import re
 
+from data.corpus_files import read
 from data.lab_values import outside_range
 from sampling.let_a_cd4_count_be_read_against_the_normal_band import (
     AS_THE_BAND_READS,
@@ -29,7 +29,7 @@ def the_figure_in(written):
 
 
 def _cohort(cohort):
-    return json.loads((DATA_DIR / COHORTS[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORTS[cohort])
 
 
 def _counts():

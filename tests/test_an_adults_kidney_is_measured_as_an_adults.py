@@ -1,12 +1,12 @@
 """The adult creatinines that no adult body makes now read as an adult's, in an adult's band."""
 
-import json
 import re
 from pathlib import Path
 from typing import Any, Dict, Iterator, Tuple
 
 import pytest
 
+from data.corpus_files import read
 from data.derived_results import MICROMOLES_PER_MG_PER_DL, filtration_rate
 from sampling.let_an_adults_kidney_be_measured_as_an_adults import (
     ADULT_CREATININES_BELOW_THEIR_PRINTED_FLOOR,
@@ -42,8 +42,8 @@ def cohorts() -> Dict[str, Tuple[Dict[str, Any], Dict[str, Any]]]:
     """Each cohort's chart keyed by record number, and its roster keyed the same way."""
     loaded = {}
     for cohort, (patient_file, emr_file) in COHORT_FILES.items():
-        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-        roster = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+        emr = read(DATA_DIR / emr_file)
+        roster = read(DATA_DIR / patient_file)
         loaded[cohort] = (emr, {one["mrn_no"]: one for one in roster})
     return loaded
 

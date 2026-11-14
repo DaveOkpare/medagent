@@ -17,15 +17,15 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "viz"))
 
 import clinical_rules
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from data.lab_values import outside_range
 from sampling.let_the_panel_record_the_haemoglobin_the_visit_describes import (
     AS_HAEMOGLOBIN_IS_NAMED, AS_THE_VISIT_DESCRIBES_IT, AsTheVisitDescribesIt, the_count_redrawn)
 
-THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+THE_CHARTS = {name: read(DATA_DIR / f"{name}.json")
               for name in ("emr", "emr_eval")}
 THE_ROSTERS = {name: {patient["mrn_no"]: patient for patient in
-                      json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))}
+                      read(DATA_DIR / f"{name}.json")}
                for name in ("patients", "patient_eval")}
 A_FIGURE = re.compile(r"-?\d+(?:\.\d+)?")
 # What the WHO calls severe anaemia in an adult with malaria.

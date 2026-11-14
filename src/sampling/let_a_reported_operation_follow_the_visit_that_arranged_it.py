@@ -52,7 +52,7 @@ from typing import Any, Dict, List, NamedTuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_CHARTS = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -137,7 +137,7 @@ def the_visit_at(chart: List[Dict[str, Any]], event_index: int) -> Dict[str, Any
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's misreported operations."""
     path = DATA_DIR / COHORT_CHARTS[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     counted: Dict[str, int] = {}
     for row in REPORTED_WHERE_IT_WAS_NOT_ARRANGED:
         visit = the_visit_at(charts.get(row.mrn) or [], row.event_index)

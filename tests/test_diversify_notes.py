@@ -1,6 +1,5 @@
 """Rewriting the notes that repeat an earlier one: style assignment, reply parsing, and what is refused."""
 
-import json
 
 import pytest
 

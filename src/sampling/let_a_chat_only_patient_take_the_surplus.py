@@ -41,7 +41,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.apply_conversation_length import normalised, raw_multiplier, rescale_session
 from sampling.settle_dispersed_patients import renumbered
@@ -407,15 +407,15 @@ def _in_groups_of(surplus: List[Tuple], most: int) -> List[List[Tuple]]:
 def _the_other_cohort(cohort: str) -> List[Dict[str, Any]]:
     """The other cohort's patients, so a name free in one cohort is free in the other too."""
     other = next(name for name in COHORT_FILES if name != cohort)
-    return json.loads((DATA_DIR / COHORT_FILES[other][0]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / COHORT_FILES[other][0])
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Give one cohort's surplus conversations patients of their own."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
+    seeds = read(DATA_DIR / seed_file)
     counted = {"conversations moved": 0, "patients minted": 0}
     known = what_the_corpus_knows(patients + _the_other_cohort(cohort), emr)
     for source in list(patients):

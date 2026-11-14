@@ -47,7 +47,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.derived_results import filtration_rate
 from sampling.hold_the_kidney_on_its_level import (
     A_FILTRATION_RATE,
@@ -245,8 +245,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    patients = json.loads((DATA_DIR / PATIENT_FILE).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / EMR_FILE).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / PATIENT_FILE)
+    emr = read(DATA_DIR / EMR_FILE)
     patient = next((one for one in patients if one.get("mrn_no") == WHOSE_KIDNEY), None)
     if patient is None:
         print(json.dumps({"changed": {}}, indent=1))

@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.lab_values import BAND, outside_range, reading, the_scale_of
 
 DATA_DIR = ROOT / "data"
@@ -122,7 +122,7 @@ def settled(metric: Dict[str, Any]) -> Optional[str]:
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's notation, counting what each repair put right."""
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     counts: Dict[str, int] = {}
     for events in emr.values():
         for event in events:

@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data import corpus_files
+from data.corpus_files import read
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -180,7 +181,7 @@ def the_attendance_settled(dry_run: bool) -> Dict[str, int]:
         A count of what moved, by what moved.
     """
     path = DATA_DIR / "emr.json"
-    emr = json.loads(path.read_text(encoding="utf-8"))
+    emr = read(path)
     moved = {"an observation brought to the day's reading": 0,
              "a lab metric brought to the day's result": 0,
              "a dose brought to the day's regimen": 0,

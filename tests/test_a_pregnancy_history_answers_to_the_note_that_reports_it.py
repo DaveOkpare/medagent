@@ -5,11 +5,11 @@ persona's field against its own notes; the rest pin the negation guard, because 
 prior pregnancy is written with the same words as the claim.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_pregnancy_history_answer_to_the_note_that_reports_it import (
     a_topic_denies_a_pregnancy,
     a_topic_needs_a_pregnancy,
@@ -29,24 +29,24 @@ THE_RECORD_WHOSE_NOTE_DENIED_ONE = "PT000067"
 
 @pytest.fixture(scope="module")
 def charts():
-    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "emr.json")
+    both.update(read(DATA_DIR / "emr_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def seeds():
-    both = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
-    both.update(json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8")))
+    both = read(DATA_DIR / "session_seeds.json")
+    both.update(read(DATA_DIR / "session_seeds_eval.json"))
     return both
 
 
 @pytest.fixture(scope="module")
 def records():
     both = {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for one in read(DATA_DIR / "patients.json")}
     both.update({one["mrn_no"]: one for one in
-                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+                 read(DATA_DIR / "patient_eval.json")})
     return both
 
 

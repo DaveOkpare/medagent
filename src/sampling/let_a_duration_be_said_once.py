@@ -22,7 +22,7 @@ from typing import Any, Dict
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": "patients.json", "eval": "patient_eval.json"}
@@ -99,7 +99,7 @@ def _pilot(dry_run: bool) -> Dict[str, int]:
     path = DATA_DIR / PILOT_EXTRACT
     if not path.exists():
         return {}
-    held = json.loads(path.read_text(encoding="utf-8"))
+    held = read(path)
     settled = the_pilot_settled(held)
     if settled == held:
         return {}
@@ -111,7 +111,7 @@ def _pilot(dry_run: bool) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's durations."""
     path = DATA_DIR / COHORT_FILES[cohort]
-    patients = json.loads(path.read_text(encoding="utf-8"))
+    patients = read(path)
     changed = sum(the_summaries_settled(patient) for patient in patients)
     if changed and not dry_run:
         write(path, patients)

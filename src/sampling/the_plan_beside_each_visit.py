@@ -26,7 +26,7 @@ from typing import Any, Dict, Optional, Sequence, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"),
@@ -108,8 +108,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         How many patients and fields changed.
     """
     patient_file, emr_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    emr = read(DATA_DIR / emr_file)
     fields = patients_touched = 0
     for patient in patients:
         changed = in_step_for(patient, emr.get(patient["mrn_no"]))

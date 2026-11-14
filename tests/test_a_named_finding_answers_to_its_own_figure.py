@@ -6,7 +6,6 @@ are tested too, because the words this pass must leave alone outnumber the ones 
 """
 
 import copy
-import json
 import sys
 from pathlib import Path
 
@@ -15,7 +14,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from data.corpus_files import DATA_DIR
+from data.corpus_files import DATA_DIR, read
 from sampling.let_a_named_finding_answer_to_its_own_figure import (
     AN_ADULT_FROM, AS_THE_FINDING_ANSWERS_TO_ITS_FIGURE, A_PRESSURE_CLAIMED,
     A_PULSE_CLAIMED, A_PULSE_IS_DENIED_AT, BESIDE, THE_WORDS_A_FIGURE_CAN_DENY,
@@ -48,7 +47,7 @@ A_PRESSURE_PAIR_WORTH_TRUSTING = {"train": 380, "eval": 90}
 
 def the_chart(cohort):
     """One cohort's charts, as the corpus holds them."""
-    return json.loads((DATA_DIR / f"{THE_CHARTS[cohort]}.json").read_text(encoding="utf-8"))
+    return read(DATA_DIR / f"{THE_CHARTS[cohort]}.json")
 
 
 def the_prose_in(chart):
@@ -61,18 +60,18 @@ def the_prose_in(chart):
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
 def test_no_named_finding_is_denied_by_the_figure_beside_it(cohort):
-    denied = [(mrn, at, field, read)
+    denied = [(mrn, at, field, reported)
               for mrn, at, field, written in the_prose_in(the_chart(cohort))
-              for read in the_findings_a_figure_denies(written)]
+              for reported in the_findings_a_figure_denies(written)]
     assert denied == []
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
 def test_no_adult_pressure_word_is_denied_by_the_reading_beside_it(cohort):
     ages = the_ages_in(cohort)
-    denied = [(mrn, at, field, read)
+    denied = [(mrn, at, field, reported)
               for mrn, at, field, written in the_prose_in(the_chart(cohort))
-              for read in the_pressures_a_reading_denies(written, ages.get(mrn))]
+              for reported in the_pressures_a_reading_denies(written, ages.get(mrn))]
     assert denied == []
 
 
@@ -160,7 +159,7 @@ def test_a_pressure_in_the_low_normal_band_is_left_alone():
 
 def test_a_pressure_truly_denied_by_its_reading_is_read_as_denied():
     sentence = "On arrival she was mildly hypertensive (BP 120/73 mmHg) and febrile."
-    assert [read[0] for read in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
+    assert [reported[0] for reported in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
 
 
 def test_a_fasting_glucose_is_judged_against_its_own_threshold():
@@ -181,7 +180,7 @@ def test_a_progression_states_the_figure_it_ends_at():
 
 def test_a_finding_truly_denied_by_its_figure_is_read_as_denied():
     sentence = "Full blood count showed mild leukocytosis (WBC 8.9 x10^9/L)."
-    assert [read[0] for read in the_findings_a_figure_denies(sentence)] == ["leukocytosis"]
+    assert [reported[0] for reported in the_findings_a_figure_denies(sentence)] == ["leukocytosis"]
 
 
 def test_a_figure_between_the_word_and_its_own_is_not_read_as_its_own():
@@ -224,16 +223,15 @@ def test_a_note_field_that_is_not_written_prose_is_skipped():
 
 def the_ages_in(cohort):
     """Every record's age in one cohort."""
-    profiles = json.loads(
-        (DATA_DIR / f"{THE_PROFILES[cohort]}.json").read_text(encoding="utf-8"))
+    profiles = read(DATA_DIR / f"{THE_PROFILES[cohort]}.json")
     return {one["mrn_no"]: one.get("age") for one in profiles}
 
 
 def test_a_pulse_word_is_read_with_no_measurement_name_in_front_of_its_figure():
     """The reading the table above cannot make, because it looks for the name between the two."""
     assert list(the_findings_a_figure_denies("She was tachycardic (85 bpm) on arrival.")) == []
-    read = list(the_pulses_a_figure_denies("She was tachycardic (85 bpm) on arrival.", 40))
-    assert [(word, pulse) for word, pulse, _sentence in read] == [("tachycardic", 85.0)]
+    reported = list(the_pulses_a_figure_denies("She was tachycardic (85 bpm) on arrival.", 40))
+    assert [(word, pulse) for word, pulse, _sentence in reported] == [("tachycardic", 85.0)]
 
 
 @pytest.mark.parametrize("written", [
@@ -254,8 +252,8 @@ def test_a_pulse_that_bears_the_word_out_is_not_read():
 
 def test_a_pulse_on_the_threshold_is_not_read():
     """A hundred is where the word becomes ordinary, so the margin stops below it."""
-    read = f"She was mildly tachycardic ({A_PULSE_IS_DENIED_AT + 1:.0f} bpm)."
-    assert list(the_pulses_a_figure_denies(read, 40)) == []
+    reported = f"She was mildly tachycardic ({A_PULSE_IS_DENIED_AT + 1:.0f} bpm)."
+    assert list(the_pulses_a_figure_denies(reported, 40)) == []
 
 
 def test_a_childs_pulse_is_not_read_at_all():
@@ -283,9 +281,9 @@ def test_a_pulse_claim_read_from_a_progression_is_not_read():
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
 def test_no_adult_pulse_word_is_denied_by_the_figure_beside_it(cohort):
     ages = the_ages_in(cohort)
-    denied = [(mrn, at, field, read)
+    denied = [(mrn, at, field, reported)
               for mrn, at, field, written in the_prose_in(the_chart(cohort))
-              for read in the_pulses_a_figure_denies(written, ages.get(mrn))]
+              for reported in the_pulses_a_figure_denies(written, ages.get(mrn))]
     assert denied == []
 
 
@@ -330,13 +328,13 @@ def test_the_adult_claims_on_the_threshold_are_still_there():
 def test_a_pressure_word_is_read_with_no_measurement_name_in_front_of_its_reading():
     """The reading the named form could not make, which is the commonest spelling in the notes."""
     sentence = "On arrival she was febrile, hypertensive (116/76 mmHg) and in pain."
-    assert [read[0] for read in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
+    assert [reported[0] for reported in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
 
 
 def test_a_self_denying_pressure_phrase_is_read_as_denied():
     """"hypertensive within normal limits" is two claims, and the second is the record's."""
     sentence = "She was hypertensive within normal limits (120/76 mmHg), heart rate 78 bpm."
-    assert [read[0] for read in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
+    assert [reported[0] for reported in the_pressures_a_reading_denies(sentence, 40)] == ["hypertensive"]
 
 
 def test_a_pressure_target_is_not_a_reading():

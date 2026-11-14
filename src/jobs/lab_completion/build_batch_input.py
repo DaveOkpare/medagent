@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
 
+from data.corpus_files import read
 from data.emr_refinement_seeds import canonical_panel
 from data.lab_panels import PANEL_PARAMETERS, RELATIONSHIPS, missing_from
 from sampling.audit_clinical_correlation import incomplete_panels
@@ -69,8 +70,8 @@ RETURN_SHAPE = (
 def _load(cohort: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, List[Dict[str, Any]]]]:
     """One cohort's patients, keyed by MRN, and its EMR."""
     patients_file, emr_file = COHORTS[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    emr = read(DATA_DIR / emr_file)
     return {entry["mrn_no"]: entry for entry in patients}, emr
 
 

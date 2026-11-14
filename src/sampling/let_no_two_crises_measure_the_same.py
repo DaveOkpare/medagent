@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent / "viz"))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 import clinical_rules as viewer_rules
 
 DATA_DIR = ROOT / "data"
@@ -228,7 +228,7 @@ def the_crises_told_apart(mrn: str, encounters: Sequence[Dict[str, Any]]) -> Dic
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Tell one cohort's repeated crises apart."""
     name = EMR_FILES[cohort]
-    emr = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / name)
     counted: Dict[str, int] = {}
     for mrn, encounters in emr.items():
         for field, how_many in the_crises_told_apart(mrn, encounters).items():

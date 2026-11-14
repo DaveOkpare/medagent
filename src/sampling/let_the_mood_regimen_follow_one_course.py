@@ -40,7 +40,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from sampling.let_the_record_name_the_patient_it_belongs_to import every_string_about_the_patient
 
 DATA_DIR = ROOT / "data"
@@ -372,7 +372,7 @@ def the_course_settled(encounters: List[Dict[str, Any]]) -> Dict[str, int]:
 
 def _cohort(dry_run: bool) -> Dict[str, int]:
     """Let the one record whose mood regimen alternates follow a single course."""
-    emr = json.loads((DATA_DIR / EMR_FILE).read_text(encoding="utf-8"))
+    emr = read(DATA_DIR / EMR_FILE)
     counted = the_course_settled(emr.get(WHOSE_RECORD) or [])
     if counted and not dry_run:
         write(DATA_DIR / EMR_FILE, emr)

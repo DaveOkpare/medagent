@@ -22,7 +22,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from collections import Counter
 from dataclasses import dataclass
@@ -32,7 +31,7 @@ from typing import Any, Dict, List, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.clinical_text import in_plain_characters
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 PATIENT_FILE = DATA_DIR / "patients.json"
@@ -245,8 +244,8 @@ def recast_cohort(dry_run: bool) -> Counter:
     Returns:
         Counter of how many sentences changed, by visit.
     """
-    patients = json.loads(PATIENT_FILE.read_text(encoding="utf-8"))
-    emr = json.loads(EMR_FILE.read_text(encoding="utf-8"))
+    patients = read(PATIENT_FILE)
+    emr = read(EMR_FILE)
     by_mrn = {row["mrn_no"]: row for row in patients}
     by_visit: Dict[Tuple[str, int], List[Recast]] = {}
     for edit in EDITS:

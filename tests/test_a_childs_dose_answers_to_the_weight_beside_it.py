@@ -27,11 +27,11 @@ written out -- "paracetamol 15 mg/kg" -- as it is this visit's dose, so reading 
 as doses reports the corpus's own vocabulary back at it.
 """
 
-import json
 import pathlib
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_childs_dose_answer_to_the_weight_beside_it import AS_A_DOSE_IS_SETTLED
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
@@ -59,8 +59,8 @@ def cohorts():
     """Every cohort's charts and records, keyed by cohort."""
     loaded = {}
     for cohort, (chart_name, record_name) in COHORTS.items():
-        charts = json.loads((DATA_DIR / chart_name).read_text(encoding="utf-8"))
-        records = json.loads((DATA_DIR / record_name).read_text(encoding="utf-8"))
+        charts = read(DATA_DIR / chart_name)
+        records = read(DATA_DIR / record_name)
         loaded[cohort] = (charts, {one["mrn_no"]: one for one in records})
     return loaded
 
@@ -132,7 +132,7 @@ def test_the_guard_checks_a_population(cohorts):
                          ids=lambda row: f"{row.mrn}-{row.at}")
 def test_no_home_of_a_moved_dose_still_quotes_the_old_one(row):
     """Every anchor the roster names reads as the settled dose, in every home it has."""
-    charts, records = (json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    charts, records = (read(DATA_DIR / name)
                        for name in COHORTS[THE_COHORT_OF[row.mrn[:2]]])
     visit = next(one for one in charts[row.mrn]
                  if one["metadata"]["event_index"] == row.at)
