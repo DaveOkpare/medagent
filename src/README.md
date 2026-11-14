@@ -36,7 +36,8 @@ src/schema/
                     # injection) + KnowledgeBaseChunk + RubricScore/TurnAnnotation
   prompts.py        # One generation-prompt template per pipeline stage below
   rl.py             # FullPatientEnvironment: the complete RL episode container
-seed/build_db.py    # SQLite seed/demo DB builder (unrelated to synthetic generation pipeline)
+sandbox/db.py       # The served EMR: SQLModel tables built from the corpus by `python -m sandbox.db`
+sandbox/api.py      # The read-only FastAPI app over that database
 ```
 
 > **Note:** `src/prompts/prompts.py` also exists as a separate, untracked stray file with an early
@@ -265,9 +266,9 @@ dataset documentation.
 - `src/prompts/prompts.py` (untracked, outside `src/schema/`) duplicates/predates
   `src/schema/prompts.py` — worth deleting or merging before it causes confusion about which is
   canonical.
-- No automated test suite yet exercising the pipeline end-to-end (schema validation only checked
-  ad hoc via import-time sanity scripts during development) — worth adding `pytest` coverage for
-  the `sampling.py` samplers and the `derive_complexity_tier` mapping table before scaling generation.
-- `seed/build_db.py` / `src/medagent/main.py` (the FastAPI app) currently model a much simpler
-  flat `patients` table than the schema in `src/schema/` — they'll need to be updated (or replaced
-  by a proper EMR-shaped store) once real generated data needs to be served.
+- ~~No automated test suite~~ — `tests/` now holds the audit suite, one file per measured
+  invariant, run with `uv run pytest`. It is what every repair pass is gated on.
+- ~~`seed/build_db.py` models a flat `patients` table~~ — replaced by `src/sandbox/`, which builds
+  the EMR-shaped store the schema describes: `python -m sandbox.db` loads `src/data` into SQLModel
+  tables and `sandbox/api.py` serves them read-only. `src/medagent/main.py` is the older, simpler
+  app and is no longer what the Docker image runs.

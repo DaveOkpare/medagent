@@ -16,6 +16,12 @@ because every woman among the thirty-three has a pregnancy status of "No current
 pregnancy", and `let_the_header_say_what_the_record_treats` reads "her daughter" or "her adult
 child" as evidence that the status is wrong and rewrites the status from the prose.
 
+A thirty-fourth record is a different informant and the same fault. PT001186's hypoglycaemia takes
+its history from a wife, in a forty-two-year-old woman whose record names no spouse anywhere: her
+household is the same "Lives with family in a shared household" and she makes her own health
+decisions. The plan speaks to the same person -- "instructed wife to give carbohydrate snack" -- so
+both sentences take the relative the household gives.
+
 Where the parent is only reporting at a routine review, the patient reports for themselves, which is
 what an adult does. Where the sentence says the patient was brought in -- a diabetic ketoacidosis, a
 dislocated shoulder, a hypoglycaemic coma, a collapse from cholera -- the companion stays, because
@@ -108,6 +114,16 @@ AS_THE_HISTORY_READS: Tuple[AsTheHistoryReads, ...] = (
     AsTheHistoryReads("PT001136", 1, "plan",
                       "and the child is able to tolerate oral fluids and insulin",
                       "and the patient is able to tolerate oral fluids and insulin"),
+    # PT001186, forty-two, a woman found at home hypoglycaemic. Her record names no spouse -- her
+    # household is a shared family one and she makes her own health decisions -- and a wife is not
+    # the informant a woman's record gives, so the informant is the relative this pass already
+    # writes where the record names nobody in particular.
+    AsTheHistoryReads("PT001186", 1, "subjective",
+                      "Wife reports that Mwansa was found at home disoriented",
+                      "A relative reports that Mwansa was found at home disoriented"),
+    AsTheHistoryReads("PT001186", 1, "plan",
+                      "instructed wife to give carbohydrate snack",
+                      "instructed a relative to give carbohydrate snack"),
     # PT001436, ninety, a retired factory worker whose schizophrenia is reviewed at a day centre.
     AsTheHistoryReads("PT001436", 2, "subjective",
                       "Mother reports that Zanele has been attending school on a reduced schedule",

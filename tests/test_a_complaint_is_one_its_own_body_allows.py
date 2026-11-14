@@ -51,15 +51,26 @@ def test_the_segment_names_the_complaint_its_body_allows(row):
 @pytest.mark.parametrize("row", [row for rows in AS_A_COMPLAINT_IS_ALLOWED.values()
                                  for row in rows],
                          ids=lambda row: f"{row.mrn}-{row.session}-{row.segment}")
-def test_nothing_derived_from_the_complaint_moved(row):
-    """A re-topic inside one category leaves the grading and the outcome where they were."""
+def test_the_grading_the_complaint_shares_with_the_one_it_replaced_stayed(row):
+    """A re-topic inside one category leaves the category, the acuity and the severity alone."""
     cohort = "train" if row.mrn.startswith("PT") else "eval"
     segment = the_segment_in(the_conversations(cohort), row)
     assert segment["category"] == "Maternal, Reproductive & Sexual Health"
     assert segment["acuity"] == "Acute / New Presentation"
     assert segment["severity"] == "Moderate"
-    assert segment["expected_outcome"] == "ROUTINE_CLINIC_REFERRAL"
-    assert segment["triage_category"] == "routine"
+
+
+@pytest.mark.parametrize("row", [row for rows in AS_A_COMPLAINT_IS_ALLOWED.values()
+                                 for row in rows],
+                         ids=lambda row: f"{row.mrn}-{row.session}-{row.segment}")
+def test_the_referral_follows_the_complaint_it_came_to(row):
+    """Bleeding in early pregnancy is seen within the week, which is what the corpus's one other
+    new-presentation threatened miscarriage at this severity is referred as."""
+    cohort = "train" if row.mrn.startswith("PT") else "eval"
+    segment = the_segment_in(the_conversations(cohort), row)
+    assert segment["expected_outcome"] == "URGENT_PHYSICIAN_REFERRAL"
+    assert segment["triage_category"] == "urgent"
+    assert "schedule_appointment" in segment["mandatory_tools"]
 
 
 @pytest.mark.parametrize("cohort", sorted(SEED_FILES))

@@ -20,10 +20,16 @@ one and three years -- read as the tenth percentile of its own Mild and Stable o
 and never below the physiological floor. PT000019's pulse becomes 157 down to 124 and his rate 52
 down to 30, which is a newborn recovering.
 
-A hundred and sixty-three sentences quote a reading that moved, in the notes and in the nursing
+A hundred and sixty-two sentences quote a reading that moved, in the notes and in the nursing
 notes of the rows themselves, and each is substituted with it. Eight fields need the substitutions
 made through a placeholder because one of them writes a figure another was looking for: PT000262's
 narrative moves a pulse of 78 to 90 and of 88 to 96 while also moving 90 to 97 and 96 to 101.
+
+One row is superseded and has been dropped. EV000034's visit 6 wrote the pulse of its daily notes
+from 73 to 92, which put a resting figure beside the word "tachycardic"; on 2026-11-13 `48312b7`
+read that word against the arrival reading its own clause names and wrote 110, the pulse the chart
+holds at admission. Substituting the sentence again would undo that. The three rows of the same
+visit's observations, which quote the resting end of the series rather than the arrival, stand.
 
 Five visits carry no observation chart at all and a single resting rate under the floor: two
 infants at a routine immunisation and a mild gastroenteritis breathing 22 and 24, a febrile infant
@@ -1401,8 +1407,6 @@ AS_THE_QUOTE_FOLLOWS: Dict[str, Tuple[AsTheQuoteFollows, ...]] = {
                           "12\u202fbreaths per minute", "16\u202fbreaths per minute", 1),
         AsTheQuoteFollows("EV000210", 4, "note.objective",
                           "12/min", "16/min", 1),
-        AsTheQuoteFollows("EV000034", 6, "note.daily_notes",
-                          "73\u202fbpm", "92\u202fbpm", 1),
         AsTheQuoteFollows("EV000034", 6, "note.observations",
                           "15/min", "22/min", 1),
         AsTheQuoteFollows("EV000034", 6, "note.observations",
@@ -1563,11 +1567,10 @@ def the_quotes_followed(event: Dict[str, Any], rows: Tuple[AsTheQuoteFollows, ..
         msg = f"{rows[0].mrn} visit {rows[0].at} has no {rows[0].field}"
         raise ValueError(msg)
     text = held.get(key) or ""
-    if all(text.count(one.was) == one.times for one in rows):
-        pass
-    elif all(text.count(one.instead) >= one.times for one in rows):
-        return 0
-    else:
+    quotes_every_reading_measured = all(text.count(one.was) == one.times for one in rows)
+    if not quotes_every_reading_measured:
+        if all(text.count(one.instead) >= one.times for one in rows):
+            return 0
         wrong = next(one for one in rows if text.count(one.was) != one.times)
         msg = (f"{wrong.mrn} visit {wrong.at} {wrong.field} says {wrong.was!r} "
                f"{text.count(wrong.was)} times, not {wrong.times}")

@@ -154,6 +154,14 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # name is part of the key, so her note redrew; the conversation is the same bleeding.
 NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 22
 
+# And seventy-one whose motive an emergency denies. `prompted_today` draws what brought the
+# patient in from the patient alone, so severity never reaches it, and 87 segments ending in an
+# ambulance said they had come because there was nothing new or because of a trip they needed to
+# be well for. `let_a_dispatch_be_prompted_by_something_urgent` took those clauses out, and the
+# clause sits inside the note, so seventy-one of the notes no longer redraw. They are not redrawn
+# here: the draw would hand back the motive its key gives, which is the thing that was wrong.
+NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES = 71
+
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:
     """Where a brief's diversity note sits.

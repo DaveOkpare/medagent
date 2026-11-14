@@ -26,6 +26,7 @@ from sampling.let_the_diversity_note_match_its_conversation import (
     BRIEFS_A_HAND_WROTE_WITHOUT_ONE,
     NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE,
     NOTES_PUT_ONTO_THE_STAMPED_DAY,
+    NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES,
     NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED,
     NOTES_WHOSE_SEGMENT_WAS_REPOINTED,
     NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN,
@@ -106,7 +107,8 @@ def test_the_notes_their_own_keys_no_longer_reproduce_are_left_as_they_are():
                        + NOTES_PUT_ONTO_THE_STAMPED_DAY
                        + NOTES_WHOSE_SEGMENT_WAS_REPOINTED
                        + NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN
-                       + NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED)
+                       + NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED
+                       + NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES)
 
 
 A_DAY_THE_POOL_NAMES = "Monday"

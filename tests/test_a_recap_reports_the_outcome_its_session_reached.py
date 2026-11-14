@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from data.corpus_files import DATA_DIR, read
 from sampling.let_a_recap_name_the_topics_its_session_discussed import COHORT_SEEDS, THE_RECAPS
 from sampling.let_a_recap_report_the_outcome_its_session_reached import (
-    THE_RUNGS_A_SESSION_REACHES, THE_RUNG_OF, reported, the_furthest_reached,
+    NEVER_PASSED_OVER, THE_RUNGS_A_SESSION_REACHES, THE_RUNG_OF, reported, the_furthest_reached,
     the_outcomes_reached, the_recap_of)
 
 THE_RECAPPED = read(DATA_DIR / THE_RECAPS)
@@ -26,6 +26,9 @@ THE_SEEDS = {cohort: read(DATA_DIR / filename)
 A_SESSION_WORTH_TRUSTING = {"train": 8000, "eval": 1500}
 # A recap may understate an outcome its session really did reach; four do.
 AN_UNDERSTATEMENT_WORTH_KEEPING = 8
+# How many sessions reach a dispatch. Every one of their recaps reports it, which is the rule
+# `NEVER_PASSED_OVER` holds the pass to.
+SESSIONS_REACHING_A_DISPATCH = 670
 
 
 def the_sessions_of(cohort):
@@ -58,6 +61,25 @@ def test_almost_every_recap_reports_how_far_its_session_went(cohort):
              and THE_RUNG_OF[str(recap.get("outcome"))]
              != THE_RUNG_OF[the_furthest_reached(session)]]
     assert len(below) <= AN_UNDERSTATEMENT_WORTH_KEEPING
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_SEEDS))
+def test_a_dispatch_is_never_summarised_as_anything_lower(cohort):
+    """The rule the pass rests on, as an invariant rather than a remembered count."""
+    passed_over = [(mrn, session.get("session_id"), recap.get("outcome"))
+                   for mrn, session, recap in the_sessions_of(cohort)
+                   if recap is not None
+                   and any(one in NEVER_PASSED_OVER for one in the_outcomes_reached(session))
+                   and str(recap.get("outcome")) not in NEVER_PASSED_OVER]
+    assert passed_over == []
+
+
+def test_every_session_reaching_a_dispatch_is_recapped_as_one():
+    """And the count behind it, so a redraw that loses the dispatches is caught as a number."""
+    offered = [1 for cohort in THE_SEEDS for _m, session, recap in the_sessions_of(cohort)
+               if recap is not None
+               and any(one in NEVER_PASSED_OVER for one in the_outcomes_reached(session))]
+    assert len(offered) == SESSIONS_REACHING_A_DISPATCH
 
 
 def test_the_rungs_rank_every_outcome_the_corpus_records():

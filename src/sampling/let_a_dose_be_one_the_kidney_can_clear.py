@@ -213,10 +213,12 @@ class AsTheHighlightsRead(NamedTuple):
 
 
 AS_THE_HIGHLIGHTS_READ: Tuple[AsTheHighlightsRead, ...] = (
+    # `let_an_antiretroviral_answer_to_the_illness_it_treats` withdrew the abacavir and
+    # the dolutegravir: this record names no HIV, and only the lamivudine answers to the
+    # chronic hepatitis B its problem list does name.
     AsTheHighlightsRead("main", "PT000012", 12, "abacavir/lamivudine/dolutegravir 1 tablet "
                         "once daily",
-                        ("abacavir 600 mg once daily", "lamivudine 50 mg once daily",
-                         "dolutegravir 50 mg once daily")),
+                        ("lamivudine 50 mg once daily",)),
     AsTheHighlightsRead("main", "PT000073", 14, "Continuation of "
                         "tenofovir/lamivudine/dolutegravir",
                         ("abacavir 600 mg once daily", "lamivudine 100 mg once daily",
@@ -229,10 +231,12 @@ AS_THE_HIGHLIGHTS_READ: Tuple[AsTheHighlightsRead, ...] = (
                         "once daily",
                         ("abacavir 600 mg once daily", "lamivudine 150 mg once daily",
                          "dolutegravir 50 mg once daily")),
+    # `let_an_antiretroviral_answer_to_the_illness_it_treats` withdrew the abacavir and
+    # the dolutegravir: this record names no HIV, and only the lamivudine answers to the
+    # chronic hepatitis B its problem list does name.
     AsTheHighlightsRead("eval", "EV000099", 4, "abacavir/lamivudine/dolutegravir 1 tablet "
                         "once daily",
-                        ("abacavir 600 mg once daily", "lamivudine 50 mg once daily",
-                         "dolutegravir 50 mg once daily")),
+                        ("lamivudine 50 mg once daily",)),
 )
 
 

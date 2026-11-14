@@ -15,10 +15,19 @@ re-topiced for the same reason.
 
 The complaint stays bleeding and stops being menstrual. "Miscarriage / threatened abortion" is
 the corpus's own name for bleeding at six weeks' gestation, written for seven other segments, and
-it is what a pregnancy that bleeds and then continues to term is: threatened. Everything derived
-stays as it was -- the category is already maternal, and the acuity, the severity, the complexity
-tier, the routine triage, the booked outcome and the tool list all read the same for a woman
-presenting with early-pregnancy bleeding as for one presenting with heavy periods.
+it is what a pregnancy that bleeds and then continues to term is: threatened. The category is
+already maternal, and the acuity, the severity, the complexity tier and the tool list read the
+same for a woman presenting with early-pregnancy bleeding as for one presenting with heavy
+periods.
+
+The outcome does not. Bleeding in early pregnancy presented as a new case is seen the same week,
+not at the next clinic opening, and the corpus says so itself: its one other threatened
+miscarriage presented as a new case at this severity is an urgent physician referral, and
+`derive_expected_outcome` reads this one the same way. So the referral and its triage category
+follow the complaint, which `let_a_live_presentation_end_where_its_fields_send_it` brings them
+to along with every other presentation whose fields had outrun its stored outcome. An urgent
+referral still books, so the booking flow and the segment's confirmed booking stay where they
+were.
 
 Two phrases in the brief name what the segment is about: the sentence that opens it, and the one
 detail the persona leads with. Both move; nothing else in the brief is touched.

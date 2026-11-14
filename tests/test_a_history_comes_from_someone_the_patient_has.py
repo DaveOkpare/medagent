@@ -165,4 +165,5 @@ def test_no_row_is_listed_twice():
 
 
 def test_the_pass_touches_the_records_the_docstring_counted():
-    assert len(THE_RECORDS) == 33
+    """Thirty-three records take the history from a parent, and one from a wife who is not there."""
+    assert len(THE_RECORDS) == 34

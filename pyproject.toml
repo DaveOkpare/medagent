@@ -15,6 +15,11 @@ dependencies = [
     "openai>=1.50.0",
     "pydantic>=2.0",
     "sqlmodel>=0.0.39",
+    # The sandbox image's CMD runs `uvicorn sandbox.api:app` by name. It arrives with
+    # `fastapi[standard]` as well, but a command invoked directly should not rest on another
+    # package's extra: `uvicorn` was missing from a synced environment while that extra was
+    # declared, so the documented way to serve the API could not be run outside the image.
+    "uvicorn>=0.30.0",
     # The knowledge base needs three of its guideline documents read out of PDFs. HTML is read with
     # `html.parser`; a PDF is a binary format with compressed content streams and there is no
     # reading it without a reader, so this is the one place a dependency cannot be avoided.

@@ -30,6 +30,13 @@ session's most severe -- a recap may summarise a clinic referral as the EMR deta
 the way -- and an understatement of something that happened is not the same as reporting something
 that did not.
 
+One outcome is not understated, and the corpus's own count says so: of the six hundred and seventy
+sessions whose segments reach an emergency dispatch, the recap of every single one reports it. So a recap below a session that reached a dispatch is not the tolerated understatement it
+looks like but a recap of the wrong session, and three of them appeared once
+`let_a_live_presentation_end_where_its_fields_send_it` read the presentations whose own fields
+asked for an ambulance -- an acute myocardial infarction, a choking and an altered mental status
+triage, each named in the topics of the recap that then reported an urgent referral.
+
 Usage:
     python src/sampling/let_a_recap_report_the_outcome_its_session_reached.py [--dry-run]
 """
@@ -59,6 +66,10 @@ THE_RUNGS_A_SESSION_REACHES: Tuple[Tuple[str, ...], ...] = (
     ("URGENT_PHYSICIAN_REFERRAL",),
     ("EMERGENCY_DISPATCH",),
 )
+# The one outcome the corpus's own recaps never summarise as anything lower: offered by 670
+# sessions and reported by all 670 of their recaps. A recap below it is reporting a different session, not understating this
+# one.
+NEVER_PASSED_OVER = ("EMERGENCY_DISPATCH",)
 THE_RUNG_OF = {outcome: height
                for height, rung in enumerate(THE_RUNGS_A_SESSION_REACHES)
                for outcome in rung}
@@ -91,7 +102,8 @@ def reported(recap: Dict[str, Any], session: Dict[str, Any]) -> Optional[Tuple[s
 
     An outcome the session really did reach is left alone, even below its most severe: a recap may
     summarise a referral by the detail it cleared up on the way. What moves is a recap naming an
-    outcome no segment reached.
+    outcome no segment reached, and a recap below a session that reached the one outcome this
+    corpus never passes over.
 
     Args:
         recap: The recap, rewritten in place.
@@ -104,7 +116,7 @@ def reported(recap: Dict[str, Any], session: Dict[str, Any]) -> Optional[Tuple[s
     reported_as = str(recap.get("outcome") or "")
     if furthest is None or not reported_as or reported_as not in THE_RUNG_OF:
         return None
-    if reported_as in the_outcomes_reached(session):
+    if reported_as in the_outcomes_reached(session) and furthest not in NEVER_PASSED_OVER:
         return None
     if THE_RUNG_OF[reported_as] == THE_RUNG_OF[furthest]:
         return None
