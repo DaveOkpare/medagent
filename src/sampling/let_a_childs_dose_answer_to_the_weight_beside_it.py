@@ -1,23 +1,34 @@
 """Let a child's paracetamol dose answer to the weight recorded at its own visit.
 
 Five hundred and seventy-seven paracetamol orders sit above fifteen milligrams per kilogram of
-the weight their visit records. Five hundred of them are adults, where a gram is the standard
-dose and the per-kilogram rule does not apply, and seventy-one of the remaining seventy-seven
-are the ceiling itself: the corpus writes these doses to the nearest ten milligrams, so fifteen
-milligrams per kilogram rounded up costs up to ten milligrams over -- two whole milligrams per
-kilogram in a five-kilogram infant.
+the weight their visit records. Most are adults, where a gram is the standard dose and the
+per-kilogram rule does not apply, and seventy-one of the paediatric ones are the ceiling
+itself: the corpus writes these doses to the nearest ten milligrams, so fifteen milligrams per
+kilogram rounded up costs up to ten milligrams over -- two whole milligrams per kilogram in a
+five-kilogram infant.
 
-Six orders are left, in four records. Three name a weight their chart never holds: PT000158's
-650 mg wants 43.3 kg against a chart of 33.3 and 32.8, PT000572's 460 mg wants 30.7 kg against
-26.5, and PT000575's 660 mg wants 44.0 kg against 41.6. PT000212's 480 mg is different in kind:
+Eighteen orders are left, in thirteen records. Six are young children. Three of those name a
+weight their chart never holds: PT000158's 650 mg wants 43.3 kg against a chart of 33.3 and
+32.8, PT000572's 460 mg wants 30.7 kg against 26.5, and PT000575's 660 mg wants 44.0 kg
+against 41.6. PT000212's 480 mg is different in kind:
 it is exactly fifteen milligrams per kilogram at the 32.7 kg she reaches at her eighth visit,
 written at three visits where she was 30.3 to 30.9. Her weight series climbs smoothly from 30.7
 to 34.9, so it is the dose that is early, not the weights that are wrong.
 
-Each dose has three homes -- the order, the plan line of the note that states it, and the plan's
-own medication highlight -- and all three move together. The anchors are the drug and the dose
-rather than the figure alone: PT000158's note also gives a saline bolus of "650 mL", which is
-20 mL/kg of the same body and correct.
+Twelve more are adolescents, and they were missed because the ceiling was gated on age rather
+than on the body. Above twelve a gram is the standard dose -- but only from about fifty
+kilograms, and all twelve of these patients are under it. The corpus agrees: of its forty-two
+paracetamol orders for a twelve-to-seventeen-year-old under fifty kilograms, twenty-three are
+at or under the ceiling and ten sit exactly on it, while small adults take the flat gram in
+forty-one of their fifty-nine. So the rule the corpus follows is paediatric by age to
+eighteen, and PT000322's thirteen-year-old was on a thousand milligrams every six hours at
+forty-five kilograms -- four grams a day in that body.
+
+Each dose has up to four homes -- the order, the plan line of the note that states it, the
+plan's own medication highlight, and the encounter summary -- and all of them move together.
+The anchors are the drug and the dose rather than the figure alone: PT000158's note also
+gives a saline bolus of "650 mL", which is 20 mL/kg of the same body and correct, and
+PT000322's only thousand is a litre of saline.
 
 Usage:
     python src/sampling/let_a_childs_dose_answer_to_the_weight_beside_it.py [--dry-run]
@@ -44,15 +55,21 @@ WHAT_A_CHILD_MAY_HAVE_PER_KILOGRAM_MG = 15.0
 
 
 class AsADoseIsSettled(NamedTuple):
-    """One paediatric order above what its visit's own weight allows."""
+    """One paediatric order above what its visit's own weight allows.
+
+    A dose is not always restated. PT000322's thousand milligrams lives in the order alone,
+    so a row carries `None` where there is no sentence or highlight to follow it into, and
+    only EV000359's dose reaches the encounter summary as well.
+    """
 
     mrn: str
     at: int
     drug: str
     was: float
     instead: float
-    in_the_note: Tuple[str, str]
-    in_the_highlight: Tuple[str, str]
+    in_the_note: Optional[Tuple[str, str]]
+    in_the_highlight: Optional[Tuple[str, str]]
+    in_the_summary: Optional[Tuple[str, str]] = None
 
 
 AS_A_DOSE_IS_SETTLED: Dict[str, Tuple[AsADoseIsSettled, ...]] = {
@@ -92,8 +109,87 @@ AS_A_DOSE_IS_SETTLED: Dict[str, Tuple[AsADoseIsSettled, ...]] = {
             (f"Paracetamol 480{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg oral four times daily",
              f"Paracetamol 450{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg oral four times daily"),
             ("paracetamol 480 mg four times daily", "paracetamol 450 mg four times daily")),
+        # The adolescents. The ceiling is a paediatric rule and these twelve orders were read
+        # as adult because of their age rather than their bodies -- every one is under 50 kg,
+        # the weight from which the flat gram is correct practice. The corpus itself applies
+        # the per-kilogram rule to them: of its 42 orders for a 12-to-17-year-old under 50 kg,
+        # 23 are at or under the ceiling and 10 sit exactly on it.
+        # 45.0 kg allows 675 mg, and 1000 mg every six hours is four grams a day in that body.
+        # The dose has no restatement: the note's own 1000 is a saline bolus in millilitres.
+        AsADoseIsSettled("PT000322", 21, "paracetamol", 1000.0, 670.0, None, None),
+        # 44.5 kg allows 667 mg. This note writes a plain space between figure and unit.
+        AsADoseIsSettled(
+            "PT000526", 1, "paracetamol", 780.0, 660.0,
+            ("paracetamol 780 mg orally four times daily",
+             "paracetamol 660 mg orally four times daily"),
+            ("paracetamol 780 mg four times daily", "paracetamol 660 mg four times daily")),
+        # 45.0 kg allows 675 mg.
+        AsADoseIsSettled(
+            "PT000525", 1, "paracetamol", 780.0, 670.0,
+            (f"Paracetamol 780{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO four times daily",
+             f"Paracetamol 670{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO four times daily"),
+            ("paracetamol 780 mg four times daily", "paracetamol 670 mg four times daily")),
+        # 45.0 kg allows 675 mg.
+        AsADoseIsSettled(
+            "PT000466", 6, "paracetamol", 720.0, 670.0,
+            (f"Paracetamol 720{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg oral as needed",
+             f"Paracetamol 670{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg oral as needed"),
+            ("paracetamol 720 mg as needed", "paracetamol 670 mg as needed")),
+        # 43.0 kg allows 645 mg, at this visit and the next.
+        AsADoseIsSettled(
+            "PT000201", 1, "paracetamol", 660.0, 640.0,
+            (f"paracetamol 660{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg four times daily",
+             f"paracetamol 640{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg four times daily"),
+            ("paracetamol 660 mg four times daily", "paracetamol 640 mg four times daily")),
+        AsADoseIsSettled(
+            "PT000201", 2, "paracetamol", 660.0, 640.0,
+            (f"paracetamol 660{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO q6h",
+             f"paracetamol 640{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO q6h"),
+            ("paracetamol 660 mg four times daily", "paracetamol 640 mg four times daily")),
+        # 41.6 kg allows 624 mg, which is the weight this patient has fallen to by her eighth
+        # visit while the dose written for 43.0 kg stayed where it was.
+        AsADoseIsSettled(
+            "PT000201", 8, "paracetamol", 660.0, 620.0,
+            (f"paracetamol 660{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg orally four times daily",
+             f"paracetamol 620{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg orally four times daily"),
+            ("paracetamol 660 mg four times daily", "paracetamol 620 mg four times daily")),
+        # 38.3 kg allows 574 mg, at this visit and the next.
+        AsADoseIsSettled(
+            "PT000176", 4, "paracetamol", 600.0, 570.0,
+            (f"Paracetamol 600{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg orally"
+             f" every 6{BETWEEN_A_FIGURE_AND_ITS_UNIT}hours",
+             f"Paracetamol 570{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg orally"
+             f" every 6{BETWEEN_A_FIGURE_AND_ITS_UNIT}hours"),
+            ("paracetamol 600 mg four times daily", "paracetamol 570 mg four times daily")),
+        AsADoseIsSettled(
+            "PT000176", 5, "paracetamol", 600.0, 570.0,
+            (f"Paracetamol 600{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO four times daily",
+             f"Paracetamol 570{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO four times daily"),
+            ("paracetamol 600 mg four times daily", "paracetamol 570 mg four times daily")),
+        # 46.0 kg allows 690 mg.
+        AsADoseIsSettled(
+            "PT000277", 12, "paracetamol", 720.0, 690.0,
+            (f"Paracetamol 720{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg oral four times daily",
+             f"Paracetamol 690{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg oral four times daily"),
+            ("paracetamol 720 mg four times daily", "paracetamol 690 mg four times daily")),
+        # 46.5 kg allows 697 mg.
+        AsADoseIsSettled(
+            "PT000438", 1, "paracetamol", 720.0, 690.0,
+            (f"Paracetamol 720{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO q6h",
+             f"Paracetamol 690{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO q6h"),
+            ("paracetamol 720 mg four times daily", "paracetamol 690 mg four times daily")),
     ),
-    "eval": (),
+    "eval": (
+        # 46.1 kg allows 691 mg. This dose is written three ways over: the note's plan puts a
+        # narrow no-break space between the figure and its unit, the highlight writes a
+        # trailing decimal and no space at all, and the encounter summary spells it plainly.
+        AsADoseIsSettled(
+            "EV000359", 1, "paracetamol", 720.0, 690.0,
+            (f"paracetamol 720{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO q6h",
+             f"paracetamol 690{BETWEEN_A_FIGURE_AND_ITS_UNIT}mg PO q6h"),
+            ("paracetamol 720.0mg", "paracetamol 690.0mg"),
+            ("paracetamol 720 mg oral", "paracetamol 690 mg oral")),
+    ),
 }
 
 
@@ -131,6 +227,8 @@ def stated_in_the_note(event: Dict[str, Any], row: AsADoseIsSettled) -> bool:
     Returns:
         `True` if the line moved, `False` if it was already settled.
     """
+    if row.in_the_note is None:
+        return False
     note = (event.get("note") or {}).get("note") or {}
     was, instead = row.in_the_note
     for field, said in list(note.items()):
@@ -146,6 +244,8 @@ def highlighted(item: Dict[str, Any], row: AsADoseIsSettled) -> bool:
     Returns:
         `True` if the highlight moved, `False` if it was already settled.
     """
+    if row.in_the_highlight is None:
+        return False
     highlights = (item.get("key_highlights") or {}).get("medication_highlights")
     if not isinstance(highlights, list):
         return False
@@ -155,6 +255,22 @@ def highlighted(item: Dict[str, Any], row: AsADoseIsSettled) -> bool:
             highlights[where] = said.replace(was, instead)
             return True
     return False
+
+
+def summarised(item: Dict[str, Any], row: AsADoseIsSettled) -> bool:
+    """Write the encounter summary that restates one order's dose, in place.
+
+    Returns:
+        `True` if the summary moved, `False` if it was already settled or has no dose.
+    """
+    if row.in_the_summary is None:
+        return False
+    said = item.get("encounter_summary")
+    was, instead = row.in_the_summary
+    if not isinstance(said, str) or was not in said:
+        return False
+    item["encounter_summary"] = said.replace(was, instead)
+    return True
 
 
 def the_weight_at(event: Dict[str, Any]) -> Optional[float]:
@@ -176,7 +292,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     by_record = {one["mrn_no"]: one for one in records}
     counted = {"an order above what its visit's weight allows": 0,
                "a plan line restating it": 0,
-               "a medication highlight restating it": 0}
+               "a medication highlight restating it": 0,
+               "an encounter summary restating it": 0}
     for row in AS_A_DOSE_IS_SETTLED[cohort]:
         event = the_visit_at(chart.get(row.mrn) or [], row.at)
         if event is None:
@@ -194,6 +311,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         counted["an order above what its visit's weight allows"] += ordered(event, row)
         counted["a plan line restating it"] += stated_in_the_note(event, row)
         counted["a medication highlight restating it"] += highlighted(item, row)
+        counted["an encounter summary restating it"] += summarised(item, row)
     written = {because: count for because, count in counted.items() if count}
     if written and not dry_run:
         write(chart_path, chart)
