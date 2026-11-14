@@ -158,7 +158,11 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # where her own record dates a six-week pregnancy she goes on to deliver, and became the
 # miscarriage / threatened abortion the corpus names bleeding at that gestation by. The
 # name is part of the key, so her note redrew; the conversation is the same bleeding.
-NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 22
+# Fifteen more since `let_the_dispatch_name_the_illness_the_bed_recorded` read the rest of its
+# class: a note's fragments are drawn under the segment's own topic, so a re-topicked dispatch
+# holds a note its new keys no longer produce, and the note it holds was written for the
+# conversation it is.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 37
 
 # And seventy-one whose motive an emergency denies. `prompted_today` draws what brought the
 # patient in from the patient alone, so severity never reaches it, and 87 segments ending in an
@@ -166,7 +170,10 @@ NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 22
 # be well for. `let_a_dispatch_be_prompted_by_something_urgent` took those clauses out, and the
 # clause sits inside the note, so seventy-one of the notes no longer redraw. They are not redrawn
 # here: the draw would hand back the motive its key gives, which is the thing that was wrong.
-NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES = 71
+# Eighty-three more, when that pass was widened from two urgency-denying motives to eight. The
+# reason is the same: the draw would hand back the motive its key gives, which is the thing that
+# was wrong.
+NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES = 154
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:

@@ -30,10 +30,11 @@ THE_SEEDS = read(DATA_DIR / "session_seeds_eval.json")
 # visits the record could not place were dropped: the eval score reads corpus-wide condition and
 # category frequencies, so losing four conversations re-scored sixty sessions by hundredths. The
 # shares are still cut to 15/30/35/20 exactly, so every label is the one its rank gives; what moved
-# is the score at one boundary, the top of hard now reading 195.70 against a fiendish floor of
-# 195.72.
-THE_BANDS = {"easy": (24.2, 67.9), "medium": (67.8, 122.9), "hard": (122.8, 195.8),
-             "fiendish": (195.6, 377.8)}
+# is the score at one boundary, and it moved once more when fifteen dispatches were re-topicked
+# onto the illness their own bed recorded: the top of hard now reads 196.05 against a fiendish
+# floor of 196.48.
+THE_BANDS = {"easy": (24.2, 67.9), "medium": (67.8, 122.9), "hard": (122.8, 196.1),
+             "fiendish": (196.4, 377.8)}
 A_SESSION_WORTH_TRUSTING = 1500
 
 

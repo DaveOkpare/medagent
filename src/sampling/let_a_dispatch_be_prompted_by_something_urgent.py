@@ -52,9 +52,30 @@ WHAT_AN_EMERGENCY_DENIES = (
     "what brought them here today is nothing new -- they simply had airtime and a quiet moment",
     "what brought them here today is a form, a trip or an event coming up that they need to be "
     "well for",
+    # Six more of the same kind, each measured before it was added. A religious fast and leave to
+    # book or lose are the event to be well for, under other names. A quiet hour at the stall is
+    # the quiet moment. The other three are a decision taken for later -- tomorrow's lift, the
+    # next outreach weeks away, what to leave off the next refill -- and none of them is why an
+    # ambulance is being called now.
+    "what brought them here today is a fast coming up that they are not sure their condition "
+    "allows",
+    "what brought them here today is leave they have to book or lose",
+    "what brought them here today is that they had a quiet hour at the stall for the first time "
+    "in a week",
+    "what brought them here today is that somebody with transport is travelling that way tomorrow "
+    "and they have to decide now",
+    "what brought them here today is that the next outreach visit to their area is weeks away",
+    "what brought them here today is that the last refill cost more than they expected and they "
+    "want to know what is essential",
 )
-# What the census found, so a sweep cannot quietly widen past the two motives it was measured on.
-WHAT_THE_CENSUS_FOUND = {"train": 61, "eval": 26}
+# What the census found, so a sweep cannot quietly widen past the motives it was measured on.
+# The first two were sixty-one and twenty-six; the six added since are seventy-four and forty-four.
+WHAT_THE_CENSUS_FOUND = {"train": 135, "eval": 70}
+# The motives left standing on a dispatch, which a crisis does not deny: a bad night that finally
+# decided it, running out of the tablets they were managing on -- which is how a ketoacidosis and a
+# hypertensive crisis begin -- somebody else in the household with the same thing, a home remedy
+# that has stopped working, a relative who kept pushing, and the transport fare itself.
+MOTIVES_A_CRISIS_ALLOWS = {"train": 348, "eval": 116}
 
 
 def the_clause_removed(details: str, clause: str) -> str:

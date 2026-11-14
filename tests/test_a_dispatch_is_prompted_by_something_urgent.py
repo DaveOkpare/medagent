@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR, read
+import data.presentation_axes as axes
 from data.presentation_axes import WHAT_PROMPTED_TODAY
 from sampling.let_a_dispatch_be_prompted_by_something_urgent import (
     A_DISPATCH, SEED_FILES, WHAT_AN_EMERGENCY_DENIES, WHAT_THE_CENSUS_FOUND,
@@ -58,11 +59,35 @@ def test_the_motives_an_emergency_survives_are_left_where_they_fall(cohort: str)
     assert len(surviving) >= 6, sorted(surviving)
 
 
-def test_only_the_two_urgency_denying_motives_are_named() -> None:
-    assert len(WHAT_AN_EMERGENCY_DENIES) == 2
+def every_motive_the_corpus_draws() -> set:
+    """Every reason for coming in today that the generator can write.
+
+    The shared pool is only part of it: a patient's work, the cost of their last refill, their
+    faith and the distance to the facility each widen it, and two of the motives named below are
+    drawn from the work pool rather than the shared one.
+    """
+    found = set()
+    for name in dir(axes):
+        held = getattr(axes, name)
+        pools = [held] if isinstance(held, tuple) else (
+            list(held.values()) if isinstance(held, dict) else [])
+        for pool in pools:
+            if isinstance(pool, tuple):
+                found |= {said for said in pool if isinstance(said, str)
+                          and said.startswith("what brought them here today is")}
+    return found
+
+
+def test_every_urgency_denying_motive_is_one_the_corpus_itself_writes() -> None:
+    """A sweep may only name motives the generator draws, never a phrasing of its own."""
+    drawn = every_motive_the_corpus_draws()
     for motive in WHAT_AN_EMERGENCY_DENIES:
-        assert motive in WHAT_PROMPTED_TODAY, f"{motive!r} is not a motive the corpus draws"
-    assert WHAT_THE_CENSUS_FOUND == {"train": 61, "eval": 26}
+        assert motive in drawn, f"{motive!r} is not a motive the corpus draws"
+
+
+def test_the_named_motives_are_the_eight_the_census_was_taken_on() -> None:
+    assert len(WHAT_AN_EMERGENCY_DENIES) == 8
+    assert WHAT_THE_CENSUS_FOUND == {"train": 135, "eval": 70}
 
 
 @pytest.mark.parametrize("said, wanted", [
