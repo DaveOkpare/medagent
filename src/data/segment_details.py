@@ -12,18 +12,13 @@ a segment on its own; the triple `PT000017|S-019|SEG-01` is distinct for every o
 It is also the address `write_generated_details.py` already keys its merges by.
 
 `the_briefs_unlinked` takes the briefs out and leaves a `details_id` behind, and
-`the_briefs_relinked` puts them back. The pair round-trips, so a rewrite can be stored, inspected
-and graded in a file of its own and then joined into the file all 452 reading sites already read.
+`the_briefs_relinked` puts them back. `data.corpus_files` calls the pair on every read and write
+of the conversations, so a reader sees the brief in the segment it belongs to and the file on disk
+never holds it.
 """
 
-import json
-from pathlib import Path
 from typing import Any, Dict, List
 
-DATA_DIR = Path(__file__).resolve().parent
-# Each cohort's conversations, and the file its briefs live in.
-COHORT_FILES = {"main": ("session_seeds.json", "segment_details.json"),
-                "eval": ("session_seeds_eval.json", "segment_details_eval.json")}
 # What separates the three parts of a brief's address. No record number, session id or segment id
 # contains it, so an address splits back into exactly the triple it was built from.
 BETWEEN_THE_PARTS_OF_AN_ADDRESS = "|"
@@ -148,27 +143,3 @@ def the_briefs_relinked(seeds: Dict[str, Any], briefs: Dict[str, str]) -> int:
         segment[THE_BRIEF_ITSELF] = written
         segment.pop(A_LINK_TO_THE_BRIEF, None)
     return len(briefs)
-
-
-def read(cohort: str) -> Dict[str, Any]:
-    """One cohort's conversations, with every brief its own file holds joined back in.
-
-    This is what a reader would read through once the briefs live in their own file, and what
-    `briefs.run split` reads back to prove the briefs it took out come back unchanged.
-
-    Args:
-        cohort: `main` or `eval`.
-
-    Returns:
-        The conversations as every reader expects them, brief included.
-
-    Raises:
-        KeyError: If the cohort is not one of the two.
-        ValueError: If a stored brief names a segment the conversations do not hold.
-    """
-    seeds_file, briefs_file = COHORT_FILES[cohort]
-    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
-    path = DATA_DIR / briefs_file
-    if path.exists():
-        the_briefs_relinked(seeds, json.loads(path.read_text(encoding="utf-8")))
-    return seeds

@@ -1,20 +1,23 @@
 """A drug a visit says it started is in that visit's orders, at a dose its body allows.
 
-The first invariant pins the 49 orders added for notes that described starting a drug the
-visit never ordered. The next two are the general rules those orders had to be written
+The first invariant pins the 66 orders added for notes that described giving a drug the visit
+never ordered. The next two are the general rules those orders had to be written
 against, and each found a dose the corpus had written for the wrong body. The last pins the
-one visit whose note named a drug its own course refutes, where writing the order the
-sentence asked for would have given a pyelonephritis at creatinine 2.7 mg/dL the one
-antibiotic that reaches neither the kidney nor that clearance.
+two visits whose notes named a drug their own course refutes -- one of them a pyelonephritis
+at creatinine 2.7 mg/dL, where writing the order the sentence asked for would have given it
+the one antibiotic that reaches neither the kidney nor that clearance.
 """
 
 import json
 import pathlib
+import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_a_started_drug_carry_the_order_it_names import (
     AS_AN_ORDER_IS_OWED,
+    AS_AN_ORDER_IS_REFUTED,
     AS_A_DRUG_IS_NAMED,
 )
 
@@ -32,7 +35,7 @@ A_LOADING_DOSE = "load"
 
 def the_charts(cohort: str) -> dict:
     """Read one cohort's records, keyed by MRN."""
-    return json.loads((DATA_DIR / CHART_FILES[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / CHART_FILES[cohort])
 
 
 def every_order_with_a_body(cohort: str):
@@ -91,12 +94,56 @@ def test_a_phenytoin_load_is_twenty_milligrams_a_kilogram(cohort):
     assert not wrong, f"{len(wrong)} phenytoin loads are not 20 mg/kg: {wrong}"
 
 
-@pytest.mark.parametrize("cohort", sorted(AS_A_DRUG_IS_NAMED))
-def test_the_narrative_names_the_drug_its_own_course_settles(cohort):
+@pytest.mark.parametrize("row", [row for rows in AS_A_DRUG_IS_NAMED.values() for row in rows],
+                         ids=lambda row: f"{row.mrn}-{row.at}")
+def test_the_note_names_the_drug_its_own_course_settles(row):
     """The sentence is gone and its replacement is there, once each."""
-    row = AS_A_DRUG_IS_NAMED[cohort]
+    cohort = "train" if row.mrn.startswith("PT") else "eval"
     event = next(one for one in the_charts(cohort)[row.mrn]
                  if one["metadata"]["event_index"] == row.at)
     written = event["note"]["note"][row.field]
     assert row.said not in written
     assert written.count(row.read_as) == 1
+
+
+# The verbs a management narrative uses where a start verb would have been seen, bound to the
+# drug's own clause so the one beside it is not claimed too.
+GIVEN = re.compile(
+    r"(?i)\b(?:required|received|was given|were given|administered|treated with|managed with|"
+    r"addressed with)\b[^.;\n]{0,70}?\b(paracetamol|acetaminophen|morphine|tramadol|ibuprofen|"
+    r"ceftriaxone|metronidazole|ciprofloxacin|amoxicillin|flucloxacillin|cloxacillin|furosemide|"
+    r"omeprazole|ondansetron|dexamethasone|hydrocortisone|lactulose|spironolactone|thiamine|"
+    r"artesunate|aciclovir|prednisone|prednisolone)\b")
+# The patient's own account of care given elsewhere, which is not this visit's to order.
+THE_PATIENTS_OWN_ACCOUNT = "subjective"
+
+
+@pytest.mark.parametrize("cohort", sorted(CHART_FILES))
+def test_no_visit_with_no_orders_says_it_gave_a_drug(cohort):
+    """119 inpatient visits order nothing, and a diagnostic admission may. Naming a drug is
+    different: a visit that says what it gave has the order to show for it."""
+    silent = []
+    for mrn, series in the_charts(cohort).items():
+        for event in series:
+            if event.get("medications"):
+                continue
+            body = (event.get("note") or {}).get("note") or {}
+            for field, said in body.items():
+                if not isinstance(said, str) or field == THE_PATIENTS_OWN_ACCOUNT:
+                    continue
+                for found in GIVEN.finditer(said):
+                    silent.append(f"{mrn} e{event['metadata']['event_index']} {field}: "
+                                  f"{found.group(0)!r}")
+    assert not silent, "\n".join(silent)
+
+
+@pytest.mark.parametrize("row", [row for rows in AS_AN_ORDER_IS_REFUTED.values() for row in rows],
+                         ids=lambda row: f"{row.mrn}-{row.at}-{row.drug_name}")
+def test_no_visit_orders_a_drug_its_own_note_never_names(row):
+    """A record does not carry two antiresorptives, and the note names only one of them."""
+    cohort = "train" if row.mrn.startswith("PT") else "eval"
+    event = next(one for one in the_charts(cohort)[row.mrn]
+                 if one["metadata"]["event_index"] == row.at)
+    ordered = " ".join((order.get("drug_name") or "") for order in event["medications"]).lower()
+    assert row.drug_name not in ordered
+    assert row.drug_name not in json.dumps(event["note"], ensure_ascii=False).lower()

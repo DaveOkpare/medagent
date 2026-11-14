@@ -5,12 +5,12 @@ offset and then called it the current visit, and four openings that wrote it aft
 "Date of visit:".
 """
 
-import json
 import pathlib
 import re
 
 import pytest
 
+from data.corpus_files import read
 from sampling.let_the_current_visit_be_dated_today import AS_THE_VISIT_IS_DATED
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
@@ -22,11 +22,15 @@ A_DATED_CURRENT_VISIT = re.compile(
     r"(?:\s+ago)?\s*\(current visit\)")
 # The same leak with the mask off: the generator's field name, with the offset after it.
 A_LEAKED_VISIT_DATE = re.compile(r"(?i)\b(?:date of visit|visit date)\s*:?\s*-?\d")
+# And the offset left in the sentence itself, signed: "the assessment at -8 months",
+# "attended the outpatient clinic on -4 weeks".
+A_SIGNED_OFFSET = re.compile(
+    r"(?i)\b(?:at|on)\s+-\d+(?:\.\d+)?\s*(?:day|week|month|year)s?\b")
 
 
 def the_charts(cohort: str) -> dict:
     """Read one cohort's records, keyed by MRN."""
-    return json.loads((DATA_DIR / CHART_FILES[cohort]).read_text(encoding="utf-8"))
+    return read(DATA_DIR / CHART_FILES[cohort])
 
 
 @pytest.mark.parametrize("cohort", sorted(CHART_FILES))
@@ -51,6 +55,18 @@ def test_no_note_opens_a_field_with_the_generators_own_date_field(cohort):
               if isinstance(said, str)
               for found in [A_LEAKED_VISIT_DATE.search(said)] if found]
     assert not leaked, "\n".join(leaked)
+
+
+@pytest.mark.parametrize("cohort", sorted(CHART_FILES))
+def test_no_note_leaves_a_signed_offset_in_its_prose(cohort):
+    """An offset is the generator's arithmetic; a note counts from the visit that states it."""
+    signed = [f"{mrn} e{event['metadata']['event_index']} {field}: {found.group(0)!r}"
+              for mrn, series in the_charts(cohort).items()
+              for event in series
+              for field, said in (((event.get("note") or {}).get("note")) or {}).items()
+              if isinstance(said, str)
+              for found in [A_SIGNED_OFFSET.search(said)] if found]
+    assert not signed, "\n".join(signed)
 
 
 @pytest.mark.parametrize("row", [row for rows in AS_THE_VISIT_IS_DATED.values()

@@ -218,6 +218,33 @@ of it. That is what an exam is for.
 | `docs/` | The project brief for clinical reviewers, and statistical reports |
 | `tests/` | The audit suite that pins every measured invariant |
 
+## How the corpus files fit together
+
+Two fields hold most of the corpus's bytes, and each is stored in a file of its own so that no
+file approaches the 100 MB GitHub refuses. A record is still addressed by its MRN in both halves,
+and both halves keep one patient to a line, so a diff still names who changed.
+
+| File | Holds | Size |
+| --- | --- | ---: |
+| `src/data/emr.json` | The records: metadata, vitals, notes, imaging, medications, charts | 32.2 MB |
+| `src/data/emr_labs.json` | Those records' lab panels, a list per record as long as its visits | 24.7 MB |
+| `src/data/session_seeds.json` | The conversations: topic, acuity, outcome, triage, tools, links | 23.5 MB |
+| `src/data/segment_details.json` | Those conversations' briefs, keyed `MRN\|session\|segment` | 34.8 MB |
+
+The eval cohort is the same four files with `_eval` before the extension. Read them with
+`data.corpus_files.read`, which joins each stored field back into the record it belongs to, and
+write them with `data.corpus_files.write`, which takes it out again:
+
+```python
+from data.corpus_files import read, write
+
+emr = read(DATA_DIR / "emr.json")      # every visit has its `lab_results`
+write(DATA_DIR / "emr.json", emr)      # the panels go back to `emr_labs.json`
+```
+
+Nothing else in the project loads those four files itself, and
+`tests/test_a_stored_field_is_read_through_one_door.py` fails if anything starts to.
+
 ## Status
 
 The corpus is built and internally audited; clinician review and scoring is the work in

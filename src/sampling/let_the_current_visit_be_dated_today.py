@@ -1,8 +1,9 @@
 """Let the visit a note is written at be dated today, not at its own offset.
 
-Ten notes write the generator's own offset into their prose. Seven write "(current visit)"
+Fifteen notes write the generator's own offset into their prose. Seven write "(current visit)"
 and six of those put a date against it; four more open a field with "Date of visit:" and the
-offset after it. One is the corpus's
+offset after it; and five leave the offset itself in the sentence, signed, as "the assessment at
+-8 months" or "attended the outpatient clinic on -4 weeks". One is the corpus's
 own phrasing -- PT000346's plan chronology reads "- Today (current visit):" -- and that is what
 the others are read against.
 
@@ -21,6 +22,13 @@ note's own opening -- "The patient is accompanied by his son", "Vitals: BP 148/9
 the parenthetical the leak carries (a routine follow-up, an outpatient review) is the visit's
 `setting` and `acuity` restated.
 
+The five signed offsets are counted from the visit that states them, as
+`let_an_interval_count_from_the_visit_that_states_it` counts an interval: PT000346's assessment
+is one month earlier rather than at -8 months, PT000377's family-planning discussion two months,
+PT000458's lipid panel one, and PT000325's parenthetical names three visits at five, four and
+seven months -- a parenthetical the generator also left unfinished, trailing off at "-10 and".
+EV000009's names no interval at all, only the day the visit happened, so the token goes.
+
 A problem list marking which entry belongs to this visit is not one of these: PT000308's
 "Lateral ankle ligament sprain (current visit)" names no date and is left alone.
 
@@ -28,11 +36,12 @@ Usage:
     python src/sampling/let_the_current_visit_be_dated_today.py
 """
 
-import json
 from pathlib import Path
 from typing import Any, Dict, NamedTuple, Optional, Tuple
 
 from data import corpus_files
+
+from data.corpus_files import read
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -75,11 +84,29 @@ AS_THE_VISIT_IS_DATED: Dict[str, Tuple[AsTheVisitIsDated, ...]] = {
                           f"- {HOW_THE_CORPUS_DATES_TODAY}:"),
         AsTheVisitIsDated("PT000301", 9, "subjective",
                           "Date of visit: -30 months (current outpatient review). ", ""),
+        AsTheVisitIsDated("PT000325", 14, "subjective",
+                          f"(UTI at -8{BETWEEN_A_FIGURE_AND_ITS_UNIT}months and medication"
+                          f" side{A_NON_BREAKING_HYPHEN}effect reviews at -10 and)",
+                          "(a urinary tract infection five months ago and medication"
+                          f" side{A_NON_BREAKING_HYPHEN}effect reviews four and seven months"
+                          " ago)"),
+        AsTheVisitIsDated("PT000346", 10, "assessment",
+                          f"the assessment at -8{BETWEEN_A_FIGURE_AND_ITS_UNIT}months",
+                          "the assessment a month earlier"),
+        AsTheVisitIsDated("PT000377", 11, "assessment",
+                          f"the visit at -12{BETWEEN_A_FIGURE_AND_ITS_UNIT}months",
+                          "the visit two months earlier"),
+        AsTheVisitIsDated("PT000458", 15, "objective",
+                          "the previous visit at -9 months",
+                          "the previous visit a month earlier"),
         AsTheVisitIsDated("PT000461", 14, "objective",
                           "Date of visit: 18 months ago (routine hypertension"
                           f" follow{A_NON_BREAKING_HYPHEN}up).\n\n", ""),
     ),
     "eval": (
+        AsTheVisitIsDated("EV000009", 25, "subjective",
+                          "attended the outpatient clinic on -4 weeks reporting",
+                          "attended the outpatient clinic reporting"),
         AsTheVisitIsDated("EV000072", 3, "subjective",
                           f"Date of visit: -85 months (routine diabetes"
                           f" follow{A_NON_BREAKING_HYPHEN}up). ", ""),
@@ -116,7 +143,7 @@ def _cohort(cohort: str) -> int:
         ValueError: If a measured visit is no longer in the chart.
     """
     path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     dated = 0
     for row in AS_THE_VISIT_IS_DATED[cohort]:
         event = the_visit_at(charts, row.mrn, row.at)

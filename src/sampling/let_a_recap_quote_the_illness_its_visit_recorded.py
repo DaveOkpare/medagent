@@ -45,7 +45,7 @@ from typing import Any, Dict, NamedTuple, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "session_seeds.json"),
@@ -79,7 +79,11 @@ OF_THOSE_ANOTHER_VISIT_IN_THE_SAME_RECORD = 1
 # Three fewer again: ten day visits dated inside a stay were dropped by
 # `let_a_visit_the_record_cannot_place_be_dropped`, and three of their summaries named a
 # diagnosis.
-QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3679
+# Two fewer again: `let_a_summary_describe_the_visit_it_summarises` rewrote the encounter
+# summaries of PT000242's visit 23 and EV000293's visit 11, each of which described a
+# different visit of its own record, and neither replacement names a diagnosis inside the
+# span its brief quotes.
+QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3677
 
 # How a brief quotes the visit it looks back at, as `let_the_recap_quote_the_visit_it_cites` reads
 # it. The quote runs to the closing mark.
@@ -214,8 +218,8 @@ def the_recap_settled(patient: Dict[str, Any], seeds: Dict[str, Any],
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's recaps quote the illnesses their visits recorded."""
     patient_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patient_file)
+    seeds = read(DATA_DIR / seed_file)
     by_mrn = {patient["mrn_no"]: patient for patient in patients}
     settled = 0
     for row in AS_THE_RECAP_SHOULD_READ[cohort]:

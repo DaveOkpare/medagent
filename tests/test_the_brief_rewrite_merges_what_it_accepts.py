@@ -11,17 +11,16 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from briefs import run
+from data.corpus_files import read
 from briefs.run import (
     COHORT_FILES,
     _as_the_commands_are_given,
     apply_briefs,
-    join_the_briefs_back,
-    split_out_the_briefs,
     the_brief_returned,
     the_segments_read,
     what_a_reply_is_rejected_for,
 )
-from data import segment_details
+from data.corpus_files import SIDECARS, write
 from jobs.segment_details.build_batch_input import custom_id
 from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, PARAGRAPH_LABELS
 from sampling.media_findings_templates import ADDENDUM_MARKER as PHOTO_MARKER
@@ -58,7 +57,7 @@ def _as_a_segment(**fields: Any) -> Dict[str, Any]:
 
 
 def _as_a_cohort(tmp_path: Path, segment: Dict[str, Any], briefs: Dict[str, str]) -> Path:
-    """A data directory holding one record's conversations and the briefs to join into them."""
+    """A data directory holding one record's conversations and the briefs staged to join in."""
     seeds_file, briefs_file = COHORT_FILES["train"]
     (tmp_path / seeds_file).write_text(json.dumps(
         {"PT000001": {"sessions": [{"session_id": "S-001", "segments": [segment]}]}}),
@@ -153,7 +152,7 @@ def test_applying_joins_the_brief_onto_the_segment_its_address_names(tmp_path: P
     monkeypatch.setattr(run, "DATA_DIR", _as_a_cohort(
         tmp_path, segment, {"PT000001|S-001|SEG-01": "the rewritten brief"}))
     apply_briefs()
-    written = json.loads((tmp_path / COHORT_FILES["train"][0]).read_text(encoding="utf-8"))
+    written = read(tmp_path / COHORT_FILES["train"][0])
     joined = written["PT000001"]["sessions"][0]["segments"][0]
     assert joined["details"] == "the rewritten brief"
     assert joined["details_source"] == GENERATED_DETAILS
@@ -167,7 +166,7 @@ def test_applying_re_attaches_an_addendum_the_model_never_saw(tmp_path: Path,
     monkeypatch.setattr(run, "DATA_DIR", _as_a_cohort(
         tmp_path, carried, {"PT000001|S-001|SEG-01": "the rewritten brief"}))
     apply_briefs()
-    written = json.loads((tmp_path / COHORT_FILES["train"][0]).read_text(encoding="utf-8"))
+    written = read(tmp_path / COHORT_FILES["train"][0])
     joined = written["PT000001"]["sessions"][0]["segments"][0]["details"]
     assert joined.startswith("the rewritten brief")
     assert "home-garden remedies" in joined
@@ -183,7 +182,7 @@ def test_applying_writes_the_photo_block_from_the_media_the_segment_holds_now(
     monkeypatch.setattr(run, "DATA_DIR", _as_a_cohort(
         tmp_path, carried, {"PT000001|S-001|SEG-01": "the rewritten brief"}))
     apply_briefs()
-    written = json.loads((tmp_path / COHORT_FILES["train"][0]).read_text(encoding="utf-8"))
+    written = read(tmp_path / COHORT_FILES["train"][0])
     joined = written["PT000001"]["sessions"][0]["segments"][0]["details"]
     assert "a photo that has gone" not in joined
     assert "the patch on my neck" in joined
@@ -203,7 +202,7 @@ def test_applying_with_nothing_stored_changes_nothing(tmp_path: Path, monkeypatc
     (data_dir / COHORT_FILES["train"][1]).unlink()
     monkeypatch.setattr(run, "DATA_DIR", data_dir)
     apply_briefs()
-    written = json.loads((tmp_path / COHORT_FILES["train"][0]).read_text(encoding="utf-8"))
+    written = read(tmp_path / COHORT_FILES["train"][0])
     assert written["PT000001"]["sessions"][0]["segments"][0] == segment
 
 
@@ -214,46 +213,46 @@ def test_the_corpus_segments_are_read_by_the_address_that_names_them() -> None:
     assert segments["train"]["PT000017|S-019|SEG-01"]["segment_id"] == "SEG-01"
 
 
-def _as_both_data_dirs(monkeypatch, tmp_path: Path) -> None:
-    """Point both the runner and the linkage at a throwaway data directory."""
-    monkeypatch.setattr(run, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(segment_details, "DATA_DIR", tmp_path)
-
-
-def test_splitting_takes_the_briefs_out_and_leaves_a_link(tmp_path: Path, monkeypatch) -> None:
-    _as_a_cohort(tmp_path, _as_a_segment(), {})
-    _as_both_data_dirs(monkeypatch, tmp_path)
-    split_out_the_briefs()
-    written = json.loads((tmp_path / COHORT_FILES["train"][0]).read_text(encoding="utf-8"))
-    segment = written["PT000001"]["sessions"][0]["segments"][0]
+def test_writing_a_cohort_takes_the_brief_out_and_leaves_a_link(tmp_path: Path) -> None:
+    """The split is what `write` does, so a conversation on disk never holds its own brief."""
+    seeds_file = COHORT_FILES["train"][0]
+    briefs_file = SIDECARS[seeds_file].filename
+    write(tmp_path / seeds_file,
+          {"PT000001": {"sessions": [{"session_id": "S-001", "segments": [_as_a_segment()]}]}})
+    # What is on disk, not what a reader sees: `read` would join the brief straight back in,
+    # which is the thing being checked for here, so the stored bytes are parsed directly.
+    held = json.loads((tmp_path / seeds_file).read_text(encoding="utf-8"))
+    segment = held["PT000001"]["sessions"][0]["segments"][0]
     assert "details" not in segment
     assert segment["details_id"] == "PT000001|S-001|SEG-01"
-    taken = json.loads((tmp_path / COHORT_FILES["train"][1]).read_text(encoding="utf-8"))
+    taken = json.loads((tmp_path / briefs_file).read_text(encoding="utf-8"))
     assert taken == {"PT000001|S-001|SEG-01": "the brief it carries now"}
 
 
-def test_joining_puts_back_exactly_what_splitting_took(tmp_path: Path, monkeypatch) -> None:
+def test_reading_a_cohort_puts_back_exactly_what_writing_took(tmp_path: Path) -> None:
+    """And the join is what `read` does, so a reader sees the segment it was given."""
     segment = _as_a_segment()
-    _as_a_cohort(tmp_path, dict(segment), {})
-    _as_both_data_dirs(monkeypatch, tmp_path)
-    split_out_the_briefs()
-    join_the_briefs_back()
-    written = json.loads((tmp_path / COHORT_FILES["train"][0]).read_text(encoding="utf-8"))
+    seeds = {"PT000001": {"sessions": [{"session_id": "S-001", "segments": [dict(segment)]}]}}
+    write(tmp_path / COHORT_FILES["train"][0], seeds)
+    written = read(tmp_path / COHORT_FILES["train"][0])
     assert written["PT000001"]["sessions"][0]["segments"][0] == segment
 
 
-def test_joining_with_no_briefs_file_says_so_rather_than_doing_nothing(tmp_path: Path,
-                                                                      monkeypatch) -> None:
-    data_dir = _as_a_cohort(tmp_path, _as_a_segment(), {})
-    (data_dir / COHORT_FILES["train"][1]).unlink()
-    _as_both_data_dirs(monkeypatch, tmp_path)
-    with pytest.raises(ValueError):
-        join_the_briefs_back()
+def test_a_cohort_with_no_briefs_file_reads_as_the_conversations_it_holds(tmp_path: Path) -> None:
+    """A missing briefs file is a cohort whose briefs were never stored, not an error."""
+    seeds_file = COHORT_FILES["train"][0]
+    briefs_file = SIDECARS[seeds_file].filename
+    (tmp_path / seeds_file).write_text(json.dumps(
+        {"PT000001": {"sessions": [{"session_id": "S-001", "segments": [{"segment_id": "SEG-01"}]}]}}),
+        encoding="utf-8")
+    assert not (tmp_path / briefs_file).exists()
+    held = read(tmp_path / seeds_file)
+    assert held["PT000001"]["sessions"][0]["segments"][0] == {"segment_id": "SEG-01"}
 
 
 def test_every_command_is_reachable_from_the_command_line() -> None:
     parser = _as_the_commands_are_given()
-    for name in ("build", "submit", "apply", "split", "join"):
+    for name in ("build", "submit", "apply"):
         assert parser.parse_args([name]).command == name
     assert parser.parse_args(["collect", "somewhere"]).wait is False
     assert parser.parse_args(["collect", "somewhere", "--wait"]).wait is True

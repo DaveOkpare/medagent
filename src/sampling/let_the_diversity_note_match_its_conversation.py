@@ -59,7 +59,7 @@ from typing import Any, Dict, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from data.presentation_axes import _INQUIRY_PREFACE, _PRESENTATION_PREFACE
 from sampling.add_segment_details import _diversity_note
 from sampling.integrity_rules import PRESENTING_TYPES
@@ -148,7 +148,11 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # brief describes as chronic hepatitis B with cirrhosis. The letter is part of the key, so the
 # note redrew; what it says is unchanged in kind, because the conversation was always about the
 # hepatitis this record has.
-NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 21
+# And one more for EV000309, whose S-003/SEG-01 presented menorrhagia nine months back,
+# where her own record dates a six-week pregnancy she goes on to deliver, and became the
+# miscarriage / threatened abortion the corpus names bleeding at that gestation by. The
+# name is part of the key, so her note redrew; the conversation is the same bleeding.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 22
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:
@@ -231,8 +235,8 @@ def the_record_settled(patient: Dict[str, Any], record: Dict[str, Any]) -> int:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Write one cohort's diversity notes for the conversations they belong to."""
     patients_file, seed_file = COHORT_FILES[cohort]
-    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    patients = read(DATA_DIR / patients_file)
+    seeds = read(DATA_DIR / seed_file)
     counted = {"diversity notes written for the kind of conversation they belong to": 0}
     for patient in patients:
         counted["diversity notes written for the kind of conversation they belong to"] += (

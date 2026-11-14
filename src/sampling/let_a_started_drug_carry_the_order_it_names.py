@@ -1,7 +1,8 @@
 """Give every drug a visit's note says it started the order line that drug needs.
 
 913 passages claim a drug was started. 81 survive the guards that separate a claim about
-this visit from the rest, and 49 survive reading: a drug the corpus habitually orders when
+this visit from the rest, and 49 survive reading, with 17 more reached through claims that carry
+no start verb at all. A surviving claim is: a drug the corpus habitually orders when
 it narrates a start, named with a verb that governs it, in a field that records what the
 clinicians did rather than what the patient reports.
 
@@ -23,6 +24,44 @@ rounded to the nearest 50, artemether-lumefantrine follows the weight bands the 
 orders already use, and lactulose for encephalopathy is three times daily titrated to two
 soft stools rather than the twice-daily dose written for a patient on morphine.
 
+Sixteen were reached by asking the opposite question: which visits carry no orders at all, and
+which of those have a note that names a drug as given? 119 inpatient visits order nothing, and
+as a class that is the corpus's convention for a diagnostic admission -- nasopharyngeal
+carcinoma, acute liver failure, frailty, an incarcerated hernia, a neck node for biopsy. 16 of
+them, in 14 visits, say in so many words what was given: "received humidified oxygen, IV
+ceftriaxone 1 g daily", "started on intravenous furosemide 40 mg q12h and oral prednisone 30 mg
+daily", "required regular paracetamol", "managed with paracetamol 1 g q6h PRN". The verbs are
+`received`, `required`, `managed with` and `addressed with`, which is why the start-verb guards
+could not see them.
+
+Nearly every one states its own dose. Where it does not, the corpus's own orders do: a low-dose
+furosemide for peripheral oedema is 20 mg once daily (56 precedents), albumin is 20% at 100 mL
+once daily for two days (19), and a low-dose paracetamol for a mild headache is 500 mg (167).
+PT000137's eight-year-old of 21.6 kg takes 320 mg, which is fifteen milligrams per kilogram at
+the ten-milligram step the corpus rounds to. PT000778's vitamin K is the one duration read
+rather than stated: its note says 10 mg daily, and its INR is back under 1.5 by day 3.
+
+Two claims in those same notes are left alone, because an unnamed fluid has no order shape to
+take: PT000137's "maintenance intravenous fluids (500 ml normal saline)" is described as
+maintenance where the corpus's only 500 mL saline order is a single dose, and PT000778's "IV
+crystalloids" names no fluid at all. EV000050's is refuted outright: it sits in an outpatient
+`subjective`, which is the patient's own account of care given elsewhere.
+
+One order is withdrawn rather than added. PT001100's osteoporotic vertebral fracture orders
+denosumab 60 mg, which its note never mentions, while its narrative says alendronate 70 mg weekly
+was started, counsels the patient on taking it upright on an empty stomach, warns about heartburn
+from it, and prescribes it at discharge -- four mentions against none. A record does not carry two
+antiresorptives, so the drug with no voice in the note goes and the alendronate the note describes
+takes the order the corpus writes 25 times, 70 mg orally once weekly. Its medication highlight is
+a copy of the order and follows it, which `audit_emr_content` reported the moment the order went.
+
+Two claims named a drug the record refutes. PT000021's septic arthritis recites "IV cloxacillin
+with ceftriaxone" where its own day-1 line says "IV cloxacillin 0.6 g q6h and paracetamol 180 mg
+qid started", its culture grows MSSA, and it narrows to flucloxacillin -- and the corpus's only
+other septic arthritis orders cloxacillin alone. So the ceftriaxone goes, and the oral
+flucloxacillin that visit narrows to takes the order its own note doses at 250 mg six-hourly for
+a four-week course, as its twin does.
+
 One claim named the wrong drug. PT000483's day-3 line reads "Nitrofurantoin started at
 06:00" in a pyelonephritis whose own narrative decided on day 2 to de-escalate to oral cefixime,
 whose discharge plan says to complete that cefixime, and whose creatinine sits at 2.7 mg/dL --
@@ -36,11 +75,11 @@ sentence is the fault and an order would only fix it in place. PT001100 starts a
 beside an order for denosumab, and a record does not carry two antiresorptives.
 """
 
-import json
 from pathlib import Path
-from typing import Any, Dict, List, NamedTuple, Optional
+from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 
 from data import corpus_files
+from data.corpus_files import read
 from schema.EMR import MedicationRecord
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +104,36 @@ AS_AN_ORDER_IS_OWED: Dict[str, List[AsAnOrderIsOwed]] = {
     "train": [
         AsAnOrderIsOwed("PT000088", 16, "labetalol", 20.0, "mg", "intravenous",
                         "once only", "single dose"),
+        AsAnOrderIsOwed("PT000048", 15, "ceftriaxone", 1.0, "g", "intravenous",
+                        "once daily", "5 days"),
+        AsAnOrderIsOwed("PT000048", 15, "paracetamol", 1000.0, "mg", "oral",
+                        "as needed", "as needed"),
+        AsAnOrderIsOwed("PT000098", 22, "furosemide", 40.0, "mg", "intravenous",
+                        "every 12 hours", "until euvolaemic"),
+        AsAnOrderIsOwed("PT000098", 22, "prednisone", 30.0, "mg", "oral",
+                        "once daily", "5 days"),
+        AsAnOrderIsOwed("PT000137", 8, "paracetamol", 320.0, "mg", "oral",
+                        "as needed", "as needed"),
+        AsAnOrderIsOwed("PT000210", 12, "paracetamol", 1000.0, "mg", "oral",
+                        "every 6 hours", "as needed"),
+        AsAnOrderIsOwed("PT000217", 4, "furosemide", 20.0, "mg", "oral",
+                        "once daily", "until oedema settles"),
+        AsAnOrderIsOwed("PT000310", 12, "paracetamol", 1000.0, "mg", "oral",
+                        "every 6 hours", "as needed"),
+        AsAnOrderIsOwed("PT000400", 5, "albumin 20%", 100.0, "mL", "intravenous",
+                        "once daily", "2 days"),
+        AsAnOrderIsOwed("PT000400", 5, "furosemide", 10.0, "mg", "intravenous",
+                        "twice daily", "until euvolaemic"),
+        AsAnOrderIsOwed("PT000690", 1, "paracetamol", 1000.0, "mg", "oral",
+                        "four times daily", "2 days"),
+        AsAnOrderIsOwed("PT000716", 1, "paracetamol", 1000.0, "mg", "oral",
+                        "as needed", "as needed"),
+        AsAnOrderIsOwed("PT000778", 1, "vitamin K", 10.0, "mg", "intravenous",
+                        "once daily", "3 days"),
+        AsAnOrderIsOwed("PT000965", 1, "paracetamol", 1000.0, "mg", "oral",
+                        "every 6 hours", "as needed"),
+        AsAnOrderIsOwed("PT001337", 1, "paracetamol", 500.0, "mg", "oral",
+                        "as needed", "as needed"),
         AsAnOrderIsOwed("PT000109", 5, "ceftriaxone", 2.0, "g", "intravenous",
                         "once daily", "7 days"),
         AsAnOrderIsOwed("PT000210", 17, "ceftriaxone", 2.0, "g", "intravenous",
@@ -89,6 +158,8 @@ AS_AN_ORDER_IS_OWED: Dict[str, List[AsAnOrderIsOwed]] = {
                         "twice daily", "3 days"),
         AsAnOrderIsOwed("PT000461", 18, "labetalol", 20.0, "mg", "intravenous",
                         "as needed", "bolus then infusion titrated to BP"),
+        AsAnOrderIsOwed("PT000021", 13, "flucloxacillin", 250.0, "mg", "oral",
+                        "four times daily", "to complete a 4-week course"),
         AsAnOrderIsOwed("PT000483", 12, "cefixime", 400.0, "mg", "oral",
                         "once daily", "to complete a 5-day course"),
         AsAnOrderIsOwed("PT000262", 2, "artemether/lumefantrine", 40.0, "mg", "oral",
@@ -117,6 +188,8 @@ AS_AN_ORDER_IS_OWED: Dict[str, List[AsAnOrderIsOwed]] = {
                         "once daily", "indefinite"),
         AsAnOrderIsOwed("PT000956", 1, "lisinopril", 10.0, "mg", "oral",
                         "once daily", "indefinite"),
+        AsAnOrderIsOwed("PT001100", 1, "alendronate", 70.0, "mg", "oral",
+                        "once weekly", "indefinite"),
         AsAnOrderIsOwed("PT001037", 1, "ceftriaxone", 2.0, "g", "intravenous",
                         "once daily", "7 days"),
         AsAnOrderIsOwed("PT001134", 1, "ceftriaxone", 2.0, "g", "intravenous",
@@ -135,6 +208,8 @@ AS_AN_ORDER_IS_OWED: Dict[str, List[AsAnOrderIsOwed]] = {
                         "twice daily", "3 days"),
     ],
     "eval": [
+        AsAnOrderIsOwed("EV000392", 1, "paracetamol", 1000.0, "mg", "oral",
+                        "four times daily", "3 days"),
         AsAnOrderIsOwed("EV000046", 12, "phenytoin", 750.0, "mg", "intravenous",
                         "once only", "loading dose 20 mg/kg over 20 minutes"),
         AsAnOrderIsOwed("EV000065", 22, "furosemide", 40.0, "mg", "oral",
@@ -177,11 +252,39 @@ class AsADrugIsNamed(NamedTuple):
     read_as: str
 
 
-AS_A_DRUG_IS_NAMED: Dict[str, AsADrugIsNamed] = {
-    "train": AsADrugIsNamed(
-        "PT000483", 12, "hospital_course_narrative",
-        "Nitrofurantoin started at 06:00", "Cefixime started at 06:00"),
+AS_A_DRUG_IS_NAMED: Dict[str, Tuple[AsADrugIsNamed, ...]] = {
+    "train": (
+        AsADrugIsNamed(
+            "PT000483", 12, "hospital_course_narrative",
+            "Nitrofurantoin started at 06:00", "Cefixime started at 06:00"),
+        AsADrugIsNamed(
+            "PT000021", 13, "reason",
+            "IV cloxacillin with ceftriaxone", "IV cloxacillin"),
+    ),
+    "eval": (),
 }
+
+
+class AsAnOrderIsRefuted(NamedTuple):
+    """One order for a drug the visit's own note never names, with the highlight that quotes it.
+
+    A medication highlight is a copy of the order, so withdrawing one strands the other.
+    """
+
+    mrn: str
+    at: int
+    drug_name: str
+    highlighted: str
+    reads_as: str
+
+
+AS_AN_ORDER_IS_REFUTED: Dict[str, Tuple[AsAnOrderIsRefuted, ...]] = {
+    "train": (AsAnOrderIsRefuted("PT001100", 1, "denosumab",
+                                 "denosumab 60 mg once only",
+                                 "alendronate 70 mg once weekly"),),
+    "eval": (),
+}
+RECORD_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 
 
 def already_ordered(orders: List[Dict[str, Any]], drug_name: str) -> bool:
@@ -219,13 +322,10 @@ def _orders_owed(charts: Dict[str, Any], cohort: str) -> int:
     return added
 
 
-def _drug_named(charts: Dict[str, Any], cohort: str) -> int:
-    """Name, in the narrative, the drug that visit's own course settles."""
-    row = AS_A_DRUG_IS_NAMED.get(cohort)
-    event = the_visit_at(charts, row.mrn, row.at) if row else None
-    if event is None:
-        return 0
-    body = (event.get("note") or {}).get("note") or {}
+def _one_drug_named(charts: Dict[str, Any], row: AsADrugIsNamed) -> int:
+    """Name, in the field that holds it, the drug that visit's own course settles."""
+    event = the_visit_at(charts, row.mrn, row.at)
+    body = ((event or {}).get("note") or {}).get("note") or {}
     said = body.get(row.field)
     if not isinstance(said, str) or row.said not in said:
         return 0
@@ -233,12 +333,54 @@ def _drug_named(charts: Dict[str, Any], cohort: str) -> int:
     return said.count(row.said)
 
 
+def _drugs_named(charts: Dict[str, Any], cohort: str) -> int:
+    """Name every drug one cohort's roster settles."""
+    return sum(_one_drug_named(charts, row) for row in AS_A_DRUG_IS_NAMED[cohort])
+
+
+def _orders_refuted(charts: Dict[str, Any], cohort: str) -> int:
+    """Withdraw each order for a drug the visit's note never names."""
+    withdrawn = 0
+    for row in AS_AN_ORDER_IS_REFUTED[cohort]:
+        event = the_visit_at(charts, row.mrn, row.at)
+        if event is None:
+            continue
+        orders = event.get("medications") or []
+        left = [order for order in orders
+                if row.drug_name not in (order.get("drug_name") or "").lower()]
+        withdrawn += len(orders) - len(left)
+        event["medications"] = left
+    return withdrawn
+
+
+def _highlights_refuted(cohort: str) -> int:
+    """Quote the order that stands in each highlight whose own order was withdrawn."""
+    path = DATA_DIR / RECORD_FILES[cohort]
+    records = read(path)
+    by_record = {one["mrn_no"]: one for one in records}
+    moved = 0
+    for row in AS_AN_ORDER_IS_REFUTED[cohort]:
+        for planned in (by_record.get(row.mrn) or {}).get("expected_event_timeline") or ():
+            if planned.get("event_index") != row.at:
+                continue
+            highlights = (planned.get("key_highlights") or {}).get("medication_highlights") or []
+            for where, line in enumerate(highlights):
+                if line == row.highlighted:
+                    highlights[where] = row.reads_as
+                    moved += 1
+    if moved:
+        corpus_files.write(path, records)
+    return moved
+
+
 def _cohort(cohort: str) -> Dict[str, int]:
-    """Write both repairs into one cohort's charts."""
+    """Write every repair into one cohort's charts."""
     path = DATA_DIR / CHART_FILES[cohort]
-    charts = json.loads(path.read_text(encoding="utf-8"))
+    charts = read(path)
     written = {"an order the note names": _orders_owed(charts, cohort),
-               "a drug the course settles": _drug_named(charts, cohort)}
+               "an order the note refutes": _orders_refuted(charts, cohort),
+               "a drug the course settles": _drugs_named(charts, cohort),
+               "a highlight quoting a withdrawn order": _highlights_refuted(cohort)}
     written = {what: count for what, count in written.items() if count}
     if written:
         corpus_files.write(path, charts)

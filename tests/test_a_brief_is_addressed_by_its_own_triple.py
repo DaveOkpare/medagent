@@ -1,6 +1,5 @@
 """A segment's brief is addressed by the triple that names it, and the address round-trips."""
 
-import json
 import sys
 from pathlib import Path
 from typing import Any, Dict
@@ -9,10 +8,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from data.corpus_files import read
 from data.segment_details import (
     A_LINK_TO_THE_BRIEF,
     BETWEEN_THE_PARTS_OF_AN_ADDRESS,
-    COHORT_FILES,
     THE_BRIEF_ITSELF,
     as_a_details_id,
     every_brief_of,
@@ -27,14 +26,17 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
 # rather than as a later merge landing a brief on the wrong segment.
 EVERY_BRIEF_IN_THE_CORPUS = 16672
 BRIEFS_OF_THE_MAIN_COHORT = 14222
+# Each cohort's conversations, read through the one reader, so the briefs are joined back in
+# whether they are stored here or in the file of their own beside this one.
+COHORT_SEEDS = {"main": "session_seeds.json", "eval": "session_seeds_eval.json"}
 
 
 def _read(filename: str) -> Any:
-    """One corpus file."""
-    return json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+    """One corpus file, brief included."""
+    return read(DATA_DIR / filename)
 
 
-THE_CONVERSATIONS = {cohort: _read(seeds) for cohort, (seeds, _briefs) in COHORT_FILES.items()}
+THE_CONVERSATIONS = {cohort: _read(seeds) for cohort, seeds in COHORT_SEEDS.items()}
 
 
 def _as_conversations(**briefs: str) -> Dict[str, Any]:
@@ -135,14 +137,14 @@ def test_a_brief_already_taken_out_is_not_taken_twice() -> None:
     assert the_briefs_unlinked(seeds) == {}
 
 
-@pytest.mark.parametrize("cohort", sorted(COHORT_FILES))
+@pytest.mark.parametrize("cohort", sorted(COHORT_SEEDS))
 def test_every_segment_in_the_corpus_has_its_own_address(cohort: str) -> None:
     """`segment_id` is one of four values and `session_id` one of forty-five; the triple is not."""
     addressed = [held[A_LINK_TO_THE_BRIEF] for held in every_segment_of(THE_CONVERSATIONS[cohort])]
     assert len(addressed) == len(set(addressed))
 
 
-@pytest.mark.parametrize("cohort", sorted(COHORT_FILES))
+@pytest.mark.parametrize("cohort", sorted(COHORT_SEEDS))
 def test_no_part_of_an_address_carries_the_separator(cohort: str) -> None:
     for held in every_segment_of(THE_CONVERSATIONS[cohort]):
         assert held[A_LINK_TO_THE_BRIEF].count(BETWEEN_THE_PARTS_OF_AN_ADDRESS) == 2
@@ -154,14 +156,14 @@ def test_every_segment_in_the_corpus_holds_a_brief() -> None:
     assert len(every_brief_of(THE_CONVERSATIONS["main"])) == BRIEFS_OF_THE_MAIN_COHORT
 
 
-@pytest.mark.parametrize("cohort", sorted(COHORT_FILES))
+@pytest.mark.parametrize("cohort", sorted(COHORT_SEEDS))
 def test_taking_the_corpus_briefs_out_and_putting_them_back_changes_nothing(cohort: str) -> None:
     """The round trip is what lets a rewrite be stored apart from the conversations.
 
     The file is read again rather than reusing the shared copy, because this is the one test that
     takes the briefs out of it.
     """
-    seeds = _read(COHORT_FILES[cohort][0])
+    seeds = _read(COHORT_SEEDS[cohort])
     before = every_brief_of(seeds)
     taken = the_briefs_unlinked(seeds)
     assert taken == before

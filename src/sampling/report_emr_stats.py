@@ -3,11 +3,12 @@
 Usage:
     python src/sampling/report_emr_stats.py
 """
-import json, re, sys, statistics, collections
+import sys, statistics, collections
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 COHORTS = {"train": ("patients.json", "emr.json", "session_seeds.json"),
@@ -27,9 +28,9 @@ def table(title, counter, total=None, limit=None):
         print(f"    {v:6d}  {pct(v,total):>6s}  {k}")
 
 for cohort, (pf, ef, sf) in COHORTS.items():
-    patients = json.loads((ROOT/"src/data"/pf).read_text())
-    emr = json.loads((ROOT/"src/data"/ef).read_text())
-    seeds = json.loads((ROOT/"src/data"/sf).read_text())
+    patients = read(ROOT/"src/data"/pf)
+    emr = read(ROOT/"src/data"/ef)
+    seeds = read(ROOT/"src/data"/sf)
     by_mrn = {p["mrn_no"]: p for p in patients}
     events = [(p, e) for p in patients for e in emr.get(p["mrn_no"]) or []]
     print("\n" + "="*100)

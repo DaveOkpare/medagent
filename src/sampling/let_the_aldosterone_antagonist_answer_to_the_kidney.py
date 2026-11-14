@@ -57,7 +57,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.corpus_files import write
+from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 
 DATA_DIR = ROOT / "data"
@@ -167,10 +167,13 @@ AS_THE_PASSAGE_SHOULD_READ: Tuple[AsThePassageShouldRead, ...] = (
         '1. Continue current regimen: propranolol 20\u202fmg twice daily, lactulose 15\u202fmL '
         'three times daily, furosemide 40\u202fmg once daily, omeprazole 20\u202fmg daily, '
         'thiamine 100\u202fmg daily.'),
+    # This row's replacement names tenofovir alafenamide because
+    # `let_a_hepatitis_drug_answer_to_the_kidney` renames the drug in this same sentence
+    # after this pass has taken spironolactone out of it. The sentence has two owners.
     AsThePassageShouldRead(
         "PT000012", 20, "plan",
         'The patient’s chronic medications – insulin glargine, tenofovir, spironolactone and furosemide – were continued as previously prescribed.',
-        'The patient’s chronic medications – insulin glargine, tenofovir and furosemide – were continued as previously prescribed.'),
+        'The patient’s chronic medications – insulin glargine, tenofovir alafenamide and furosemide – were continued as previously prescribed.'),
     AsThePassageShouldRead(
         "PT000034", 7, "plan",
         'He will continue his guideline‑directed heart‑failure regimen of lisinopril 10\u202fmg once daily, furosemide 20\u202fmg once daily, carvedilol 6.25\u202fmg twice daily and spironolactone 25\u202fmg once daily.',
@@ -673,8 +676,8 @@ def the_timeline_settled(patient: Dict[str, Any]) -> Dict[str, int]:
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Let one cohort's aldosterone antagonists answer to the kidneys they are written for."""
     chart_file, patient_file = CHART_FILES[cohort], PATIENT_FILES[cohort]
-    charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
-    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    charts = read(DATA_DIR / chart_file)
+    patients = read(DATA_DIR / patient_file)
     counted = {"orders the chart's own kidney numbers forbid": 0,
                "passages naming the regimen the visit gives": 0,
                "highlighted drugs the visit still orders": 0,
