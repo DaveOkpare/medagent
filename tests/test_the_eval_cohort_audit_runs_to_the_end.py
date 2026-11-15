@@ -21,21 +21,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from data.corpus_files import DATA_DIR, read
 
 THE_SEEDS = read(DATA_DIR / "session_seeds_eval.json")
-# The bands the corpus-wide re-score cut, read off the sessions it labelled. They moved when every
-# graded session was scored again on today's frequencies, which is what made them comparable.
-# The cut points the cohort's own ranking produces, with a tenth of tolerance either side: the
-# labels are cut by rank to fixed shares, so rescoring the corpus moves these a little. They moved
-# again when eighteen recast conversations stopped expecting a care plan and four stopped running a
-# thread they had nothing to act on, both of which the score reads. And once more when ten day
-# visits the record could not place were dropped: the eval score reads corpus-wide condition and
-# category frequencies, so losing four conversations re-scored sixty sessions by hundredths. The
-# shares are still cut to 15/30/35/20 exactly, so every label is the one its rank gives; what moved
-# is the score at one boundary, and it moved once more when fifteen dispatches were re-topicked
-# onto the illness their own bed recorded: the top of hard now reads 196.05 against a fiendish
-# floor of 196.48. It moved a last time when the care plans, the motives and the facilities were
-# corrected: the bottom of hard now reads 122.79 against a medium ceiling of 122.76.
-THE_BANDS = {"easy": (24.2, 67.9), "medium": (67.8, 122.9), "hard": (122.7, 196.1),
-             "fiendish": (196.4, 377.8)}
+# The four labels, easiest first. They are cut by rank to fixed shares of 15/30/35/20, so what a
+# label means is where it sits in the order and not any score, and a rescore of the corpus moves
+# every boundary a little: an earlier version of this test pinned the cut points and had to be
+# edited whenever a pass ran, five times. The property that holds is that the order is kept.
+THE_LABELS_EASIEST_FIRST = ("easy", "medium", "hard", "fiendish")
 A_SESSION_WORTH_TRUSTING = 1500
 
 
@@ -58,16 +48,22 @@ def test_no_session_is_labelled_without_being_scored():
     assert half == []
 
 
-def test_every_label_sits_in_the_band_it_was_cut_from():
-    adrift = [(mrn, session.get("session_id"), session["difficulty"],
-               session["difficulty_score"])
-              for mrn, session in the_sessions() if "difficulty" in session
-              for low, high in [THE_BANDS[session["difficulty"]]]
-              if not low <= session["difficulty_score"] <= high]
-    assert adrift == []
+def _the_scores_by_label():
+    held = {label: [] for label in THE_LABELS_EASIEST_FIRST}
+    for _, session in the_sessions():
+        if "difficulty" in session:
+            held[session["difficulty"]].append(session["difficulty_score"])
+    return held
 
 
-@pytest.mark.parametrize("label", sorted(THE_BANDS))
+def test_no_label_scores_below_an_easier_one():
+    """A session labelled harder never scores lower than one labelled easier."""
+    held = _the_scores_by_label()
+    for easier, harder in zip(THE_LABELS_EASIEST_FIRST, THE_LABELS_EASIEST_FIRST[1:]):
+        assert max(held[easier]) <= min(held[harder]), (easier, harder)
+
+
+@pytest.mark.parametrize("label", THE_LABELS_EASIEST_FIRST)
 def test_every_band_holds_sessions_of_its_own(label):
     assert any(session.get("difficulty") == label for _, session in the_sessions())
 

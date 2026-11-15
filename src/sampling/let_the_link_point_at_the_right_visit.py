@@ -560,7 +560,28 @@ def _the_nearest_after(named: str, conversation: Asked, was: float,
                                                      conversation.record).items()
               if both[0] < was - A_NEARER_VISIT_IS_AT_LEAST_DAYS
               and both[0] - conversation.when <= A_CITATION_GOES_STALE_AFTER_DAYS}
-    return the_nearest_fitting(named, nearer, learned)
+    return (the_nearest_fitting(named, nearer, learned)
+            or the_nearest_filed_under(named, nearer))
+
+
+def the_nearest_filed_under(named: str, behind: Dict[int, Tuple[float, Dict[str, Any]]]) -> Optional[int]:
+    """The most recent visit the problem itself is filed under, whatever the learned codes say.
+
+    The codes are the better reading of what a topic is coded as, and they do not know every
+    visit a problem is filed under: a hypertension presentation reaching back six years for an
+    essential-hypertension review, with a hypertensive urgency filed under hypertension forty-eight
+    days ago, finds no fitting visit by the codes, because nobody has linked that diagnosis to that
+    topic often enough. The visit's own filing is the last thing tried.
+
+    Args:
+        named: The topic as the segment names it.
+        behind: The visits that had already happened, by event index.
+
+    Returns:
+        The event index, or `None` where no visit is filed under the problem.
+    """
+    filed = [index for index, (_, visit) in behind.items() if it_is_a_visit_for(named, visit)]
+    return min(filed, key=lambda index: behind[index][0]) if filed else None
 
 
 def citations_spread(record: Dict[str, Any], held: Dict[int, Tuple[float, Dict[str, Any]]],

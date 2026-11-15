@@ -26,6 +26,11 @@ three, so the move does not rebuild the pile it clears.
 The conversation itself does not change: the illness, its severity, the outcome and the voice stay.
 Only the person it is filed under is new, and the name in the brief with them.
 
+Run `let_the_current_conversation_be_today` after this, and `apply_segment_clock` after that: a
+patient who loses their live conversation is left with an older one marked current, and the moved
+ones are stamped with the day they now fall on. `let_no_two_records_be_one_person`, `backfill_past_
+session_summaries` and the brief, recap and booking passes follow it too.
+
 Usage:
     python src/sampling/let_a_serial_catastrophe_go_to_its_own_patient.py [--dry-run]
 """

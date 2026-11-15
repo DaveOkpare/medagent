@@ -174,17 +174,13 @@ NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 37
 # reason is the same: the draw would hand back the motive its key gives, which is the thing that
 # was wrong.
 NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES = 154
-# And 659 more whose motive a later pass took out because the patient's own record or the
-# urgency of the conversation rules it out: `let_an_urgent_presentation_not_be_prompted_by_a_quiet_moment`
-# for a severe presentation referred urgently, and `let_a_motive_be_one_the_patient_could_have_had`
-# for tablets run out by a patient with no condition, a fast for a child, a note home for a
-# graduate. The generator now redraws a forbidden draw rather than handing it back, but the clause
-# is already out of these briefs and the draw it would have kept is the thing that was wrong.
-NOTES_WHOSE_MOTIVE_THE_RECORD_RULES_OUT = 659
-# And 196 whose conversation moved to a patient of its own, which `let_a_serial_catastrophe_go_to_its_own_patient`
-# did for the surplus severe presentations of the patients who had more than six. The note is
-# drawn from the patient and the session, and the patient and the session's number are new.
-NOTES_WHOSE_CONVERSATION_MOVED_TO_ANOTHER_PATIENT = 196
+# And 145 whose motive an urgent referral denies. A severe presentation referred urgently was drawn
+# "nothing new" or a quiet hour, which the generator cannot rule out because it never sees severity,
+# and `let_an_urgent_presentation_not_be_prompted_by_a_quiet_moment` took the clause out. They are not
+# drawn again for the reason the emergency ones are not. The notes the narrowing of the pool or a
+# conversation's move disturbed are drawn again by
+# `let_a_note_be_drawn_for_the_patient_and_session_it_is_filed_under`, so they are not counted.
+NOTES_WHOSE_MOTIVE_AN_URGENT_REFERRAL_DENIES = 145
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:
