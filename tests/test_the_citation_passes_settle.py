@@ -29,7 +29,8 @@ from sampling.let_the_look_back_name_the_visit_it_means import (
     the_later_visit_it_means, the_visits_of)
 from sampling.add_segment_details import _ACUITY_LAY, _SEVERITY_LAY, THE_SEVERITY_CLAUSE
 from sampling.integrity_rules import DT
-from sampling.let_the_chat_cite_the_visit_it_is_about import the_severity_clause_settled
+from sampling.let_the_chat_cite_the_visit_it_is_about import (it_names_the_same_illness,
+                                                             the_severity_clause_settled)
 from sampling.let_the_segment_cite_a_visit_about_its_own_topic import IT_IS_ALREADY_THE_TOPIC_AT
 from sampling.let_the_urgency_match_the_illness import (
     AS_BAD_AS_IT_GETS, no_worse_than_the_visit, the_severity_of)
@@ -260,3 +261,41 @@ def test_dropping_a_severity_leaves_the_sentence_after_it_alone():
     the_severity_clause_settled(segment)
     assert segment["details"] == ("Ada wants help with something. "
                                   + A_BACKGROUND_CLAUSE_NAMING_THE_PATIENT)
+
+
+# ---- what counts as the later chapter of one problem -------------------------------------------
+
+# One illness written with a qualifier added or dropped, which is how the later chapter of a
+# problem is written down.
+ONE_PROBLEM_TWICE = (
+    ("Chronic Kidney Disease", "chronic kidney disease ; chronic kidney disease - exacerbation"),
+    ("Chronic Kidney Disease", "chronic kidney disease ; chronic kidney disease"),
+    ("Type 2 Diabetes Mellitus",
+     "type 2 diabetes mellitus ; diabetic ketoacidosis (dka) secondary to type 2 diabetes mellitus"),
+    ("New-onset seizure evaluation", "new-onset seizure evaluation ; first unprovoked seizure"),
+)
+# Two illnesses that share a symptom or an organ and nothing else.
+TWO_PROBLEMS = (
+    # The kidney injury's own note dates it to a diarrhoeal illness and the diclofenac taken for
+    # it, and denies the flank pain, so it is not where the pyelonephritis stands now.
+    ("Acute Pyelonephritis (kidney infection)", "acute kidney injury ; acute kidney injury"),
+    ("Typhoid fever", "dengue fever ; severe dengue"),
+)
+
+
+@pytest.mark.parametrize(("condition", "diagnosis"), ONE_PROBLEM_TWICE)
+def test_one_illness_with_a_qualifier_added_or_dropped_is_the_same_problem(condition, diagnosis):
+    assert it_names_the_same_illness(condition, diagnosis)
+
+
+@pytest.mark.parametrize(("condition", "diagnosis"), TWO_PROBLEMS)
+def test_two_illnesses_sharing_an_organ_or_a_symptom_are_not_one_problem(condition, diagnosis):
+    assert not it_names_the_same_illness(condition, diagnosis)
+
+
+def test_the_seizure_retrieval_cites_the_review_of_the_visit_it_asks_after():
+    """The record dates its second visit as the eleven-month review of its first, and the answer
+    to what was done about the seizure is there rather than only in the visit itself."""
+    held = _load("session_seeds.json")["PT001439"]
+    segment = held["sessions"][0]["segments"][0]
+    assert segment["linked_emr_event_indices"] == [1, 2]

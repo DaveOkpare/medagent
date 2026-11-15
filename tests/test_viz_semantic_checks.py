@@ -1242,6 +1242,16 @@ def test_fluid_stops_when_the_excess_is_off() -> None:
     ("Type 2 Diabetes Mellitus", "Diabetic Ketoacidosis (DKA)"),
     ("Type 2 Diabetes Mellitus", "Diabetic foot ulcer"),
     ("Iron-deficiency anaemia", "Anaemic heart failure"),
+    ("Tuberculosis, extrapulmonary", "Tuberculous pleural effusion"),
+    ("Recurrent Depressive Disorder", "Depression"),
+    ("Sepsis", "Septic shock"),
+    ("Osteoporosis", "Osteoporotic vertebral fracture"),
+    ("Chlamydia", "Chlamydial cervicitis"),
+    ("Allergy to penicillin", "Allergic reaction to penicillin"),
+    ("Hypoglycemia", "Hypoglycemic coma"),
+    ("Hyperglycaemia", "Hyperglycaemic crisis"),
+    ("Uraemia", "Uraemic pericarditis"),
+    ("Spastic diplegia", "Diplegic cerebral palsy"),
 ])
 def test_an_illness_is_the_same_named_as_a_noun_or_an_adjective(chronic, acute):
     """A record of a hypertensive crisis is a record of hypertension."""
@@ -1253,6 +1263,13 @@ def test_an_illness_is_the_same_named_as_a_noun_or_an_adjective(chronic, acute):
     ("Hypertension", "Nephrotic syndrome"),
     ("Chronic Hepatitis B", "Hepatic encephalopathy"),
     ("Diabetes insipidus", "Nephrotic syndrome"),
+    # Seven noun/adjective pairs the corpus writes are deliberately absent, each because the two
+    # words name two different things rather than one illness twice.
+    ("Chronic Obstructive Pulmonary Disease (COPD)", "Obstructed bowel"),
+    ("Adverse drug reaction", "Reactive arthritis"),
+    ("Adhesive capsulitis of the shoulder", "Intra-abdominal adhesions"),
+    ("Congestive heart failure", "Nasal congestion"),
+    ("Closed fracture of the tibia", "Anterior tibial tendon rupture"),
 ])
 def test_two_illnesses_that_merely_look_alike_are_not_paired(one, other):
     """Six letters of "hypertension" and "hyperthyroidism" agree and the illnesses do not."""

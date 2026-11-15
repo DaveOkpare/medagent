@@ -335,7 +335,22 @@ _THE_SAME_ILLNESS_NAMED_EITHER_WAY = (
     ("anemia", "anemic"),
     ("psychosis", "psychotic"),
     ("thyrotoxicosis", "thyrotoxic"),
+    ("tuberculosis", "tuberculous"),
+    ("depression", "depressive"),
+    ("sepsis", "septic"),
+    ("osteoporosis", "osteoporotic"),
+    ("chlamydia", "chlamydial"),
+    ("allergy", "allergic"),
+    ("hypoglycemia", "hypoglycemic"),
+    ("hyperglycaemia", "hyperglycaemic"),
+    ("uraemia", "uraemic"),
+    ("diplegia", "diplegic"),
 )
+# Seven more pairs the corpus writes are refused here, each because the two words name two
+# different things: an infection and an infective endocarditis, an obstructive airway disease and
+# an obstructed bowel, an adverse drug reaction and a reactive arthritis, an adhesive capsulitis
+# and abdominal adhesions, a congestive heart failure and nasal congestion, a prevention that is
+# no illness at all, and a tibia, which is a bone rather than what is wrong with it.
 _EITHER_NAME_FOR = {word: pair for pair in _THE_SAME_ILLNESS_NAMED_EITHER_WAY for word in pair}
 
 
@@ -1893,13 +1908,13 @@ def check_note_against_its_observations(record: PatientRecord,
     is not reporting a change; it is reporting a pulse nobody took.
     """
     for encounter in record.encounters:
-        for field, stored in (encounter.vitals or {}).items():
-            if stored is None or field not in rules.AN_OBSERVATION_AS_A_NOTE_WRITES_IT:
+        for observation, stored in (encounter.vitals or {}).items():
+            if stored is None or observation not in rules.AN_OBSERVATION_AS_A_NOTE_WRITES_IT:
                 continue
-            written = _figures_written_for(encounter.arrival_note, field)
-            if written and not _quotes_the_record(field, stored, written):
+            written = _figures_written_for(encounter.arrival_note, observation)
+            if written and not _quotes_the_record(observation, stored, written):
                 yield _finding("note_contradicts_observation", Severity.WARN,
-                               f"{encounter.label}: the note writes {field} as "
+                               f"{encounter.label}: the note writes {observation} as "
                                f"{', '.join(written)} where the record holds {stored}", encounter.node)
 
 

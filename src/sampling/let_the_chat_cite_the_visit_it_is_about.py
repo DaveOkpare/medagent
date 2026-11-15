@@ -38,6 +38,17 @@ topic that it could have read, until the record stops revolving around one encou
 And one session lists a theme no segment it holds discusses, which is a list left behind by a
 segment that moved or was reread. Its themes are rebuilt from what it actually holds.
 
+One more conversation joins the first hundred and six, and what the rule reads as the same problem
+is narrower than it was. A retrieval asking today what was done about a new-onset seizure cited
+the emergency visit eleven months before it and not the review of that visit five days ago, which
+is where the answer is: the record itself dates the second visit as the eleven-month review of the
+first, and its note says in so many words that there have been no further seizures. The loose
+match that found it also offered an acute kidney injury as the later chapter of an acute
+pyelonephritis six months earlier, on the kidney as the only word the two names share, while that
+injury's own note dates it to a diarrhoeal illness and the diclofenac taken for it and denies the
+flank pain. The later chapter of a problem is written with the same illness word and a qualifier
+added or dropped, so one name's words are now required to be contained in the other's.
+
 Usage:
     python src/sampling/let_the_chat_cite_the_visit_it_is_about.py [--dry-run]
 """
@@ -46,7 +57,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -57,7 +68,6 @@ from sampling.let_no_patient_carry_more_than_two_catastrophes import AS_A_QUESTI
 from sampling.add_segment_details import (
     _ACUITY_LAY,
     _SEVERITY_LAY,
-    A_SEVERITY_CLAUSE_OPENS,
     THE_SEVERITY_CLAUSE,
 )
 from sampling.integrity_rules import PRESENTING_TYPES
@@ -274,7 +284,16 @@ A_SYMPTOM_IS_NOT_AN_ILLNESS = frozenset({
 
 
 def it_names_the_same_illness(condition: str, diagnosis: str) -> bool:
-    """Whether two names share an illness rather than only a symptom one of them causes.
+    """Whether two names are one illness rather than two that share a symptom or an organ.
+
+    The later chapter of a problem is written with the same illness word and a qualifier added or
+    dropped -- a "Chronic Kidney Disease" review and a "Chronic Kidney Disease - Exacerbation", a
+    type 2 diabetes review and the ketoacidosis secondary to it -- so one name's words are
+    contained in the other's. Two illnesses of one organ are not: an acute pyelonephritis and an
+    acute kidney injury share the kidney and nothing else, and the injury's own note dates it to a
+    diarrhoeal illness and the diclofenac taken for it while denying the flank pain, so it is not
+    where the pyelonephritis stands now. The organ cannot simply join the symptoms below, because
+    "kidney" is the only word a kidney-disease review and its own exacerbation share.
 
     Args:
         condition: What a conversation is about.
@@ -283,10 +302,10 @@ def it_names_the_same_illness(condition: str, diagnosis: str) -> bool:
     Returns:
         `True` where the viewer reads them as one condition on more than a shared symptom.
     """
-    if not checks.same_condition(condition, diagnosis):
+    named, coded = checks.condition_tokens(condition), checks.condition_tokens(diagnosis)
+    if not (named & coded) - A_SYMPTOM_IS_NOT_AN_ILLNESS:
         return False
-    shared = checks.condition_tokens(condition) & checks.condition_tokens(diagnosis)
-    return bool(shared - A_SYMPTOM_IS_NOT_AN_ILLNESS)
+    return named <= coded or coded <= named
 
 
 def the_visit_before_a_dispatch_cited(view: Any, record: Dict[str, Any]) -> int:

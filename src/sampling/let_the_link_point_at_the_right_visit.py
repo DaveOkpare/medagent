@@ -31,6 +31,48 @@ A segment's recap quotes the summary of the visit it links, so the quotes have t
 after this runs. `let_the_recap_quote_the_visit_it_cites` does that and is the next pass in the
 chain.
 
+Four guards were added after the fact, because the pass had twenty-nine corrections still waiting
+and printing them showed all twenty-nine would have made the corpus worse.
+
+Thirteen are urinary-tract conversations citing the inpatient admission for the pyelonephritis
+they are about. The learned codes read an acute pyelonephritis as a different illness from a
+urinary tract infection -- it is the same infection higher up -- so each was to be moved back onto
+an older outpatient cystitis. A link the viewer reads as recording the illness is not nowhere near
+it, whatever the codes make of it: that reading is what grades this corpus.
+
+Twelve are a citation gone stale and nothing worse: a hypertension retrieval on the hypertension
+review, a hearing-loss walkthrough on the visit that recorded the hearing loss, a chronic kidney
+disease presentation on the kidney review. Two things were wrong with moving them. The staleness
+correction is for a presentation reaching back for the last time the problem was seen -- the
+comment above `A_PRESENTATION_REACHES_BACK` has always said a walkthrough and a retrieval ask
+about one particular visit, however old -- and the code applied it to every kind, which is nine of
+the twelve. The other three were offered a visit that merely mentions the illness: every visit on
+a multimorbid record lists the patient's other problems, so a sepsis admission listing the kidney
+injury behind it, or a hypertensive emergency listing the kidney disease it damaged, is not where
+the kidney disease was last seen. The nearer visit now has to be one the problem is filed under.
+
+Four would have taken a conversation's only citation away and recast it as a fresh presentation. A
+tuberculous pleural effusion is extrapulmonary tuberculosis, and that pair is a noun and an
+adjective for one illness, which the viewer's own table now holds. The other three are two
+walkthroughs of an adverse-drug-effect admission filed under medication side-effect reporting --
+the very pair `is_nowhere_near` names as the reason one reading is never enough -- and a
+walkthrough of an obstructed infected kidney filed as a urinary tract infection, on records
+holding one visit and two. A walkthrough or a retrieval with its citation taken away has no
+subject at all, so neither is recast here any more.
+
+What was measured. Two hundred and thirty links reach back more than two years, and a hundred and
+four of them are the only visit their record holds for the topic, so there is nothing nearer to
+cite. Of the hundred and twenty-one with a nearer visit, the twenty-nine above were everything the
+pass had to say. Four hundred and thirteen segments cite a visit for their problem while a newer
+visit for the same problem goes uncited, which is the shape of a corpus where five thousand five
+hundred and five of the five thousand nine hundred and fifty-one segments that cite anything cite
+exactly one visit. Two of the four hundred and forty-six multi-link segments carry a second link
+nowhere near the topic, and both are the comorbidity beside the topic that this pass and
+`let_the_segment_cite_a_visit_about_its_own_topic` both leave standing: an asthma admission five
+days before an epilepsy care plan, and a heart-failure visit beside an atrial-fibrillation care
+plan whose first link codes the fibrillation. And not one of the forty-five new presentations that
+cite exactly one visit cites an unrelated one.
+
 Usage:
     python src/sampling/let_the_link_point_at_the_right_visit.py [--dry-run]
 """
@@ -69,6 +111,12 @@ COHORT_FILES = {"train": ("emr.json", "session_seeds.json"),
 # one it wants. A walkthrough and a retrieval ask about one particular visit, however old.
 A_PRESENTATION_REACHES_BACK = "New Presentation Contextually Grounded"
 A_NEW_PRESENTATION = "New Case Presentation -> Triage -> Recommendation/Booking"
+# The two kinds that exist only to read one particular visit. Where no visit on the record fits
+# the topic, a presentation can stand on its own and these cannot: a walkthrough with nothing to
+# walk through is not a conversation. The fault there is in the pairing of the topic with the
+# visit rather than in the citation, and renaming the topic after the visit it reads is the larger
+# change `let_the_segment_cite_a_visit_about_its_own_topic` reports and leaves for eight of its own.
+A_CONVERSATION_THAT_READS_ONE_VISIT = ("Explanation/Walkthrough", "Retrieval/Clarification")
 # A stale citation is moved to the nearer visit rather than joined by it. Joining reads better --
 # a conversation handed both the old review and the flare after it has the whole history -- but it
 # hands one visit a citation it did not have, and a visit answering for six segments is what the
@@ -337,6 +385,74 @@ def links_pointed_at_the_right_visit(record: Dict[str, Any],
     return counted
 
 
+def reaches_back_for_the_last_time(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation wants the last time its problem was seen rather than one visit.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        Whether a citation of its going stale is a fault at all.
+    """
+    return str(segment.get("discussion_type") or "").startswith(A_PRESENTATION_REACHES_BACK)
+
+
+def it_reads_one_visit(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation exists to read one visit rather than to present a problem.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        Whether taking its citation away would leave it with no subject.
+    """
+    return str(segment.get("discussion_type") or "").startswith(A_CONVERSATION_THAT_READS_ONE_VISIT)
+
+
+def it_records_the_illness(named: str, visit: Dict[str, Any]) -> bool:
+    """Whether the viewer reads a cited visit as recording the illness a conversation names.
+
+    This is the question every correction below exists to answer, asked of the citation that is
+    already there. Where the answer is yes the link is the right one however old the visit is and
+    whatever the corpus's learned codes make of it: the viewer is what grades this corpus, and a
+    citation it reads as naming the illness is not one to move. Without this, twenty-five links
+    the viewer reads as right were waiting to be moved onto worse visits -- a hearing-loss
+    walkthrough off the visit that recorded the hearing loss and onto a kidney exacerbation, a
+    hypertension retrieval off the hypertension review and onto a diabetes one, and thirteen
+    urinary-tract conversations off the pyelonephritis admission they are about and onto an older
+    cystitis, because the learned codes read an upper urinary infection as a different illness.
+
+    Args:
+        named: The illness the conversation is about.
+        visit: The visit it cites.
+
+    Returns:
+        Whether the visit records that illness.
+    """
+    return checks.same_condition(named, _what_was_coded(visit))
+
+
+def it_is_a_visit_for(named: str, visit: Dict[str, Any]) -> bool:
+    """Whether a visit is one for an illness rather than one that mentions it among others.
+
+    Every visit on a multimorbid record lists the patient's other problems, so a visit naming an
+    illness is no evidence that it is where that illness was last dealt with: a sepsis admission
+    lists the kidney injury behind it, a diabetes review lists the blood pressure taken at it, and
+    a hypertensive emergency lists the chronic kidney disease it damaged. What a presentation
+    reaching back wants is the last time the problem itself was seen, which is the problem the
+    visit is filed under.
+
+    Args:
+        named: The illness the conversation is about.
+        visit: The visit.
+
+    Returns:
+        Whether the visit is filed under that illness, or records it where it is filed under none.
+    """
+    filed = str((visit.get("metadata") or {}).get("linked_condition") or "")
+    return checks.same_condition(named, filed or _what_was_coded(visit))
+
+
 def _what_was_coded(encounter: Dict[str, Any]) -> str:
     """What one visit was about, as the viewer reads it: its own condition and its diagnoses."""
     metadata = encounter.get("metadata") or {}
@@ -359,16 +475,13 @@ def _the_links_of(segment: Dict[str, Any], conversation: Asked,
             continue
         was = conversation.behind[index][0]
         room = with_room_to_answer(conversation.behind, conversation.record)
-        if is_nowhere_near(named, conversation.behind[index][1], learned):
+        if is_nowhere_near(named, conversation.behind[index][1], learned) \
+                and not it_records_the_illness(named, conversation.behind[index][1]):
             instead = (the_nearest_fitting(named, room, learned)
                        or the_nearest_sharing_its_words(named, room))
             if instead is None:
-                if _would_orphan_a_dispatch(segment, named, conversation):
-                    continue
-                if checks.same_condition(named, _what_was_coded(conversation.behind[index][1])):
-                    # The viewer reads this visit as recording the illness, on a word the two
-                    # names share, and `check_emergency_visit_unlinked` asks for exactly this
-                    # citation. Dropping it trades one finding for another.
+                if _would_orphan_a_dispatch(segment, named, conversation) \
+                        or it_reads_one_visit(segment):
                     continue
                 stands_on_its_own(segment)
                 counted["left standing alone"] += 1
@@ -383,9 +496,12 @@ def _the_links_of(segment: Dict[str, Any], conversation: Asked,
                 continue
             _repointed(segment, index, instead)
             counted["pointed elsewhere"] += 1
-        elif was - conversation.when > A_CITATION_GOES_STALE_AFTER_DAYS:
+        elif was - conversation.when > A_CITATION_GOES_STALE_AFTER_DAYS \
+                and reaches_back_for_the_last_time(segment):
             nearer = _the_nearest_after(named, conversation, was, learned)
             if nearer is None or nearer in (segment.get("linked_emr_event_indices") or []):
+                continue
+            if not it_is_a_visit_for(named, conversation.behind[nearer][1]):
                 continue
             _repointed(segment, index, nearer)
             counted["brought forward"] += 1

@@ -7,6 +7,10 @@ import pytest
 from data.corpus_files import read
 from sampling.let_the_link_point_at_the_right_visit import (
     A_NEW_PRESENTATION,
+    it_is_a_visit_for,
+    it_reads_one_visit,
+    it_records_the_illness,
+    reaches_back_for_the_last_time,
     A_VISIT_IS_CITED_BY_AT_MOST,
     as_a_new_presentation,
     how_many_segments_cite_each_visit,
@@ -35,8 +39,8 @@ def visit(index: int, months: float, *coded: tuple) -> Dict[str, Any]:
 def segment(topic: str, *linked: int, kind: str = A_PRESENTATION, **fields: Any) -> Dict[str, Any]:
     held = {"segment_id": "SEG-01", "specific_condition_name": topic, "discussion_type": kind,
             "linked_emr_event_indices": list(linked), "linked_past_session_ids": [],
-            "details": f"Amara is presenting again with something that echoes a past visit. "
-                       f"Persona guardrails for this segment: Amara is Cooperative."}
+            "details": "Amara is presenting again with something that echoes a past visit. "
+                       "Persona guardrails for this segment: Amara is Cooperative."}
     held.update(fields)
     return held
 
@@ -112,6 +116,64 @@ def test_a_link_nowhere_near_and_nothing_fitting_leaves_the_segment_alone() -> N
     settled_segment = held["sessions"][0]["segments"][0]
     assert settled_segment["linked_emr_event_indices"] == []
     assert settled_segment["discussion_type"] == A_NEW_PRESENTATION
+
+
+def test_a_visit_recording_the_illness_is_never_nowhere_near_it() -> None:
+    """The codes read an acute pyelonephritis as a different illness from a urinary infection."""
+    coded = visit(1, 5, ("Acute pyelonephritis", "N10"))
+    coded["metadata"]["linked_condition"] = "Urinary Tract Infection"
+    assert it_records_the_illness("Urinary Tract Infection", coded)
+
+
+def test_a_visit_merely_mentioning_the_illness_is_not_a_visit_for_it() -> None:
+    """Every visit on a multimorbid record lists the patient's other problems."""
+    sepsis = visit(1, 11, ("Sepsis due to opportunistic infection", "A41.9"),
+                   ("Acute kidney injury, unspecified", "N17.9"))
+    sepsis["metadata"]["linked_condition"] = "HIV/AIDS (on Antiretroviral Therapy)"
+    assert it_records_the_illness("Chronic Kidney Disease", sepsis)
+    assert not it_is_a_visit_for("Chronic Kidney Disease", sepsis)
+
+
+def test_a_visit_filed_under_nothing_is_read_by_what_it_coded() -> None:
+    assert it_is_a_visit_for("Typhoid fever", visit(1, 4, ("Typhoid fever", "A01.0")))
+
+
+def test_only_a_presentation_reaches_back_for_the_last_time() -> None:
+    assert reaches_back_for_the_last_time(segment("Typhoid fever", 1))
+    assert not reaches_back_for_the_last_time(segment("Typhoid fever", 1, kind=A_WALKTHROUGH))
+
+
+def test_the_two_kinds_that_exist_to_read_one_visit_are_known() -> None:
+    assert it_reads_one_visit(segment("Typhoid fever", 1, kind=A_WALKTHROUGH))
+    assert not it_reads_one_visit(segment("Typhoid fever", 1))
+
+
+def test_a_walkthrough_with_nothing_fitting_keeps_the_visit_it_walks_through() -> None:
+    """Taking its citation away would leave the conversation with no subject at all."""
+    visits = [visit(1, 3, ("Acute Conjunctivitis", "H10.9"))]
+    held = record(session("S-001", 1, segment("Typhoid fever", 1, kind=A_WALKTHROUGH)))
+    took = settled(held, visits, TYPHOID)
+    assert took["left standing alone"] == 0
+    kept = held["sessions"][0]["segments"][0]
+    assert kept["linked_emr_event_indices"] == [1]
+    assert kept["discussion_type"] == A_WALKTHROUGH
+
+
+def test_a_walkthroughs_stale_citation_is_the_question_rather_than_the_background() -> None:
+    visits = [visit(1, 40, ("Typhoid fever", "A01.0")),
+              visit(2, 4, ("Enteric fever", "A01.4"))]
+    held = record(session("S-001", 1, segment("Typhoid fever", 1, kind=A_WALKTHROUGH)))
+    assert settled(held, visits, TYPHOID)["brought forward"] == 0
+    assert held["sessions"][0]["segments"][0]["linked_emr_event_indices"] == [1]
+
+
+def test_a_stale_citation_is_not_moved_onto_a_visit_that_only_mentions_the_illness() -> None:
+    nearer = visit(2, 4, ("Enteric fever", "A01.4"))
+    nearer["metadata"]["linked_condition"] = "Chronic Kidney Disease"
+    visits = [visit(1, 40, ("Typhoid fever", "A01.0")), nearer]
+    held = record(session("S-001", 1, segment("Typhoid fever", 1)))
+    assert settled(held, visits, TYPHOID)["brought forward"] == 0
+    assert held["sessions"][0]["segments"][0]["linked_emr_event_indices"] == [1]
 
 
 def test_a_dispatch_keeps_a_link_it_would_otherwise_have_lost() -> None:
