@@ -406,21 +406,49 @@ _COST_SENSITIVE_SES = ("Low Income", "Lower-Middle Income")
 _FAR_FROM_A_FACILITY_KM = 10.0
 
 
-def prompted_today(patient: Dict[str, Any], *keys: str) -> str:
-    """Why this patient raised the question today, within what their life allows.
+_RAN_OUT_OF_TABLETS = "what brought them here today is that they have run out of the tablets they were managing on"
+_THE_LAST_REFILL = "what brought them here today is that the last refill cost more than they expected and they want to know what is essential"
+_A_FAST_COMING_UP = "what brought them here today is a fast coming up that they are not sure their condition allows"
+_A_NOTE_FROM_SCHOOL = "what brought them here today is a note sent home from school about it"
+_KEPT_OUT_OF_GAMES = "what brought them here today is that they were kept out of games and wanted to know why it matters"
+_PLANTING_CANNOT_WAIT = "what brought them here today is that planting cannot wait and they need to know if they can work through it"
+_THE_BABY_HAS_BEEN_DIFFERENT = "what brought them here today is that the baby has been different for two nights running"
+# What takes something to manage, to refill or to fast against: a patient with no condition on file
+# has no tablets to run out of, no refill to pay for and no condition a fast could upset.
+_NEEDS_A_CONDITION = frozenset({_RAN_OUT_OF_TABLETS, _THE_LAST_REFILL, _A_FAST_COMING_UP})
+# Past these ages a patient is not the child the motive is about.
+_TOO_OLD_FOR_A_BABY = 3
+_TOO_YOUNG_TO_FAST = 8
+_TOO_OLD_FOR_A_NOTE_HOME = 19
+_FARMING = re.compile(r"farm|agric|crop|cultivat|plot", re.I)
+_SCHOOL_AT_HOME_AGE = frozenset({_A_NOTE_FROM_SCHOOL, _KEPT_OUT_OF_GAMES})
 
-    The shared pool is widened by whatever the patient's own circumstances can produce -- the
-    kind of week their work gives them, the cost of the last refill, a fast coming up, an
-    outreach visit weeks away -- and narrowed by what their record rules out: a patient who uses
-    no traditional medicine is not here because a home remedy stopped working.
 
-    Args:
-        patient: One `PatientBiodata` record.
-        keys: Identifies the segment.
+def _everything_a_day_could_hand_a_patient() -> frozenset:
+    """Every motive any patient's day could produce, the shared pool and the narrowed ones."""
+    every = set(WHAT_PROMPTED_TODAY) | set(_PROMPTED_BY_COST) | set(_PROMPTED_BY_FAITH)
+    every |= set(_PROMPTED_BY_DISTANCE)
+    for motives in _PROMPTED_BY_WORK_LIFE.values():
+        every |= set(motives)
+    return frozenset(every)
 
-    Returns:
-        One sentence fragment.
-    """
+
+def _a_motive_this_patient_could_have(motive: str, patient: Dict[str, Any]) -> bool:
+    """Whether a motive is one this patient's own record allows."""
+    age = float(patient.get("age", 0))
+    if motive in _NEEDS_A_CONDITION and not patient.get("medical_conditions"):
+        return False
+    if motive == _A_FAST_COMING_UP and age <= _TOO_YOUNG_TO_FAST:
+        return False
+    if motive in _SCHOOL_AT_HOME_AGE and age > _TOO_OLD_FOR_A_NOTE_HOME:
+        return False
+    if motive == _PLANTING_CANNOT_WAIT and not _FARMING.search(str(patient.get("occupation", ""))):
+        return False
+    return not (motive == _THE_BABY_HAS_BEEN_DIFFERENT and age > _TOO_OLD_FOR_A_BABY)
+
+
+def _every_reason_before_the_record_narrows_it(patient: Dict[str, Any]) -> Tuple[str, ...]:
+    """The reasons the shared pool and the patient's circumstances widen to, before the record narrows."""
     sociocultural = patient.get("sociocultural") or {}
     options = list(WHAT_PROMPTED_TODAY)
     if sociocultural.get("traditional_medicine_use") == _NO_TRADITIONAL_MEDICINE:
@@ -433,7 +461,56 @@ def prompted_today(patient: Dict[str, Any], *keys: str) -> str:
         options += _PROMPTED_BY_FAITH
     if float(sociocultural.get("distance_to_nearest_facility_km") or 0) >= _FAR_FROM_A_FACILITY_KM:
         options += _PROMPTED_BY_DISTANCE
-    return stable_choice(tuple(options), "prompt", *keys)
+    return tuple(options)
+
+
+def prompts_open_to(patient: Dict[str, Any]) -> Tuple[str, ...]:
+    """Every reason this patient's own life allows for raising a question today.
+
+    The shared pool is widened by whatever the patient's own circumstances can produce -- the
+    kind of week their work gives them, the cost of the last refill, a fast coming up, an
+    outreach visit weeks away -- and narrowed by what their record rules out: a patient who uses
+    no traditional medicine is not here because a home remedy stopped working, and one with no
+    condition on file has no tablets to run out of.
+
+    Args:
+        patient: One `PatientBiodata` record.
+
+    Returns:
+        The reasons, in the order they are drawn from.
+    """
+    return tuple(option for option in _every_reason_before_the_record_narrows_it(patient)
+                 if _a_motive_this_patient_could_have(option, patient))
+
+
+def what_a_patient_could_not_have_been_prompted_by(patient: Dict[str, Any]) -> frozenset:
+    """The motives some patient's day could produce and this patient's record rules out.
+
+    Args:
+        patient: One `PatientBiodata` record.
+
+    Returns:
+        The motives, for a brief to be checked against.
+    """
+    return _everything_a_day_could_hand_a_patient() - frozenset(prompts_open_to(patient))
+
+
+def prompted_today(patient: Dict[str, Any], *keys: str) -> str:
+    """Why this patient raised the question today, within what their life allows.
+
+    Args:
+        patient: One `PatientBiodata` record.
+        keys: Identifies the segment.
+
+    Returns:
+        One sentence fragment.
+    """
+    drawn = stable_choice(_every_reason_before_the_record_narrows_it(patient), "prompt", *keys)
+    if _a_motive_this_patient_could_have(drawn, patient):
+        return drawn
+    # A draw the record forbids is drawn again from what it allows, so every patient whose first
+    # draw was fine keeps it and the notes already written still reproduce.
+    return stable_choice(prompts_open_to(patient), "prompt, drawn again", *keys)
 
 
 _TRIED_BY_TRADITIONAL_USE: Dict[str, Tuple[str, ...]] = {

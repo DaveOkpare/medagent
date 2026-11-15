@@ -174,6 +174,13 @@ NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 37
 # reason is the same: the draw would hand back the motive its key gives, which is the thing that
 # was wrong.
 NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES = 154
+# And 659 more whose motive a later pass took out because the patient's own record or the
+# urgency of the conversation rules it out: `let_an_urgent_presentation_not_be_prompted_by_a_quiet_moment`
+# for a severe presentation referred urgently, and `let_a_motive_be_one_the_patient_could_have_had`
+# for tablets run out by a patient with no condition, a fast for a child, a note home for a
+# graduate. The generator now redraws a forbidden draw rather than handing it back, but the clause
+# is already out of these briefs and the draw it would have kept is the thing that was wrong.
+NOTES_WHOSE_MOTIVE_THE_RECORD_RULES_OUT = 659
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:
