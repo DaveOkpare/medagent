@@ -41,7 +41,9 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import read, write
 from data.geography import coordinates_for, locality_in, street_address
 from data.naming_cultures import places_the_person
+from sampling.audit_persona_realism import check_household_age
 from sampling.give_each_name_one_people import with_these_words_changed
+from sampling.let_the_marriage_match_the_household import is_unpartnered, lives_with_a_spouse
 from sampling.share_out_the_catastrophes import a_name_among, what_the_corpus_knows
 
 DATA_DIR = ROOT / "data"
@@ -103,7 +105,29 @@ def the_households_of_people_like(patient: Dict[str, Any],
     near = {phrasing for held, years, phrasing in described
             if held == sex and isinstance(years, (int, float)) and isinstance(age, (int, float))
             and abs(float(years) - float(age)) <= A_HOUSEHOLD_SUITS_AN_AGE_WITHIN}
-    return tuple(sorted(near or {phrasing for held, _, phrasing in described if held == sex}))
+    anywhere = {phrasing for held, _, phrasing in described if held == sex}
+    return tuple(sorted(phrasing for phrasing in (near or anywhere)
+                        if the_household_suits(patient, phrasing)))
+
+
+def the_household_suits(patient: Dict[str, Any], phrasing: str) -> bool:
+    """Whether a household phrasing can be the household of this patient at all.
+
+    A phrasing is gendered and age-bound, and it is also a statement about a marriage: a single
+    sixty-two-year-old does not live with his wife, and an eight-year-old does not live with her
+    husband, which is what a redraw from the whole corpus's phrasings by sex and age alone gave.
+
+    Args:
+        patient: The patient, read for their years and marital status.
+        phrasing: A household as the corpus describes one.
+
+    Returns:
+        Whether the phrasing says nothing the patient's own record denies.
+    """
+    held = {"sociocultural": {"household_structure": phrasing}}
+    if is_unpartnered(str(patient.get("marital_status") or "")) and lives_with_a_spouse(held):
+        return False
+    return check_household_age(float(patient.get("age") or 0), phrasing) is None
 
 
 def a_household_nobody_holds(patient: Dict[str, Any], described: Sequence[Tuple[str, Any, str]],

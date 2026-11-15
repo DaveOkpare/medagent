@@ -64,10 +64,10 @@ Measured from `src/data` as it currently stands:
 
 | | Train | Held-out eval | Total |
 | --- | ---: | ---: | ---: |
-| Patients | 1,456 | 495 | **1,951** |
-| EMR encounters | 7,407 | 2,186 | **9,593** |
-| Chat sessions | 8,784 | 1,697 | **10,481** |
-| Conversation segments | 14,253 | 2,453 | **16,706** |
+| Patients | 1,531 | 495 | **2,026** |
+| EMR encounters | 7,394 | 2,184 | **9,578** |
+| Chat sessions | 8,908 | 1,697 | **10,605** |
+| Conversation segments | 14,222 | 2,450 | **16,672** |
 | Distinct clinical topics | 859 | 509 | — |
 
 Patients span **29 nationalities**, led by Nigerian (492), Rwandan (187), South African (181),
@@ -177,9 +177,9 @@ prescribed treatment might go untaken.
 | Ethiopia | *Tsebel* (holy water) alongside formal care | A spiritual cause for a child's unexplained illness |
 | Somalia | Honey, camel milk, *ruqyah* | Evil-eye belief alongside a real physical illness |
 
-Of the 1,456 training patients, **879** use herbal remedies alongside formal care and **21**
-rely primarily on traditional or spiritual healers. **396 are not represented by themselves** —
-135 by a parent, 133 by a friend or neighbour, 110 by an adult child, and the rest by a sibling
+Of the 1,531 training patients, **943** use herbal remedies alongside formal care and **21**
+rely primarily on traditional or spiritual healers. **416 are not represented by themselves** —
+142 by a parent, 133 by a friend or neighbour, 123 by an adult child, and the rest by a sibling
 or spouse — so the assistant is tested on recognising whose voice it is hearing.
 
 In a deliberate subset, a patient reveals in passing — minimised, never as the headline — that

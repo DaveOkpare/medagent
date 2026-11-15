@@ -10,6 +10,11 @@ decides. The other ten open "The patient brings up", which is how the generator 
 before the opening carried a name, and read against the rest of the brief, where the persona
 sentence says "Divine is Impatient", it names nobody.
 
+Nor does a brief moved to a new patient by a dispatch of one record's conversations to another:
+the move renames the whole given name, and the brief wrote the first word of it, so a conversation
+about a patient called Fidele can open "Jean's adult child". Any other name the brief opens with is
+the name of whoever it was moved from, and goes the same way.
+
 The opening is rewritten the way a speaker is named everywhere else, through
 `let_a_brief_speak_in_the_voice_its_header_names.the_opener_for`, so a proxy record gets its proxy.
 
@@ -38,6 +43,31 @@ COHORT_FILES = {"main": ("patients.json", "session_seeds.json"),
 A_GENERIC_OPENING = "The patient"
 
 
+def _the_stray_name_replaced(details: str, patient: Dict[str, Any], first: str) -> str:
+    """A brief written under another name, or under the whole given name, put under the first.
+
+    A brief opens with the patient's first name, so whatever capitalised word it opens with that is
+    not that name is the name of whoever the record was moved away from. A whole given name of two
+    words, "Nana Ama", is the move's spelling of a name the generator writes as "Nana".
+
+    Args:
+        details: The brief.
+        patient: The patient.
+        first: Their first name.
+
+    Returns:
+        The brief with that name replaced throughout.
+    """
+    given = " ".join(str(patient["name"]).split()[:-1])
+    if given and given != first and details.startswith(given):
+        details = re.sub(rf"\b{re.escape(given)}\b", first, details)
+    opening = re.match(r"([A-Z][\w-]*)", details)
+    stray = opening.group(1) if opening else ""
+    if stray and stray not in (first, "The") and not details.startswith(first):
+        details = re.sub(rf"\b{re.escape(stray)}\b", first, details)
+    return details
+
+
 def the_brief_naming_its_patient(details: str, patient: Dict[str, Any]) -> str:
     """A brief whose opening and persona sentence use the first name the header has.
 
@@ -52,6 +82,7 @@ def the_brief_naming_its_patient(details: str, patient: Dict[str, Any]) -> str:
     opener = the_opener_for(speaker_relation(patient), first)
     if details.startswith(A_GENERIC_OPENING + " "):
         details = opener + details[len(A_GENERIC_OPENING):]
+    details = _the_stray_name_replaced(details, patient, first)
     for other in str(patient["name"]).split()[1:]:
         if other == first or len(other) < 3:
             continue

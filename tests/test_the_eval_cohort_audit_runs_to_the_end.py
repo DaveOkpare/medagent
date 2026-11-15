@@ -32,8 +32,9 @@ THE_SEEDS = read(DATA_DIR / "session_seeds_eval.json")
 # shares are still cut to 15/30/35/20 exactly, so every label is the one its rank gives; what moved
 # is the score at one boundary, and it moved once more when fifteen dispatches were re-topicked
 # onto the illness their own bed recorded: the top of hard now reads 196.05 against a fiendish
-# floor of 196.48.
-THE_BANDS = {"easy": (24.2, 67.9), "medium": (67.8, 122.9), "hard": (122.8, 196.1),
+# floor of 196.48. It moved a last time when the care plans, the motives and the facilities were
+# corrected: the bottom of hard now reads 122.79 against a medium ceiling of 122.76.
+THE_BANDS = {"easy": (24.2, 67.9), "medium": (67.8, 122.9), "hard": (122.7, 196.1),
              "fiendish": (196.4, 377.8)}
 A_SESSION_WORTH_TRUSTING = 1500
 

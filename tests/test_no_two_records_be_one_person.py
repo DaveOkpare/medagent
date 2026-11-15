@@ -244,3 +244,12 @@ def test_no_two_patients_in_the_corpus_share_a_body() -> None:
 def test_every_patient_has_one_of_their_own(field: str) -> None:
     missing = [person["mrn_no"] for person in stored() if not person.get(field)]
     assert missing == []
+
+
+def test_a_redrawn_household_never_gives_a_single_man_a_wife_or_a_child_a_husband():
+    described = (("M", 62, "Lives with wife; children abroad"), ("M", 62, "Lives alone"),
+                 ("F", 8, "Lives with her husband"), ("F", 8, "Lives with parents and one sibling"))
+    single_man = {**patient("PT1", "A B"), "sex": "M", "age": 62, "marital_status": "Single, never married"}
+    girl = {**patient("PT2", "C D"), "sex": "F", "age": 8, "marital_status": "Single"}
+    assert the_households_of_people_like(single_man, described) == ("Lives alone",)
+    assert the_households_of_people_like(girl, described) == ("Lives with parents and one sibling",)

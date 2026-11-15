@@ -181,6 +181,10 @@ NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES = 154
 # graduate. The generator now redraws a forbidden draw rather than handing it back, but the clause
 # is already out of these briefs and the draw it would have kept is the thing that was wrong.
 NOTES_WHOSE_MOTIVE_THE_RECORD_RULES_OUT = 659
+# And 196 whose conversation moved to a patient of its own, which `let_a_serial_catastrophe_go_to_its_own_patient`
+# did for the surplus severe presentations of the patients who had more than six. The note is
+# drawn from the patient and the session, and the patient and the session's number are new.
+NOTES_WHOSE_CONVERSATION_MOVED_TO_ANOTHER_PATIENT = 196
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:
