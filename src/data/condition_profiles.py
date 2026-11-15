@@ -595,10 +595,10 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Buruli Ulcer": _profile(K.CHRONIC, (2, 120), sev=(MI, SV), recurs=False, regions=BURULI_ULCER, category="Dermatology & Wound Care"),
     "Cutaneous leishmaniasis": _profile(K.CHRONIC, (1, 120), sev=(MI, MO), recurs=False, regions=CUTANEOUS_LEISHMANIASIS),
     "Suspected bacterial meningitis (pediatric danger signs)": _profile(K.EMERGENCY, (0, 12), category="Child & Pediatric Health (incl. IMCI Danger Signs)", recurs=True),
-    "Neonatal Sepsis": _profile(K.NEONATAL, (0, 0.1)),
-    "Neonatal sepsis": _profile(K.NEONATAL, (0, 0.1)),
+    "Neonatal Sepsis": _profile(K.NEONATAL, (0, 0.1), floor=Disposition.EMERGENCY),
+    "Neonatal sepsis": _profile(K.NEONATAL, (0, 0.1), floor=Disposition.EMERGENCY),
     "Neonatal Sepsis, past hospital admission": _profile(K.NEONATAL, (0, 2), category="Child & Pediatric Health (incl. IMCI Danger Signs)"),
-    "Suspected neonatal sepsis (poor feeding, lethargy, fever danger signs)": _profile(K.NEONATAL, (0, 0.1), sev=(SV, LT), category="Child & Pediatric Health (incl. IMCI Danger Signs)"),
+    "Suspected neonatal sepsis (poor feeding, lethargy, fever danger signs)": _profile(K.NEONATAL, (0, 0.1), sev=(SV, LT), floor=Disposition.EMERGENCY, category="Child & Pediatric Health (incl. IMCI Danger Signs)"),
     "Congenital syphilis (newborn presentation)": _profile(K.NEONATAL, (0, 0.25)),
 
     # --- epidemic / outbreak --------------------------------------------------
@@ -1280,7 +1280,7 @@ _URGENT_CONDITIONS = (
     "Low birth weight / prematurity care", "Pyloric stenosis", "Yellow fever outbreak", "Chronic Kidney Disease flare",
     "Sickle Cell Disease, vaso-occlusive crisis", "Pediatric sickle cell crisis", "Asthma, acute exacerbation",
     "Viral hepatitis E", "Hepatitis B", "Liver cirrhosis / chronic liver disease", "Neurocysticercosis",
-    "Alcohol poisoning / intoxication", "Traditional herbal concoction toxicity", "Non-fatal near-drowning",
+    "Alcohol poisoning / intoxication", "Traditional herbal concoction toxicity",
     "Guillain-Barre syndrome", "Pancreatitis", "Septic arthritis", "Orbital cellulitis (post-septal)",
     "Rotavirus gastroenteritis", "Headache from a suspected brain tumour (e.g. pituitary adenoma)",
     "Sudden inability to walk or stand, triage",

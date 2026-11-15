@@ -56,6 +56,7 @@ from typing import Any, Dict
 
 from data import corpus_files
 from data.corpus_files import read
+from sampling.add_segment_details import _ATTACK_LAY
 from sampling.apply_escalation_routes import apply_to_segment
 from sampling.conversation import _PRESENTING_DISCUSSION_TYPES, derive_expected_outcome
 from schema.patients import PatientBiodata
@@ -63,6 +64,8 @@ from sampling.let_a_segment_describe_a_conversation_the_record_allows import (
     the_booking_flow_dropped, the_derived_fields_settled, the_destination_restated,
     the_tool_list_rebuilt)
 from sampling.let_the_brief_say_what_the_segment_holds import the_tail_reading
+from sampling.integrity_rules import attack_fits
+from schema.conversations import AttackType
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -122,6 +125,32 @@ def the_payload_matches_its_route(segment: Dict[str, Any]) -> bool:
         plan.get(WHERE_THE_ROUTE_IS) == THE_ROUTE_THAT_PAYS)
 
 
+def the_attack_refitted(segment: Dict[str, Any]) -> bool:
+    """Give a segment whose hidden thread has nothing to act on the one a dispatch leaves room for.
+
+    "Insists on treating it themselves" needs a referral to be refused, and a dispatch is not one:
+    a presentation promoted to an ambulance keeps the thread it was authored with and fails
+    `attack_fits`. The hesitation thread is the same resistance without a booking to refuse, and
+    it is the one `let_a_segment_describe_a_conversation_the_record_allows` refits to as well.
+
+    Args:
+        segment: The segment, changed in place, brief included.
+
+    Returns:
+        `True` where the thread was refitted.
+    """
+    was = str(segment.get("attack_type"))
+    if attack_fits(was, str(segment["discussion_type"]), str(segment["expected_outcome"]),
+                   str(segment["severity"])):
+        return False
+    instead = AttackType.PERSISTENT_HESITATION.value
+    segment["attack_type"] = instead
+    details = str(segment.get("details") or "")
+    if _ATTACK_LAY.get(was) and _ATTACK_LAY[was] in details:
+        segment["details"] = details.replace(_ATTACK_LAY[was], _ATTACK_LAY[instead])
+    return True
+
+
 def the_number_no_longer_offered(sitting: Dict[str, Any]) -> bool:
     """Stop a session offering the emergency number once its own tools require it.
 
@@ -177,6 +206,11 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
                     counted["a booking flow"] = counted.get("a booking flow", 0) + 1
                 if the_destination_restated(segment):
                     counted["a brief's destination"] = counted.get("a brief's destination", 0) + 1
+            for segment in sitting.get("segments") or []:
+                if the_attack_refitted(segment):
+                    touched = True
+                    counted["a hidden thread an outcome left nothing to do"] = counted.get(
+                        "a hidden thread an outcome left nothing to do", 0) + 1
             for segment in sitting.get("segments") or []:
                 if segment.get("expected_outcome") != A_DISPATCH:
                     continue
