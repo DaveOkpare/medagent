@@ -149,6 +149,8 @@ OTHER_UNITS: Dict[str, Tuple[str, float]] = {
     "Glucose": ("mg/dl", 1 / 18.0),
     # Cholesterols and triglycerides are reported either way; the factors are the molar masses.
     "High-Density Lipoprotein Cholesterol": ("mg/dl", 1 / 38.67),
+    "Total Cholesterol": ("mg/dl", 1 / 38.67),
+    "Non-HDL Cholesterol": ("mg/dl", 1 / 38.67),
     "Triglycerides": ("mg/dl", 1 / 88.57),
     "Fibrinogen": ("mg/dl", 1 / 100.0),
     "Partial Pressure of Carbon Dioxide": ("kpa", 7.50062),

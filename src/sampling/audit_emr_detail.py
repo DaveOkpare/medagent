@@ -25,6 +25,16 @@ SYNONYMS = {"Full Blood Count": "Complete Blood Count", "Renal Function Panel": 
             "Urinalysis (Dipstick)": "Urinalysis", "Liver Function Tests": "Liver Function Panel"}
 findings = collections.Counter(); examples = collections.defaultdict(list)
 
+
+def _carries_a_measurement(panel: dict) -> bool:
+    """Whether a report holds a number, as against a positive or a negative.
+
+    A rapid test is repeated at every antenatal visit and reads the same each time, which is a patient
+    with no infection rather than a copied panel; only a measured value reused to the digit is one.
+    """
+    return any(re.search(r"\d", str(metric.get("observed_value") or ""))
+               for metric in panel.get("metrics") or [])
+
 def flag(code, detail):
     findings[code] += 1
     if len(examples[code]) < 3: examples[code].append(detail)
@@ -85,7 +95,8 @@ for cohort, (pf, ef) in COHORTS.items():
             vitals = json.dumps(e.get("vitals") or {}, sort_keys=True)
             seen_vitals[vitals] += 1
             for panel in e.get("lab_results") or []:
-                seen_labs[json.dumps(panel, sort_keys=True)] += 1
+                if _carries_a_measurement(panel):
+                    seen_labs[json.dumps(panel, sort_keys=True)] += 1
             by_day[meta["date_offset"]] += 1
 
             # --- residual prose defects

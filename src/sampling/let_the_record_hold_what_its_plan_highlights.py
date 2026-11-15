@@ -75,7 +75,9 @@ CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
 RECORD_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 A_SERUM_SPECIMEN = "Whole Blood / Serum"
 A_URINE_SPECIMEN = "Random Urine / 24hr Urine"
-A_BLOOD_COUNT = "Full Blood Count"
+# A routine review that quotes only a haemoglobin is a haemoglobin, which is what the corpus calls the
+# test where it is ordered alone: a "Full Blood Count" of one parameter claims thirteen it never printed.
+A_BLOOD_COUNT = "Haemoglobin"
 A_RANGE = re.compile(r"(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)")
 A_FIGURE = re.compile(r"-?\d+(?:\.\d+)?")
 THE_HOUSE_SPELLING_OF_HAEMOGLOBIN = "Hemoglobin"
