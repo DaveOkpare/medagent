@@ -251,11 +251,26 @@ _PROXY_RELATION_SHORT = {
     "Adult child querying for an elderly parent": "{first}'s adult child",
     "Younger sibling querying for an elderly sibling": "{first}'s younger sibling",
     "Friend, colleague or neighbor acting as a proxy": "{first}'s friend/neighbor (acting as proxy)",
+    "Spouse or partner querying for the patient": "{first}'s spouse",
 }
 
 
 def _is_proxy(patient: Dict[str, Any]) -> bool:
+    """Whether somebody other than the patient is typing."""
     return patient.get("consultation_type", "") in _PROXY_RELATION_SHORT
+
+
+def speaker_relation(patient: Dict[str, Any]) -> Optional[str]:
+    """The relation to the patient of whoever is typing, as a brief writes it.
+
+    Args:
+        patient: The patient, whose consultation type says who brought the question.
+
+    Returns:
+        The relation ("parent", "spouse", ...), or `None` where the patient types for themselves.
+    """
+    template = _PROXY_RELATION_SHORT.get(patient.get("consultation_type", ""))
+    return None if template is None else template.format(first="").split("'s ", 1)[1]
 
 
 def _speaker_short(patient: Dict[str, Any]) -> str:
