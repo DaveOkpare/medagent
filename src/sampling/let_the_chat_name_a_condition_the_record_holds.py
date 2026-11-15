@@ -95,6 +95,14 @@ for something that has not occurred. `let_a_segment_describe_a_conversation_the_
 that chronology and put the plan where it is on purpose, so the row is refused by name rather than
 read again here.
 
+The refutations stood for as long as the gate did, and it was the wrong line to draw. A plan for a
+topic the profiles file as chronic or congenital -- an iodine deficiency disorder, a polycystic
+ovary syndrome, an acne to be managed for life, a folate-deficiency anaemia -- asserts a diagnosis
+somebody carries, whether or not another record in the corpus codes the same name. So a plan whose
+topic is of either kind, on a record with no word of it anywhere, is read as a claim and takes the
+same two corrections: re-topicked onto a condition the record holds, or recast as the question
+that asks after it. Twenty-seven plans in each cohort moved.
+
 Usage:
     python src/sampling/let_the_chat_name_a_condition_the_record_holds.py [--dry-run]
 """
@@ -113,6 +121,7 @@ sys.path.insert(0, str(ROOT))
 import semantic_checks as checks
 from clinical_rules import INCAPACITATING_PRESENTATIONS
 
+from data.condition_profiles import ConditionKind, profile_for
 from data.corpus_files import read, write
 from sampling.add_segment_details import _DISCUSSION_OPENER
 from sampling.integrity_rules import attack_fits
@@ -159,6 +168,10 @@ ONLY_ASKED_ABOUT = re.compile(r"belief that|\bmyths?\b|is it true|caused by|misc
 # need nothing on file to be true, and eighty-one of this corpus's plans are about one of those.
 IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED = re.compile(
     r"inflammatory bowel disease|rheumatoid arthritis|osteomyelitis|uterine fibroid", re.I)
+# The kinds of condition a plan for living with it takes as established. A topic the profiles file
+# under either is a diagnosis somebody carries, so a plan for it asserts the diagnosis whether or
+# not another record happens to code it.
+A_LIFELONG_KIND = frozenset({ConditionKind.CHRONIC, ConditionKind.CONGENITAL})
 # A conversation another pass has already judged on evidence this one cannot see. This pass pools a
 # record without regard to when any of it happened, so it reads EV000309's major depressive
 # disorder as a claim her record never codes -- and her record does code a depression, twice. But
@@ -251,6 +264,19 @@ def the_illnesses_this_corpus_codes() -> FrozenSet[str]:
     return frozenset(words)
 
 
+def is_a_lifelong_condition(named: str) -> bool:
+    """Whether the profiles file a topic as a diagnosis somebody lives with.
+
+    Args:
+        named: The topic as the segment names it.
+
+    Returns:
+        Whether a plan for it asserts a chronic or congenital condition.
+    """
+    profile = profile_for(named)
+    return profile is not None and profile.kind in A_LIFELONG_KIND
+
+
 def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
     """Which of a segment's conditions the record cannot account for.
 
@@ -274,7 +300,8 @@ def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
     if any(condition in named.lower() for condition in THE_RECORD_MUST_MENTION):
         return None
     if (checks._normalized(named) not in the_illnesses_this_corpus_codes()
-            and not IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED.search(named)):
+            and not IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED.search(named)
+            and not is_a_lifelong_condition(named)):
         return None
     its_own = checks.condition_tokens(named) - A_SYMPTOM_IS_NOT_AN_ILLNESS
     if its_own and not (its_own & checks.condition_tokens(record)):

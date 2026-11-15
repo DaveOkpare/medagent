@@ -29,6 +29,7 @@ from sampling.let_the_chat_name_a_condition_the_record_holds import (
     a_question_still_reaching_a_plan,
     a_sibling_already_discusses,
     as_an_educational_inquiry,
+    is_a_lifelong_condition,
     it_reads_a_visit,
     settled,
     the_condition_a_review_suits,
@@ -493,3 +494,26 @@ def test_no_conversation_in_the_corpus_plans_for_a_diagnosis_nobody_looked_for()
                   named := str(one.get("specific_condition_name")))
               and the_condition_unaccounted_for(named, _everything_known_about(mrn))]
     assert unheld == []
+
+
+def test_a_plan_for_a_lifelong_condition_the_record_lacks_is_read_as_a_claim() -> None:
+    """Iodine deficiency disorder and acne are no plan's to assert: the profiles file the first
+    under the chronic kind, and a plan for one asserts a diagnosis the record has to hold."""
+    assert is_a_lifelong_condition("Iodine deficiency disorder (goiter)")
+    assert the_condition_unaccounted_for("Iodine deficiency disorder (goiter)", "bipolar disorder")
+    assert not is_a_lifelong_condition("Cholera outbreak")
+
+
+def test_no_plan_in_either_cohort_is_for_a_lifelong_condition_its_record_lacks() -> None:
+    unaccounted = []
+    for seed_file in ("session_seeds", "session_seeds_eval"):
+        for mrn, record in _loaded(seed_file).items():
+            for sitting in record.get("sessions") or []:
+                for segment in sitting.get("segments") or []:
+                    named = segment["specific_condition_name"]
+                    if (segment["discussion_type"].startswith(A_PLAN_FOR_LIVING_WITH_IT)
+                            and is_a_lifelong_condition(named)
+                            and (mrn, named) not in ALREADY_JUDGED_AGAINST_ITS_CHRONOLOGY
+                            and the_condition_unaccounted_for(named, _everything_known_about(mrn))):
+                        unaccounted.append((mrn, sitting["session_id"], segment["segment_id"]))
+    assert unaccounted == []
