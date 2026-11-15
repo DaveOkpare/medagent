@@ -43,7 +43,14 @@ from data.geography import coordinates_for, locality_in, street_address
 from data.naming_cultures import places_the_person
 from sampling.audit_persona_realism import check_household_age
 from sampling.give_each_name_one_people import with_these_words_changed
-from sampling.let_the_marriage_match_the_household import is_unpartnered, lives_with_a_spouse
+from sampling.let_a_household_suit_the_life_it_describes import (
+    the_household_names_a_life_the_record_denies,
+)
+from sampling.let_the_marriage_match_the_household import (
+    is_unpartnered,
+    lives_with_a_spouse,
+    the_household_denies_the_partner,
+)
 from sampling.share_out_the_catastrophes import a_name_among, what_the_corpus_knows
 
 DATA_DIR = ROOT / "data"
@@ -117,15 +124,28 @@ def the_household_suits(patient: Dict[str, Any], phrasing: str) -> bool:
     sixty-two-year-old does not live with his wife, and an eight-year-old does not live with her
     husband, which is what a redraw from the whole corpus's phrasings by sex and age alone gave.
 
+    A marriage is denied as easily as it is invented, and the first reading of this asked only one
+    of the two questions: it refused a household that gave an unpartnered patient a spouse, and
+    allowed one that took a married patient's spouse away. Thirty-six records came out of that
+    half-reading. The household is also a statement about the life the patient leads -- who heads
+    the house, whether they are at school -- and a phrasing drawn by sex and age alone contradicted
+    that too, heading a household with a child of seven and putting a tour guide of twenty-seven in
+    a room of students.
+
     Args:
-        patient: The patient, read for their years and marital status.
+        patient: The patient, read for their years, their marital status and their occupation.
         phrasing: A household as the corpus describes one.
 
     Returns:
         Whether the phrasing says nothing the patient's own record denies.
     """
-    held = {"sociocultural": {"household_structure": phrasing}}
+    held = {**patient, "sociocultural": {**(patient.get("sociocultural") or {}),
+                                         "household_structure": phrasing}}
     if is_unpartnered(str(patient.get("marital_status") or "")) and lives_with_a_spouse(held):
+        return False
+    if the_household_denies_the_partner(held):
+        return False
+    if the_household_names_a_life_the_record_denies(held):
         return False
     return check_household_age(float(patient.get("age") or 0), phrasing) is None
 
