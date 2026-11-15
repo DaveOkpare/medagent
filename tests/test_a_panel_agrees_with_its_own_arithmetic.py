@@ -18,7 +18,7 @@ from data.corpus_files import DATA_DIR, read
 from data.emr_refinement_seeds import canonical_panel
 from sampling.audit_clinical_correlation import failing_relationships
 from sampling.let_a_panel_agree_with_its_own_arithmetic import (
-    EMR_FILES, a_creatinine_alone, a_haemoglobin_alone, settled,
+    EMR_FILES, a_creatinine_alone, a_haemoglobin_alone, settled, the_hdl_left_room_for_the_ldl,
     the_differential_settled, the_haematocrit_unit_settled, the_lipid_panel_settled,
     the_prose_restated)
 
@@ -64,6 +64,46 @@ def test_a_non_hdl_is_written_again_from_the_total_and_the_hdl():
                _metric("Non-HDL Cholesterol", "5.6 mmol/L", "<3.4 mmol/L", True)]
     was, now, _ = the_lipid_panel_settled(metrics)
     assert (was, now) == ("5.6 mmol/L", "6.0 mmol/L")
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_no_ldl_exceeds_the_non_hdl_it_is_part_of(cohort):
+    from data.lab_panels import parameter_named
+    from data.lab_values import reading
+    over = []
+    for mrn, visit, panel in _panels(cohort):
+        if canonical_panel(panel["panel_name"]) != "Fasting Lipid Profile":
+            continue
+        held = {}
+        for metric in panel["metrics"]:
+            held.setdefault(parameter_named(metric["name"], "Fasting Lipid Profile"), reading(metric["observed_value"]))
+        ldl, non_hdl = held.get("Low-Density Lipoprotein Cholesterol"), held.get("Non-HDL Cholesterol")
+        if ldl is not None and non_hdl is not None and ldl > non_hdl + 0.05:
+            over.append((mrn, visit["metadata"]["event_index"]))
+    assert over == []
+
+
+def _lipids(total, ldl, hdl, fats, non_hdl):
+    return [_metric("Total cholesterol", f"{total} mmol/L"), _metric("LDL cholesterol", f"{ldl} mmol/L"),
+            _metric("HDL cholesterol", f"{hdl} mmol/L"), _metric("Triglycerides", f"{fats} mmol/L"),
+            _metric("Non-HDL Cholesterol", f"{non_hdl} mmol/L")]
+
+
+def test_an_hdl_too_high_for_its_ldl_is_written_again_and_the_non_hdl_follows():
+    metrics = _lipids(6.1, 4.4, 1.8, 2.8, 4.3)
+    was_hdl, now_hdl, was_non, now_non = the_hdl_left_room_for_the_ldl(metrics)
+    assert (was_hdl, was_non) == ("1.8 mmol/L", "4.3 mmol/L")
+    assert float(now_non.split()[0]) >= 4.4
+
+
+def test_an_hdl_is_never_written_below_a_plausible_floor():
+    metrics = _lipids(6.1, 5.6, 2.0, 6.8, 4.1)
+    new_hdl = float(the_hdl_left_room_for_the_ldl(metrics)[1].split()[0])
+    assert 0.3 <= new_hdl <= 0.5
+
+
+def test_a_panel_whose_ldl_fits_is_left_alone():
+    assert the_hdl_left_room_for_the_ldl(_lipids(5.9, 3.0, 1.1, 1.5, 4.8)) is None
 
 
 def test_a_non_hdl_that_agrees_is_left_alone():

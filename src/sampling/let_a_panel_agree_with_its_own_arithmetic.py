@@ -36,6 +36,12 @@ parameters missing from a full printout (EV000011's three, PT000475, PT000504, a
 coagulation screen, a liver panel), and any differential naming blasts or band forms, which have a
 population the five mature lines do not cover.
 
+A non-HDL written that way can fall below the panel's own LDL, which is part of it and so cannot exceed
+it: forty-one panels did, because their HDL was the figure that was too high. In those the HDL is
+written again from the total, the LDL and the triglycerides (the Friedewald relation), kept between a
+plausible floor and the room the total leaves above the LDL, the non-HDL follows, and a note's quoted
+HDL is restated.
+
 Usage:
     python src/sampling/let_a_panel_agree_with_its_own_arithmetic.py [--dry-run]
 """
@@ -67,6 +73,16 @@ AN_ELECTROLYTES_AND_RENAL_FUNCTION = "Electrolytes and Renal Function"
 A_CREATININE_ALONE = "Renal Function"
 CREATININE = "Creatinine"
 NON_HDL, TOTAL, HDL = "Non-HDL Cholesterol", "Total Cholesterol", "High-Density Lipoprotein Cholesterol"
+LDL, TRIGLYCERIDES = "Low-Density Lipoprotein Cholesterol", "Triglycerides"
+# The Friedewald relation: very-low-density cholesterol is a fifth of the triglycerides in mg/dL, which
+# is a 2.2th of them in mmol/L.
+TRIGLYCERIDES_PER_VLDL_MMOL = 2.2
+LDL_SLACK = 0.05
+# The lowest HDL a rewrite will write, in mmol/L, and the least room it leaves above the LDL. The
+# triglycerides of some panels are too high for their own total (an LDL of 5.6, triglycerides of 6.8 and
+# a total of 6.1), so the Friedewald relation alone gives a negative HDL there.
+A_PLAUSIBLE_HDL_FLOOR = 0.8
+THE_LEAST_HDL_WORTH_WRITING = 0.3
 WHITE_CELLS = "White Blood Cell Count"
 HAEMATOCRIT, HAEMOGLOBIN = "Haematocrit", "Haemoglobin"
 # The word a note uses for each line of a differential.
@@ -136,6 +152,42 @@ def the_lipid_panel_settled(metrics: List[Dict[str, Any]]) -> Optional[Tuple[str
     held[NON_HDL]["observed_value"] = _with_the_number(str(was), total - good, _decimals(written[1]))
     _flag_follows(held[NON_HDL])
     return str(was), held[NON_HDL]["observed_value"], written[0]
+
+
+def the_hdl_left_room_for_the_ldl(metrics: List[Dict[str, Any]]) -> Optional[Tuple[str, str, str, str]]:
+    """Write the HDL and the non-HDL again where the LDL is more than the non-HDL, in place.
+
+    The LDL is part of the non-HDL, so it cannot exceed it. After the non-HDL was written as the total
+    less the HDL, forty-one panels had it below their own LDL, and in those the HDL was the figure that
+    was too high. It is written again from the total, the LDL and the triglycerides, which is the one
+    relation among them, kept between a plausible HDL and what the total leaves over the LDL, and the
+    non-HDL follows.
+
+    Args:
+        metrics: The lipid report's measurements, in millimoles per litre.
+
+    Returns:
+        The HDL and the non-HDL as they were and as they are, or `None` where the LDL fits.
+    """
+    held = _first_by_name(metrics, A_LIPID_PROFILE)
+    if not all(name in held for name in (NON_HDL, TOTAL, HDL, LDL, TRIGLYCERIDES)):
+        return None
+    written = {name: str(held[name].get("observed_value")) for name in held}
+    if not all("mmol" in written[name].lower() for name in (NON_HDL, TOTAL, HDL, LDL, TRIGLYCERIDES)):
+        return None
+    total, ldl, fats = (reading(written[name]) for name in (TOTAL, LDL, TRIGLYCERIDES))
+    non_hdl = reading(written[NON_HDL])
+    if None in (total, ldl, fats, non_hdl) or ldl <= non_hdl + LDL_SLACK:
+        return None
+    room = round(total - ldl, 1)
+    if room < THE_LEAST_HDL_WORTH_WRITING:
+        return None
+    good = min(max(round(total - ldl - fats / TRIGLYCERIDES_PER_VLDL_MMOL, 1), A_PLAUSIBLE_HDL_FLOOR), room)
+    held[HDL]["observed_value"] = _with_the_number(written[HDL], good, 1)
+    held[NON_HDL]["observed_value"] = _with_the_number(written[NON_HDL], round(total - good, 1), 1)
+    _flag_follows(held[HDL])
+    _flag_follows(held[NON_HDL])
+    return written[HDL], held[HDL]["observed_value"], written[NON_HDL], held[NON_HDL]["observed_value"]
 
 
 def a_whole_number_written_whole(metrics: List[Dict[str, Any]]) -> int:
@@ -276,7 +328,7 @@ def _restated(text: str, word: str, was: str, now: str) -> Tuple[str, int]:
 
 
 def the_prose_restated(visit: Dict[str, Any], quotes: List[Tuple[str, str, str]]) -> int:
-    """Put a figure a note quoted into the visit's own prose as the panel now has it, in place.
+    """Put a figure the visit quoted into its own prose and highlights as the panel now has it, in place.
 
     Args:
         visit: One encounter, whose prose is corrected in place.
@@ -299,7 +351,7 @@ def the_prose_restated(visit: Dict[str, Any], quotes: List[Tuple[str, str, str]]
             elif isinstance(value, (dict, list)):
                 walk(value)
 
-    for field in ("note", "medications", "vitals"):
+    for field in ("note", "medications", "vitals", "_plan_item"):
         if isinstance(visit.get(field), (dict, list)):
             walk(visit[field])
     return changed
@@ -330,6 +382,11 @@ def settled(visits: List[Dict[str, Any]]) -> Counter:
                 if found:
                     counted["a non-HDL written again"] += 1
                     quotes.append(("non[\\u2010-\\u2015 -]*HDL cholesterol", found[0], found[1]))
+                room = the_hdl_left_room_for_the_ldl(metrics)
+                if room:
+                    counted["an HDL written again to leave room for its LDL"] += 1
+                    quotes.append(("HDL", room[0], room[1]))
+                    quotes.append(("non[\\u2010-\\u2015 -]*HDL cholesterol", room[2], room[3]))
             if name == A_FULL_BLOOD_COUNT:
                 counted["a haematocrit unit corrected"] += the_haematocrit_unit_settled(metrics)
                 moved = the_differential_settled(metrics)
