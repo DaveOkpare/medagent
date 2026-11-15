@@ -449,10 +449,12 @@ def test_a_plan_another_pass_has_judged_is_left_where_it_put_it() -> None:
     assert held["expected_outcome"] == A_PLAN_AGREED
 
 
-def test_this_pass_would_otherwise_read_that_plan_as_a_claim() -> None:
-    """The record codes no major depressive disorder, which is why the refusal has to be named."""
+def test_the_record_accounts_for_that_plan_by_word_so_the_refusal_stands_on_chronology() -> None:
+    """The viewer pairs "depression" with "depressive", so the postpartum depression her record
+    codes now accounts for the major depressive disorder by word. The plan is still refused, for
+    the reason `ALREADY_JUDGED_AGAINST_ITS_CHRONOLOGY` gives: it predates the delivery."""
     mrn, _, _, named = WHOSE_PLAN_ANOTHER_PASS_HAS_JUDGED
-    assert the_condition_unaccounted_for(named, _everything_known_about(mrn))
+    assert the_condition_unaccounted_for(named, _everything_known_about(mrn)) is None
 
 
 def test_the_refusal_keeps_that_plan_untouched() -> None:
