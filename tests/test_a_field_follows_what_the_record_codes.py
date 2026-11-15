@@ -20,6 +20,7 @@ from sampling.let_a_field_follow_what_the_record_codes import (
     A_QUESTION,
     FIELDS_THE_MOVED_VISIT_IS_WRITTEN_IN,
     FILINGS_AN_ADULT_TAKES,
+    FILINGS_THE_CORPUS_COUNTS_REFILE,
     OF_THOSE_ASKED_ABOUT_INSTEAD,
     OF_THOSE_A_CEREBRAL_PALSY,
     OF_THOSE_RE_TOPICKED,
@@ -27,6 +28,7 @@ from sampling.let_a_field_follow_what_the_record_codes import (
     VISITS_FILED_WHERE_THEIR_PLAN_CANNOT_HAPPEN,
     it_codes,
     the_filing_an_adult_takes,
+    the_filing_the_corpus_counts_call_an_outlier,
     what_the_record_codes,
 )
 from sampling.let_the_chat_name_a_condition_the_record_holds import AN_EDUCATIONAL_INQUIRY
@@ -102,6 +104,31 @@ def test_every_adult_cerebral_palsy_is_filed_under_neurological_health(corpus):
 
 def test_the_filings_settled_are_the_count_the_docstring_states():
     assert OF_THOSE_A_CEREBRAL_PALSY < FILINGS_AN_ADULT_TAKES
+
+
+def test_no_filing_the_corpus_own_counts_call_an_outlier_is_left_where_it_can_move(corpus):
+    """Refiling the adults left two children in a filing that had become an outlier, and the
+    check that keeps the two filing passes from taking turns reads exactly that."""
+    for _, (people, _, seeds) in corpus.items():
+        for mrn, record in seeds.items():
+            patient = people.get(mrn) or {}
+            for session in record.get("sessions") or []:
+                for segment in session.get("segments") or []:
+                    assert the_filing_the_corpus_counts_call_an_outlier(
+                        session, segment, patient) is None, \
+                        f"{mrn} {session.get('session_id')}/{segment.get('segment_id')}"
+
+
+def test_every_cerebral_palsy_in_the_corpus_is_filed_under_neurological_health(corpus):
+    """The two children the age rule could not reach were the last of thirty-six."""
+    filed = [str(segment.get("category") or "")
+             for _, (_, _, seeds) in corpus.items()
+             for record in seeds.values()
+             for session in record.get("sessions") or []
+             for segment in session.get("segments") or []
+             if segment.get("specific_condition_name") == A_CEREBRAL_PALSY]
+    assert len(filed) >= OF_THOSE_A_CEREBRAL_PALSY + FILINGS_THE_CORPUS_COUNTS_REFILE
+    assert all(one.startswith("Neurological Health") for one in filed), set(filed)
 
 
 # ---- a plan read against what the record codes -------------------------------------------------

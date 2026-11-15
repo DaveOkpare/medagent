@@ -36,8 +36,18 @@ A_VISIT_WORTH_TRUSTING = {"train": 7000, "eval": 2000}
 A_SETTING_THAT_CANNOT_HOLD_THE_GRAVELY_ILL = ("Outpatient Clinic", "Community / Home Visit",
                                               "Telemedicine")
 A_GRAVE_SEVERITY = ("Severe", "Life Threatening")
-# The one visit where the pairing is the encounter rather than a misreading of it.
-ADMITTED_FROM_THE_CLINIC = ("EV000223", 17)
+# There used to be one exemption here, EV000223's seventeenth, read as an encounter rather than a
+# misreading of one: a patient who came to clinic and turned out to be gravely ill. The
+# generator's own plan for that visit settles it the other way, and settles it twice over -- its
+# summary opens "Chinwe was brought to the emergency department" and ends "admitted for gradual BP
+# lowering", while the `care_setting` written beside that sentence said outpatient clinic. The
+# plan's first line admits, which no clinic in this corpus does: it was the only admitting plan
+# outside an emergency department in four hundred and sixty-four, and the only severe visit at a
+# clinic in one thousand seven hundred and seventeen, while the corpus's other thirty-nine
+# hypertensive urgencies are every one of them in a ward or an emergency department.
+# `let_a_field_follow_what_the_record_codes` moved the setting in both places, so the class is
+# empty and the check below needs no exemption. Which is a stricter check than it was, said out
+# loud here rather than left to be noticed.
 
 
 def the_visits_of(cohort):
@@ -57,17 +67,18 @@ def test_no_grave_severity_sits_where_it_cannot_be_managed(cohort):
     misread = [(mrn, at, metadata.get(WHERE_THE_SEVERITY_IS), metadata.get("setting"))
                for mrn, at, metadata in the_visits_of(cohort)
                if metadata.get(WHERE_THE_SEVERITY_IS) in A_GRAVE_SEVERITY
-               and metadata.get("setting") in A_SETTING_THAT_CANNOT_HOLD_THE_GRAVELY_ILL
-               and (mrn, at) != ADMITTED_FROM_THE_CLINIC]
+               and metadata.get("setting") in A_SETTING_THAT_CANNOT_HOLD_THE_GRAVELY_ILL]
     assert misread == []
 
 
-def test_the_one_visit_admitted_from_a_clinic_is_still_there():
-    """A named exemption that has gone would make the check above quietly stricter."""
-    mrn, at = ADMITTED_FROM_THE_CLINIC
-    metadata = the_visit_at(THE_CHARTS["eval"][mrn], at)["metadata"]
-    assert metadata[WHERE_THE_SEVERITY_IS] in A_GRAVE_SEVERITY
-    assert metadata["setting"] in A_SETTING_THAT_CANNOT_HOLD_THE_GRAVELY_ILL
+def test_no_visit_needs_the_exemption_this_check_used_to_carry():
+    """What the retired exemption named, asked of the data rather than pinned to one visit."""
+    for cohort in THE_CHARTS:
+        for mrn, at, metadata in the_visits_of(cohort):
+            if metadata.get(WHERE_THE_SEVERITY_IS) not in A_GRAVE_SEVERITY:
+                continue
+            assert metadata.get("setting") not in A_SETTING_THAT_CANNOT_HOLD_THE_GRAVELY_ILL, (
+                mrn, at)
 
 
 @pytest.mark.parametrize("cohort", sorted(AS_THE_ENCOUNTER_IS_READ))

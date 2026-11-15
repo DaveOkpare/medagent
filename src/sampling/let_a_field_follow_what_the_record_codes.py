@@ -23,8 +23,19 @@ health and consent. And a condition the corpus files mostly under the child's ca
 else to go: diphtheria sits there seventeen times out of eighteen and congenital heart disease nine
 out of nine, so neither moves.
 
-Seven care plans assert a diagnosis their record codes nowhere, and each one is accounted for by a
-word that means something else. `let_the_chat_name_a_condition_the_record_holds` reads a record as
+Refiling those fifteen left two children behind, and two of thirty-six is not a second home for a
+condition -- it is an outlier against the corpus's own counts. A nine-year-old's cerebral palsy
+question and a thirteen-year-old's grounded presentation were the last two filed under child
+health, and `test_every_filing_the_majority_still_wants_moved_is_one_its_patient_cannot_be_in`
+reads exactly that: of every outlier filing it asks whether the patient could be in the majority
+one, because where they could, one of the two passes that write a filing will move it and the two
+will take turns for ever. So the demographic gate scopes a second reading here -- a filing the
+corpus's counts call an outlier takes the majority home where the gate admits the patient into it.
+Those two move; the acne of a twenty-four-year-old and the diphtheria of a man of twenty-seven
+stay, their majority homes being ones the gate refuses them.
+
+Sixteen care plans assert a diagnosis their record codes nowhere, and each one is accounted for by
+a word that means something else. `let_the_chat_name_a_condition_the_record_holds` reads a record as
 one pooled text and asks whether any distinctive word of the topic appears in it, which is what a
 plan for a peptic ulcer disease, a generalised anxiety disorder, a chronic kidney disease, a
 rheumatic heart disease, a chronic heart failure and a systemic lupus erythematosus all passed. The
@@ -32,15 +43,27 @@ words that passed them are "no lower-extremity ulcer" in a foot examination, "mi
 privacy", "renal function" in the workup of a snake bite, "a steady heart rate", "rather than
 cardiac failure, given the absence of pulmonary crackles" and "denies any systemic symptoms". Two
 of the six are a negation, two are a vital sign, one is an anatomical word and one is a feeling
-rather than a diagnosis. None of the seven cites a visit.
+rather than a diagnosis, and the nine read after the first seven are the same shapes again: a
+chronic liver disease and a folate-deficiency anaemia on a man whose thirteen visits look at
+neither, two somatic symptom disorders on records with an empty problem list, a chronic migraine on
+a man whose record codes one mild tension-type headache three years ago, a generalised anxiety
+disorder and a chronic kidney disease, a rheumatic heart disease on a woman whose nineteen visits
+look at no heart valve, and a cirrhosis in a man of twenty-three with no hepatitis and no alcohol
+anywhere. Not one of the sixteen cites a visit.
 
-So these seven are read against what the record codes -- its problem list, each visit's own
-condition and each visit's diagnoses -- rather than against its prose. Five take a condition the
-record does coda and that no other plan on the record is already about; two have none to take and
+So all sixteen are read against what the record codes -- its problem list, each visit's own
+condition and each visit's diagnoses -- rather than against its prose. A chronic diagnosis is a
+coded thing. Fourteen take a condition the record does code, which no other plan on the record is
+already about and which the segment's own session does not already hold; two have none to take and
 ask after their condition instead, which is the correction the owning pass makes in the same
-position. Thirty-six plans name a lifelong condition their record codes nowhere, and sixteen of
-those name a diagnosis nobody holds until somebody has looked for it; the other nine of the sixteen
-are a reading of their own and are left for one.
+position. One of the fourteen had to be chosen twice: a stable angina collided with the
+heart-healthy diet plan beside it in the same session, on the word they share, so that record took
+the bereavement its chart also codes.
+
+Thirty-six plans name a lifelong condition their record codes nowhere. Twenty of them need no
+diagnosis to stand -- an obesity, a visible wound, a refractive error, an inguinal hernia -- which
+is the tolerance the owning pass states and keeps. The sixteen that name a diagnosis nobody holds
+until somebody has looked for it are the sixteen here, and the class is closed.
 
 One visit is filed where its own plan cannot happen. EV000223's seventeenth is a hypertensive
 urgency at a blood pressure of 190 over 127, and its plan's first line is "Admit for controlled
@@ -80,6 +103,10 @@ import semantic_checks as checks
 from data.corpus_files import read, write
 from sampling.conversation import derive_expected_outcome
 from sampling.integrity_rules import YOUTH_TOPIC_MAX_AGE
+from sampling.let_the_segment_be_filed_where_its_condition_belongs import (
+    a_filing_the_patient_admits,
+    the_patient_as_the_rule_reads,
+)
 from sampling.let_the_chat_name_a_condition_the_record_holds import (
     AN_EDUCATIONAL_INQUIRY,
     AsTheRecordStands,
@@ -120,16 +147,18 @@ A_PLAN = "Collaborative Care"
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
 FILINGS_AN_ADULT_TAKES = 15
+# And the two children the first fifteen left in a filing that had become an outlier.
+FILINGS_THE_CORPUS_COUNTS_REFILE = 2
 OF_THOSE_A_CEREBRAL_PALSY = 12
-PLANS_READ_AGAINST_WHAT_THE_RECORD_CODES = 7
-OF_THOSE_RE_TOPICKED = 5
+PLANS_READ_AGAINST_WHAT_THE_RECORD_CODES = 16
+OF_THOSE_RE_TOPICKED = 14
 OF_THOSE_ASKED_ABOUT_INSTEAD = 2
 VISITS_FILED_WHERE_THEIR_PLAN_CANNOT_HAPPEN = 1
 # The setting is written twice over: on the visit, and on the generator's plan for it.
 FIELDS_THE_MOVED_VISIT_IS_WRITTEN_IN = 2
 # Left for a reading of their own, with the reason in the docstring: a plan for an obesity or a
 # visible wound needs no diagnosis, and nine of the investigated kind each need their own.
-PLANS_LEFT_FOR_A_READING_OF_THEIR_OWN = 9
+PLANS_LEFT_FOR_A_READING_OF_THEIR_OWN = 0
 
 
 class AsThePlanShouldRead(NamedTuple):
@@ -159,8 +188,46 @@ AS_THE_PLAN_SHOULD_READ: Dict[str, Tuple[AsThePlanShouldRead, ...]] = {
         AsThePlanShouldRead("PT000013", "S-023", "SEG-02", "Generalized Anxiety Disorder", None,
                             "mild anxiety about privacy is not an anxiety disorder, and his HIV, "
                             "kidney disease and hypertension each already have a plan"),
+        AsThePlanShouldRead("PT000369", "S-008", "SEG-02",
+                            "Liver cirrhosis / chronic liver disease", "Hypertension",
+                            "a cirrhosis at twenty-three with no hepatitis and no alcohol "
+                            "anywhere in twenty-five visits, against a hypertension five of "
+                            "them record"),
     ),
     "eval": (
+        AsThePlanShouldRead("EV000020", "S-001", "SEG-02", "Chronic Liver Disease",
+                            "Alcohol Use Disorder",
+                            "no visit of his thirteen looks at a liver, and the alcohol use "
+                            "disorder two of them record has no plan of its own"),
+        AsThePlanShouldRead("EV000020", "S-008", "SEG-01",
+                            "Folate (vitamin B9) deficiency anemia",
+                            "Diabetic Peripheral Neuropathy",
+                            "nothing in his record counts a blood cell, and the neuropathy on "
+                            "his problem list is recorded at two visits"),
+        AsThePlanShouldRead("EV000041", "S-002", "SEG-01", "Somatic symptom disorder",
+                            "Eczema / Atopic Dermatitis",
+                            "her problem list is empty and the eczema at her second visit is the "
+                            "one lifelong thing her five visits record"),
+        AsThePlanShouldRead("EV000059", "S-003", "SEG-02", "Somatic symptom disorder",
+                            "Cannabis use disorder",
+                            "his problem list is empty and the cannabis use disorder his third "
+                            "visit records has no plan of its own"),
+        AsThePlanShouldRead("EV000065", "S-002", "SEG-01", "Chronic Migraine", "Hypertension",
+                            "his record codes a mild tension-type headache once, three years "
+                            "ago, and a hypertension at seven visits with no plan on it"),
+        AsThePlanShouldRead("EV000122", "S-003", "SEG-02", "Generalized Anxiety Disorder",
+                            "Grief and Bereavement",
+                            "his problem list is empty, and the bereavement his third visit "
+                            "records is what a man with a polytrauma behind him is living with"),
+        AsThePlanShouldRead("EV000190", "S-002", "SEG-02", "Chronic Kidney Disease",
+                            "Grief and Bereavement",
+                            "no visit of his looks at a kidney; the stable angina he does carry "
+                            "is the subject of the diet plan beside this one, and the "
+                            "bereavement three months ago is not"),
+        AsThePlanShouldRead("EV000229", "S-005", "SEG-04", "Rheumatic Heart Disease",
+                            "Epilepsy, on treatment",
+                            "no visit of her nineteen looks at a heart valve, and the epilepsy "
+                            "three of them record was reviewed three months ago"),
         AsThePlanShouldRead("EV000029", "S-004", "SEG-01", "Chronic Heart Failure",
                             "Chronic Kidney Disease",
                             "a sentence denying cardiac failure is not a record of it; her "
@@ -258,6 +325,38 @@ def the_filing_an_adult_takes(segment: Dict[str, Any], age: float) -> Optional[s
     if not majority or majority == written:
         return None
     return majority
+
+
+def the_filing_the_corpus_counts_call_an_outlier(session: Dict[str, Any],
+                                                segment: Dict[str, Any],
+                                                patient: Dict[str, Any]) -> Optional[str]:
+    """The majority home a filing takes once the corpus's own counts call this one an outlier.
+
+    Refiling the twelve adult cerebral palsies left two children in the filing they had vacated,
+    and two of thirty-six is no longer a second home for a condition -- it is an outlier against
+    the corpus's own counts, which is a different fault from the one the age rule reads and the
+    one `test_every_filing_the_majority_still_wants_moved_is_one_its_patient_cannot_be_in` exists
+    to stop. That check asks of every outlier filing whether the patient could be in the majority
+    one, because where they could, one of the two passes that write a filing will move it and the
+    two will take turns. So the gate is what scopes this: a nine-year-old and a thirteen-year-old
+    with a cerebral palsy can be filed under neurological health and are, while the acne of a
+    twenty-four-year-old and the diphtheria of a man of twenty-seven stay where they are, their
+    majority homes being ones the gate refuses them.
+
+    Args:
+        session: The session the segment sits in, which the gate reads the patient's age at.
+        segment: The conversation.
+        patient: The patient.
+
+    Returns:
+        The category to file it under, or `None` where this one stands.
+    """
+    belongs, outliers = _how_the_corpus_files_each_condition().get(
+        str(segment.get("specific_condition_name") or ""), ("", frozenset()))
+    if not belongs or str(segment.get("category") or "") not in outliers:
+        return None
+    reader = the_patient_as_the_rule_reads(patient, session)
+    return belongs if a_filing_the_patient_admits(belongs, segment, reader) else None
 
 
 def the_grading_settled(segment: Dict[str, Any], patient: Dict[str, Any]) -> None:
@@ -383,16 +482,20 @@ def the_record_settled(held: AsTheRecordIsHeld) -> Dict[str, int]:
     Raises:
         ValueError: If a row names a session or a segment the record no longer holds.
     """
-    counted = {"filings": 0, "plans": 0, "settings": 0, "planned settings": 0}
+    counted = {"filings": 0, "outlying filings": 0, "plans": 0, "settings": 0,
+               "planned settings": 0}
     age = held.patient.get("age")
     mrn = str(held.patient.get("mrn_no") or "")
     sessions = held.record.get("sessions") or []
-    if age is not None:
-        for session in sessions:
-            for segment in session.get("segments") or []:
-                if belongs := the_filing_an_adult_takes(segment, float(age)):
-                    segment["category"] = belongs
-                    counted["filings"] += 1
+    for session in sessions:
+        for segment in session.get("segments") or []:
+            if age is not None and (belongs := the_filing_an_adult_takes(segment, float(age))):
+                segment["category"] = belongs
+                counted["filings"] += 1
+            if outlying := the_filing_the_corpus_counts_call_an_outlier(session, segment,
+                                                                       held.patient):
+                segment["category"] = outlying
+                counted["outlying filings"] += 1
     for row in AS_THE_PLAN_SHOULD_READ[held.cohort]:
         if row.mrn != mrn:
             continue
@@ -426,6 +529,7 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     settings_moved = "visits filed where their own plan can happen"
     plans_moved = "planned visits put in the setting their own summary describes"
     counted = {"conversations an adult's own age refiles": 0,
+               "conversations the corpus's own counts refile": 0,
                "care plans naming a diagnosis the record codes": 0,
                settings_moved: 0,
                plans_moved: 0}

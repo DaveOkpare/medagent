@@ -33,13 +33,15 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, NamedTuple, Optional
+from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import read, write
 from jobs.common.date_offsets import parse_date_offset_days_ago
+from sampling.let_a_brief_quote_the_visit_it_cites import (
+    A_BRIEF_QUOTING_PAST_ITS_CITATION, as_a_brief_quotes_it)
 from sampling.let_the_chat_follow_the_visit import _illness
 
 DATA_DIR = ROOT / "data"
@@ -195,8 +197,13 @@ def settled(segment: Dict[str, Any], asked_on: float, visits: Dict[int, Visit]) 
     if wanted is None or not visits[wanted].summary:
         return False
     details = str(segment.get("details") or "")
+    # Rendered as a brief renders it, which is the other half of this repair and has to agree with
+    # it. A brief wraps the summary in double quotes, so a summary carrying double quotes of its
+    # own is nested as single ones; quoting the summary raw here put them back and the brief pass
+    # took them out again, which is two passes rewriting one sentence between them for ever.
     quoted = A_RECAP_QUOTES_IT.sub(
-        lambda found: found.group("opens") + visits[wanted].summary + found.group("closes"),
+        lambda found: found.group("opens") + as_a_brief_quotes_it(visits[wanted].summary)
+        + found.group("closes"),
         details, count=1)
     cited = [int(index) for index in (segment.get("linked_emr_event_indices") or [])]
     kept = [wanted] + [index for index in cited
@@ -266,6 +273,29 @@ def the_citations_that_fit(mrn: str, record: Dict[str, Any]) -> int:
     return moved
 
 
+def the_brief_has_already_decided(patient: Dict[str, Any], session: Dict[str, Any],
+                                 segment: Dict[str, Any]) -> bool:
+    """Whether the pass that owns the brief has read this quote and decided the other way.
+
+    `let_a_brief_quote_the_visit_it_cites` quotes EV000102's segment from the visit its own topic
+    names rather than the visit it cites: the segment is about an obesity, the obesity admission is
+    what it quotes, and the routine antiretroviral review beside it is the citation rather than the
+    quote that is odd. Requoting from the cited visit here would put an HIV clinic review inside a
+    brief about obesity, and that pass would put it back, so the re-pointing is left to whatever
+    owns a citation and the quote is left alone.
+
+    Args:
+        patient: The patient, read for their record number.
+        session: The session the segment sits in.
+        segment: The conversation.
+
+    Returns:
+        Whether to leave this quote to the brief's own pass.
+    """
+    return (str(patient.get("mrn_no") or ""), str(session.get("session_id") or ""),
+            str(segment.get("segment_id") or "")) in A_BRIEF_QUOTING_PAST_ITS_CITATION
+
+
 def recaps_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
                    record: Dict[str, Any]) -> int:
     """Put every recap in a record on the visit it cites, in place.
@@ -287,6 +317,8 @@ def recaps_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
         if asked_on is None:
             continue
         for segment in session.get("segments") or []:
+            if the_brief_has_already_decided(patient, session, segment):
+                continue
             done += settled(segment, asked_on, visits)
     return done
 

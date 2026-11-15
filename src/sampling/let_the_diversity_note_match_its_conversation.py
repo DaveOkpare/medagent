@@ -162,7 +162,12 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # class: a note's fragments are drawn under the segment's own topic, so a re-topicked dispatch
 # holds a note its new keys no longer produce, and the note it holds was written for the
 # conversation it is.
-NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 37
+# And eight more since `let_a_field_follow_what_the_record_codes` read the care plans asserting a
+# diagnosis their record codes nowhere: fourteen took a condition the record does code and two
+# became the questions they should have been, which moves the topic and the kind a note is drawn
+# under. Only eight of those sixteen notes had been reproducing to begin with; the other eight
+# were already in the residue above.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 45
 
 # And seventy-one whose motive an emergency denies. `prompted_today` draws what brought the
 # patient in from the patient alone, so severity never reaches it, and 87 segments ending in an
