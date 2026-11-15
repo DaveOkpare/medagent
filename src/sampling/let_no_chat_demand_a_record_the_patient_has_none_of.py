@@ -51,7 +51,12 @@ ALONG_THE_WAY = re.compile(r"(?P<opens>Along the way, expect the assistant to ne
 AS_THE_CLAUSES_ARE_JOINED = "; "
 # What was measured. Four of the sixty-seven demands are for a lab result or a prescription; the
 # rest are for a visit.
-PATIENTS_WITH_NO_CHART = 113
+# The population is seventy-five larger than when the demands were read:
+# `let_a_serial_catastrophe_go_to_its_own_patient` minted that many patients to take the surplus
+# severe presentations, and gave none of them a chart. One hundred and thirteen plus seventy-five
+# is what this count now is, and not one of the new records demands a chart read, so the three
+# figures below stand where they were.
+PATIENTS_WITH_NO_CHART = 188
 SEGMENTS_DEMANDING_A_CHART_READ = 63
 PATIENTS_WHOSE_SEGMENTS_DEMAND_ONE = 44
 DEMANDS_DROPPED = 67

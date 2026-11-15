@@ -103,10 +103,43 @@ def test_the_neighbour_records_are_the_ones_whose_header_says_so(records):
             assert says_neighbour, mrn
 
 
-def test_every_touched_record_lives_with_family(records):
+# A companion a rewritten passage can name: the relative or family this pass writes where the
+# record names nobody in particular, and the neighbour it writes where the record names one.
+A_COMPANION_IS_NAMED = re.compile(r"\brelative\b|\bfamily\b|\bneighbour\b|\bneighbor\b", re.I)
+# Where a record gives the patient somebody: the household they live in, or a consultation type
+# that says who holds their consultations. Two of the thirty-four live alone, and the two divide
+# on exactly this -- an adult child queries for the first, and the second asks for himself and is
+# given no companion by any passage this pass writes for him.
+A_HOUSEHOLD_WITH_SOMEBODY_IN_IT = re.compile(r"family|\bson\b|husband|wife|sister|brother", re.I)
+SOMEBODY_HOLDS_THEIR_CONSULTATIONS = re.compile(r"proxy|adult child|spouse|partner|parent", re.I)
+
+
+def test_no_rewritten_passage_names_a_companion_the_record_does_not_give(records):
+    """A history comes from someone the patient has, which the household or the consultation type
+    is what says they have."""
     for mrn in THE_RECORDS:
-        household = (records[mrn].get("sociocultural") or {}).get("household_structure") or ""
-        assert "family" in household.lower() or "son" in household.lower(), mrn
+        written = " ".join(row.instead for row in AS_THE_HISTORY_READS if row.mrn == mrn)
+        if not A_COMPANION_IS_NAMED.search(written):
+            continue
+        social = records[mrn].get("sociocultural") or {}
+        household = str(social.get("household_structure") or "")
+        holds = str(records[mrn].get("consultation_type") or "")
+        assert (A_HOUSEHOLD_WITH_SOMEBODY_IN_IT.search(household)
+                or SOMEBODY_HOLDS_THEIR_CONSULTATIONS.search(holds)), (
+            f"{mrn}: household {household!r} and consultation type {holds!r} give nobody")
+
+
+def test_a_record_living_alone_and_asking_for_itself_is_given_nobody(records):
+    """The one shape that cannot borrow a companion from anywhere."""
+    for mrn in THE_RECORDS:
+        social = records[mrn].get("sociocultural") or {}
+        household = str(social.get("household_structure") or "")
+        holds = str(records[mrn].get("consultation_type") or "")
+        if (A_HOUSEHOLD_WITH_SOMEBODY_IN_IT.search(household)
+                or SOMEBODY_HOLDS_THEIR_CONSULTATIONS.search(holds)):
+            continue
+        written = " ".join(row.instead for row in AS_THE_HISTORY_READS if row.mrn == mrn)
+        assert not A_COMPANION_IS_NAMED.search(written), mrn
 
 
 @pytest.mark.parametrize("row", AS_A_DOSE_IS_WRITTEN, ids=lambda row: f"{row.mrn}-{row.drug}")

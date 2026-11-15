@@ -72,7 +72,10 @@ RECAP_FILE = "past_session_summaries.json"
 SESSIONS_WALKING_A_VISIT_THROUGH_TWICE = 22
 # Of those, the ones holding three copies rather than two.
 OF_THOSE_HOLDING_THREE = 1
-SESSIONS_WHOSE_BUDGET_IS_THE_SUM_OF_ITS_SEGMENTS = 10478
+# Grown with the seventy-five patients `let_a_serial_catastrophe_go_to_its_own_patient`
+# minted to take the surplus severe presentations off the records carrying too many. The
+# count is the population's rather than a new kind of fault.
+SESSIONS_WHOSE_BUDGET_IS_THE_SUM_OF_ITS_SEGMENTS = 10605
 
 
 class AConversationHeldTwice(NamedTuple):

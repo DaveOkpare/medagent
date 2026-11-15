@@ -30,7 +30,10 @@ A_REGISTERED_OBESITY = "Obesity"
 # The patients whose clause was left whole because their problem list carries the condition.
 RESTATING_THE_PROBLEM_LIST = ("PT000200", "PT000222", "PT000227", "PT000321", "PT000323",
                               "PT000364", "PT000369", "PT000469", "PT000472")
-PATIENTS_LISTED_OBESE = 80
+# Grown with the seventy-five patients `let_a_serial_catastrophe_go_to_its_own_patient`
+# minted to take the surplus severe presentations off the records carrying too many. The
+# count is the population's rather than a new kind of fault.
+PATIENTS_LISTED_OBESE = 98
 LISTED_OBESE_WHO_REACH_THE_BAND = 72
 A_CATEGORY_WORD = (r"(?:morbid\s+)?(?:obesity|obese|overweight|underweight"
                    r"|normal\s+weight|normal\s+BMI)")

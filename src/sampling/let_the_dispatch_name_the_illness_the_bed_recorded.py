@@ -147,6 +147,21 @@ the phone. And two of the payloads report a patient conscious and breathing norm
 severe pneumonia and a post-measles complication at the top of the scale are not: the two
 observations a caller reports are part of what the registry derives, not just the code.
 
+A relocation can carry a repair off its own evidence, and one of the fifteen has gone that way.
+PT000183's dispatch for an anaphylaxis her chart never records was re-topicked onto the tetanus the
+ward admitted her for that same day, at minus six hundred days in both the conversation and the
+bed, and it cited that bed. `let_a_serial_catastrophe_go_to_its_own_patient` then moved the
+conversation to PT001478, a patient minted beside her with her age, her sex and her problem list
+exactly -- and no visits at all. A citation pointing at a visit on the record it was moved off
+cannot go with it, so the dispatch arrived there with no links and a severity of Severe rather than
+Life Threatening. The conversation is sound where it is: a tetanus is what an unimmunised adult
+with a wound presents with, Severe earns the ambulance through the condition's own floor, and a
+patient with no chart cites nothing by rights. What is gone is the evidence this pass reasoned
+from, so the row is retired rather than re-pointed, and PT000183's own remaining tetanus
+conversation still cites the bed at event sixteen. The class is three conversations smaller than
+when it was measured, two of them same-day pairs and one in the fortnight, and every count below
+was taken again on today's corpus.
+
 Renaming a segment's illness is not one field. The brief opens with the name, the briefs of the
 other segments of the same session list it among the topics they share, and the record's own
 recap of that session carries it as the topic observed. The dispatch payload is re-derived whole from the
@@ -181,25 +196,25 @@ SEED_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
 RECAP_FILE = "past_session_summaries.json"
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-DISPATCHES_WHOSE_ILLNESS_THE_CHART_HAS_NOWHERE = 74
-OF_THOSE_ON_THE_VERY_DAY_OF_THE_BED = 46
-OF_THOSE_WITHIN_THE_FORTNIGHT_AFTER = 28
-DISPATCHES_SETTLED = 17
-OF_THE_SAME_DAY_PAIRS_SETTLED = 15
+DISPATCHES_WHOSE_ILLNESS_THE_CHART_HAS_NOWHERE = 71
+OF_THOSE_ON_THE_VERY_DAY_OF_THE_BED = 44
+OF_THOSE_WITHIN_THE_FORTNIGHT_AFTER = 27
+DISPATCHES_SETTLED = 16
+OF_THE_SAME_DAY_PAIRS_SETTLED = 14
 OF_THE_FORTNIGHT_PAIRS_SETTLED = 2
 FILINGS_FOLLOWING_THE_ILLNESS = 2
-BRIEFS_OPENING_ON_THE_ILLNESS = 17
-BRIEFS_LISTING_IT_AS_A_SIBLING = 13
-LEADS_SETTLED = 12
+BRIEFS_OPENING_ON_THE_ILLNESS = 16
+BRIEFS_LISTING_IT_AS_A_SIBLING = 11
+LEADS_SETTLED = 11
 PAYLOADS_REPORTING_THE_ILLNESS = 4
-RECAPS_NAMING_THE_TOPIC = 17
+RECAPS_NAMING_THE_TOPIC = 16
 CITATIONS_SETTLED = 12
 SPEAKERS_SETTLED = 3
 STAND_INS_DROPPED = 3
 # Left alone, with the reason in the docstring: a triage label and a discharge diagnosis are
 # allowed to differ, and which pairs cannot be the same illness is a reading one at a time.
-DISPATCHES_LEFT_FOR_A_READING_OF_THEIR_OWN = 31
-WITHIN_THE_FORTNIGHT_LEFT_FOR_A_READING_OF_THEIR_OWN = 26
+DISPATCHES_LEFT_FOR_A_READING_OF_THEIR_OWN = 30
+WITHIN_THE_FORTNIGHT_LEFT_FOR_A_READING_OF_THEIR_OWN = 25
 
 
 class AsTheTopicShouldRead(NamedTuple):
@@ -242,13 +257,8 @@ AS_THE_TOPIC_SHOULD_READ: Tuple[AsTheTopicShouldRead, ...] = (
         "Emergency & Red-Flag Escalation",
         "her biodata records her as not currently pregnant, her chart holds no pregnancy at all, "
         "and the same day's intensive-care admission is a severe falciparum malaria"),
-    # Fifteen more, read one at a time as the docstring above says they must be.
-    AsTheTopicShouldRead(
-        "PT000183", "S-005", "SEG-03", "Anaphylaxis", "Tetanus",
-        "Emergency & Red-Flag Escalation",
-        "the ward that day recorded trismus, generalised rigidity and fever, which take days to "
-        "come on rather than the minutes her own brief gives, and no anaphylaxis and no "
-        "adrenaline appear anywhere in her chart"),
+    # Fourteen more, read one at a time as the docstring above says they must be. A fifteenth was
+    # retired: see "A relocation can carry a repair off its own evidence" below.
     AsTheTopicShouldRead(
         "PT000419", "S-001", "SEG-01", "Severe Traumatic Brain Injury", "Pediatric malaria",
         "Child & Pediatric Health (incl. IMCI Danger Signs)",
@@ -349,9 +359,7 @@ AS_THE_LEAD_SHOULD_READ: Tuple[AsTheLeadShouldRead, ...] = (
     # none: not one of this corpus's twenty-two severe traumatic brain injuries leads with a
     # symptom, because the patient is not the one describing it, and the protocol registry codes
     # the illness as a head injury with unconsciousness.
-    AsTheLeadShouldRead("PT000183", "S-005", "SEG-03",
-                        "they lead with lightheadedness within minutes of exposure to a trigger",
-                        "they lead with jaw stiffness"),
+    # The lead of the retired row went with it: see "A relocation can carry a repair off its own evidence" below.
     AsTheLeadShouldRead("EV000068", "S-003", "SEG-03",
                         "of everything this condition brings, they lead with abdominal pain and "
                         "the rest only comes out when asked; ", ""),

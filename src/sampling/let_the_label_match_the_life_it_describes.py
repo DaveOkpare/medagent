@@ -102,6 +102,11 @@ THE_UPPER_BRACKET = frozenset({
     "PT000470",  # Bank manager
     "PT000495",  # Lawyer
     "PT000568",  # Architect
+    # Two more arrived with `let_a_serial_catastrophe_go_to_its_own_patient`, minted beside
+    # PT000069 and PT000389 and carrying their lives: each is insured, urban, university-educated,
+    # on reliable data they are not sensitive to the cost of, and in the same senior post.
+    "PT001465",  # Senior accountant
+    "PT001518",  # Bank manager
 })
 # A trade learned by apprenticeship or at a technical college. Driving is excluded: a licence is
 # not an education, and the corpus's drivers keep the secondary schooling they are recorded with.

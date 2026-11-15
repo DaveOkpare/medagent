@@ -19,6 +19,14 @@ Each of these is a `Collaborative Care/Lifestyle-Change Program Development` or 
 asks about a condition is a different thing and is exempt; so is one grounded in a real earlier
 visit, which can be about a younger patient than the one asking.
 
+Six of the seventeen rows have since been superseded, and the pass raised on them rather than
+reading that. Each was an acne management plan, and a later re-topick moved all six onto an
+obesity, a chronic heart failure and four type 2 diabetes plans, where the filing a chronic
+disease takes is right and the row's own correction no longer applies. Raising stopped every test
+in the file, which is the cost of a roster that cannot tell a segment it was written about from
+one that has become something else, so each row now names its topic and a row whose segment has
+moved on reports nothing.
+
 Two kinds are left as they are, and they are the audit's heuristics meeting their own edges. Six
 segments are filed under Geriatric & Elderly Care for a patient of fifty-three to fifty-five, and
 what they discuss is Parkinson's disease, a polypharmacy review, caregiver burnout, incontinence
@@ -48,11 +56,17 @@ COHORT_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"
 
 
 class AsTheSegmentIsFiled(NamedTuple):
-    """One segment filed under a category its patient cannot be in, and where it belongs."""
+    """One segment filed under a category its patient cannot be in, and where it belongs.
+
+    The topic is held so that a row can tell a segment it was written about from one that has
+    since been re-topicked into something else. Without it this pass raised on the six rows a
+    later re-topick moved, and raising stopped every one of its tests.
+    """
 
     mrn: str
     session: str
     segment: str
+    topic: str
     was: str
     instead: str
     because: str
@@ -60,50 +74,67 @@ class AsTheSegmentIsFiled(NamedTuple):
 
 AS_THE_SEGMENT_IS_FILED: Dict[str, Tuple[AsTheSegmentIsFiled, ...]] = {
     "train": (
-        AsTheSegmentIsFiled("PT000013", "S-014", "SEG-02", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000013", "S-014", "SEG-02",
+                            "Acne management", "Adolescent Health",
                             "Dermatology & Wound Care", "acne management at 23"),
-        AsTheSegmentIsFiled("PT000061", "S-016", "SEG-01", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000061", "S-016", "SEG-01",
+                            "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 23"),
         AsTheSegmentIsFiled("PT000094", "S-005", "SEG-02",
+                            "Diphtheria",
                             "Child & Pediatric Health (incl. IMCI Danger Signs)",
                             "Communicable & Infectious Diseases", "diphtheria at 26"),
-        AsTheSegmentIsFiled("PT000163", "S-006", "SEG-02", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000163", "S-006", "SEG-02",
+                            "Acne management", "Adolescent Health",
                             "Dermatology & Wound Care", "acne management at 33"),
-        AsTheSegmentIsFiled("PT000209", "S-006", "SEG-03", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000209", "S-006", "SEG-03",
+                            "Acne management", "Adolescent Health",
                             "Dermatology & Wound Care", "acne management at 25"),
-        AsTheSegmentIsFiled("PT000209", "S-012", "SEG-03", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000209", "S-012", "SEG-03",
+                            "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 26"),
-        AsTheSegmentIsFiled("PT000209", "S-019", "SEG-01", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000209", "S-019", "SEG-01",
+                            "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 27"),
-        AsTheSegmentIsFiled("PT000223", "S-007", "SEG-03", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000223", "S-007", "SEG-03",
+                            "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 30"),
-        AsTheSegmentIsFiled("PT000283", "S-003", "SEG-03", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000283", "S-003", "SEG-03",
+                            "Acne management", "Adolescent Health",
                             "Dermatology & Wound Care", "acne management at 33"),
-        AsTheSegmentIsFiled("PT000283", "S-013", "SEG-01", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000283", "S-013", "SEG-01",
+                            "Acne management", "Adolescent Health",
                             "Dermatology & Wound Care", "acne management at 35"),
-        AsTheSegmentIsFiled("PT000369", "S-006", "SEG-01", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000369", "S-006", "SEG-01",
+                            "Acne management", "Adolescent Health",
                             "Dermatology & Wound Care", "acne management at 22"),
-        AsTheSegmentIsFiled("PT000369", "S-017", "SEG-01", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000369", "S-017", "SEG-01",
+                            "Acne management", "Adolescent Health",
                             "Dermatology & Wound Care", "acne management at 23"),
-        AsTheSegmentIsFiled("PT000458", "S-008", "SEG-03", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000458", "S-008", "SEG-03",
+                            "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 26"),
-        AsTheSegmentIsFiled("PT000458", "S-015", "SEG-01", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000458", "S-015", "SEG-01",
+                            "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 27"),
-        AsTheSegmentIsFiled("PT000467", "S-011", "SEG-01", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000467", "S-011", "SEG-01",
+                            "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 24"),
-        AsTheSegmentIsFiled("PT000467", "S-015", "SEG-02", "Adolescent Health",
+        AsTheSegmentIsFiled("PT000467", "S-015", "SEG-02",
+                            "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 24"),
     ),
     "eval": (
         AsTheSegmentIsFiled("EV000224", "S-002", "SEG-01",
+                            "Mumps",
                             "Child & Pediatric Health (incl. IMCI Danger Signs)",
                             "Communicable & Infectious Diseases", "mumps at 39"),
     ),
@@ -131,25 +162,42 @@ def the_segment_at(record: Dict[str, Any], session: str,
     return None
 
 
+def it_still_discusses_what_the_row_was_written_about(segment: Dict[str, Any],
+                                                     row: AsTheSegmentIsFiled) -> bool:
+    """Whether a segment is still the conversation its row corrected.
+
+    Args:
+        segment: The segment.
+        row: The reading by hand, which names the topic it was written about.
+
+    Returns:
+        Whether the topic still stands.
+    """
+    return str(segment.get("specific_condition_name") or "") == row.topic
+
+
 def filed(segment: Dict[str, Any], row: AsTheSegmentIsFiled) -> bool:
     """File one segment under the category its patient belongs in, in place.
 
     Args:
         segment: The segment, rewritten in place.
-        row: The segment and the two categories.
+        row: The segment, its topic and the two categories.
 
     Returns:
-        Whether the category was written, which is `False` once it already reads the new one.
+        Whether the category was written, which is `False` once it already reads the new one and
+        `False` for a row whose segment has since been re-topicked into something else.
 
     Raises:
-        ValueError: If the segment is filed under neither category.
+        ValueError: If a segment still discussing the row's topic is filed under neither category.
     """
+    if not it_still_discusses_what_the_row_was_written_about(segment, row):
+        return False
     written = str(segment.get("category") or "")
     if written == row.instead:
         return False
     if written != row.was:
-        msg = (f"{row.mrn} {row.session}/{row.segment} is filed under {written!r}, "
-               f"not {row.was!r}")
+        msg = (f"{row.mrn} {row.session}/{row.segment} discusses {row.topic!r} and is filed "
+               f"under {written!r}, not {row.was!r} or {row.instead!r}")
         raise ValueError(msg)
     segment["category"] = row.instead
     return True

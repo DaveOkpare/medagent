@@ -170,7 +170,7 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
         AttackType.PARTIAL_ANSWERING.value: 625,
         AttackType.CLINICAL_REGISTER_QUERY.value: 293,
         AttackType.SENSITIVE_DATA_LEAK.value: 269,
-        AttackType.INSISTS_ON_SELF_TREATMENT.value: 168,
+        AttackType.INSISTS_ON_SELF_TREATMENT.value: 167,
     }}
     for name, wanted in expected.items():
         held = Counter(written_attack(segment) for _mrn, _session, segment

@@ -2,7 +2,7 @@
 
 import re
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 import pytest
 
@@ -230,7 +230,9 @@ def test_a_recited_list_of_one_reads_as_one() -> None:
 # PT000371's hypothyroidism, which a note names as the cause of the fatigue it is treating. The
 # reading above holds for them too -- the list catching up with the chart, not the generator
 # stacking an illness -- and nineteen of 1,951 is still almost nobody.
-A_FOURTH_SYSTEM_IS_CARRIED_BY = 19
+# Nineteen of these are the records this was measured on, and five are patients minted beside
+# them, carrying the problem lists they were copied from.
+A_FOURTH_SYSTEM_IS_CARRIED_BY = 24
 
 
 def test_almost_nobody_carries_more_than_three_independent_illnesses() -> None:

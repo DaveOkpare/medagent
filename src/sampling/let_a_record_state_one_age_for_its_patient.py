@@ -67,7 +67,10 @@ WHERE_THE_AGE_IS = "age"
 WHERE_THE_OCCUPATION_IS = "occupation"
 WHERE_THE_SPEAKER_IS = "proxy_details"
 
-LINES_NAMING_A_SPEAKER_AND_AN_AGE = 319
+# Grown with the seventy-five patients `let_a_serial_catastrophe_go_to_its_own_patient`
+# minted to take the surplus severe presentations off the records carrying too many. The
+# count is the population's rather than a new kind of fault.
+LINES_NAMING_A_SPEAKER_AND_AN_AGE = 339
 
 
 class AsTheHeaderReads(NamedTuple):

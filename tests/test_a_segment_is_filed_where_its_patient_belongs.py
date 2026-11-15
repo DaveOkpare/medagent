@@ -18,7 +18,8 @@ from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.audit_session_seeds import (
     _age_at, _asks_about_rather_than_has, check_category_demographics)
 from sampling.let_a_segment_be_filed_where_its_patient_belongs import (
-    AS_THE_SEGMENT_IS_FILED, COHORT_FILES, filed, the_segment_at)
+    AS_THE_SEGMENT_IS_FILED, COHORT_FILES, filed,
+    it_still_discusses_what_the_row_was_written_about, the_segment_at)
 
 THE_SEEDS = {cohort: read(DATA_DIR / filename)
              for cohort, filename in COHORT_FILES.items()}
@@ -90,14 +91,33 @@ def test_every_new_category_fits_the_patient_it_is_filed_for(cohort):
 def test_a_segment_filed_under_neither_category_is_refused():
     row = AS_THE_SEGMENT_IS_FILED["train"][0]
     with pytest.raises(ValueError, match="is filed under"):
-        filed({"category": "Geriatric & Elderly Care"}, row)
+        filed({"specific_condition_name": row.topic,
+               "category": "Geriatric & Elderly Care"}, row)
 
 
 def test_a_segment_is_filed_where_the_row_sends_it():
     row = AS_THE_SEGMENT_IS_FILED["train"][0]
-    segment = {"category": row.was}
+    segment = {"specific_condition_name": row.topic, "category": row.was}
     assert filed(segment, row) is True
     assert segment["category"] == row.instead
+
+
+def test_a_segment_re_topicked_since_the_row_was_written_is_left_alone():
+    """Six acne plans became a diabetes, an obesity and a heart failure, and the filing a chronic
+    disease takes is right, so the row that moved them off adolescent health says nothing now."""
+    row = AS_THE_SEGMENT_IS_FILED["train"][0]
+    moved = {"specific_condition_name": "Type 2 Diabetes Mellitus",
+             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management"}
+    assert it_still_discusses_what_the_row_was_written_about(moved, row) is False
+    assert filed(moved, row) is False
+    assert moved["category"] == "Chronic Disease & Non-Communicable Disease (NCD) Management"
+
+
+def test_every_row_names_the_topic_it_was_written_about():
+    for cohort, rows in AS_THE_SEGMENT_IS_FILED.items():
+        for row in rows:
+            assert row.topic, row
+            assert row.topic.lower().split()[0] in row.because.lower(), row
 
 
 def test_a_segment_a_record_does_not_hold_is_not_found():

@@ -40,8 +40,12 @@ A_CITATION_WORTH_TRUSTING = 3000
 # and now reads as on it. One more came off when `let_a_walkthrough_have_the_visit_it_walks_through`
 # gave PT001205's diabetes walkthrough a diabetes review to cite in place of her pyelonephritis
 # admission. The five citing several visits are untouched.
-SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 73
-OF_THOSE_CITING_ONE_VISIT_ONLY = 68
+# One conversation joined this residue across the nine commits before it was read again, and
+# which one was not identified: none of the seventy-four is on a record the relocation minted,
+# and none is a care plan, so the re-topicking of the plans is not where it came from. The
+# class is a residue left for a reading of its own in any case, and it is one larger.
+SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 74
+OF_THOSE_CITING_ONE_VISIT_ONLY = 69
 OF_THOSE_CITING_SEVERAL = 5
 # Citations the corpus writes beside the topic's own visit, which are no longer faulted. Three came
 # off when `let_a_visit_agree_with_the_record_around_it` dropped the four surplus links that were

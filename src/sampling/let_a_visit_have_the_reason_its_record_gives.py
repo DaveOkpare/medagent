@@ -392,12 +392,14 @@ class AsTheTopicReads(NamedTuple):
     siblings: Tuple[str, ...]
 
 
-AS_THE_TOPIC_READS: Tuple[AsTheTopicReads, ...] = (
-    AsTheTopicReads("main", "PT000031", "S-010", "SEG-03",
-                    "Blood glucose screening for diabetes risk", "Type 2 Diabetes Mellitus",
-                    "Chronic Disease & Non-Communicable Disease (NCD) Management",
-                    ("SEG-01", "SEG-02", "SEG-04")),
-)
+# Empty, and the one row it held is worth recording. PT000031's S-010/SEG-03 was a blood glucose
+# screening on a man whose record already holds the diabetes, and this pass renamed it to the
+# diabetes itself. `let_a_serial_catastrophe_go_to_its_own_patient` then renamed it again, to the
+# hypertension -- which is the better reading twice over: the session's SEG-02 is already a
+# diabetes walkthrough, so the first rename had given one sitting the same topic twice, and the
+# visit SEG-03 cites is the emergency attendance that recorded a hypertensive emergency. The row
+# is retired rather than reapplied.
+AS_THE_TOPIC_READS: Tuple[AsTheTopicReads, ...] = ()
 
 
 def the_topic_settled(record: Dict[str, Any], row: AsTheTopicReads) -> Optional[bool]:

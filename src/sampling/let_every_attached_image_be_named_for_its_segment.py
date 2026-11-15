@@ -21,6 +21,14 @@ which is why this pass carries the renaming as a roster rather than a rule: a re
 able to read off afterwards. Each segment attaches exactly one image, none of the sixty-one new
 names collides with an existing one, and no opaque name is quoted anywhere outside the seeds file.
 
+Four more came later, from `let_a_serial_catastrophe_go_to_its_own_patient` moving the segments
+these attachments hang on to patients of their own. A name built from the record's identifiers
+cannot survive that: each of the four arrived on PT001461, PT001464, PT001465 and PT001481 still
+naming the record it had left, and two of them were well named until they moved, so no row had
+ever been needed for them. The two whose rows did exist named segments that no longer do, and this
+pass raised rather than reporting it, which stopped every test in its file. The rows now name the
+records the attachments are on.
+
 What is left alone is the two ways the field says there is no image at all -- `null` on 14,398
 segments and `[]` on 2,164. Both spellings appear under every discussion type in roughly the same
 proportion, so neither means anything the other does not, and normalising sixteen thousand fields
@@ -101,8 +109,9 @@ AS_THE_MEDIA_IS_NAMED: Dict[str, Tuple[AsTheMediaIsNamed, ...]] = {
                           "ofqdw13.jpg", "PT000186_S_005_SEG_02.jpg"),
         AsTheMediaIsNamed("PT000191", "S-003", "SEG-01",
                           "uodu2.jpg", "PT000191_S_003_SEG_01.jpg"),
-        AsTheMediaIsNamed("PT000194", "S-014", "SEG-02",
-                          "zrvwqvn784.jpg", "PT000194_S_014_SEG_02.jpg"),
+        # Relocated to PT001481, where the name it was given here names the record it left.
+        AsTheMediaIsNamed("PT001481", "S-001", "SEG-01",
+                          "PT000194_S_014_SEG_02.jpg", "PT001481_S_001_SEG_01.jpg"),
         AsTheMediaIsNamed("PT000201", "S-005", "SEG-01",
                           "sejzsy088.jpg", "PT000201_S_005_SEG_01.jpg"),
         AsTheMediaIsNamed("PT000203", "S-012", "SEG-02",
@@ -187,8 +196,15 @@ AS_THE_MEDIA_IS_NAMED: Dict[str, Tuple[AsTheMediaIsNamed, ...]] = {
                           "PT000035_S_006_SEG_02.jpg", "PT000035_S_006_SEG_01.jpg"),
         AsTheMediaIsNamed("PT000058", "S-017", "SEG-01",
                           "PT000058_S_016_SEG_01.jpg", "PT000058_S_017_SEG_01.jpg"),
-        AsTheMediaIsNamed("PT000069", "S-006", "SEG-03",
-                          "PT000069_S_005_SEG_03.jpg", "PT000069_S_006_SEG_03.jpg"),
+        # Relocated to PT001465, likewise.
+        AsTheMediaIsNamed("PT001465", "S-001", "SEG-01",
+                          "PT000069_S_006_SEG_03.jpg", "PT001465_S_001_SEG_01.jpg"),
+        # These two were well named where they were, so no row had ever been needed for them; the
+        # relocation is what made the name wrong.
+        AsTheMediaIsNamed("PT001461", "S-001", "SEG-01",
+                          "PT000034_S_005_SEG_02.jpg", "PT001461_S_001_SEG_01.jpg"),
+        AsTheMediaIsNamed("PT001464", "S-002", "SEG-01",
+                          "PT000056_S_004_SEG_02.jpg", "PT001464_S_002_SEG_01.jpg"),
         AsTheMediaIsNamed("PT000069", "S-008", "SEG-01",
                           "PT000069_S_007_SEG_01.jpg", "PT000069_S_008_SEG_01.jpg"),
         AsTheMediaIsNamed("PT000069", "S-022", "SEG-01",

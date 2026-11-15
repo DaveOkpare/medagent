@@ -59,7 +59,10 @@ PLANS_SET_OUT_ON_THE_WORK = 91
 # recast four plans that asserted a diagnosis nobody had investigated into questions about it, and
 # all four were written with this sentence. The clause is matched with the topic spelled as the
 # field spells it, so a plan whose prose sentence-cases its condition was never counted among them.
-PLANS_BUILT_FOR_A_TOPIC_INSTEAD = 1484
+# Seventeen fewer than when it was measured: the relocation took conversations off the
+# records it thinned, and `let_a_field_follow_what_the_record_codes` recast two care plans
+# for a diagnosis their record codes nowhere as the questions they should have been.
+PLANS_BUILT_FOR_A_TOPIC_INSTEAD = 1467
 
 # How a brief says what the two of them are working out, with the topic following the verb. The
 # clause is anchored on the verb and the topic together rather than read to the end of the

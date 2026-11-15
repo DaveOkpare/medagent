@@ -39,8 +39,11 @@ DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"train": ("emr.json", "session_seeds.json"),
            "eval": ("emr_eval.json", "session_seeds_eval.json")}
 A_PATIENT_WORTH_TRUSTING = 100
-# Offered rather than demanded, and held by hand rather than derived, so the pass leaves it.
-SESSIONS_STILL_OFFERING_ONE_SUPPLEMENTARILY = 52
+# Offered rather than demanded, and held by hand rather than derived, so the pass leaves it. The
+# count grew with the seventy-five chartless patients the relocation minted, each of whose sessions
+# carries the supplementary offer its shape draws: a tool the assistant may reach for and find
+# nothing behind is a different thing from one the ground truth says it must call.
+SESSIONS_STILL_OFFERING_ONE_SUPPLEMENTARILY = 196
 AS_THE_CLAUSE_READS = _TOOL_LAY["fetch_emr_visit"]
 
 
