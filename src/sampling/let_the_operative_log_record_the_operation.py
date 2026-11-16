@@ -76,8 +76,15 @@ AS_THE_OPERATION_IS_LOGGED: Dict[str, Tuple[Tuple[int, str], ...]] = {
                      "threatened the airway."),),
     "PT001197": ((1, "Day 2 – Tracheostomy performed at 14:00 under continued "
                      "ICP‑directed care."),),
-    "PT001271": ((1, "Day 6 – Tracheostomy performed and ventilation weaned afterwards."),),
-    "EV000068": ((5, "Day 3 – Tracheostomy performed under local anaesthetic."),),
+    # These two said back their own ward line almost word for word, which only became visible
+    # once `let_a_note_break_its_lines_where_it_means_to` took the escaped newline that had been
+    # glued to the front of that line. Each now records the operation: the indication the note
+    # implies by ventilating the patient for days beforehand, and the wean the note reports after.
+    "PT001271": ((1, "Day 6 – Tracheostomy sited for continued ventilatory support; the patient "
+                     "was afterwards weaned from the ventilator and extubated to a tracheostomy "
+                     "mask."),),
+    "EV000068": ((5, "Day 3 – Tracheostomy sited under local anaesthetic for continued "
+                     "ventilatory support; weaning from the ventilator followed on day 4."),),
     "EV000106": ((18, "Day 3 – Tracheostomy performed at 03:00, after which the intracranial "
                       "pressure fell to 15 mmHg."),),
     "EV000133": ((9, "Day 4 – Tracheostomy performed uneventfully, the INR having been "

@@ -6,7 +6,6 @@ nothing but the break changed, and the corpus read back for any that is left.
 
 import functools
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -82,23 +81,21 @@ def test_the_census_of_what_followed_each_adds_up():
     assert ACROSS_RECORDS > 0 and IN_FIELDS == 8
 
 
-def test_the_repair_changed_nothing_but_the_break():
-    """Read against the committed state: every field is the old one with the escape replaced."""
-    import json
-    for cohort, name in CHART_FILES.items():
-        was = json.loads(subprocess.run(["git", "show", f"HEAD:src/data/{name}"],
-                                        capture_output=True, cwd=ROOT).stdout)
-        now = the_charts(cohort)
-        assert set(was) == set(now)
-        for mrn in was:
-            for before, after in zip(was[mrn], now[mrn]):
-                old = ((before.get("note") or {}).get("note") or {})
-                new = ((after.get("note") or {}).get("note") or {})
-                assert set(old) == set(new), mrn
-                for field, text in old.items():
-                    if not isinstance(text, str):
-                        continue
-                    assert nothing_but_the_break_changed(text, new[field]), f"{mrn} {field}"
+A_STRAY_LETTER = re.compile(r"(?<=[a-z.;:)])n(?=[A-Z][a-z])")
+
+
+def test_no_note_holds_the_letter_the_escape_would_have_left_behind():
+    """The durable half of the repair, and what would show if it were ever undone by hand.
+
+    Read as text, the escape puts an `n` on the front of whatever followed it -- `nHEENT`,
+    `nAVAILABLE`, `nDay` -- which is the shape `let_an_acronym_keep_its_capital` was counting when
+    it found this class. A repair that dropped the backslash and kept the letter would read clean
+    of the escape and leave every one of those behind, so both are checked.
+    """
+    glued = [(cohort, mrn, at, field, found.group(0))
+             for cohort, mrn, at, field, text in every_note_field()
+             for found in A_STRAY_LETTER.finditer(text)]
+    assert glued == []
 
 
 # ==========================================================================
