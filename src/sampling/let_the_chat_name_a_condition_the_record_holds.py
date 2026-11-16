@@ -182,9 +182,26 @@ A_LIFELONG_KIND = frozenset({ConditionKind.CHRONIC, ConditionKind.CONGENITAL})
 # conversation is already about, which a woman carrying a pregnancy can have and which this corpus
 # writes four care plans for. That reading stands, and renaming it back would undo it.
 ALREADY_JUDGED_AGAINST_ITS_CHRONOLOGY = {("EV000309", "Major Depressive Disorder")}
+# A topic whose trailing clause belongs to the illness in front of it, so that putting another
+# illness there reads as nothing the corpus writes: PT000034's "Oral cancer, tobacco-related"
+# becomes "Chronic Heart Failure, tobacco-related". He smokes and the record says so, and he has no
+# cancer anywhere, so the question that asks after the risk is the correction rather than a plan
+# for an illness the clause was never about.
+ASKED_ABOUT_RATHER_THAN_RE_TOPICKED = {("PT000034", "Oral cancer, tobacco-related")}
 # The one discussion type that is a plan, and the discussion types that treat a condition as
 # established and so need it on the record.
 A_PLAN_FOR_LIVING_WITH_IT = "Collaborative Care/Lifestyle-Change Program Development"
+# A word that attaches to a topic without naming its illness, and so says nothing about whether a
+# record holds one. `A_SYMPTOM_IS_NOT_AN_ILLNESS` already holds the words a dozen illnesses share;
+# these are the ones a topic brackets itself with. Without them "Inguinal hernia in an older adult"
+# reads as accounted for by any record saying "in an older adult" of something else -- an
+# orthostatic hypotension, a leg ulcer -- and "Oral cancer, tobacco-related" by any record with an
+# oral medication and a smoking history, which is how four care plans came to assert a condition
+# their records never record.
+A_BRACKET_IS_NOT_AN_ILLNESS = frozenset({
+    "older", "adult", "adults", "elderly", "child", "children", "young", "related", "oral",
+    "tobacco",
+})
 TREATS_IT_AS_ESTABLISHED = (A_PLAN_FOR_LIVING_WITH_IT,
                             "Explanation/Walkthrough of a Past EMR Visit",
                             "Retrieval/Clarification of a Specific Clinical Detail")
@@ -303,7 +320,8 @@ def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
             and not IT_IS_NOT_HELD_UNTIL_IT_IS_INVESTIGATED.search(named)
             and not is_a_lifelong_condition(named)):
         return None
-    its_own = checks.condition_tokens(named) - A_SYMPTOM_IS_NOT_AN_ILLNESS
+    its_own = (checks.condition_tokens(named) - A_SYMPTOM_IS_NOT_AN_ILLNESS
+               - A_BRACKET_IS_NOT_AN_ILLNESS)
     if its_own and not (its_own & checks.condition_tokens(record)):
         return named
     return None
@@ -650,6 +668,8 @@ def _the_correction_for(segment: Dict[str, Any], against: AsTheRecordStands) -> 
     if it_reads_a_visit(segment):
         return None
     suited = the_condition_a_review_suits(against.patient)
+    if (str(against.patient.get("mrn_no")), named) in ASKED_ABOUT_RATHER_THAN_RE_TOPICKED:
+        suited = None
     if suited and not a_sibling_already_discusses(segment, against.session, suited):
         instead = named.replace(the_illness_in(named), suited, 1)
         if instead == named and not it_plans_for_an_emergency(segment):
