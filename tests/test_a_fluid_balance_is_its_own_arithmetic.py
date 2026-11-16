@@ -40,9 +40,9 @@ A_ROW_WORTH_TRUSTING = {"train": 4000, "eval": 900}
 A_DAY_AFTER_THE_LAST_NIGHT = 1
 # How many charts take that last day, against how many stop at the nights. Neither is the fault it
 # looks like, so both are counted and the ratio is left alone.
-A_CHART_TAKING_THE_DISCHARGE_DAY = 151
-A_LAST_ROW_NAMING_ITS_DISCHARGE = 127
-# How such a row names itself. 118 say "discharge" outright and nine more use one of the others,
+A_CHART_TAKING_THE_DISCHARGE_DAY = 154
+A_LAST_ROW_NAMING_ITS_DISCHARGE = 130
+# How such a row names itself. 121 say "discharge" outright and nine more use one of the others,
 # which is why the count is read against this vocabulary and not against the one word.
 IT_IS_THE_DISCHARGE_DAY = re.compile(
     r"discharg\w*|final day|ready to go|\bhome\b|transition", re.I)

@@ -106,97 +106,120 @@ AS_THE_WARD_NOTE_READS: Tuple[AsTheWardNoteReads, ...] = (
         "main", "PT000050", 4,
         "Spontaneous labour at 39 weeks' gestation.",
         "Spontaneous vaginal delivery at term. Single live birth.",
-        "Chantal was delivered at 39 weeks by spontaneous vaginal delivery for spontaneous "
-        "labour. A live male infant weighing 2.8 kg was delivered, with Apgar scores of 8 and 9 "
-        "at one and five minutes. Estimated blood loss was 350 mL. Oxytocin 10 IU was "
-        "given with the anterior shoulder. Observations were kept four-hourly for the first day. "
-        "The uterus is well contracted at the level of the umbilicus, lochia is light, and the "
-        "perineum is intact. Haemoglobin on the first day after the birth is 9.2 g/dL. "
-        + HOW_SHE_IS,
+        'Chantal was delivered at 39 weeks by spontaneous vaginal delivery for spontaneous labour. A '
+        'live male infant weighing 2.8 kg was delivered, with Apgar scores of 8 and 9 at one and five '
+        'minutes. Estimated blood loss was 350 mL. Oxytocin 10 IU was given with the anterior shoulder. '
+        'On day 1 her observations were kept four-hourly, beginning with BP 113/69\u202fmmHg, PR 87\u202fbpm, '
+        'Temp 36.5°C, RR 18/min and SpO2 98% on arrival. The uterus is well contracted at the level of '
+        'the umbilicus, lochia is light, and the perineum is intact. Haemoglobin on day 2, the first '
+        'day after the birth, is 9.2\u202fg/dL. She reports that she feels tired but well, that the pain is '
+        'eased by the paracetamol she has been given, and that the baby has fed at the breast twice '
+        'since the birth.',
         AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY),
     AsTheWardNoteReads(
         "main", "PT000348", 19,
         "Eclamptic fit at 34 weeks' gestation.",
         "Emergency caesarean section. Single live birth.",
-        "Chiamaka was delivered at 34 weeks by emergency caesarean section for the eclamptic "
-        "fit. A live male infant weighing 3.2 kg was delivered, with Apgar scores of 6 and 9 at "
-        "one and five minutes. Estimated blood loss was 250 mL. Oxytocin 10 IU was given at "
-        "delivery of the baby. " + ON_MAGNESIUM + " Observations were kept four-hourly for the "
-        "first day. The uterus is well contracted at the level of the umbilicus, lochia is "
-        "light, and the abdominal wound is dry and the dressing is clean. Haemoglobin on the "
-        "first day after the birth is 9.1 g/dL. " + HOW_SHE_IS,
+        'Chiamaka was delivered at 34 weeks by emergency caesarean section for the eclamptic fit. A '
+        'live male infant weighing 3.2 kg was delivered, with Apgar scores of 6 and 9 at one and five '
+        'minutes. Estimated blood loss was 250 mL. Oxytocin 10 IU was given at delivery of the baby. '
+        'Magnesium sulphate was continued for 24 hours after the last fit, with hourly reflexes, '
+        'respiratory rate and urine output charted. On day 1 her observations were kept four-hourly, '
+        'beginning with BP 114/73\u202fmmHg, PR 86\u202fbpm, Temp 36.8°C, RR 16/min and SpO2 96% on arrival. The '
+        'uterus is well contracted at the level of the umbilicus, lochia is light, and the abdominal '
+        'wound is dry and the dressing is clean. Haemoglobin on day 2, the first day after the birth, '
+        'is 9.1\u202fg/dL. She reports that she feels tired but well, that the pain is eased by the '
+        'paracetamol she has been given, and that the baby has fed at the breast twice since the birth. '
+        'She went home on day 4, walking unaided with the wound clean and dry.',
         AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY_ON_A_FAILING_LIVER),
     AsTheWardNoteReads(
         "main", "PT000355", 16,
         "Eclamptic fit at 34 weeks' gestation.",
         "Induced vaginal delivery. Single live birth.",
-        "Folake was delivered at 34 weeks by induced vaginal delivery for the eclamptic fit. A "
-        "live female infant weighing 3.2 kg was delivered, with Apgar scores of 8 and 9 at one "
-        "and five minutes. Estimated blood loss was 300 mL. Oxytocin 10 IU was given with the "
-        "anterior shoulder. " + ON_MAGNESIUM + " Observations were kept four-hourly for the "
-        "first day. The uterus is well contracted at the level of the umbilicus, lochia is "
-        "light, and the perineum is intact. Haemoglobin on the first day after the birth is "
-        "8.2 g/dL. " + HOW_SHE_IS,
+        'Folake was delivered at 34 weeks by induced vaginal delivery for the eclamptic fit. A live '
+        'female infant weighing 3.2 kg was delivered, with Apgar scores of 8 and 9 at one and five '
+        'minutes. Estimated blood loss was 300 mL. Oxytocin 10 IU was given with the anterior shoulder. '
+        'Magnesium sulphate was continued for 24 hours after the last fit, with hourly reflexes, '
+        'respiratory rate and urine output charted. On day 1 her observations were kept four-hourly, '
+        'beginning with BP 112/73\u202fmmHg, PR 80\u202fbpm, Temp 36.5°C, RR 19/min and SpO2 99% on arrival. The '
+        'uterus is well contracted at the level of the umbilicus, lochia is light, and the perineum is '
+        'intact. Haemoglobin on day 2, the first day after the birth, is 8.2\u202fg/dL. She reports that she '
+        'feels tired but well, that the pain is eased by the paracetamol she has been given, and that '
+        'the baby has fed at the breast twice since the birth. She went home on day 4 on iron, walking '
+        'unaided with the uterus well contracted.',
         AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY),
     AsTheWardNoteReads(
         "main", "PT000376", 8,
         "Spontaneous labour at 39 weeks' gestation.",
         "Spontaneous vaginal delivery at term. Single live birth.",
-        "Chidinma was delivered at 39 weeks by spontaneous vaginal delivery for spontaneous "
-        "labour. A live male infant weighing 3.2 kg was delivered, with Apgar scores of 7 and 9 "
-        "at one and five minutes. Estimated blood loss was 450 mL. Oxytocin 10 IU was "
-        "given with the anterior shoulder. Observations were kept four-hourly for the first day. "
-        "The uterus is well contracted at the level of the umbilicus, lochia is light, and the "
-        "perineum is intact. Haemoglobin on the first day after the birth is 9.9 g/dL. "
-        + HOW_SHE_IS,
+        'Chidinma was delivered at 39 weeks by spontaneous vaginal delivery for spontaneous labour. A '
+        'live male infant weighing 3.2 kg was delivered, with Apgar scores of 7 and 9 at one and five '
+        'minutes. Estimated blood loss was 450 mL. Oxytocin 10 IU was given with the anterior shoulder. '
+        'On day 1 her observations were kept four-hourly, beginning with BP 115/73\u202fmmHg, PR 88\u202fbpm, '
+        'Temp 36.6°C, RR 16/min and SpO2 96% on arrival. The uterus is well contracted at the level of '
+        'the umbilicus, lochia is light, and the perineum is intact. Haemoglobin on day 2, the first '
+        'day after the birth, is 9.9\u202fg/dL. She reports that she feels tired but well, that the pain is '
+        'eased by the paracetamol she has been given, and that the baby has fed at the breast twice '
+        'since the birth.',
         AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY),
     AsTheWardNoteReads(
         "main", "PT000389", 12,
         "Worsening pre-eclampsia at 37 weeks' gestation.",
         "Induced vaginal delivery. Single live birth.",
-        "Zainab was delivered at 37 weeks by induced vaginal delivery for worsening "
-        "pre-eclampsia. A live female infant weighing 3.1 kg was delivered, with Apgar scores "
-        "of 8 and 10 at one and five minutes. Estimated blood loss was 500 mL. Oxytocin "
-        "10 IU was given with the anterior shoulder. Observations were kept four-hourly for "
-        "the first day. The uterus is well contracted at the level of the umbilicus, lochia is "
-        "light, and the perineum is intact. Haemoglobin on the first day after the birth is "
-        "11.4 g/dL. " + HOW_SHE_IS,
+        'Zainab was delivered at 37 weeks by induced vaginal delivery for worsening pre-eclampsia. A '
+        'live female infant weighing 3.1 kg was delivered, with Apgar scores of 8 and 10 at one and '
+        'five minutes. Estimated blood loss was 500 mL. Oxytocin 10 IU was given with the anterior '
+        'shoulder. On day 1 her observations were kept four-hourly, beginning with BP 110/72\u202fmmHg, PR '
+        '88\u202fbpm, Temp 36.9°C, RR 17/min and SpO2 97% on arrival. The uterus is well contracted at the '
+        'level of the umbilicus, lochia is light, and the perineum is intact. Haemoglobin on day 2, the '
+        'first day after the birth, is 11.4\u202fg/dL. She reports that she feels tired but well, that the '
+        'pain is eased by the paracetamol she has been given, and that the baby has fed at the breast '
+        'twice since the birth.',
         AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY),
     AsTheWardNoteReads(
         "main", "PT000450", 8,
         "Eclamptic fit at 34 weeks' gestation.",
         "Emergency caesarean section. Single live birth.",
-        "Caroline was delivered at 34 weeks by emergency caesarean section for the eclamptic "
-        "fit. A live male infant weighing 2.9 kg was delivered, with Apgar scores of 8 and 9 at "
-        "one and five minutes. Estimated blood loss was 250 mL. Oxytocin 10 IU was given at "
-        "delivery of the baby. " + ON_MAGNESIUM + " Observations were kept four-hourly for the "
-        "first day. The uterus is well contracted at the level of the umbilicus, lochia is "
-        "light, and the abdominal wound is dry and the dressing is clean. Haemoglobin on the "
-        "first day after the birth is 9.5 g/dL. " + HOW_SHE_IS,
+        'Caroline was delivered at 34 weeks by emergency caesarean section for the eclamptic fit. A '
+        'live male infant weighing 2.9 kg was delivered, with Apgar scores of 8 and 9 at one and five '
+        'minutes. Estimated blood loss was 250 mL. Oxytocin 10 IU was given at delivery of the baby. '
+        'Magnesium sulphate was continued for 24 hours after the last fit, with hourly reflexes, '
+        'respiratory rate and urine output charted. On day 1 her observations were kept four-hourly, '
+        'beginning with BP 108/70\u202fmmHg, PR 84\u202fbpm, Temp 36.5°C, RR 18/min and SpO2 98% on arrival. The '
+        'uterus is well contracted at the level of the umbilicus, lochia is light, and the abdominal '
+        'wound is dry and the dressing is clean. Haemoglobin on day 2, the first day after the birth, '
+        'is 9.5\u202fg/dL. She reports that she feels tired but well, that the pain is eased by the '
+        'paracetamol she has been given, and that the baby has fed at the breast twice since the birth. '
+        'She went home on day 4, walking unaided with the wound clean and dry.',
         AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY),
     AsTheWardNoteReads(
         "main", "PT000492", 5,
         "Spontaneous labour at 39 weeks' gestation.",
         "Spontaneous vaginal delivery at term. Single live birth.",
-        "Blessing was delivered at 39 weeks by spontaneous vaginal delivery for spontaneous "
-        "labour. A live male infant weighing 2.9 kg was delivered, with Apgar scores of 9 and "
-        "10 at one and five minutes. Estimated blood loss was 250 mL. Oxytocin 10 IU was "
-        "given with the anterior shoulder. Observations were kept four-hourly for the first day. "
-        "The uterus is well contracted at the level of the umbilicus, lochia is light, and the "
-        "perineum is intact. Haemoglobin on the first day after the birth is 10.2 g/dL. "
-        + HOW_SHE_IS,
+        'Blessing was delivered at 39 weeks by spontaneous vaginal delivery for spontaneous labour. A '
+        'live male infant weighing 2.9 kg was delivered, with Apgar scores of 9 and 10 at one and five '
+        'minutes. Estimated blood loss was 250 mL. Oxytocin 10 IU was given with the anterior shoulder. '
+        'On day 1 her observations were kept four-hourly, beginning with BP 114/70\u202fmmHg, PR 87\u202fbpm, '
+        'Temp 36.7°C, RR 16/min and SpO2 96% on arrival. The uterus is well contracted at the level of '
+        'the umbilicus, lochia is light, and the perineum is intact. Haemoglobin on day 2, the first '
+        'day after the birth, is 10.2\u202fg/dL. She reports that she feels tired but well, that the pain is '
+        'eased by the paracetamol she has been given, and that the baby has fed at the breast twice '
+        'since the birth.',
         AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY),
     AsTheWardNoteReads(
         "main", "PT000981", 1,
         "Worsening pre-eclampsia at 37 weeks' gestation.",
         "Emergency caesarean section. Single live birth.",
-        "Aisha was delivered at 37 weeks by emergency caesarean section for worsening "
-        "pre-eclampsia. A live male infant weighing 3 kg was delivered, with Apgar scores of 6 "
-        "and 9 at one and five minutes. Estimated blood loss was 450 mL. Oxytocin 10 IU was "
-        "given at delivery of the baby. Observations were kept four-hourly for the first day. "
-        "The uterus is well contracted at the level of the umbilicus, lochia is light, and the "
-        "abdominal wound is dry and the dressing is clean. Haemoglobin on the first day after "
-        "the birth is 9.7 g/dL. " + HOW_SHE_IS,
+        'Aisha was delivered at 37 weeks by emergency caesarean section for worsening pre-eclampsia. A '
+        'live male infant weighing 3 kg was delivered, with Apgar scores of 6 and 9 at one and five '
+        'minutes. Estimated blood loss was 450 mL. Oxytocin 10 IU was given at delivery of the baby. On '
+        'day 1 her observations were kept four-hourly, beginning with BP 115/71\u202fmmHg, PR 85\u202fbpm, Temp '
+        '36.8°C, RR 18/min and SpO2 98% on arrival. The uterus is well contracted at the level of the '
+        'umbilicus, lochia is light, and the abdominal wound is dry and the dressing is clean. '
+        'Haemoglobin on day 2, the first day after the birth, is 9.7\u202fg/dL. She reports that she feels '
+        'tired but well, that the pain is eased by the paracetamol she has been given, and that the '
+        'baby has fed at the breast twice since the birth. She went home on day 4, walking unaided with '
+        'the wound clean and dry.',
         AN_UNCOMPLICATED_COURSE, AFTER_A_DELIVERY),
     AsTheWardNoteReads(
         "main", "PT000502", 5,
@@ -235,14 +258,17 @@ AS_THE_WARD_NOTE_READS: Tuple[AsTheWardNoteReads, ...] = (
         "eval", "EV000314", 2,
         "Worsening pre-eclampsia at 37 weeks' gestation, on chronic kidney disease stage 4.",
         "Emergency caesarean section. Single live birth. Chronic kidney disease, stage 4.",
-        "Layla was delivered at 37 weeks by emergency caesarean section for worsening "
-        "pre-eclampsia on chronic kidney disease. A live male infant weighing 3.4 kg was "
-        "delivered, with Apgar scores of 8 and 10 at one and five minutes. Estimated blood loss "
-        "was 350 mL. Oxytocin 10 IU was given at delivery of the baby. Observations were "
-        "kept four-hourly for the first day. Her creatinine rose from 212 to 238 umol/L across "
-        "the admission. The uterus is well contracted at the level of the umbilicus, lochia is "
-        "light, and the abdominal wound is dry and the dressing is clean. Haemoglobin on the "
-        "first day after the birth is 10.8 g/dL. " + HOW_SHE_IS,
+        'Layla was delivered at 37 weeks by emergency caesarean section for worsening pre-eclampsia on '
+        'chronic kidney disease. A live male infant weighing 3.4 kg was delivered, with Apgar scores of '
+        '8 and 10 at one and five minutes. Estimated blood loss was 350 mL. Oxytocin 10 IU was given at '
+        'delivery of the baby. On day 1 her observations were kept four-hourly, beginning with BP '
+        '116/74\u202fmmHg, PR 78\u202fbpm, Temp 36.9°C, RR 18/min and SpO2 98% on arrival. Her creatinine rose '
+        'from 212 to 238 umol/L across the admission. The uterus is well contracted at the level of the '
+        'umbilicus, lochia is light, and the abdominal wound is dry and the dressing is clean. '
+        'Haemoglobin on day 2, the first day after the birth, is 10.8\u202fg/dL. She reports that she feels '
+        'tired but well, that the pain is eased by the paracetamol she has been given, and that the '
+        'baby has fed at the breast twice since the birth. She went home on day 4, walking unaided with '
+        'the wound clean and dry.',
         "Uncomplicated immediate postpartum course. Blood loss was within the expected range "
         "and the haemoglobin afterwards is below the threshold for anaemia, with no sign of "
         "ongoing bleeding or infection. The rise in creatinine is the loss a pregnancy commonly "
