@@ -12,11 +12,10 @@ through "Day 5" in full and every one of them is invisible for that reason alone
 naming its day, so `audit_emr_detail` now reads all three forms and reports neither.
 
 The literal backslash-n is a fault of its own and not this one. One thousand seven hundred and
-forty-three stand in the corpus across two hundred and thirteen records, and
-`let_an_acronym_keep_its_capital` measured the same figure and left them as a class of their own.
-Repairing two of them here would leave two hundred and eleven reading the same way, so they are
-left whole for the pass that takes them, and three roster anchors elsewhere quote the literal form
-and would have to follow.
+forty-three stood in the corpus across two hundred and thirteen records, which is why repairing two
+of them here would have left two hundred and eleven reading the same way.
+`let_a_note_break_its_lines_where_it_means_to` takes the whole class, so the tolerance the day
+matcher gained for the escape is now a guard against its return rather than a reading of live data.
 
 That leaves two notes that genuinely name no day of the stay they describe, and each takes a day
 its own chart already numbers, quoting only figures the rounds of that day hold.
@@ -47,9 +46,11 @@ OF_THOSE_NAMING_A_DAY_IN_WORDS = 14
 OF_THOSE_NAMING_ONE_BEHIND_AN_ESCAPED_NEWLINE = 2
 OF_THOSE_ALREADY_SETTLED_BY_A_CHART = 13
 OF_THOSE_NAMING_NO_DAY_AT_ALL = 2
-# The class the escaped newlines belong to, which `let_an_acronym_keep_its_capital` also counted.
-LITERAL_NEWLINES_LEFT_FOR_THEIR_OWN_PASS = 1743
+# The class the escaped newlines belonged to, taken whole by
+# `let_a_note_break_its_lines_where_it_means_to`; none is left in the notes.
+LITERAL_NEWLINES_SINCE_REPAIRED = 1743
 ACROSS_RECORDS = 213
+LITERAL_NEWLINES_LEFT = 0
 
 
 class AsTheStayNamesItsDays(NamedTuple):

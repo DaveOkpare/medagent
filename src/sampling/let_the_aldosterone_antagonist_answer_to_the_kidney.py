@@ -299,8 +299,8 @@ AS_THE_PASSAGE_SHOULD_READ: Tuple[AsThePassageShouldRead, ...] = (
         '- Continue lisinopril 10\u202fmg PO daily and furosemide 40\u202fmg PO daily.'),
     AsThePassageShouldRead(
         "PT000209", 26, "plan",
-        'Continue current guideline‑directed medical therapy: furosemide 40\u202fmg PO daily, lisinopril 10\u202fmg PO daily, carvedilol 6.25\u202fmg PO twice daily, spironolactone 25\u202fmg PO daily – indefinite.\\n2.',
-        'Continue current guideline‑directed medical therapy: furosemide 40\u202fmg PO daily, lisinopril 10\u202fmg PO daily, carvedilol 6.25\u202fmg PO twice daily – indefinite.\\n2.'),
+        'Continue current guideline‑directed medical therapy: furosemide 40\u202fmg PO daily, lisinopril 10\u202fmg PO daily, carvedilol 6.25\u202fmg PO twice daily, spironolactone 25\u202fmg PO daily – indefinite.\n2.',
+        'Continue current guideline‑directed medical therapy: furosemide 40\u202fmg PO daily, lisinopril 10\u202fmg PO daily, carvedilol 6.25\u202fmg PO twice daily – indefinite.\n2.'),
     AsThePassageShouldRead(
         "PT000288", 17, "daily_notes",
         'IV furosemide rate reduced, oral lisinopril 5\u202fmg daily, carvedilol 6.25\u202fmg BID, spironolactone 25\u202fmg daily continued;',

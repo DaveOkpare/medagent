@@ -276,7 +276,7 @@ A_SIGN_OF_A_FAILING_LIVER = re.compile(
     r"splenomegaly|spleen palpable", re.I)
 A_DENIAL = re.compile(r"\b(?:no|not|without|denies|absent|free of|negative for)\b", re.I)
 AS_THE_SENTENCE_TURNS = re.compile(r"\b(?:but|however|though|although|whereas|with)\b", re.I)
-A_SENTENCE_ENDS = re.compile(r"[.;:]|\\n")
+A_SENTENCE_ENDS = re.compile(r"[.;:]|\n|\\n")
 
 
 def the_signs_affirmed_in(said: str) -> List[str]:

@@ -34,7 +34,8 @@ Four things were refuted on the way.
   as a string. Over the parsed strings the whole family collapses to a single `nHEENT`, and that
   one is a different fault: `PT000301`'s visit 24 objective holds six literal backslash-n
   sequences where it means six line breaks. One thousand seven hundred and forty-three literal
-  `\\n` stand in the corpus, they are a class of their own, and this pass leaves every one of them.
+  `\\n` stood in the corpus, a class of their own that this pass left and
+  `let_a_note_break_its_lines_where_it_means_to` took.
 * `sAFE` is not a glued-on prefix. It is the WHO trachoma strategy -- surgery, antibiotics, facial
   cleanliness, environmental improvement -- and all fifty occurrences are the single plan head
   `SAFE strategy: single-dose azithromycin for patient and household`, lowercased by the join like

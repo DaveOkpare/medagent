@@ -21,7 +21,8 @@ from sampling.let_a_stay_name_a_day_its_chart_holds import (
     ACROSS_RECORDS,
     AS_THE_STAY_NAMES_ITS_DAYS,
     CHART_FILES,
-    LITERAL_NEWLINES_LEFT_FOR_THEIR_OWN_PASS,
+    LITERAL_NEWLINES_LEFT,
+    LITERAL_NEWLINES_SINCE_REPAIRED,
     OF_THOSE_ALREADY_SETTLED_BY_A_CHART,
     OF_THOSE_NAMING_A_DAY_IN_WORDS,
     OF_THOSE_NAMING_NO_DAY_AT_ALL,
@@ -138,14 +139,18 @@ def test_the_audit_reads_a_day_written_in_words():
     assert marker.search("improvement by the second day")
 
 
-def test_the_audit_reads_a_day_glued_to_an_escaped_newline():
-    """PT001343 walks day 2 to day 5 and every marker sits behind a literal backslash-n."""
+def test_the_audit_still_reads_a_day_glued_to_an_escaped_newline():
+    """The tolerance stays as a guard, though the corpus no longer holds the form.
+
+    PT001343 walked day 2 to day 5 behind four of them; its days are now read off real breaks.
+    """
     marker = the_audit().DAY_MARKER
     assert marker.search("responding to voice." + AN_ESCAPED_NEWLINE + "Day 2 (02:00)")
     event = next(one for one in the_charts("train")["PT001343"]
                  if one["metadata"]["event_index"] == 1)
     prose = event["note"]["note"]["daily_notes"]
-    assert prose.count(AN_ESCAPED_NEWLINE) == 4
+    assert AN_ESCAPED_NEWLINE not in prose
+    assert prose.count("\n") == 6
     assert the_audit().the_days_named_in(prose) == {2, 3, 4, 5}
 
 
@@ -167,12 +172,8 @@ def test_the_three_causes_add_up_to_what_the_audit_reported():
     assert len(AS_THE_STAY_NAMES_ITS_DAYS) == OF_THOSE_NAMING_NO_DAY_AT_ALL
 
 
-def test_the_escaped_newlines_are_left_whole_for_their_own_pass():
-    """Repairing two of them would leave two hundred and eleven reading the same way.
-
-    `let_an_acronym_keep_its_capital` measured this class at the same figure and left it, and
-    three roster anchors elsewhere quote the literal form and would have to follow.
-    """
+def test_no_note_prints_the_escape_for_a_newline_any_more():
+    """The class this pass declined to half-repair, taken whole by the pass after it."""
     standing = 0
     records = set()
     for cohort in CHART_FILES:
@@ -182,5 +183,6 @@ def test_the_escaped_newlines_are_left_whole_for_their_own_pass():
                     if isinstance(text, str) and AN_ESCAPED_NEWLINE in text:
                         standing += text.count(AN_ESCAPED_NEWLINE)
                         records.add((cohort, mrn))
-    assert standing == LITERAL_NEWLINES_LEFT_FOR_THEIR_OWN_PASS
-    assert len(records) == ACROSS_RECORDS
+    assert standing == LITERAL_NEWLINES_LEFT
+    assert records == set()
+    assert LITERAL_NEWLINES_SINCE_REPAIRED == 1743 and ACROSS_RECORDS == 213
