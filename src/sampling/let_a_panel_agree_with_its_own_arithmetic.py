@@ -398,6 +398,49 @@ def settled(visits: List[Dict[str, Any]]) -> Counter:
     return +counted
 
 
+PATIENT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
+A_LIPID_HIGHLIGHT = "Fasting Lipid Profile"
+THE_HIGHLIGHT_WORDS = (("HDL cholesterol", HDL), ("Non-HDL cholesterol", NON_HDL))
+
+
+def the_timeline_restated(patient: Dict[str, Any], visits: List[Dict[str, Any]]) -> int:
+    """Put the HDL and the non-HDL a patient's timeline highlights quote as their panels now have them.
+
+    A patient's expected timeline carries its own copy of each visit's lab highlights, and the corrections
+    above wrote the figures again in the visit and not in that copy, so `PT000127`'s highlight still said
+    "HDL cholesterol 2.5" over a panel that says 0.8.
+
+    Args:
+        patient: The patient, whose timeline is corrected in place.
+        visits: Their encounters.
+
+    Returns:
+        How many figures were written again.
+    """
+    by_index = {visit["metadata"]["event_index"]: visit for visit in visits}
+    changed = 0
+    for entry in patient.get("expected_event_timeline") or []:
+        visit = by_index.get(entry.get("event_index"))
+        lines = ((entry.get("key_highlights") or {}).get("lab_highlights")) or []
+        panels = [one for one in (visit or {}).get("lab_results") or []
+                  if canonical_panel(str(one.get("panel_name"))) == A_LIPID_PROFILE]
+        if not panels:
+            continue
+        held = _first_by_name(panels[0].get("metrics") or [], A_LIPID_PROFILE)
+        for at, line in enumerate(lines):
+            if not str(line).startswith(A_LIPID_HIGHLIGHT):
+                continue
+            for word, name in THE_HIGHLIGHT_WORDS:
+                shown = reading((held.get(name) or {}).get("observed_value"))
+                found = re.search(rf"(?<![\w-]){re.escape(word)}\s+([\d.]+)", str(line))
+                if shown is not None and found and abs(float(found.group(1)) - shown) > 0.05:
+                    places = len(found.group(1).split(".")[1]) if "." in found.group(1) else 0
+                    line = line[:found.start(1)] + f"{shown:.{places}f}" + line[found.end(1):]
+                    changed += 1
+            lines[at] = line
+    return changed
+
+
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort."""
     path = DATA_DIR / EMR_FILES[cohort]
@@ -407,6 +450,14 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
         counted += settled(visits)
     if counted and not dry_run:
         write(path, records)
+    patients_path = DATA_DIR / PATIENT_FILES[cohort]
+    patients = read(patients_path)
+    restated = sum(the_timeline_restated(patient, records.get(patient["mrn_no"]) or [])
+                   for patient in patients)
+    if restated:
+        counted["a highlight figure restated in a patient's timeline"] = restated
+        if not dry_run:
+            write(patients_path, patients)
     return dict(counted)
 
 

@@ -311,7 +311,7 @@ AS_THE_PANEL_IS_ORDERED: Tuple[AsThePanelIsOrdered, ...] = (
     AsThePanelIsOrdered("PT000278", 2, "Coagulation Panel", None, None),
     # The only panel this visit holds, so the creatinine beside the INR is what keeps it.
     AsThePanelIsOrdered("PT000453", 1, "Coagulation and Renal Function Panel",
-                        "Serum Creatinine", "Renal Function Panel"),
+                        "Serum Creatinine", "Renal Function"),
 )
 
 AN_INR_IS_NAMED = ("INR", "International Normalized Ratio (INR)", "International Normalised Ratio")
