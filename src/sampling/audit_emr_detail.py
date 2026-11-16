@@ -17,9 +17,37 @@ from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 COHORTS = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 ADMITTED = ("Inpatient Ward", "ICU / Intensive Care", "Surgical Inpatient Ward / Operating Room")
-DAY_MARKER = re.compile(r"\bday\s*\d", re.I)
+# A day of the stay, however the note writes it. The corpus names one in digits 1,670 times and in
+# words fourteen -- "On day one the patient arrived", "the fourth postoperative day" -- and 511 more
+# sit immediately after a literal backslash-n where a newline belongs, which glues the `n` to the
+# `D` so that a word boundary can never match. All three are the note naming its day.
+A_DAY_IN_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+                  "eight": 8, "nine": 9, "ten": 10, "first": 1, "second": 2, "third": 3,
+                  "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9,
+                  "tenth": 10}
+_ORDINAL = "|".join(A_DAY_IN_WORDS)
+_OPENS_A_DAY = r"(?:\bday|(?<=\\n)day|(?<=\\N)day)"
+DAY_MARKER = re.compile(rf"{_OPENS_A_DAY}\s*\d|\bday\s+(?:{_ORDINAL})\b"
+                        rf"|\b(?:{_ORDINAL})\s+(?:post[\s\u2011-]?operative\s+)?day\b", re.I)
 ON_ARRIVAL = re.compile(r"(?:day\s*1|on arrival|admission|admitted|presented|presentation)[^.]{0,160}?\d", re.I)
-DAY_MENTION = re.compile(r"\bday\s*(\d{1,2})", re.I)
+DAY_MENTION = re.compile(rf"{_OPENS_A_DAY}\s*(\d{{1,2}})\b|\bday\s+({_ORDINAL})\b"
+                         rf"|\b({_ORDINAL})\s+(?:post[\s\u2011-]?operative\s+)?day\b", re.I)
+
+
+def the_days_named_in(body: str) -> set:
+    """Every day of the stay a passage names, in digits or in words.
+
+    Args:
+        body: The note's prose.
+
+    Returns:
+        The day numbers named.
+    """
+    named = set()
+    for found in DAY_MENTION.finditer(body):
+        written = next(one for one in found.groups() if one)
+        named.add(int(written) if written.isdigit() else A_DAY_IN_WORDS[written.lower()])
+    return named
 ASSERTS_CHARTING = re.compile(r"(?:hourly|\d-?hourly|four-?hourly|regular)\s+observations|observations?\s+(?:and|were|charted)|fluid balance chart", re.I)
 SYNONYMS = {"Full Blood Count": "Complete Blood Count", "Renal Function Panel": "Basic Metabolic Panel",
             "Urinalysis (Dipstick)": "Urinalysis", "Liver Function Tests": "Liver Function Panel"}
@@ -73,7 +101,7 @@ for cohort, (pf, ef) in COHORTS.items():
                 # observations; requiring the word "admission" refuses the thing being asked for.
                 if not ON_ARRIVAL.search(body):
                     flag("discharge summary that never says how the patient was on arrival", tag)
-                named = {int(m.group(1)) for m in DAY_MENTION.finditer(body)}
+                named = the_days_named_in(body)
                 if len(named) < 2:
                     flag("discharge summary that never walks through the days of the stay", tag)
                 nights = e.get("length_of_stay_days") or 0
