@@ -61,11 +61,14 @@ WHERE_A_BRIEF_QUOTES_A_RECAP = (
 # a quoted summary. Two summaries need it.
 A_QUOTE_MARK = '"'
 AS_A_BRIEF_NESTS_A_QUOTE = "'"
-# EV000102's segment is about obesity: it quotes the obesity admission and cites the routine HIV
-# clinic review next to it, so there the citation is the odd one. Requoting from the cited visit
-# would put an antiretroviral review inside a brief about obesity, so the quote is taken from the
-# visit the segment's own topic names and the citation is left for a pass that owns re-pointing one.
-A_BRIEF_QUOTING_PAST_ITS_CITATION = {("EV000102", "S-002", "SEG-01"): 1}
+# Empty, and worth keeping so because it was not always. EV000102's obesity segment quoted the
+# obesity admission and cited the routine antiretroviral review next to it, and requoting from the
+# citation would have put a drug appointment inside a brief about obesity, so this held the quote on
+# the visit the topic names and left the citation "for a pass that owns re-pointing one".
+# `let_a_citation_point_at_the_visit_its_brief_quotes` is that pass: the citation now reads the
+# admission the brief was already quoting, and a brief quoting past its citation would be a fault
+# again rather than a workaround.
+A_BRIEF_QUOTING_PAST_ITS_CITATION: Dict[Tuple[str, str, str], int] = {}
 # What the report calls a rewrite. A cohort's conversations are written out when one of these is
 # counted, so a new name for a repair has to be added here or the repair is made and thrown away.
 AS_A_REWRITE_IS_REPORTED = ("a brief requoted from the visit it cites",

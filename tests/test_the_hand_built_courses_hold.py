@@ -139,7 +139,9 @@ def test_no_antiviral_is_given_in_the_pregnancy_it_has_no_data_for():
     visits = _by_index("PT000348")
     assert not visits[13].get("medications")
     assert "current guidance permits use in second trimester" not in _said(visits[13])
-    ordered = {str(order.get("drug_name")) for order in visits[26].get("medications") or []}
+    # Read without regard to case: the drug is what this pins, and `let_a_drug_be_spelled_one_way`
+    # put this order to the capital its five siblings use.
+    ordered = {str(order.get("drug_name")).lower() for order in visits[26].get("medications") or []}
     assert "sofosbuvir/velpatasvir" in ordered
 
 

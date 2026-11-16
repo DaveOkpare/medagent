@@ -163,11 +163,16 @@ def test_a_timeline_entry_with_no_visit_index_is_passed_over() -> None:
     assert the_recaps_of({"expected_event_timeline": [{"encounter_summary": "A summary."}]}) == {}
 
 
-def test_the_record_whose_citation_is_the_odd_one_quotes_past_it() -> None:
-    """EV000102's segment is about obesity and cites the routine HIV review beside it."""
-    (mrn, session_id, segment_id), index = next(iter(A_BRIEF_QUOTING_PAST_ITS_CITATION.items()))
-    assert the_visit_to_quote(mrn, {"session_id": session_id},
-                              {"segment_id": segment_id}) == index
+def test_no_brief_now_quotes_past_its_citation() -> None:
+    """The workaround is empty because the citation it worked around was re-pointed.
+
+    EV000102's obesity segment quoted the obesity admission and cited the antiretroviral review
+    beside it. `let_a_citation_point_at_the_visit_its_brief_quotes` moved the citation onto the
+    admission, so the brief and its citation agree and nothing needs quoting past one.
+    """
+    assert A_BRIEF_QUOTING_PAST_ITS_CITATION == {}
+    assert the_visit_to_quote("EV000102", {"session_id": "S-002"},
+                              {"segment_id": "SEG-01"}) is None
 
 
 def test_another_record_trusts_its_own_citation() -> None:
@@ -175,18 +180,17 @@ def test_another_record_trusts_its_own_citation() -> None:
                               {"segment_id": "SEG-01"}) is None
 
 
-def test_the_record_quoting_past_its_citation_still_disagrees_with_it() -> None:
-    """The row is only worth keeping while the citation it works around is still the odd one."""
-    (mrn, session_id, segment_id), index = next(iter(A_BRIEF_QUOTING_PAST_ITS_CITATION.items()))
-    cohort = "eval" if mrn.startswith("EV") else "main"
-    record = next(one for one in THE_RECORDS[cohort] if one["mrn_no"] == mrn)
+def test_the_record_that_quoted_past_its_citation_now_agrees_with_it() -> None:
+    """What the retired row leaves behind: the brief and the citation reading one visit."""
+    record = next(one for one in THE_RECORDS["eval"] if one["mrn_no"] == "EV000102")
     recaps = the_recaps_of(record)
     segment = next(one
-                   for session in THE_CONVERSATIONS[cohort][mrn]["sessions"]
-                   if session["session_id"] == session_id
-                   for one in session["segments"] if one["segment_id"] == segment_id)
-    assert the_visit_a_segment_cites(segment, recaps) != index
-    assert the_quotes_in(str(segment["details"]))[0][2] == as_a_brief_quotes_it(recaps[index])
+                   for session in THE_CONVERSATIONS["eval"]["EV000102"]["sessions"]
+                   if session["session_id"] == "S-002"
+                   for one in session["segments"] if one["segment_id"] == "SEG-01")
+    cited = the_visit_a_segment_cites(segment, recaps)
+    assert cited == 1
+    assert the_quotes_in(str(segment["details"]))[0][2] == as_a_brief_quotes_it(recaps[cited])
 
 
 def test_requoting_one_record_reports_what_it_did() -> None:

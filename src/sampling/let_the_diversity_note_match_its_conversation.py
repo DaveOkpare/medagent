@@ -167,8 +167,8 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # became the questions they should have been, which moves the topic and the kind a note is drawn
 # under. Only eight of those sixteen notes had been reproducing to begin with; the other eight
 # were already in the residue above. And three more since the same reading reached the care plans
-whose outcome is a referral rather than a plan agreed: three asserted an inguinal hernia no record
-records and took the diabetes their records do.
+# whose outcome is a referral rather than a plan agreed: three asserted an inguinal hernia no
+# record records and took the diabetes their records do.
 NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 48
 
 # And seventy-one whose motive an emergency denies. `prompted_today` draws what brought the

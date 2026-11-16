@@ -64,8 +64,10 @@ PLANS_SET_OUT_ON_THE_WORK = 91
 # their record codes nowhere as the questions they should have been. One came back when that pass
 # read the nine plans left over, because a re-topick writes the new condition the way the field
 # spells it and one of the nine had been sentence-cased in its prose, which is the spelling this
-# count does not see.
-PLANS_BUILT_FOR_A_TOPIC_INSTEAD = 1468
+# count does not see. And one fewer again since a topic's own bracket stopped accounting for the
+# illness inside it: PT000034's "Oral cancer, tobacco-related" was recast as the question that asks
+# after a risk his record never records, so its brief no longer builds a plan for anything.
+PLANS_BUILT_FOR_A_TOPIC_INSTEAD = 1467
 
 # How a brief says what the two of them are working out, with the topic following the verb. The
 # clause is anchored on the verb and the topic together rather than read to the end of the
