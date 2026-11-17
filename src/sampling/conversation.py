@@ -264,6 +264,15 @@ _CARE_PLAN_SITUATIONAL_EXEMPTIONS = {
     "Suspected elder abuse or neglect", "Presbycusis (age-related hearing loss)",
     "End-of-life care planning", "Caregiver burnout support",
     "Chronic pain management in the elderly",
+    # PALLIATIVE_CHRONIC_CARE -- the same judgment as "Grief and bereavement" and
+    # "End-of-life care planning" above, which these four are the other spellings of. A
+    # discussion is not a diagnosis: nobody carries an "advance care planning" or a "do not
+    # resuscitate" on a problem list. Of the fourteen the lock was flagging, thirteen are
+    # warranted by what the record does code -- a colorectal or prostate cancer, a stage 5
+    # kidney failure, an Alzheimer's with a Parkinson's, an advanced HIV with wasting, a
+    # chronic heart failure -- or by the patient being old enough for the geriatric category.
+    "Advance care planning discussion", "Do-not-resuscitate (DNR) discussion support",
+    "Hospice / home-based terminal care guidance", "Bereavement support for family",
 }
 _NON_PRESENTING_CATEGORIES = {
     ClinicalCategory.GENERAL_HEALTH, ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION,

@@ -73,6 +73,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))  # -> semantic_checks
+
+import semantic_checks as checks
 
 from data.emr_store import load_emr
 from data.patients_store import load_patients
@@ -127,7 +130,29 @@ def check_ungrounded_background(seg: Dict[str, Any], patient: PatientBiodata) ->
     return None
 
 
-def check_care_plan_lock(seg: Dict[str, Any], patient: PatientBiodata, earlier_conditions_this_session: List[str]) -> Optional[str]:
+def diagnoses_the_record_codes(emr_events: List[Dict[str, Any]]) -> List[str]:
+    """Every diagnosis name the chart codes, visit by visit.
+
+    A care plan is grounded by what the record diagnoses, not only by the problem list the
+    patient carries into it: a visit that coded "infertility under evaluation" or "vitamin B12
+    deficiency anaemia" holds that diagnosis whether or not `medical_conditions` repeats it.
+
+    Args:
+        emr_events: The patient's visits.
+
+    Returns:
+        The coded names, in the order the visits code them.
+    """
+    coded: List[str] = []
+    for event in emr_events:
+        for entry in (event.get("metadata") or {}).get("diagnoses") or ():
+            name = entry.get("name") if isinstance(entry, dict) else entry
+            if name:
+                coded.append(str(name))
+    return coded
+
+
+def check_care_plan_lock(seg: Dict[str, Any], patient: PatientBiodata, grounding: List[str]) -> Optional[str]:
     if seg["discussion_type"] != DiscussionType.CARE_PLAN_DEVELOPMENT.value:
         return None
     if seg["specific_condition_name"] in _CARE_PLAN_SITUATIONAL_EXEMPTIONS:
@@ -141,16 +166,19 @@ def check_care_plan_lock(seg: Dict[str, Any], patient: PatientBiodata, earlier_c
     for mc in patient.medical_conditions:
         if cond_words & _condition_words(mc):
             return None
-    # A diagnosis this same session already established earlier (e.g. a NEW_CASE_TRIAGE
-    # segment revealing it, followed later in the SAME session by a CARE_PLAN_DEVELOPMENT
-    # segment building an ongoing plan around it) is coherent grounding too, not just a
-    # pre-existing patient.medical_conditions entry -- found via critical re-audit: every
-    # hand-authored hard-case pair in build_hard_eval_sessions.py uses exactly this
-    # "SEG-01 reveals, SEG-02 plans" structure, which a background-only check false-flags.
-    for earlier in earlier_conditions_this_session:
-        if cond_words & _condition_words(earlier):
+    # Grounding is wider than the problem list. A diagnosis this same session established
+    # earlier (a NEW_CASE_TRIAGE segment revealing it, then a CARE_PLAN_DEVELOPMENT segment
+    # planning around it -- the shape every hand-authored pair in build_hard_eval_sessions.py
+    # uses) grounds a plan, and so does one the chart itself codes at a visit.
+    for earlier in grounding:
+        # Two tests, because neither alone is enough. The word overlap reads a spelling the
+        # corpus varies ("Bipolar disorder, type II"); `same_condition` reads a name the record
+        # gives differently altogether, which is how "Gonorrhea / chlamydia" meets the
+        # "gonococcal and chlamydial co-infection" its own visit codes.
+        if cond_words & _condition_words(earlier) or checks.same_condition(
+                seg["specific_condition_name"], earlier):
             return None
-    return f"CARE_PLAN_DEVELOPMENT on diagnosis-locked category '{seg['category']}' but '{seg['specific_condition_name']}' matches none of {patient.medical_conditions} or this session's earlier segments"
+    return f"CARE_PLAN_DEVELOPMENT on diagnosis-locked category '{seg['category']}' but '{seg['specific_condition_name']}' matches nothing in {patient.medical_conditions}, in the record's own coded diagnoses, or in this session's earlier segments"
 
 
 def check_congenital_as_new(seg: Dict[str, Any], patient: PatientBiodata) -> Optional[str]:
@@ -240,6 +268,7 @@ def audit(session_seeds: Dict[str, Dict[str, Any]], patients_by_mrn: Dict[str, D
             continue
         patient = PatientBiodata.model_validate(patient_raw)
         emr_events = emr_by_mrn.get(mrn_no) or []
+        coded_in_the_record = diagnoses_the_record_codes(emr_events)
         valid_emr_index_dates = {}
         for e in emr_events:
             idx, offset = _emr_event_fields(e)
@@ -261,7 +290,8 @@ def audit(session_seeds: Dict[str, Dict[str, Any]], patients_by_mrn: Dict[str, D
                         counts[key] += 1
                         flagged[mrn_no].append(f"{loc}: [{key}] {issue}")
                         seg_fixable = True
-                issue = check_care_plan_lock(seg, patient, earlier_conditions_this_session)
+                issue = check_care_plan_lock(seg, patient,
+                                             earlier_conditions_this_session + coded_in_the_record)
                 if issue:
                     counts["care_plan_lock"] += 1
                     flagged[mrn_no].append(f"{loc}: [care_plan_lock] {issue}")
