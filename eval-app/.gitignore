@@ -20,6 +20,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# local SQLite database (EVAL_DB_PATH default)
+/data/
+*.db
+*.db-shm
+*.db-wal
+
 # local env files
 .env
 .env*.local
