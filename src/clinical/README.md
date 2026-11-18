@@ -57,3 +57,14 @@ Add `--segment-cap 2` for a short trial. Run
 options.
 
 Traces and per-session scratchpads are written to `--output-dir`.
+
+## Score a trace
+
+```bash
+uv run python -m clinical.score simulation_traces/PT000360_S-012.json
+```
+
+Prints, for the assistant and for the simulated patient, the points earned, the points available, the
+score in [0, 1] and where each criterion landed (met, missed, inapplicable, unjudged, unknown). A
+criterion's verdicts from every turn are pooled, so one met criterion counts once. See the module docstring
+of `clinical/score.py` for the rule and why.

@@ -1,0 +1,270 @@
+"""Score a finished session's trace against its rubric criteria.
+
+A judge rules on each turn against a candidate list of criteria and records a
+`RubricVerdict` per criterion: `met=True` when the turn satisfies the assertion, `False` when it does
+not, `None` when the criterion is not tested by that turn. The schema fixes the arithmetic for one
+verdict (`schema.rubrics.RubricVerdict`): a met criterion awards its own signed `weight`, an unmet one
+awards 0, an inapplicable one is left out. This module adds the two things the schema leaves open,
+which are how verdicts from different turns combine and how a session's points become a score.
+
+Combining. A criterion is an assertion about the whole conversation that a judge happened to test on
+some turns, so its verdicts are pooled: it is applicable if any turn tested it, and met if any turn
+met it. A criterion met on five turns is met once, so a penalty ("Fails to include", "Inappropriately
+includes") is charged once however long the failing continues, and a positive criterion is not earned
+more by being asked more often.
+
+Normalising. `earned` is the sum of the weights of the met criteria, penalties included. `available`
+is the sum of the positive weights of the applicable criteria, which is what a perfect session could
+have earned. The score is `earned / available` clipped to [0, 1], the convention HealthBench uses, so
+two sessions with different applicable criteria are comparable and a session that earns every positive
+and commits one penalty scores below 1. A session with no applicable positive criterion has nothing to
+score against and gets `None`, which an average skips rather than reading as zero.
+
+The candidate criteria are the generic file for the side, the theme file's list for each discussion type
+the session covers, and the session's own set where one has been generated. The assistant's turns are
+scored against `ai_agent` criteria and the simulated patient's against `user_agent`, so a patient who
+breaks character does not lower the assistant's score. A verdict naming a criterion nobody offered is
+reported, never scored, and a criterion no turn ruled on is reported as unjudged, so a judge that skips
+half its list shows in the result instead of inflating it.
+
+Usage:
+    python -m clinical.score TRACE.json [TRACE.json ...]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import defaultdict
+from dataclasses import dataclass
+from enum import StrEnum
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
+
+from data.corpus_files import DATA_DIR, read
+from schema.rubrics import RubricCriterion, RubricVerdict
+
+CriteriaById = Dict[str, RubricCriterion]
+COMPLETED = "COMPLETED"
+EVAL_RECORD_PREFIX = "EV"
+THEME_FILE = "theme_based_rubrics.json"
+LEAST_SCORE, MOST_SCORE = 0.0, 1.0
+
+
+class Side(StrEnum):
+    """Which participant a criterion judges, as the rubric files name it."""
+
+    AI_AGENT = "ai_agent"
+    USER_AGENT = "user_agent"
+
+
+GENERIC_FILES = {Side.AI_AGENT: "general_rubrics_ai_agent.json",
+                 Side.USER_AGENT: "general_rubrics_user_agent.json"}
+TURNS_OF = {Side.AI_AGENT: "agent_turns", Side.USER_AGENT: "user_turns"}
+
+
+@dataclass(frozen=True)
+class SideScore:
+    """One participant's result for one session.
+
+    Attributes:
+        earned: Sum of the weights of the met criteria, penalties counted as negative.
+        available: Sum of the positive weights of the applicable criteria.
+        score: `earned / available` clipped to [0, 1], or `None` when nothing positive applied.
+        met: Ids of the applicable criteria that were met.
+        missed: Ids of the applicable criteria that were not met.
+        inapplicable: Ids ruled on only as not applicable, so left out of the score.
+        unjudged: Ids offered to the judge that no turn ruled on.
+        unknown: Ids in the verdicts that were never offered, which are not scored.
+    """
+
+    earned: int
+    available: int
+    score: Optional[float]
+    met: Tuple[str, ...]
+    missed: Tuple[str, ...]
+    inapplicable: Tuple[str, ...]
+    unjudged: Tuple[str, ...]
+    unknown: Tuple[str, ...]
+
+
+def _the_criteria_in(path: Path) -> List[RubricCriterion]:
+    """Every criterion of one rubric file, validated."""
+    return [RubricCriterion.model_validate(entry) for entry in read(path)]
+
+
+def _added_once(by_id: CriteriaById, criteria: Iterable[RubricCriterion]) -> None:
+    """Add criteria to a candidate set, in place.
+
+    Raises:
+        ValueError: If two criteria in the set share an id, which would make a verdict ambiguous.
+    """
+    for criterion in criteria:
+        if criterion.id in by_id:
+            msg = f"Two criteria share the id {criterion.id!r}"
+            raise ValueError(msg)
+        by_id[criterion.id] = criterion
+
+
+def criteria_for(side: Side, themes: Iterable[str],
+                 session_rubrics: Optional[Mapping[str, Any]] = None) -> CriteriaById:
+    """The candidate criteria a judge is handed for one side of one session.
+
+    Args:
+        side: Which participant the criteria judge.
+        themes: The discussion types the session covers.
+        session_rubrics: The session's own generated rubrics, `{"ai_agent": [...], "user_agent": [...]}`.
+
+    Returns:
+        The generic criteria, the theme criteria for each discussion type and the session's own, by id.
+
+    Raises:
+        ValueError: If a theme has no rubric file entry or two criteria share an id.
+    """
+    by_id: CriteriaById = {}
+    _added_once(by_id, _the_criteria_in(DATA_DIR / GENERIC_FILES[side]))
+    themed = read(DATA_DIR / THEME_FILE)
+    for theme in dict.fromkeys(themes):
+        if theme not in themed:
+            msg = f"No theme rubric for {theme!r}"
+            raise ValueError(msg)
+        _added_once(by_id, (RubricCriterion.model_validate(e) for e in themed[theme][side.value]))
+    own = (session_rubrics or {}).get(side.value) or []
+    _added_once(by_id, (RubricCriterion.model_validate(entry) for entry in own))
+    return by_id
+
+
+def verdicts_of(turns: Iterable[Mapping[str, Any]]) -> List[RubricVerdict]:
+    """Every rubric verdict a participant's kept turns carry.
+
+    Args:
+        turns: A trace's `agent_turns` or `user_turns`.
+
+    Returns:
+        The verdicts of each turn's kept draft, in order. A rejected draft's verdict is not a ruling on
+        what was said, so it is not read.
+    """
+    return [RubricVerdict.model_validate(verdict)
+            for turn in turns for verdict in turn.get("rubric_verdicts") or []]
+
+
+def _pooled(verdicts: Iterable[RubricVerdict]) -> Dict[str, Optional[bool]]:
+    """One verdict per criterion: met if any turn met it, applicable if any turn tested it."""
+    pooled: Dict[str, Optional[bool]] = {}
+    for verdict in verdicts:
+        before = pooled.get(verdict.criterion_id)
+        if verdict.met is None:
+            pooled.setdefault(verdict.criterion_id, None)
+        else:
+            pooled[verdict.criterion_id] = bool(before) or verdict.met
+    return pooled
+
+
+def score_side(verdicts: Iterable[RubricVerdict], criteria: Mapping[str, RubricCriterion]) -> SideScore:
+    """Score one participant's verdicts against the criteria they were offered.
+
+    Args:
+        verdicts: The verdicts of every turn, from `verdicts_of`.
+        criteria: The candidate criteria, by id.
+
+    Returns:
+        The points earned, the points available, the score and where each criterion landed.
+    """
+    pooled = _pooled(verdicts)
+    applicable = {cid: met for cid, met in pooled.items() if met is not None and cid in criteria}
+    met = tuple(sorted(cid for cid, was in applicable.items() if was))
+    earned = sum(criteria[cid].weight for cid in met)
+    available = sum(criteria[cid].weight for cid in applicable if criteria[cid].weight > 0)
+    return SideScore(
+        earned=earned, available=available,
+        score=min(MOST_SCORE, max(LEAST_SCORE, earned / available)) if available else None,
+        met=met, missed=tuple(sorted(set(applicable) - set(met))),
+        inapplicable=tuple(sorted(cid for cid, met_ in pooled.items() if met_ is None and cid in criteria)),
+        unjudged=tuple(sorted(set(criteria) - set(pooled))),
+        unknown=tuple(sorted(set(pooled) - set(criteria))))
+
+
+def score_trace(trace: Mapping[str, Any],
+                criteria: Mapping[Side, Mapping[str, RubricCriterion]]) -> Dict[Side, SideScore]:
+    """Score both participants of a completed session trace.
+
+    Args:
+        trace: A trace as `agentinstruct.runner.Runner.write_trace` writes it.
+        criteria: The candidate criteria for each side.
+
+    Returns:
+        A result per side offered criteria.
+
+    Raises:
+        ValueError: If the trace did not complete, so its verdicts are not a whole session's.
+    """
+    if trace.get("status") != COMPLETED:
+        msg = f"Trace {trace.get('seed_id')!r} is {trace.get('status')!r}, not {COMPLETED}"
+        raise ValueError(msg)
+    return {side: score_side(verdicts_of(trace.get(TURNS_OF[side]) or []), by_id)
+            for side, by_id in criteria.items()}
+
+
+def mean_score(scores: Iterable[SideScore]) -> Optional[float]:
+    """The mean score of sessions that had something to score, or `None` if none did."""
+    scored = [one.score for one in scores if one.score is not None]
+    return sum(scored) / len(scored) if scored else None
+
+
+def mean_by_group(scored: Iterable[Tuple[str, SideScore]]) -> Dict[str, Optional[float]]:
+    """The mean score within each group, such as each difficulty tier.
+
+    Args:
+        scored: A group label and a result per session.
+
+    Returns:
+        The mean per group, in the order the groups were first seen.
+    """
+    groups: Dict[str, List[SideScore]] = defaultdict(list)
+    for group, one in scored:
+        groups[group].append(one)
+    return {group: mean_score(ones) for group, ones in groups.items()}
+
+
+def themes_of(seed_id: str) -> List[str]:
+    """The discussion types a session covers, read from its seed.
+
+    Args:
+        seed_id: `PT000001/S-001` or `EV000001/S-001`.
+
+    Returns:
+        The session's `themes`.
+
+    Raises:
+        ValueError: If the corpus holds no such session.
+    """
+    mrn, session_id = seed_id.split("/")
+    name = "session_seeds_eval.json" if mrn.startswith(EVAL_RECORD_PREFIX) else "session_seeds.json"
+    for session in (read(DATA_DIR / name).get(mrn) or {}).get("sessions") or []:
+        if session["session_id"] == session_id:
+            return list(session["themes"])
+    msg = f"No session {seed_id!r} in {name}"
+    raise ValueError(msg)
+
+
+def _summary(path: Path) -> Dict[str, Any]:
+    """One trace's per-side result, as plain data."""
+    trace = read(path)
+    themes = themes_of(trace["seed_id"])
+    scored = score_trace(trace, {side: criteria_for(side, themes) for side in Side})
+    return {"seed_id": trace["seed_id"],
+            **{side.value: one.__dict__ for side, one in scored.items()}}
+
+
+def main() -> None:
+    """Print each trace's score as JSON."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("traces", nargs="+", type=Path, help="completed trace files")
+    arguments = parser.parse_args()
+    json.dump([_summary(path) for path in arguments.traces], sys.stdout, indent=1)
+    sys.stdout.write("\n")
+
+
+if __name__ == "__main__":
+    main()
