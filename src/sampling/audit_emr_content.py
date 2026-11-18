@@ -52,12 +52,12 @@ Checks (each documented at its own function below):
    patient's own case, which `let_the_record_hold_what_its_plan_highlights` does by hand.
 
 Fix policy: only (2) has one unambiguous, mechanically correct value (the plan) and
-is auto-fixed. Everything else needs clinical/narrative judgment to correct -- not
-simply overwritten -- so it's flagged with counts and full detail (--report) for a
+is auto-fixed when the audit is run with --fix, and left alone otherwise. Everything else needs
+clinical/narrative judgment to correct -- not simply overwritten -- so it's flagged with counts and full detail (--report) for a
 follow-up qualitative pass instead of guessed at here.
 
 Usage:
-    python src/sampling/audit_emr_content.py [--dry-run] [--report PATH] [--examples N]
+    python src/sampling/audit_emr_content.py [--fix] [--report PATH] [--examples N]
 """
 
 import argparse
@@ -743,7 +743,9 @@ def audit_and_fix(patients: List[Dict[str, Any]], emr_by_mrn: Dict[str, List[Dic
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--fix", action="store_true",
+                        help="write the metadata-drift fixes to emr.json; without it the audit only reads")
+    parser.add_argument("--dry-run", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--report", type=str, default=None, help="write full flagged-issue detail as JSON to this path")
     parser.add_argument("--examples", type=int, default=8, help="how many example flagged patients to print per category")
     args = parser.parse_args()
@@ -781,8 +783,8 @@ def main():
         }, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"\nFull report written to {args.report}")
 
-    if args.dry_run:
-        print("\n--dry-run: not writing data/emr.json.")
+    if args.dry_run or not args.fix:
+        print("\nNot writing data/emr.json; pass --fix to write the drift fixes.")
         return
 
     if result["changelog"]:

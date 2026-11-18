@@ -1,0 +1,247 @@
+# Seed-data issues
+
+Analysis of the chat sessions and segments (`session_seeds*.json` with `segment_details*.json`)
+against `patients*.json`, `emr*.json` and the lab sidecars, and what was done about each finding.
+
+**Snapshot:** 2026-11-17 (updated after the category-profile round), `9a78d42` plus the working tree (uncommitted: this round's passes and the
+other session's `let_a_repeated_result_be_the_one_its_visit_measured`, `let_a_stay_show_the_chart_it_was_watched_on`
+and their data). The first version of this file (2026-11-15) was taken on `8f9fe3e`. The corpus is shared, so a
+count marked *moving* may have changed since.
+
+Method: every file read through `data.corpus_files.read`; the repo's own audits run read-only; every
+count below re-measured on the working tree before it was trusted. "Template" means one generator rule
+that repeats; "slip" means one record.
+
+## Status of the first round's 13 issues
+
+| # | Issue | Status |
+| --- | --- | --- |
+| 1 | HDL below 0.7 mmol/L (220 of 593 panels) | **Fixed**, 269 panels |
+| 2 | Partial lab panels (19) | 4 train fixed; 15 eval refuted (serial monitoring) |
+| 3 | EMR stays and reused panels | Fixed by the other session's uncommitted work; 1 finding left, refuted |
+| 4 | Persona twins (74 in 32 groups) | Refuted: the priced residue of the working-life pass |
+| 5 | Care plans for an untraced condition | Fixed by `9a78d42` (71 to 15); the 15 are refuted |
+| 6 | Specialists at primary health centres | Fixed: `d2b3d44`, then 138 more; 9 outreach visits and 71 paediatricians seeing a child stay |
+| 7 | Category label does not fit the age (22 train, 4 eval) | 5 fixed; the rest refuted |
+| 8 | "Ran out of the tablets" on severe new presentations | **Fixed**, 44 briefs |
+| 9 | Link realism | Refuted |
+| 10 | Repeated and serial content | Refuted |
+| 11 | Urine pregnancy test at 56 | Refuted |
+| 12 | Booking confirmed on "detail clarified" | Refuted: a rubric question |
+| 13 | Policy calls | Refuted |
+| tooling | `audit_emr_content` writes; `backfill_past_session_summaries` ignores flags; two quote passes disagree | Fixed (first two); third already fixed in `82959cc` |
+| new | 29 midwives and 1 clinical officer titled "Dr." | **Fixed** |
+
+## What checks clean
+
+| Check | Result |
+| --- | --- |
+| Briefs per segment | 14,222 train and 2,450 eval, none missing or orphaned |
+| Lab lists vs visits | lengths match; no raw `details` or `lab_results` left |
+| Round trip of the 8 split files | byte-identical |
+| Linked indices | all resolve by `event_index`; 0 point forward in time |
+| `audit_session_seeds`, `audit_persona_realism`, `audit_emr_content` | 0 unresolved, 0 flagged |
+| `audit_emr_detail` | 1 finding (PT000031's capillary glucose, a settled sliding scale: refuted) |
+| Abnormal flag vs number and range, every lab result | 0 disagree |
+| `audit_clinical_correlation` | 15 findings (0 train, 15 eval), all one burns admission and one abbreviated liver panel |
+| HDL | 0 lipid panels with an HDL below 0.7 mmol/L (27 mg/dL), whatever the panel is called |
+| LDL vs non-HDL | 0 panels with an LDL above their non-HDL |
+| Session structure | one current session per patient, sessions oldest-first, no duplicate ids, every segment timed |
+| `audit_eval_cohort` | schema valid, 0 leakage, 0 unresolved, 0 severe visits at an outpatient clinic |
+| Triage vs `derive_expected_outcome`, live presentations | 0 mismatches |
+| Waived educational segments | every one names whom the question is for |
+| Stated ages vs the age on the visit day | 2,651 "N-year-old" phrases, 0 outside the visit day's two whole years |
+| Author titles | 0 nurses, midwives or clinical officers titled `Dr.` |
+| Brief diversity | all 14,222 train and 2,450 eval briefs distinct after masking name and topic |
+| Anthropometrics | 0 extreme adult BMIs; 1 adult at 131 cm (PT000584, 18) |
+
+`audit_session_seeds_v2` (train cohort) now reports 1,345 derivation mismatches, 446 catalog flags, 122 demographic,
+15 care-plan lock and 14 critical-severity-too-low; every residual class is accounted for below.
+
+## Full review, 2026-11-17
+
+A fresh pass across the corpus rather than a re-run of the audits. Every probe read through `corpus_files.read`.
+
+| Probe | Result |
+| --- | --- |
+| Repo audits (`audit_session_seeds`, `_emr_content`, `_eval_cohort`) | 0 unresolved, 0 flagged; eval schema valid, 0 leakage |
+| Duplicate names, phones, addresses, across both cohorts | 0 |
+| Identical note text across patients | 0 |
+| Placeholders (`{x}`, TODO, lorem, `<x>`) in notes or briefs | 0 |
+| Pronoun of the patient vs sex, notes (age 16+) and briefs | 0 |
+| Vitals outside physiologic bounds | 12 and all clinical: infants in neonatal septic shock (BP 49/29) and two respiratory rates of 72 in children |
+| Labs outside physiologic bounds (Hb, K, Na, WBC, platelets) | 22, all unit spellings (cells/µL) or a platelet count of 3 or 4 |
+| Duplicate drug in one visit | 230, all a stat dose then a maintenance one, or the two halves of a Parkland formula (each half checks: 4 mL x kg x %TBSA / 2) |
+| Timeline vs EMR: setting, severity, offset, count | 0 mismatches |
+| Emergency dispatch with no dispatch tool | 14 (12 train, 2 eval) rely on the tool-free "nearest emergency unit" route, by design |
+| Chat turn counts and `when` weekday | 1 session plans more turns than it totals (PT000367 S-002); 14 segments plan over 3x their estimate |
+
+### What the review found that is still open
+
+1. **PT000189 event 9** is the only visit with no diagnosis (a 16-month-old's immunization and growth check).
+2. **Diagnosis coding is coarse.** 90 ICD-10 codes carry 6 or more distinct diagnosis names, and "Hypertensive
+   emergency" is coded I10 three times against I16.x elsewhere. Harmless to the conversations; noted for a reader of the codes.
+3. **PT000585's Parkland entry (age 10)** lists one 840 mL half where every adult lists both.
+4. **PT000279's visits** are stored out of event-index order (known; the corpus addresses a visit by its own index).
+5. **Standing, by decision:** 74 persona twins, 15 eval partial panels, the 1,345 derivation conventions, 446 catalog
+   flags, the educational waiver, the "detail clarified" booking.
+
+## Fixed
+
+### Pregnancy language for a patient it cannot touch (found by the review)
+
+`let_a_pregnancy_not_be_mentioned_for_a_patient_it_cannot_touch` removes the pregnancy clause from 14 note
+sentences: a man's "non-pregnant adult male", "pregnancy ... screened for" in a 67-year-old's vomiting work-up,
+"pregnancy is not a concern", a vitamin A dose "lower if pregnancy were present"; and eight women of 56 to 91
+whose history ended "and she is not pregnant" ("Comfort is not pregnant" at 83). It also removes the vitamin A
+parenthetical "(lower daily dosing if pregnant)" from 11 timeline strings and 2 briefs of men. Women of 55 and under on the visit day
+stay (PT000007, PT000437, EV000229 at 53), as does PT000167's pregnancy test for a heavy-bleeding work-up. A man's
+HbA1c reference label "target for non-pregnant adult" is a generic range and stays. 66 tests.
+
+### 1. HDL below 0.7 mmol/L
+
+The sampler draws the total, LDL and triglycerides on their own and lets the HDL be what the Friedewald
+relation leaves, so 259 of 889 HDLs sat between 0.3 and 0.6 mmol/L. `let_a_panel_agree_with_its_own_arithmetic`
+now raises an HDL below 0.7 to 0.8, 0.9 or 1.0, one value per patient drawn from the record number, and lowers
+the LDL and the non-HDL by the same amount, so the four figures still agree. The total and the triglycerides
+never move. 221 canonical "Fasting Lipid Profile" panels moved and 48 panels under the corpus's other names
+("Lipid Panel", "Lipid Profile", "Fasting Lipid Panel"), which the earlier gate on the canonical name had
+skipped; the mg/dL ones were nearly all among them. Notes, medication lines and timeline highlights that
+quoted the old figures were restated (142 notes, 201 highlight figures in the first sweep). 10 new tests.
+
+### 8. "They have run out of the tablets they were managing on"
+
+`let_a_fresh_severe_presentation_not_be_prompted_by_a_lapsed_refill` removes the clause from the 44 brand-new
+severe or life-threatening presentations (39 train, 5 eval), such as a rodenticide ingestion, a methanol
+poisoning and a necrotising fasciitis. It stays on a chronic decompensation, where a lapsed refill is the
+story, on 43 dispatches that carry it legitimately, and on walkthroughs and educational questions. Two notes
+that quoted it were redrawn. The note pass and the diversity-note count know about the removal.
+
+### 7. Five categories
+
+PT000083's walkthrough of a diphtheria seen at 26 was filed under Child & Pediatric Health; it is now under
+Communicable & Infectious Diseases, where the corpus files the same infection for an adult.
+
+The four the first round called a rule conflict are fixed by reconciling the rules rather than moving a segment
+against one. The profile for academic stress and burnout now also allows Mental, Behavioural & Substance Use
+Health (where the body image concern, its sibling, already files), and the profile for congenital heart disease
+also allows Chronic Disease & NCD Management, since it lasts a lifetime. Adolescent Health and Child stay allowed,
+so nothing correctly filed moves. PT000369 S-004 and S-010 and PT000498 S-001 and S-004 were refiled. 5 new tests.
+
+### Titled nurses (new)
+
+29 notes authored under a `Midwifery / Nursing` specialty and one under `General Clinical Officer` were written
+`Dr.`; the corpus writes its 2,030 clinical officers and 429 staff nurses with a bare name.
+`let_a_nurse_or_a_clinical_officer_be_named_without_a_doctors_title` drops the title from the 22 train and
+8 eval notes. Every one of the 18 names holds one cadre across all the notes it signs, so the specialty is the
+evidence and the title the slip. Nothing else moved. 13 tests.
+
+### Tooling hazards
+
+- `audit_emr_content` no longer rewrites `emr.json` unless run with `--fix` (`--dry-run` is accepted and still wins).
+- `backfill_past_session_summaries` uses argparse, so `--help` prints usage and `--dry-run` writes nothing.
+- `let_the_recap_quote_the_visit_it_cites` and `let_a_brief_quote_the_visit_it_cites` no longer disagree: fixed in
+  `82959cc`, and both report nothing on a re-run.
+- `tests/test_a_script_that_audits_or_backfills_writes_only_when_asked.py` holds the first two.
+
+### Follow-on adjustments
+
+- `let_one_clinic_day_hold_one_set_of_readings` now gives PT000099's three reviews (on consecutive days) a
+  blood pressure each, 158/92, 156/94 and 152/90, matching the other session's repeated-result pass, and holds
+  the day's lipid figures at the HDL floor's values; its note row for visit 4's lab line was corrected (it quoted
+  LDL 5.2, HDL 1.7, triglycerides 5.2 against a panel of 3.8, 1.0 and 3.6). `test_one_body_one_record` was split
+  into a shared-observations test and a per-review pressure test.
+
+## Refuted, or left deliberately
+
+### 2. Partial lab panels (15 of 19 left)
+
+The four train findings were each one parameter missing from a panel that otherwise carries it: platelets in
+PT000475's and PT000504's full blood counts, ketones in PT000510's dipstick, fibrinogen in PT000689's coagulation
+screen. `let_a_panel_report_the_one_parameter_its_test_always_carries` writes each from the record: PT000475's own
+172 (the one dip to 110 is the visit whose note names the hepatitis C thrombocytopenia), 238 for a pancreatitis
+that names no coagulopathy, `Negative` for a non-diabetic's dipstick, 3.4 g/L beside a mildly raised INR. 17 tests.
+
+The 15 eval findings stay. They are EV000011's burns admission, whose repeat panels report potassium and
+creatinine, or haemoglobin, haematocrit, white count and platelets, as an intensive-care monitor does, and
+EV000039's abbreviated liver panel. A report that carries what was ordered is not a report missing what was
+not; a fill would be ten invented results to bring a count to zero.
+
+### 3. EMR stays and reused panels
+
+The other session's uncommitted work closes the class. `audit_emr_detail` reports one finding, PT000031's
+capillary glucose reading 83, 82, 82, 81, 81, 81 on day 2 of a hyperosmolar state: three identical readings are
+what a settled sliding scale gives, and the timeline says the panel was repeated through the stay.
+
+### 4. Persona twins (74 patients in 32 groups)
+
+The residue the working-life pass priced. 21 are children or people whose occupation is the illness, 3 have
+nothing else in their nationality, sex, schooling and kind-of-day cell, and the rest have only an alternative that
+moves a second label or is worse than the twin. Forcing them would write a 52-year-old woman as a bricklayer.
+
+### 5. Care plans for an untraced condition
+
+`9a78d42` reads the visits' own coded diagnoses, which answered 56 of the 71; the other 15 are concerns a patient
+raises (a body-image concern, a speech query, a conflict-related limb loss whose note records the blast), not
+diagnoses the record withholds. 13 of the 14 end-of-life plans are warranted by what the chart does code or by an age
+of 75 or more.
+
+### 6. Specialists at primary health centres (fixed)
+
+`d2b3d44` credited the notes that never name the specialty to the generalist the tier is staffed by (474 train and
+162 eval down to 175 and 65). The 147 it kept because the note "names" the specialty were read again here, and the
+reading was too loose: it matched any mention, and a hundred and thirty-eight of the 147 are a referral
+("nephrology referral if eGFR falls"), a follow-up due ("follow-up in the neurology clinic in 4 weeks"), an earlier
+review, an examination heading ("neurological examination") or a differential. `the_note_is_the_visit_of` now asks
+whether the note is itself a visit to that specialty's clinic ("presents to the dermatology clinic", "attended the
+cardiology clinic"). 138 notes (87 train, 51 eval) take `General Practitioner / Family Medicine`; 9 stay. A signature
+naming the specialty restates the label and counts for nothing. The 71 paediatricians are all seeing a child, read
+at the age on the visit day. The facility tier is untouched. 9 new tests in
+`test_a_health_centre_note_is_credited_to_its_own_cadre.py`.
+
+### 7. The rest of the category misfits
+
+The audit reads the train cohort only, and what it still flags there is exempt by the repo's own predicates (the
+eval ones are the same shapes, and the eval filing tests pass). 11 are guideline questions, which ask about a topic
+and take its category, not the asker's. 7 are dementia at 54 (PT000381, PT000409), an edge the filing pass already
+documents.
+
+### 9. Link realism
+
+104 of the 230 links over two years old are the only visit the record holds for the topic. Second links with no
+word of the condition measure 2 of 446 under the viewer's own `same_condition`, not 106. The two "old acute
+walk-throughs" are retrievals about one particular past admission, which are old by definition.
+
+### 10. Repeated and serial content
+
+The four patients over six severe presentations (PT000350, PT000389, PT000467, PT000475) hold 23 to 31 visits
+each and every severe segment but one cites a visit; the cap guards thin records, not these. Of 321 patient and
+topic pairs discussed four or more times, 215 are on the problem list and 308 use two or more discussion types.
+
+### 11. Urine pregnancy test at 56 to 57
+
+PT000167's visit 13 is a heavy-menstrual-bleeding work-up in a woman whose periods last over seven days; pregnancy
+exclusion is standard there.
+
+### 12. A confirmed booking on "detail clarified"
+
+The brief, tools and booking agree with each other, so the repo tests treat it as consistent: a patient who
+understands a visit may book the next one. Whether such a conversation can also end in a booking is a question for
+the grading rubric.
+
+### 13. Policy calls
+
+Life-threatening alcohol poisoning already dispatches and severe goes urgent, which is the corpus's severity
+ladder. The 1,345 derivation mismatches are house convention (a severe care plan stays a routine referral; a
+retrieval reports "detail clarified"), and the 446 catalog flags are free-draw topics filed under a reasonable
+category. The educational waiver stands by decision.
+
+### 14 critical-severity-too-low flags
+
+13 are educational questions about the topic and one a chronic care plan, all at stable acuity; none is a
+presentation.
+
+## Test status
+
+Full suite, one process per file, 8 workers: 473 files, 15,301 passed, 1 skipped, 0 failed, 0 collection errors.
+The skip is conditional (a row that changes grading rather than topic, a missing sidecar). Nothing is committed.

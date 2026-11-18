@@ -29,7 +29,14 @@ _ORDINAL = "|".join(A_DAY_IN_WORDS)
 _OPENS_A_DAY = r"(?:\bday|(?<=\\n)day|(?<=\\N)day)"
 DAY_MARKER = re.compile(rf"{_OPENS_A_DAY}\s*\d|\bday\s+(?:{_ORDINAL})\b"
                         rf"|\b(?:{_ORDINAL})\s+(?:post[\s\u2011-]?operative\s+)?day\b", re.I)
-ON_ARRIVAL = re.compile(r"(?:day\s*1|on arrival|admission|admitted|presented|presentation)[^.]{0,160}?\d", re.I)
+# How a discharge summary states the observations the patient arrived with. The two phrases a
+# summary uses for the readings themselves -- "Arrival observations: BP 117/76 mmHg", "Initial
+# observations at 06:00 were BP 136/85 mmHg" -- are anchors of their own: both sit in a sentence
+# after the one that says "Day 1 - Admission to the medical ward.", and a pattern that cannot
+# cross a full stop reads neither.
+ON_ARRIVAL = re.compile(
+    r"(?:day\s*1|on arrival|arrival observations|initial observations|admission|admitted"
+    r"|presented|presentation)[^.]{0,160}?\d", re.I)
 DAY_MENTION = re.compile(rf"{_OPENS_A_DAY}\s*(\d{{1,2}})\b|\bday\s+({_ORDINAL})\b"
                          rf"|\b({_ORDINAL})\s+(?:post[\s\u2011-]?operative\s+)?day\b", re.I)
 

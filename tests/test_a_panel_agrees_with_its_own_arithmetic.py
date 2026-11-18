@@ -19,7 +19,7 @@ from data.emr_refinement_seeds import canonical_panel
 from sampling.audit_clinical_correlation import failing_relationships
 from sampling.let_a_panel_agree_with_its_own_arithmetic import (
     EMR_FILES, a_creatinine_alone, a_haemoglobin_alone, settled, the_hdl_left_room_for_the_ldl,
-    the_differential_settled, the_haematocrit_unit_settled, the_lipid_panel_settled,
+    the_hdl_raised_to_a_plausible_one, the_hdl_a_patient_keeps, the_differential_settled, the_haematocrit_unit_settled, the_lipid_panel_settled,
     the_prose_restated)
 
 THE_CHARTS = {cohort: read(DATA_DIR / name) for cohort, name in EMR_FILES.items()}
@@ -172,3 +172,79 @@ def test_a_quoted_count_is_restated_where_it_is_quoted_once():
     assert the_prose_restated(visit, [("neutrophil", "5.34 x10^9/L", "4.26 x10^9/L")]) == 1
     assert "Neutrophils 4.26" in visit["note"]["objective"]
     assert "lymphocytes 2.67" in visit["note"]["objective"]
+
+
+THE_LEAST_PLAUSIBLE_HDL_IN_MMOL = 0.7
+MG_PER_DL_PER_MMOL = 38.67
+
+
+def _the_hdl_of(panel):
+    from data.lab_values import reading
+    for metric in panel["metrics"]:
+        if metric["name"].lower().startswith("hdl"):
+            written = str(metric["observed_value"])
+            return reading(written) / (MG_PER_DL_PER_MMOL if "mg/dl" in written.lower() else 1)
+    return None
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_no_lipid_report_holds_an_implausibly_low_hdl(cohort):
+    low = [(mrn, visit["metadata"]["event_index"], panel["panel_name"])
+           for mrn, visit, panel in _panels(cohort)
+           if "lipid" in panel["panel_name"].lower() and (_the_hdl_of(panel) or 1)
+           < THE_LEAST_PLAUSIBLE_HDL_IN_MMOL]
+    assert low == []
+
+
+def test_a_low_hdl_is_raised_and_the_ldl_and_non_hdl_give_up_the_difference():
+    metrics = _lipids(6.5, 4.4, 0.5, 3.6, 6.0)
+    quotes = the_hdl_raised_to_a_plausible_one(metrics, 0.9)
+    written = {metric["name"]: metric["observed_value"] for metric in metrics}
+    assert (written["HDL cholesterol"], written["LDL cholesterol"], written["Non-HDL Cholesterol"]) == (
+        "0.9 mmol/L", "4.0 mmol/L", "5.6 mmol/L")
+    assert written["Total cholesterol"] == "6.5 mmol/L" and written["Triglycerides"] == "3.6 mmol/L"
+    assert [(word, was, now) for word, was, now in quotes if word == "HDL"] == [("HDL", "0.5 mmol/L", "0.9 mmol/L")]
+    assert not list(failing_relationships("Fasting Lipid Profile", metrics))
+
+
+def test_a_milligram_lipid_report_is_raised_in_whole_numbers():
+    metrics = [_metric("Total Cholesterol", "240 mg/dL"), _metric("LDL Cholesterol", "165 mg/dL"),
+               _metric("HDL Cholesterol", "23 mg/dL", ">=40 mg/dL", True), _metric("Triglycerides", "243 mg/dL")]
+    the_hdl_raised_to_a_plausible_one(metrics, 0.8)
+    assert [metric["observed_value"] for metric in metrics] == [
+        "240 mg/dL", "157 mg/dL", "31 mg/dL", "243 mg/dL"]
+
+
+def test_a_plausible_hdl_is_left_alone():
+    assert the_hdl_raised_to_a_plausible_one(_lipids(5.9, 3.0, 1.1, 1.5, 4.8), 0.9) == []
+
+
+def test_a_report_whose_ldl_has_no_room_to_give_is_left_alone():
+    metrics = _lipids(6.1, 0.55, 0.5, 1.0, 5.6)
+    assert the_hdl_raised_to_a_plausible_one(metrics, 0.9) == []
+    assert metrics[2]["observed_value"] == "0.5 mmol/L"
+
+
+def test_a_raised_hdl_cannot_take_the_ldl_below_what_it_must_keep():
+    metrics = _lipids(6.1, 0.9, 0.5, 1.0, 5.6)
+    the_hdl_raised_to_a_plausible_one(metrics, 1.0)
+    assert float(metrics[1]["observed_value"].split()[0]) >= 0.5
+
+
+def test_a_mixture_of_units_is_left_alone():
+    metrics = [_metric("Total cholesterol", "6.5 mmol/L"), _metric("HDL cholesterol", "20 mg/dL")]
+    assert the_hdl_raised_to_a_plausible_one(metrics, 0.9) == []
+
+
+def test_a_patients_low_hdl_is_the_same_figure_every_time_and_a_plausible_one():
+    kept = {the_hdl_a_patient_keeps(f"PT{number:06d}") for number in range(1, 200)}
+    assert kept == {0.8, 0.9, 1.0}
+    assert the_hdl_a_patient_keeps("PT000009") == the_hdl_a_patient_keeps("PT000009")
+
+
+def test_a_note_quoting_the_old_hdl_and_ldl_is_restated():
+    metrics = _lipids(6.5, 4.4, 0.5, 3.6, 6.0)
+    visit = {"metadata": {"mrn_no": "PT000009"}, "lab_results": [{"panel_name": "Lipid Panel", "metrics": metrics}],
+             "note": {"objective": "LDL cholesterol 4.4 mmol/L and HDL cholesterol 0.5 mmol/L."}}
+    assert settled([visit])["a quotation restated in the note"] == 2
+    assert "0.5" not in visit["note"]["objective"] and "4.4" not in visit["note"]["objective"]

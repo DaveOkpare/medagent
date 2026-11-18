@@ -28,10 +28,13 @@ from sampling.let_a_health_centre_note_be_credited_to_its_own_cadre import (
     GENERALISTS_THE_TIER_ALREADY_HOLDS,
     NOTES_AT_A_HEALTH_CENTRE,
     OF_THOSE_A_DOCTOR_WITH_A_HOSPITAL_SPECIALTY,
+    OF_THOSE_WHOSE_NOTE_IS_THE_VISIT_ITSELF,
     OF_THOSE_WHOSE_NOTE_NAMES_IT,
+    OF_THOSE_WHOSE_NOTE_ONLY_MENTIONS_IT,
     OF_THOSE_WHOSE_NOTE_NEVER_NAMES_IT,
     PAEDIATRICIANS_SEEING_A_CHILD,
     the_cadre_settled,
+    the_note_is_the_visit_of,
     the_prose_of,
     the_specialty_only_labelling_the_note,
 )
@@ -69,8 +72,9 @@ def test_the_specialists_left_are_the_ones_their_notes_assert():
                 or specialty not in AS_A_NOTE_NAMES_IT):
             continue
         assert re.search(AS_A_NOTE_NAMES_IT[specialty], the_prose_of(event)), specialty
+        assert the_note_is_the_visit_of(specialty, the_prose_of(event)), specialty
         kept += 1
-    assert kept == OF_THOSE_WHOSE_NOTE_NAMES_IT
+    assert kept == OF_THOSE_WHOSE_NOTE_IS_THE_VISIT_ITSELF
 
 
 def test_the_tier_is_staffed_the_way_the_corpus_staffs_one():
@@ -79,6 +83,11 @@ def test_the_tier_is_staffed_the_way_the_corpus_staffs_one():
     assert held[A_GENERALIST] >= GENERALISTS_THE_TIER_ALREADY_HOLDS
     assert sum(held.values()) == NOTES_AT_A_HEALTH_CENTRE
     assert held.most_common(1)[0][0] == A_GENERALIST
+
+
+def test_the_names_split_into_a_visit_and_a_mention():
+    assert (OF_THOSE_WHOSE_NOTE_ONLY_MENTIONS_IT + OF_THOSE_WHOSE_NOTE_IS_THE_VISIT_ITSELF
+            == OF_THOSE_WHOSE_NOTE_NAMES_IT)
 
 
 def test_the_census_adds_up():
@@ -138,6 +147,34 @@ def test_a_specialty_the_note_names_is_left():
     event = an_event("Neurology", prose="Seen at the neurology follow-up clinic today.")
     assert the_specialty_only_labelling_the_note(event) is None
     assert the_cadre_settled(event) is False
+
+
+@pytest.mark.parametrize("prose", [
+    "Seen at the neurology follow-up clinic today.",
+    "Patient presents to the dermatology clinic with a rash.",
+    "She attended the cardiology clinic with her daughter.",
+    "He presents for routine endocrine follow\u2011up.",
+])
+def test_a_note_that_is_the_visit_of_the_specialty_is_left(prose):
+    event = an_event("Neurology" if "neurology" in prose.lower() else
+                     "Dermatology" if "dermatology" in prose.lower() else
+                     "Cardiology" if "cardiology" in prose.lower() else "Endocrinology", prose=prose)
+    assert the_specialty_only_labelling_the_note(event) is None
+
+
+@pytest.mark.parametrize("specialty, prose", [
+    ("Neurology", "Neurological examination is normal."),
+    ("Neurology", "Follow-up in the neurology clinic in 4 weeks."),
+    ("Nephrology", "Consider nephrology referral if eGFR falls below 60."),
+    ("Dermatology", "No change since his last dermatology review."),
+    ("Psychiatry", "Schedule routine psychiatric follow-up in 3 months."),
+    ("Endocrinology", "Differentials include endocrine disorders."),
+    ("Geriatric Medicine", "Refer to geriatric rehabilitation."),
+    ("Obstetrics & Gynecology", "Signature: Dr. Nnamdi, MBBS, Obstetrics & Gynaecology, Primary Health Centre"),
+])
+def test_a_note_that_only_mentions_the_specialty_is_moved(specialty, prose):
+    event = an_event(specialty, prose=prose.lower())
+    assert the_specialty_only_labelling_the_note(event) == specialty
 
 
 def test_a_specialist_at_a_hospital_is_left():

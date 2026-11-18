@@ -27,7 +27,9 @@ motive would be writing one.
 What this does not touch is a motive that merely sits oddly beside its condition. The reviewer's
 other example -- "they have run out of the tablets they were managing on" on a caustic ingestion
 and a necrotising fasciitis -- is a judgement about that condition rather than about urgency, and
-reading it as a fault would take in all 43 dispatches that carry the same motive legitimately.
+reading it as a fault of the dispatch class would take in all 43 dispatches that carry the same
+motive legitimately. A brand-new severe problem is the one kind that cannot have it, and
+`let_a_fresh_severe_presentation_not_be_prompted_by_a_lapsed_refill` takes it off those.
 
 Usage:
     python src/sampling/let_a_dispatch_be_prompted_by_something_urgent.py [--dry-run]

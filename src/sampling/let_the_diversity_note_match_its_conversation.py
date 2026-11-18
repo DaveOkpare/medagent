@@ -188,6 +188,11 @@ NOTES_WHOSE_MOTIVE_AN_EMERGENCY_DENIES = 154
 # conversation's move disturbed are drawn again by
 # `let_a_note_be_drawn_for_the_patient_and_session_it_is_filed_under`, so they are not counted.
 NOTES_WHOSE_MOTIVE_AN_URGENT_REFERRAL_DENIES = 145
+# And 36 whose motive a fresh severe presentation denies: the generator draws "they have run out of the
+# tablets they were managing on" for any patient with a condition on file, and
+# `let_a_fresh_severe_presentation_not_be_prompted_by_a_lapsed_refill` took the clause out of the
+# brand-new emergencies. Drawn again, the key would hand the clause back.
+NOTES_WHOSE_MOTIVE_A_FRESH_EMERGENCY_DENIES = 36
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:

@@ -16,13 +16,15 @@ Usage:
     python src/sampling/backfill_past_session_summaries.py [--dry-run]
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
-from data.corpus_files import read, write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
+
+from data.corpus_files import read, write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -56,7 +58,10 @@ def build_for_cohort(sessions_path: Path) -> Dict[str, List[Dict[str, Any]]]:
 
 
 def main() -> None:
-    dry_run = "--dry-run" in sys.argv
+    """Build the past-session summaries of both cohorts, and write them unless told not to."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    dry_run = parser.parse_args().dry_run
     summaries: Dict[str, List[Dict[str, Any]]] = {}
     summaries.update(build_for_cohort(DATA_DIR / "session_seeds.json"))
     summaries.update(build_for_cohort(DATA_DIR / "session_seeds_eval.json"))

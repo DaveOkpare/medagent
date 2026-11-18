@@ -7,6 +7,12 @@ glucoses (6.0, 13.8 and 5.5 mmol/L), three fasting lipid profiles that disagree 
 than a millimole, and three antihypertensive regimens, one of which is the regimen the hypertension
 note decided to start that morning.
 
+The three notes are dated to consecutive days, not to one, since three single-problem clinics on one
+calendar day is less of a record than three on neighbouring ones. So each review keeps a blood pressure
+of its own (the same uncontrolled pressure, read on three days), while the temperature, the weight, the
+glucose, the lipid profile and the regimen are one set. The lipid profile is the one the HDL floor of
+`let_a_panel_agree_with_its_own_arithmetic` left, which is what a re-run must not undo.
+
 One attendance has one set of readings and one regimen. The hypertension note is taken as the
 authority on the blood pressure, because it records two readings and acts on them; the diabetes note
 on the glucose, because it ordered the HbA1c beside it; and the lipid profile is the one the
@@ -37,18 +43,20 @@ THE_SAME_ATTENDANCE: Tuple[int, ...] = (3, 4, 5)
 
 # What that attendance measured. The hypertension note recorded the pressure twice and acted on it;
 # the diabetes note ordered the HbA1c that the glucose belongs beside.
-AS_THE_DAY_MEASURED: Dict[str, Any] = {"BP": "158/92", "PR": 78, "Temp_celsius": 36.8, "RR": 16,
+AS_THE_DAY_MEASURED: Dict[str, Any] = {"PR": 78, "Temp_celsius": 36.8, "RR": 16,
                                        "oxygen_saturation_pct": 98, "weight_kg": 77.0,
                                        "height_cm": 157.1}
+# Each review's own reading of a pressure that is uncontrolled at all three.
+AS_EACH_REVIEW_MEASURED_THE_PRESSURE: Dict[int, str] = {3: "158/92", 4: "156/94", 5: "152/90"}
 A_RANDOM_GLUCOSE = "13.8 mmol/L"
 AS_THE_LIPIDS_RAN: Dict[str, str] = {
     "total cholesterol": "6.3 mmol/L",
-    "low-density lipoprotein cholesterol": "4.3 mmol/L",
-    "ldl cholesterol": "4.3 mmol/L",
-    "high-density lipoprotein cholesterol": "0.5 mmol/L",
-    "hdl cholesterol": "0.5 mmol/L",
+    "low-density lipoprotein cholesterol": "3.8 mmol/L",
+    "ldl cholesterol": "3.8 mmol/L",
+    "high-density lipoprotein cholesterol": "1.0 mmol/L",
+    "hdl cholesterol": "1.0 mmol/L",
     "triglycerides": "3.6 mmol/L",
-    "non-hdl cholesterol": "5.4 mmol/L",
+    "non-hdl cholesterol": "5.3 mmol/L",
 }
 
 # The regimen she left on, which is what the hypertension note started that morning.
@@ -69,6 +77,8 @@ AS_THE_NOTES_SHOULD_READ: Dict[int, Tuple[Tuple[str, str, str], ...]] = {
          "Dyslipidaemia persists on atorvastatin 20 mg daily, with a total cholesterol of "
          "6.3 mmol/L and triglycerides of 3.6 mmol/L today."),
         ("objective", "SpO2 97% on room air", "SpO2 98% on room air"),
+        ("objective", "LDL 5.2 mmol/L, HDL 1.7 mmol/L, triglycerides 5.2 mmol/L",
+         "LDL 3.8 mmol/L, HDL 1.0 mmol/L, triglycerides 3.6 mmol/L"),
         ("plan", "2. Continue atorvastatin 40 mg PO daily.", "2. Continue atorvastatin 20 mg PO daily."),
         ("plan", "3. Continue amlodipine 5 mg PO daily and hydrochlorothiazide 12.5 mg PO daily.",
          "3. Antihypertensive therapy as revised at today's hypertension review: amlodipine 10 mg "
@@ -100,8 +110,10 @@ def the_readings_settled(encounter: Dict[str, Any]) -> int:
         How many observations changed.
     """
     vitals = encounter.get("vitals") or {}
+    readings = {**AS_THE_DAY_MEASURED,
+                "BP": AS_EACH_REVIEW_MEASURED_THE_PRESSURE[encounter["metadata"]["event_index"]]}
     changed = 0
-    for field, reading in AS_THE_DAY_MEASURED.items():
+    for field, reading in readings.items():
         if field in vitals and vitals[field] != reading:
             vitals[field] = reading
             changed += 1

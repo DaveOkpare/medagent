@@ -18,7 +18,8 @@ sys.path.insert(0, str(ROOT / "viz"))
 
 from data.corpus_files import read
 from sampling.let_one_body_carry_one_primary_cancer import A_CANCER_THIS_BODY_NEVER_HAD
-from sampling.let_one_clinic_day_hold_one_set_of_readings import (AS_SHE_IS_PRESCRIBED,
+from sampling.let_one_clinic_day_hold_one_set_of_readings import (AS_EACH_REVIEW_MEASURED_THE_PRESSURE,
+                                                                  AS_SHE_IS_PRESCRIBED,
                                                                   AS_THE_DAY_MEASURED,
                                                                   THE_PATIENT,
                                                                   THE_SAME_ATTENDANCE)
@@ -75,14 +76,27 @@ def test_a_timeline_counts_the_visits_the_record_holds(main_cohort):
         assert planned == {encounter["metadata"]["event_index"] for encounter in held}
 
 
-def test_one_clinic_day_measured_one_blood_pressure(main_cohort):
-    """Three notes about one attendance read the same observations."""
+def _the_attendance(main_cohort):
     _, emr, _ = main_cohort
     attendance = [encounter for encounter in emr[THE_PATIENT]
                   if encounter["metadata"]["event_index"] in THE_SAME_ATTENDANCE]
     assert len(attendance) == len(THE_SAME_ATTENDANCE)
+    return attendance
+
+
+def test_the_three_reviews_share_every_observation_but_the_blood_pressure(main_cohort):
+    """Three notes about neighbouring days read one pulse, temperature and weight."""
+    attendance = _the_attendance(main_cohort)
     for field, reading in AS_THE_DAY_MEASURED.items():
         assert {encounter["vitals"][field] for encounter in attendance} == {reading}, field
+
+
+def test_each_review_took_its_own_blood_pressure(main_cohort):
+    """Three reviews on three days are three readings of a pressure that stays uncontrolled."""
+    taken = {encounter["metadata"]["event_index"]: encounter["vitals"]["BP"]
+             for encounter in _the_attendance(main_cohort)}
+    assert taken == AS_EACH_REVIEW_MEASURED_THE_PRESSURE
+    assert len(set(taken.values())) == len(THE_SAME_ATTENDANCE)
 
 
 def test_one_clinic_day_prescribed_one_regimen(main_cohort):

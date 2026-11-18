@@ -13,8 +13,10 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from data.condition_profiles import profile_for
 from data.corpus_files import DATA_DIR, read
 from jobs.common.date_offsets import parse_date_offset_days_ago
+from sampling.integrity_rules import acceptable_categories
 from sampling.audit_session_seeds import (
     _age_at, _asks_about_rather_than_has, check_category_demographics)
 from sampling.let_a_segment_be_filed_where_its_patient_belongs import (
@@ -26,6 +28,7 @@ THE_SEEDS = {cohort: read(DATA_DIR / filename)
 THE_RECORDS = {"train": read(DATA_DIR / "patients.json"),
                "eval": read(DATA_DIR / "patient_eval.json")}
 A_SEGMENT_WORTH_TRUSTING = {"train": 10000, "eval": 2000}
+ADULT_AGE = 24
 # What this pass leaves: the audit's own windows meeting their edges, each argued in its docstring.
 THE_EDGES_LEFT_ALONE = {
     ("PT000007", "S-005"), ("PT000007", "S-010"), ("PT000110", "S-001"), ("PT000342", "S-001"),
@@ -139,3 +142,31 @@ def test_a_conversation_is_read_at_the_age_it_happened_at():
     assert _age_at(0.11, 35.0) == pytest.approx(0.0142, abs=0.001)
     assert _age_at(44.0, None) == 44.0
     assert _age_at(1.0, 3650.0) == 0.0
+
+
+@pytest.mark.parametrize("name, adult_home, old_home", [
+    ("Academic stress and burnout", "Mental, Behavioural & Substance Use Health", "Adolescent Health"),
+    ("Congenital heart disease",
+     "Chronic Disease & Non-Communicable Disease (NCD) Management",
+     "Child & Pediatric Health (incl. IMCI Danger Signs)"),
+])
+def test_a_lifelong_or_adult_condition_may_be_filed_in_its_adult_home_and_in_its_old_one(
+        name, adult_home, old_home):
+    allowed = acceptable_categories(name, profile_for(name), ADULT_AGE)
+    assert {adult_home, old_home} <= allowed
+
+
+@pytest.mark.parametrize("name, adult_home", [
+    ("Academic stress and burnout", "Mental, Behavioural & Substance Use Health"),
+    ("Congenital heart disease", "Chronic Disease & Non-Communicable Disease (NCD) Management"),
+])
+def test_the_adult_home_passes_the_age_gate_at_the_age_the_segments_were_filed(name, adult_home):
+    assert check_category_demographics(adult_home, name, ADULT_AGE, "F") is None
+
+
+def test_the_four_segments_stranded_by_two_rules_are_now_filed_under_an_adult_home():
+    stranded = [row for row in AS_THE_SEGMENT_IS_FILED["train"]
+                if row.topic in ("Academic stress and burnout", "Congenital heart disease")]
+    assert len(stranded) == 4
+    assert all(the_segment_at(THE_SEEDS["train"][row.mrn], row.session, row.segment)["category"]
+               == row.instead for row in stranded)

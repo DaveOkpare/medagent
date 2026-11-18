@@ -21,11 +21,19 @@ from sampling.let_a_stay_show_the_chart_it_was_watched_on import (
     AS_THE_STAY_WAS_WATCHED,
     CHARTED_VITALS,
     CHART_FILES,
+    FIGURES_ITS_PROSE_QUOTED_AGAINST_ITS_PANEL,
     LEFT_FOR_A_SNAPSHOT_THAT_IS_NOT_AN_ARRIVAL,
     LEFT_WITH_ITS_PANELS_UNDATED,
+    OF_THOSE_INSIDE_THE_ROUNDING,
+    OF_THOSE_READ_BY_THE_PASS_THAT_OWNS_THE_NARRATIVE,
+    OF_THOSE_RESTATED_HERE,
+    SNAPSHOTS_WRITTEN_FROM_THEIR_OWN_ARRIVAL,
+    the_arrival_restored,
+    the_lab_days_written,
+    the_restatements_written,
     OF_THOSE_ONE_OBSTETRIC_TEMPLATE,
-    _as_a_day,
-    _as_a_round,
+    as_a_day,
+    as_a_round,
     the_arrival_round_matches,
     the_stay_settled,
 )
@@ -54,12 +62,12 @@ def the_visit(row):
 
 @A_ROW
 def test_each_admission_holds_the_chart_its_row_writes(row):
-    assert the_visit(row)["observation_chart"] == [_as_a_round(one) for one in row.rounds]
+    assert the_visit(row)["observation_chart"] == [as_a_round(one) for one in row.rounds]
 
 
 @A_ROW
 def test_each_admission_holds_the_fluid_chart_its_row_writes(row):
-    assert the_visit(row)["fluid_balance"] == [_as_a_day(one) for one in row.fluids]
+    assert the_visit(row)["fluid_balance"] == [as_a_day(one) for one in row.fluids]
 
 
 @A_ROW
@@ -83,7 +91,7 @@ def test_each_chart_covers_the_nights_it_names(row):
 @A_ROW
 def test_each_fluid_ledger_is_its_own_arithmetic(row):
     for day in row.fluids:
-        written = _as_a_day(day)
+        written = as_a_day(day)
         assert written["balance_ml"] == day.oral + day.intravenous - day.urine - day.other
 
 
@@ -106,22 +114,45 @@ def test_each_lab_day_is_a_day_the_chart_holds(row):
     assert all(day in days for day in row.panel_days)
 
 
-def test_the_one_record_whose_panels_keep_no_day_is_the_one_whose_prose_denies_them():
-    """PT000182's prose and panel disagree on five figures, so a day would bind the wrong set."""
-    undated = [row for row in AS_THE_STAY_WAS_WATCHED if not row.panel_days]
-    assert [row.mrn for row in undated] == ["PT000182"]
-    assert len(undated) == LEFT_WITH_ITS_PANELS_UNDATED
-    body = (the_visit(undated[0]).get("note") or {}).get("note") or {}
-    panel = next(one for one in the_visit(undated[0])["lab_results"]
+def test_every_row_now_dates_the_panels_of_its_stay():
+    assert [row.mrn for row in AS_THE_STAY_WAS_WATCHED if not row.panel_days] == []
+    assert LEFT_WITH_ITS_PANELS_UNDATED == 0
+
+
+def test_the_record_whose_prose_denied_its_panel_now_restates_it():
+    """PT000182's seven divergent figures: one the narrative pass took, five here, one rounded."""
+    row = next(one for one in AS_THE_STAY_WAS_WATCHED if one.mrn == "PT000182")
+    visit = the_visit(row)
+    body = (visit.get("note") or {}).get("note") or {}
+    panel = next(one for one in visit["lab_results"]
                  if one["panel_name"].startswith("Electrolytes"))
-    charted = {metric["name"]: metric["observed_value"] for metric in panel["metrics"]}
-    assert "486" in body["daily_notes"] and charted["Creatinine"].startswith("583")
+    measured = {metric["name"]: metric["observed_value"] for metric in panel["metrics"]}
+    assert measured["Creatinine"].startswith("583")
+    for field in ("daily_notes", "assessment"):
+        assert "486" not in body[field]
+    assert len(row.restated) == OF_THOSE_RESTATED_HERE
+    assert (OF_THOSE_RESTATED_HERE + OF_THOSE_READ_BY_THE_PASS_THAT_OWNS_THE_NARRATIVE
+            + OF_THOSE_INSIDE_THE_ROUNDING == FIGURES_ITS_PROSE_QUOTED_AGAINST_ITS_PANEL)
+
+
+@A_ROW
+def test_each_restatement_is_in_its_note_and_its_anchor_is_gone(row):
+    body = (the_visit(row).get("note") or {}).get("note") or {}
+    for field, was, instead in row.restated:
+        assert instead in body[field]
+        assert was not in body[field]
+
+
+def test_a_restatement_is_written_once_and_not_again():
+    """Unlike the appended clauses in `prose`, a restatement is read for whether it is already in."""
+    row = next(one for one in AS_THE_STAY_WAS_WATCHED if one.restated)
+    assert the_restatements_written(the_visit(row), row) is False
 
 
 @A_ROW
 def test_each_charted_round_carries_every_vital_the_corpus_charts(row):
     for one in row.rounds:
-        charted = _as_a_round(one)["vitals"]
+        charted = as_a_round(one)["vitals"]
         assert all(charted.get(name) is not None for name in CHARTED_VITALS)
 
 
@@ -164,10 +195,10 @@ def test_no_fluid_ledger_reads_as_a_running_total(row):
     running = 0
     matched = 0
     for day in row.fluids:
-        written = _as_a_day(day)["balance_ml"]
+        written = as_a_day(day)["balance_ml"]
         running += written
         matched += running == written
-    assert matched < len(row.fluids) or not any(_as_a_day(d)["balance_ml"] for d in row.fluids)
+    assert matched < len(row.fluids) or not any(as_a_day(d)["balance_ml"] for d in row.fluids)
 
 
 @A_ROW
@@ -191,22 +222,50 @@ def every_admission():
                     yield cohort, mrn, event
 
 
-def test_only_the_one_named_admission_is_still_unwatched():
+def test_no_admission_in_the_corpus_is_still_unwatched():
     unwatched = [(cohort, mrn, event["metadata"]["event_index"])
                  for cohort, mrn, event in every_admission()
                  if not event.get("observation_chart")]
-    assert unwatched == [("train", "PT000507", 1)]
+    assert unwatched == []
     assert len(unwatched) == LEFT_FOR_A_SNAPSHOT_THAT_IS_NOT_AN_ARRIVAL
 
 
-def test_the_one_left_is_left_because_its_snapshot_is_dated_to_day_five():
-    """Its own note heads itself day 5 and quotes the snapshot as that day's reading."""
-    event = next(one for one in the_charts("train")["PT000507"]
-                 if one["metadata"]["event_index"] == 1)
+def test_the_snapshot_dated_to_day_five_is_now_the_arrival_its_chart_opens_on():
+    """Its note still heads itself day 5 and quotes those figures, which day 5 of the chart holds."""
+    row = next(one for one in AS_THE_STAY_WAS_WATCHED if one.snapshot_was)
+    event = the_visit(row)
     body = event["note"]["note"]
     assert "Day 5 of ICU admission" in body["daily_notes"]
     assert "BP 134/94 mmHg, HR 54 bpm" in body["daily_notes"]
-    assert (event.get("vitals") or {}).get("BP") == "134/94"
+    charted = {(one["day"], one["vitals"]["BP"], one["vitals"]["PR"])
+               for one in event["observation_chart"]}
+    assert (5, "134/94", 54) in charted
+    assert (event.get("vitals") or {}).get("BP") == row.rounds[0].bp
+    assert tuple(str(one) for one in row.snapshot_was) == ("134/94", "54", "37.0", "16", "98")
+    assert SNAPSHOTS_WRITTEN_FROM_THEIR_OWN_ARRIVAL == 1
+
+
+def test_a_snapshot_already_holding_its_arrival_is_not_written_again():
+    row = next(one for one in AS_THE_STAY_WAS_WATCHED if one.snapshot_was)
+    assert the_arrival_restored(the_visit(row), row) is False
+
+
+def test_a_snapshot_holding_neither_reading_is_refused():
+    row = next(one for one in AS_THE_STAY_WAS_WATCHED if one.snapshot_was)
+    with pytest.raises(ValueError, match="neither the figures measured"):
+        the_arrival_restored({"vitals": {"BP": "120/80", "PR": 70, "Temp_celsius": 36.9,
+                                         "RR": 16, "oxygen_saturation_pct": 98}}, row)
+
+
+def test_the_timeline_describes_the_arrival_the_snapshot_now_holds():
+    row = next(one for one in AS_THE_STAY_WAS_WATCHED if one.highlight)
+    patient = next(one for one in read(ROOT / "src" / "data" / "patients.json")
+                   if str(one.get("mrn_no")) == row.mrn)
+    entry = next(one for one in patient["expected_event_timeline"]
+                 if one.get("event_index") == row.at)
+    highlights = entry["key_highlights"]["vitals_highlights"]
+    assert row.highlight[1] in highlights
+    assert row.highlight[0] not in highlights
 
 
 def test_every_chart_in_the_corpus_opens_on_day_one():
@@ -218,8 +277,7 @@ def test_every_chart_in_the_corpus_opens_on_day_one():
 
 def test_the_roster_is_the_size_it_was_measured_as():
     assert len(AS_THE_STAY_WAS_WATCHED) == ADMISSIONS_GIVEN_A_CHART_HERE
-    assert (ADMISSIONS_GIVEN_A_CHART_HERE + LEFT_FOR_A_SNAPSHOT_THAT_IS_NOT_AN_ARRIVAL
-            == ADMISSIONS_WITH_NO_CHART)
+    assert ADMISSIONS_GIVEN_A_CHART_HERE == ADMISSIONS_WITH_NO_CHART
 
 
 def test_the_obstetric_template_is_the_share_of_the_roster_it_was_measured_as():
@@ -261,7 +319,7 @@ def test_a_chart_that_does_not_open_on_the_arrival_is_refused():
 
 def test_a_chart_that_does_not_cover_the_stay_is_refused():
     row = AS_THE_STAY_WAS_WATCHED[0]._replace(nights=99)
-    event = {"vitals": _as_a_round(row.rounds[0])["vitals"], "lab_results": [],
+    event = {"vitals": as_a_round(row.rounds[0])["vitals"], "lab_results": [],
              "note": {"note": {}}}
     with pytest.raises(ValueError, match="neither"):
         the_stay_settled(event, row)
@@ -269,7 +327,20 @@ def test_a_chart_that_does_not_cover_the_stay_is_refused():
 
 def test_a_lab_day_the_chart_does_not_hold_is_refused():
     row = AS_THE_STAY_WAS_WATCHED[0]._replace(panel_days=(98,))
-    event = {"vitals": _as_a_round(row.rounds[0])["vitals"],
-             "lab_results": [{"panel_name": "Something"}], "note": {"note": {}}}
-    with pytest.raises(ValueError, match="not days the chart holds"):
-        the_stay_settled(event, row)
+    event = {"lab_results": [{"panel_name": "Something"}], "note": {"note": {}}}
+    with pytest.raises(ValueError, match="against a chart numbering"):
+        the_lab_days_written(event, row)
+
+
+def test_a_day_for_every_panel_is_what_the_dating_asks_for():
+    row = AS_THE_STAY_WAS_WATCHED[0]._replace(panel_days=(1,))
+    event = {"lab_results": [{"panel_name": "One"}, {"panel_name": "Two"}],
+             "note": {"note": {}}}
+    with pytest.raises(ValueError, match="lab days for 2 panels"):
+        the_lab_days_written(event, row)
+
+
+def test_panels_already_dated_are_not_dated_again():
+    row = AS_THE_STAY_WAS_WATCHED[0]._replace(panel_days=(1,))
+    event = {"lab_results": [{"panel_name": "One", "day": 1}], "note": {"note": {}}}
+    assert the_lab_days_written(event, row) is False

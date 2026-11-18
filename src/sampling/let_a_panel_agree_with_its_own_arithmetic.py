@@ -42,11 +42,24 @@ written again from the total, the LDL and the triglycerides (the Friedewald rela
 plausible floor and the room the total leaves above the LDL, the non-HDL follows, and a note's quoted
 HDL is restated.
 
+A lipid profile that gave a patient an HDL below 0.7 mmol/L (27 mg/dL) is the last kind. The sampler
+draws the total, the LDL and the triglycerides on their own and lets the HDL be what the Friedewald
+relation leaves, so 259 of 889 HDLs sat between 0.3 and 0.6, three in ten, a figure a clinic sees
+rarely even among people with a high triglyceride. The panel cannot say which of the four figures is
+wrong, and the one that can move without a second restatement is the LDL: it is the measured figure
+that is itself derived from the other three, so an HDL raised into the plausible band lowers the LDL
+and the non-HDL by the same amount and the relation between all four is untouched. The total and the
+triglycerides never move. Each patient's low HDLs land on one value between 0.8 and 1.0, drawn from
+their record number, so a patient's own series reads as one person's. A panel whose LDL has no room to
+give up the difference is left alone, and a note, a medication line or a timeline highlight that quoted
+the old figure of any of the three is restated.
+
 Usage:
     python src/sampling/let_a_panel_agree_with_its_own_arithmetic.py [--dry-run]
 """
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -83,6 +96,14 @@ LDL_SLACK = 0.05
 # a total of 6.1), so the Friedewald relation alone gives a negative HDL there.
 A_PLAUSIBLE_HDL_FLOOR = 0.8
 THE_LEAST_HDL_WORTH_WRITING = 0.3
+# An HDL below this, in mmol/L, is one nobody's clinic sees often enough for a third of a corpus to hold.
+AN_IMPLAUSIBLY_LOW_HDL = 0.7
+# A raised HDL is written between the floor and the floor plus this, one tenth of a mmol/L at a time.
+HDL_STEPS_ABOVE_THE_FLOOR = 3
+ONE_TENTH_OF_A_MMOL = 0.1
+# The LDL a raised HDL must leave, in mmol/L; below it the panel is left alone.
+THE_LEAST_LDL_LEFT = 0.5
+MG_PER_DL_OF_CHOLESTEROL_PER_MMOL = 38.67
 WHITE_CELLS = "White Blood Cell Count"
 HAEMATOCRIT, HAEMOGLOBIN = "Haematocrit", "Haemoglobin"
 # The word a note uses for each line of a differential.
@@ -188,6 +209,83 @@ def the_hdl_left_room_for_the_ldl(metrics: List[Dict[str, Any]]) -> Optional[Tup
     _flag_follows(held[HDL])
     _flag_follows(held[NON_HDL])
     return written[HDL], held[HDL]["observed_value"], written[NON_HDL], held[NON_HDL]["observed_value"]
+
+
+def _the_unit_scale_of(written: Dict[str, str]) -> Optional[Tuple[float, int]]:
+    """How many written units make a millimole of cholesterol, and the places a figure carries.
+
+    Args:
+        written: The lipid figures of one report as written, by parameter.
+
+    Returns:
+        (1, 1) for a report in mmol/L and (38.67, 0) for one in mg/dL, or `None` where the figures are
+        in neither or in a mixture.
+    """
+    units = {re.sub(r"[\d.,\s]+", "", text).lower() for text in written.values()}
+    if units == {"mmol/l"}:
+        return 1.0, 1
+    if units == {"mg/dl"}:
+        return MG_PER_DL_OF_CHOLESTEROL_PER_MMOL, 0
+    return None
+
+
+def the_hdl_a_patient_keeps(mrn: str) -> float:
+    """The HDL, in mmol/L, that a patient's implausibly low ones are written as.
+
+    Args:
+        mrn: The record number, which decides it, so the same patient gets the same one every time.
+
+    Returns:
+        A figure from the floor up in tenths.
+    """
+    step = int(hashlib.sha1(mrn.encode()).hexdigest(), 16) % HDL_STEPS_ABOVE_THE_FLOOR
+    return round(A_PLAUSIBLE_HDL_FLOOR + step * ONE_TENTH_OF_A_MMOL, 1)
+
+
+def the_hdl_raised_to_a_plausible_one(metrics: List[Dict[str, Any]], kept: float) -> List[Tuple[str, str, str]]:
+    """Write an implausibly low HDL again, and let the LDL and the non-HDL give up the difference, in place.
+
+    Args:
+        metrics: The lipid report's measurements, corrected in place.
+        kept: The HDL, in mmol/L, to write, which is the patient's.
+
+    Returns:
+        (word that names the figure, as it was, as it is) for each figure that moved, empty where the
+        HDL is not low or the report cannot give the difference up.
+    """
+    held = _first_by_name(metrics, A_LIPID_PROFILE)
+    names = [name for name in (HDL, TOTAL, LDL, NON_HDL) if name in held]
+    written = {name: str(held[name].get("observed_value")) for name in names}
+    scale = _the_unit_scale_of(written)
+    figures = {name: reading(text) for name, text in written.items()}
+    if HDL not in held or scale is None or None in figures.values():
+        return []
+    per_mmol, places = scale
+    rise = kept - figures[HDL] / per_mmol
+    if figures[HDL] / per_mmol >= AN_IMPLAUSIBLY_LOW_HDL:
+        return []
+    if LDL in figures:
+        rise = min(rise, figures[LDL] / per_mmol - THE_LEAST_LDL_LEFT)
+    if rise < ONE_TENTH_OF_A_MMOL:
+        return []
+    moved = round(figures[HDL] + rise * per_mmol, places)
+    given_up = moved - figures[HDL]
+    instead = {HDL: moved, LDL: figures.get(LDL, 0) - given_up,
+               NON_HDL: figures[TOTAL] - moved if TOTAL in figures else figures.get(NON_HDL, 0) - given_up}
+    return _the_lipids_written(held, written, instead, places)
+
+
+def _the_lipids_written(held: Dict[str, Dict[str, Any]], written: Dict[str, str],
+                        instead: Dict[str, float], places: int) -> List[Tuple[str, str, str]]:
+    """Write each figure that is on the report and set its flag from its range, in place."""
+    quotes = []
+    for name, word in ((HDL, "HDL"), (LDL, "LDL"), (NON_HDL, "non[\\u2010-\\u2015 -]*HDL cholesterol")):
+        if name not in written:
+            continue
+        held[name]["observed_value"] = _with_the_number(written[name], instead[name], places)
+        _flag_follows(held[name])
+        quotes.append((word, written[name], held[name]["observed_value"]))
+    return quotes
 
 
 def a_whole_number_written_whole(metrics: List[Dict[str, Any]]) -> int:
@@ -357,6 +455,40 @@ def the_prose_restated(visit: Dict[str, Any], quotes: List[Tuple[str, str, str]]
     return changed
 
 
+def _the_lipids_settled(metrics: List[Dict[str, Any]], kept: float,
+                        counted: Counter) -> List[Tuple[str, str, str]]:
+    """Make one lipid report agree with its own arithmetic, in place, and say what a note must restate.
+
+    Args:
+        metrics: The report's measurements.
+        kept: The HDL, in mmol/L, the patient's implausibly low ones are written as.
+        counted: What changed so far, added to.
+
+    Returns:
+        (word that names the figure, as it was, as it is) for each figure that moved.
+    """
+    counted["a non-HDL written as the whole number it is"] += a_whole_number_written_whole(metrics)
+    quotes: List[Tuple[str, str, str]] = []
+    found = the_lipid_panel_settled(metrics)
+    if found:
+        counted["a non-HDL written again"] += 1
+        quotes.append(("non[\\u2010-\\u2015 -]*HDL cholesterol", found[0], found[1]))
+    room = the_hdl_left_room_for_the_ldl(metrics)
+    if room:
+        counted["an HDL written again to leave room for its LDL"] += 1
+        quotes.append(("HDL", room[0], room[1]))
+        quotes.append(("non[\\u2010-\\u2015 -]*HDL cholesterol", room[2], room[3]))
+    return quotes
+
+
+def _the_low_hdl_raised(metrics: List[Dict[str, Any]], kept: float, counted: Counter) -> List[Tuple[str, str, str]]:
+    """Raise one lipid report's implausibly low HDL, in place, and say what a note must restate."""
+    raised = the_hdl_raised_to_a_plausible_one(metrics, kept)
+    if raised:
+        counted["an implausibly low HDL raised, its LDL and non-HDL lowered with it"] += 1
+    return raised
+
+
 def settled(visits: List[Dict[str, Any]]) -> Counter:
     """Make every panel of one patient's visits agree with its own arithmetic, in place.
 
@@ -367,6 +499,7 @@ def settled(visits: List[Dict[str, Any]]) -> Counter:
         What changed.
     """
     counted: Counter = Counter()
+    kept = the_hdl_a_patient_keeps(str(((visits or [{}])[0].get("metadata") or {}).get("mrn_no") or ""))
     for visit in visits:
         quotes: List[Tuple[str, str, str]] = []
         for panel in visit.get("lab_results") or []:
@@ -377,16 +510,9 @@ def settled(visits: List[Dict[str, Any]]) -> Counter:
             if a_creatinine_alone(panel):
                 counted["a creatinine named for what it is"] += 1
             if name == A_LIPID_PROFILE:
-                counted["a non-HDL written as the whole number it is"] += a_whole_number_written_whole(metrics)
-                found = the_lipid_panel_settled(metrics)
-                if found:
-                    counted["a non-HDL written again"] += 1
-                    quotes.append(("non[\\u2010-\\u2015 -]*HDL cholesterol", found[0], found[1]))
-                room = the_hdl_left_room_for_the_ldl(metrics)
-                if room:
-                    counted["an HDL written again to leave room for its LDL"] += 1
-                    quotes.append(("HDL", room[0], room[1]))
-                    quotes.append(("non[\\u2010-\\u2015 -]*HDL cholesterol", room[2], room[3]))
+                quotes.extend(_the_lipids_settled(metrics, kept, counted))
+            if "lipid" in name.lower():
+                quotes.extend(_the_low_hdl_raised(metrics, kept, counted))
             if name == A_FULL_BLOOD_COUNT:
                 counted["a haematocrit unit corrected"] += the_haematocrit_unit_settled(metrics)
                 moved = the_differential_settled(metrics)
@@ -399,8 +525,9 @@ def settled(visits: List[Dict[str, Any]]) -> Counter:
 
 
 PATIENT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
-A_LIPID_HIGHLIGHT = "Fasting Lipid Profile"
-THE_HIGHLIGHT_WORDS = (("HDL cholesterol", HDL), ("Non-HDL cholesterol", NON_HDL))
+# A lipid report under any of the names the corpus gives one: "Fasting Lipid Profile", "Lipid Panel".
+AS_A_LIPID_REPORT = re.compile(r"(?:fasting\s+)?lipid", re.I)
+THE_HIGHLIGHT_WORDS = (("HDL cholesterol", HDL), ("LDL cholesterol", LDL), ("Non-HDL cholesterol", NON_HDL))
 
 
 def the_timeline_restated(patient: Dict[str, Any], visits: List[Dict[str, Any]]) -> int:
@@ -423,12 +550,12 @@ def the_timeline_restated(patient: Dict[str, Any], visits: List[Dict[str, Any]])
         visit = by_index.get(entry.get("event_index"))
         lines = ((entry.get("key_highlights") or {}).get("lab_highlights")) or []
         panels = [one for one in (visit or {}).get("lab_results") or []
-                  if canonical_panel(str(one.get("panel_name"))) == A_LIPID_PROFILE]
+                  if AS_A_LIPID_REPORT.search(str(one.get("panel_name")))]
         if not panels:
             continue
         held = _first_by_name(panels[0].get("metrics") or [], A_LIPID_PROFILE)
         for at, line in enumerate(lines):
-            if not str(line).startswith(A_LIPID_HIGHLIGHT):
+            if not AS_A_LIPID_REPORT.match(str(line)):
                 continue
             for word, name in THE_HIGHLIGHT_WORDS:
                 shown = reading((held.get(name) or {}).get("observed_value"))

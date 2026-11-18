@@ -40,22 +40,27 @@ discharge morning -- are written there rather than here, and this pass writes on
 ledger, the stay length and the lab days for them. Two passes editing one sentence take turns for
 ever; the one that owns the note keeps it.
 
-One admission takes its chart and not its lab days. PT000182's prose and its stored panel disagree
-on five figures at once -- a creatinine of 486 against 583, a urea of 28.4 against 20.8, a potassium
-of 6.3 against 6.4, a haemoglobin of 6.4 against 9.1 and an albumin-creatinine ratio of 46 against
-50 -- and the prose asserts its set twice, in the daily notes and again in the assessment. Dating
-the panel to day 1 binds those panel figures to the day the prose contradicts, which is how
-`let_a_narrative_quote_the_panel_it_summarises` came to report the creatinine once the days were
-written. Which side moves is that pass's question and the whole divergence is one case, so the
-panels here keep no day and the finding stays with them.
+Two admissions were named here and left, and both are taken now. PT000182's prose and its stored
+panel disagreed on seven figures at once -- a creatinine of 486 against 583, a urea of 28.4 against
+20.8, a potassium of 6.3 against 6.4, a haemoglobin of 6.4 against 9.1, an albumin-creatinine ratio
+of 46 against 50 -- with the prose asserting its set twice, in the day 1 notes and again in the
+assessment. The panel is the side that stands: the timeline quotes its figures to the digit, two
+later visits cite its creatinine of 583 as her baseline, and the prose's own eGFR of 7 is the figure
+a creatinine of 583 gives rather than one of 486. So the panels take day 1,
+`let_a_narrative_quote_the_panel_it_summarises` reads the creatinine once they have a day, and the
+five it does not read are restated here. Dating the panels of a stay this pass charted long ago is
+why lab days and restatements are written whether or not the chart is.
 
-One of the twenty-eight is left entirely, and the reason is its snapshot rather than its chart. PT000507's
-note is headed "Day 5 of ICU admission" and quotes its own figures as that day's -- "Vital signs
-stable: BP 134/94 mmHg, HR 54 bpm" -- while the schema reads a `VitalSigns` snapshot as how the
-patient was on arrival, and every one of the 1,675 charts in the corpus opens on day 1. Charting a
-pulse of 54 on the first day of a thirty per cent burn would be the only chart in the corpus that
-does not open on an arrival, or else a day 1 the burn makes no sense of. The snapshot is mislabelled
-rather than the chart missing, which is a different fault from this one, so it is left named here.
+PT000507 was the other, and the reason was its snapshot rather than its chart. Its note is headed
+"Day 5 of ICU admission" and quotes its own figures as that day's -- "Vital signs stable: BP 134/94
+mmHg, HR 54 bpm" -- while the schema reads a `VitalSigns` snapshot as how the patient was on
+arrival, and every one of the 1,675 charts in the corpus opens on day 1. Charting a pulse of 54 on
+the first day of a thirty per cent burn would have been the only chart in the corpus that does not
+open on an arrival. So the snapshot is what moves: the chart runs the five days the note counts,
+day 5 holds the figures the note quotes to the digit, and the snapshot is written from the day 1
+round -- the tachycardia, the borderline pressure and the cool temperature a burn of that size
+arrives with, before the Parkland volume the record itself orders. The timeline's account of those
+vitals follows them, which is the one thing this pass writes outside the charts.
 
 Usage:
     python src/sampling/let_a_stay_show_the_chart_it_was_watched_on.py [--dry-run]
@@ -65,7 +70,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, NamedTuple, Optional, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -74,18 +79,29 @@ from data.corpus_files import read, write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
+PROFILE_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 
 ADMISSIONS_THE_CORPUS_CHARTS = 1660
 ADMISSIONS_WITH_NO_CHART = 28
 OF_THOSE_ONE_OBSTETRIC_TEMPLATE = 9
-ADMISSIONS_GIVEN_A_CHART_HERE = 27
-# PT000182, whose panels keep no day: see the note below.
-LEFT_WITH_ITS_PANELS_UNDATED = 1
-# PT000507, whose snapshot its own note dates to day 5 rather than to an arrival.
-LEFT_FOR_A_SNAPSHOT_THAT_IS_NOT_AN_ARRIVAL = 1
+ADMISSIONS_GIVEN_A_CHART_HERE = 28
+LEFT_WITH_ITS_PANELS_UNDATED = 0
+LEFT_FOR_A_SNAPSHOT_THAT_IS_NOT_AN_ARRIVAL = 0
+# PT000182's figures, where its prose and its own panel disagreed. Dating the panels is what let
+# `let_a_narrative_quote_the_panel_it_summarises` read the creatinine, and the five it does not
+# read -- a urea, a haemoglobin and an albumin-creatinine ratio in the day 1 notes, a creatinine
+# and a haemoglobin in the assessment -- are restated here. The potassium of 6.3 against 6.4 is
+# inside the twentieth that pass treats as agreement, so it stands.
+FIGURES_ITS_PROSE_QUOTED_AGAINST_ITS_PANEL = 7
+OF_THOSE_READ_BY_THE_PASS_THAT_OWNS_THE_NARRATIVE = 1
+OF_THOSE_RESTATED_HERE = 5
+OF_THOSE_INSIDE_THE_ROUNDING = 1
+# PT000507's snapshot, which its own note dates to day 5 of the admission rather than to an
+# arrival, and which is written from the day 1 round its chart now opens on.
+SNAPSHOTS_WRITTEN_FROM_THEIR_OWN_ARRIVAL = 1
 OF_THOSE_A_DISCHARGE_SUMMARY = 12
 OF_THOSE_AN_INTENSIVE_CARE_NOTE = 10
-OF_THOSE_ASSERTING_A_STAY_IN_THEIR_OWN_PROSE = 27
+OF_THOSE_ASSERTING_A_STAY_IN_THEIR_OWN_PROSE = 28
 OF_THOSE_STATING_A_DISCHARGE_CONDITION = 12
 OF_THOSE_STATING_A_STAY_LENGTH = 0
 CHARTS_COVERING_THE_NIGHTS_THEY_NAME = 1505
@@ -132,9 +148,16 @@ class AsTheStayWasWatched(NamedTuple):
     fluids: Tuple[DayOfFluids, ...]
     panel_days: Tuple[int, ...]
     prose: Tuple[Tuple[str, str, str], ...]
+    # The charted vitals a stored snapshot holds where they are a later day's rather than the
+    # arrival's, in `CHARTED_VITALS` order, with the timeline highlight that describes them.
+    snapshot_was: Tuple[Any, ...] = ()
+    highlight: Tuple[str, str] = ()
+    # A figure the note restates against its own panel, written whether or not this pass is the
+    # one that charts the stay.
+    restated: Tuple[Tuple[str, str, str], ...] = ()
 
 
-def _as_a_round(seen: Observation) -> Dict[str, Any]:
+def as_a_round(seen: Observation) -> Dict[str, Any]:
     """One round in the shape `ObservationRound` declares.
 
     Args:
@@ -150,7 +173,7 @@ def _as_a_round(seen: Observation) -> Dict[str, Any]:
             "early_warning_score": seen.score, "nursing_note": seen.note}
 
 
-def _as_a_day(given: DayOfFluids) -> Dict[str, Any]:
+def as_a_day(given: DayOfFluids) -> Dict[str, Any]:
     """One day of the fluid chart, with the balance recomputed from its own figures.
 
     Args:
@@ -623,9 +646,20 @@ _PT000182 = AsTheStayWasWatched(
         DayOfFluids(3, 1400, 0, 1300, 800,
                     'Third dialysis session, 800\u202fmL removed; volume status normalised.'),
     ),
-    (),
+    (1, 1, 1),
     (
 
+    ),
+    # Now that the panels carry a day, the five figures the day 1 prose quotes against them follow
+    # the panel, which the timeline highlights quote to the digit and which two later visits cite
+    # as her baseline creatinine. The potassium of 6.3 against 6.4 is inside the twentieth the
+    # corpus rounds by, so it is left where it is.
+    restated=(
+        ('daily_notes', 'urea 28.4\u202fmmol/L', 'urea 20.8\u202fmmol/L'),
+        ('daily_notes', 'haemoglobin 6.4\u202fg/dL', 'haemoglobin 9.1\u202fg/dL'),
+        ('daily_notes', 'ACR 46\u202fmg/mmol', 'ACR 50\u202fmg/mmol'),
+        ('assessment', 'creatinine 486\u202f\u00b5mol/L', 'creatinine 583\u202f\u00b5mol/L'),
+        ('assessment', 'anaemia (Hb 6.4\u202fg/dL)', 'anaemia (Hb 9.1\u202fg/dL)'),
     ),
 )
 
@@ -1318,6 +1352,71 @@ _PT000406 = AsTheStayWasWatched(
     ),
 )
 
+# PT000507, whose note is headed "Day 5 of ICU admission" and whose stored snapshot held that
+# day's figures rather than an arrival. Thirty per cent of the body surface, mixed depth, anterior
+# trunk and both arms, 61.5 kg: the Parkland volume the record itself orders is 4 x 61.5 x 30 =
+# 7,380 mL, which is the 3,690 over the first eight hours and 3,690 over the next sixteen its
+# medication highlights name. The arrival is what a burn of that size arrives with -- tachycardic,
+# cool and in pain before resuscitation -- and day 5 holds the figures the note quotes, to the
+# digit, including the pulse of 54 it reports. The airway is patent on arrival and intubated later
+# the same day, because day 5 says he is "no longer intubated".
+_PT000507 = AsTheStayWasWatched(
+    'PT000507', 'train', 1, 5,
+    (
+        Observation(1, '06:00', '104/68', 124, 36.2, 26, 96, 'Alert', 7, 8,
+                    'Arrived with partial and full-thickness burns of the anterior trunk and both arms, 30% of the body surface by Lund-Browder chart. Airway patent, no circumferential burns. Ringer\'s lactate and intravenous morphine started, urinary catheter inserted, burns dressed with silver sulfadiazine.'),
+        Observation(1, '14:00', '100/62', 128, 36.6, 28, 95, 'Alert', 7, 7,
+                    'First eight hours of Ringer\'s lactate complete. Intubated and ventilated for airway protection as facial and upper-chest oedema increased.'),
+        Observation(1, '22:00', '108/70', 118, 37.1, 18, 99, 'GCS 6 (E1V1M4)', 6, None,
+                    'Sedated and ventilated, second phase of the Parkland volume running. Urine output 1.0 mL/kg/hr.'),
+        Observation(2, '06:00', '112/74', 112, 37.4, 16, 99, 'GCS 6 (E1V1M4)', 5, None,
+                    'Resuscitation volume finished overnight and maintenance fluids started. Dressings changed, silver sulfadiazine reapplied, no signs of infection.'),
+        Observation(2, '14:00', '116/76', 108, 37.6, 16, 98, 'GCS 6 (E1V1M4)', 5, None,
+                    'Temperature highest of the stay with no other sign of sepsis. Blankets and warmed fluids continued for heat lost through the burn.'),
+        Observation(2, '22:00', '118/78', 104, 37.2, 15, 99, 'GCS 6 (E1V1M4)', 4, None,
+                    'Settled on the ventilator, passing urine freely, no new organ dysfunction.'),
+        Observation(3, '06:00', '120/80', 98, 37.0, 15, 99, 'GCS 6 (E1V1M4)', 3, None,
+                    'Electrolytes and renal function drawn with the full blood count this morning.'),
+        Observation(3, '14:00', '124/82', 94, 37.3, 16, 98, 'GCS 6 (E1V1M4)', 3, None,
+                    'Dressings intact, wounds clean. Nasogastric feeding established and absorbed.'),
+        Observation(3, '22:00', '126/84', 88, 36.9, 15, 99, 'GCS 6 (E1V1M4)', 2, None,
+                    'Stable overnight, pressure areas cared for, limbs elevated.'),
+        Observation(4, '06:00', '128/86', 82, 36.8, 16, 98, 'drowsy', 2, 4,
+                    'Sedation lightened for a weaning trial; opens eyes and follows commands, coughing on the tube.'),
+        Observation(4, '14:00', '130/88', 72, 37.0, 17, 98, 'Alert', 1, 3,
+                    'Extubated to room air. Speaking, swallowing safely, saturations held through the afternoon.'),
+        Observation(4, '22:00', '132/90', 66, 36.9, 16, 98, 'Alert', 1, 3,
+                    'Breathing comfortably on room air, sitting out of bed for the first time.'),
+        Observation(5, '06:00', '134/94', 54, 37.0, 16, 98, 'Alert', 1, 2,
+                    'Spontaneously breathing on room air with a patent airway. Pain 2 out of 10 on morphine 5 mg every six hours. Tetanus-diphtheria toxoid given. Dressings intact, no signs of infection.'),
+        Observation(5, '14:00', '132/90', 58, 36.8, 16, 98, 'Alert', 1, 2,
+                    'Serum albumin repeated; wounds reviewed with the burns team and the dressing plan continued.'),
+        Observation(5, '22:00', '130/88', 62, 36.9, 15, 99, 'Alert', 0, 1,
+                    'Eating, drinking and mobilising to the chair. Analgesia to be reviewed for a step down in the morning.'),
+    ),
+    (
+        DayOfFluids(1, 0, 7380, 1450, 2300,
+                    'Parkland resuscitation, 3,690 mL over the first eight hours and 3,690 over the next sixteen; evaporative losses from 30% of the body surface.'),
+        DayOfFluids(2, 0, 4200, 1900, 2100,
+                    'Maintenance fluids with nasogastric water; losses still high through the burn.'),
+        DayOfFluids(3, 200, 3400, 2000, 1900,
+                    'Nasogastric feeding started and intravenous fluids reduced.'),
+        DayOfFluids(4, 1000, 2600, 2050, 1700,
+                    'Drinking after extubation; intravenous fluids weaned.'),
+        DayOfFluids(5, 1000, 2500, 1800, 850,
+                    'Intake 3,500 mL and output 2,650 mL over the day, a balance of +850 mL.'),
+    ),
+    (1, 1, 2, 2, 4),
+    (
+        ('daily_notes', 'Urine output 0.8 mL/kg/hr (adequate)',
+         'Urine output 1.2 mL/kg/hr (adequate)'),
+    ),
+    ('134/94', 54, 37.0, 16, 98),
+    ('Vital signs within normal limits for age',
+     'Tachycardic at 124 bpm on arrival, blood pressure 104/68 mmHg, temperature 36.2 C'),
+)
+
+
 AS_THE_STAY_WAS_WATCHED: Tuple[AsTheStayWasWatched, ...] = (
     _PT000486, _PT000050, _PT000376, _PT000492,
     _PT000389, _PT000355, _PT000348, _PT000450, _PT000981, _EV000314,
@@ -1326,6 +1425,7 @@ AS_THE_STAY_WAS_WATCHED: Tuple[AsTheStayWasWatched, ...] = (
     _PT000169x13, _PT000169x14, _PT000169x16,
     _PT000817, _PT000505,
     _PT000183x16, _PT000511, _PT000406,
+    _PT000507,
 )
 
 
@@ -1339,7 +1439,7 @@ def the_arrival_round_matches(snapshot: Dict[str, Any], first: Observation) -> b
     Returns:
         Whether every charted vital agrees to the digit.
     """
-    charted = _as_a_round(first)["vitals"]
+    charted = as_a_round(first)["vitals"]
     return all(str(charted.get(name)) == str(snapshot.get(name)) for name in CHARTED_VITALS)
 
 
@@ -1360,18 +1460,15 @@ def the_stay_settled(event: Dict[str, Any], row: AsTheStayWasWatched) -> bool:
     """
     if event.get("observation_chart"):
         return False
+    if row.snapshot_was:
+        the_arrival_restored(event, row)
     if not the_arrival_round_matches(event.get("vitals") or {}, row.rounds[0]):
         msg = f"{row.mrn} visit {row.at}: the first round is not the arrival the record holds"
         raise ValueError(msg)
-    charted_days = sorted({one.day for one in row.rounds})
+    charted_days = the_days_the_rounds_number(row)
     if charted_days not in (list(range(1, row.nights + 1)), list(range(1, row.nights + 2))):
         msg = (f"{row.mrn} visit {row.at}: the rounds cover {charted_days}, which is neither "
                f"day 1 to day {row.nights} nor the discharge morning after it")
-        raise ValueError(msg)
-    panels = event.get("lab_results") or []
-    if row.panel_days and (len(panels) != len(row.panel_days)
-                           or any(day not in charted_days for day in row.panel_days)):
-        msg = f"{row.mrn} visit {row.at}: the lab days are not days the chart holds"
         raise ValueError(msg)
     body = (event.get("note") or {}).get("note") or {}
     for field, was, instead in row.prose:
@@ -1382,34 +1479,194 @@ def the_stay_settled(event: Dict[str, Any], row: AsTheStayWasWatched) -> bool:
             raise ValueError(msg)
         body[field] = standing.replace(was, instead, 1)
     event["length_of_stay_days"] = row.nights
-    event["observation_chart"] = [_as_a_round(one) for one in row.rounds]
-    event["fluid_balance"] = [_as_a_day(one) for one in row.fluids]
+    event["observation_chart"] = [as_a_round(one) for one in row.rounds]
+    event["fluid_balance"] = [as_a_day(one) for one in row.fluids]
+    return True
+
+
+def the_days_the_rounds_number(row: AsTheStayWasWatched) -> List[int]:
+    """The days a row's rounds number, which are the days its panels may be drawn on."""
+    return sorted({one.day for one in row.rounds})
+
+
+def the_restatements_written(event: Dict[str, Any], row: AsTheStayWasWatched) -> bool:
+    """Write a figure a charted stay's note restates against its own panel, in place.
+
+    Separate from `prose`, which is written with the chart: several of those clauses append to the
+    sentence they anchor on, so writing them twice would compound them. A restatement replaces a
+    figure with another figure, so it can be read for whether it has already been written and a
+    stay that was charted long ago can still take one.
+
+    Args:
+        event: The visit, corrected in place.
+        row: The apparatus written for it.
+
+    Returns:
+        Whether any figure was written.
+
+    Raises:
+        ValueError: If a clause is not in its field exactly once.
+    """
+    body = (event.get("note") or {}).get("note") or {}
+    written = 0
+    for field, was, instead in row.restated:
+        standing = str(body.get(field) or "")
+        if instead in standing:
+            continue
+        if standing.count(was) != 1:
+            msg = (f"{row.mrn} visit {row.at}: {field} holds {was!r} "
+                   f"{standing.count(was)} times, not once")
+            raise ValueError(msg)
+        body[field] = standing.replace(was, instead, 1)
+        written += 1
+    return bool(written)
+
+
+def the_lab_days_written(event: Dict[str, Any], row: AsTheStayWasWatched) -> bool:
+    """Date a stay's panels to the days its own chart numbers, in place.
+
+    A stay that was already charted can still have undated panels, so this is written whether or
+    not the chart is.
+
+    Args:
+        event: The visit, corrected in place.
+        row: The apparatus written for it.
+
+    Returns:
+        Whether a day was written, which is `False` once the panels carry one.
+
+    Raises:
+        ValueError: If the row does not name one day per panel, or names a day the chart does not
+            number.
+    """
+    panels = event.get("lab_results") or []
+    if not row.panel_days or all(panel.get("day") for panel in panels):
+        return False
+    charted = the_days_the_rounds_number(row)
+    if len(panels) != len(row.panel_days) or any(day not in charted for day in row.panel_days):
+        msg = (f"{row.mrn} visit {row.at}: {len(row.panel_days)} lab days for {len(panels)} "
+               f"panels, against a chart numbering {charted}")
+        raise ValueError(msg)
     for panel, day in zip(panels, row.panel_days):
         panel["day"] = day
     return True
 
 
-def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
-    """Give one cohort's unwatched admissions the chart the rest of the corpus keeps.
+def the_arrival_restored(event: Dict[str, Any], row: AsTheStayWasWatched) -> bool:
+    """Write the arrival a stay's chart opens on over a snapshot dated to a later day, in place.
+
+    Args:
+        event: The visit, corrected in place.
+        row: The apparatus written for it, carrying the figures being replaced.
+
+    Returns:
+        Whether the snapshot was written.
 
     Raises:
-        ValueError: If a measured admission is no longer in the cohort.
+        ValueError: If the snapshot holds neither the figures measured nor the arrival's.
     """
+    snapshot = event.get("vitals") or {}
+    arrival = as_a_round(row.rounds[0])["vitals"]
+    if all(str(snapshot.get(name)) == str(arrival[name]) for name in CHARTED_VITALS):
+        return False
+    standing = tuple(str(snapshot.get(name)) for name in CHARTED_VITALS)
+    if standing != tuple(str(one) for one in row.snapshot_was):
+        msg = (f"{row.mrn} visit {row.at}: the snapshot reads {standing}, neither the figures "
+               f"measured nor the arrival its chart opens on")
+        raise ValueError(msg)
+    snapshot.update(arrival)
+    return True
+
+
+def the_highlight_written(patient: Dict[str, Any], row: AsTheStayWasWatched) -> bool:
+    """Write the timeline's account of a snapshot that has been corrected, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+        row: The apparatus written for their stay, carrying the highlight.
+
+    Returns:
+        Whether the highlight was written.
+
+    Raises:
+        ValueError: If the timeline has no entry for the stay, or does not hold the old
+            highlight exactly once.
+    """
+    was, instead = row.highlight
+    for entry in patient.get("expected_event_timeline") or []:
+        if entry.get("event_index") != row.at:
+            continue
+        highlights = (entry.get("key_highlights") or {}).get("vitals_highlights") or []
+        if instead in highlights:
+            return False
+        if highlights.count(was) != 1:
+            msg = (f"{row.mrn} event {row.at}: the timeline holds {was!r} "
+                   f"{highlights.count(was)} times, not once")
+            raise ValueError(msg)
+        highlights[highlights.index(was)] = instead
+        return True
+    msg = f"{row.mrn}: no timeline entry for event {row.at}"
+    raise ValueError(msg)
+
+
+def _the_visit(charts: Dict[str, Any], row: AsTheStayWasWatched) -> Dict[str, Any]:
+    """The visit a row addresses, by its own event index.
+
+    Raises:
+        ValueError: If the cohort no longer holds it.
+    """
+    event = next((one for one in charts.get(row.mrn) or []
+                  if (one.get("metadata") or {}).get("event_index") == row.at), None)
+    if event is None:
+        msg = f"No visit {row.at} of {row.mrn}"
+        raise ValueError(msg)
+    return event
+
+
+def _charts(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Give one cohort's unwatched admissions the chart the rest of the corpus keeps."""
     path = DATA_DIR / CHART_FILES[cohort]
     charts = read(path)
-    written = 0
-    for row in AS_THE_STAY_WAS_WATCHED:
-        if row.cohort != cohort:
-            continue
-        event = next((one for one in charts.get(row.mrn) or []
-                      if (one.get("metadata") or {}).get("event_index") == row.at), None)
-        if event is None:
-            msg = f"No visit {row.at} of {row.mrn}"
-            raise ValueError(msg)
-        written += the_stay_settled(event, row)
-    if written and not dry_run:
+    counted: Dict[str, int] = {}
+    for row in (one for one in AS_THE_STAY_WAS_WATCHED if one.cohort == cohort):
+        event = _the_visit(charts, row)
+        for label, written in (("an admission given the chart it was watched on",
+                                the_stay_settled(event, row)),
+                               ("a panel dated to the day its stay drew it",
+                                the_lab_days_written(event, row)),
+                               ("a note restating the figure its own panel holds",
+                                the_restatements_written(event, row))):
+            if written:
+                counted[label] = counted.get(label, 0) + 1
+    if counted and not dry_run:
         write(path, charts)
-    return {"an admission given the chart it was watched on": written} if written else {}
+    return counted
+
+
+def _profiles(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Write one cohort's timeline accounts of a corrected snapshot.
+
+    Raises:
+        ValueError: If a measured patient is no longer in the cohort.
+    """
+    path = DATA_DIR / PROFILE_FILES[cohort]
+    patients = read(path)
+    written = 0
+    for row in (one for one in AS_THE_STAY_WAS_WATCHED
+                if one.cohort == cohort and one.highlight):
+        patient = next((one for one in patients if str(one.get("mrn_no")) == row.mrn), None)
+        if patient is None:
+            msg = f"No patient {row.mrn}"
+            raise ValueError(msg)
+        written += the_highlight_written(patient, row)
+    if written and not dry_run:
+        write(path, patients)
+    return {"a timeline describing the arrival it now holds": written} if written else {}
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Correct one cohort's charts and the timelines that describe them."""
+    return {**_charts(cohort, dry_run), **_profiles(cohort, dry_run)}
 
 
 def main() -> None:

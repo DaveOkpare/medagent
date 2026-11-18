@@ -11,13 +11,18 @@ paediatricians, sixty infectious disease physicians, forty-two psychiatrists.
 Whether that is wrong is decided by the note rather than by the tier, because a specialist does
 visit a health centre. four hundred and seventeen never name the specialty anywhere
 in their own prose: the history, the examination and the orders are a general consultation and the
-specialty is a label on top of it. A hundred and forty-seven do name it -- a renal clinic review, a
-neurology follow-up, a psychiatric assessment -- and those read as the outreach clinic a health
-centre really does host, so they stay.
+specialty is a label on top of it. A hundred and forty-seven do name it, and read again a hundred and thirty-eight of those name it as
+something said about someone else: a referral ("nephrology referral if eGFR falls"), a follow-up
+due ("follow-up in the neurology clinic in 4 weeks"), an earlier review ("since his last dermatology
+review"), an examination heading ("neurological examination") or a differential ("endocrine
+disorders"). Only nine are the visit itself -- "presents to the dermatology clinic", "attended the
+cardiology clinic", "presents for routine endocrine follow-up" -- and those read as the outreach clinic
+a health centre really does host, so they stay. A signature naming the specialty is not evidence either:
+it restates the label.
 
 The discrimination is visible in the split. Internal medicine names itself once in a hundred and
-fifty-one notes, and neurology names itself in forty-four of forty-six: one is a label and the
-other is a conversation about a specialist's review.
+fifty-one notes, and neurology names itself in forty-four of forty-six, and most of those are an examination heading
+or a follow-up due; one is a label and the other is a sentence about a specialist's review.
 
 What moves is the field, and it moves inside its own cadre's enum, which is how
 `let_an_adults_note_be_credited_to_an_adults_clinician` moved three hundred and sixty-nine
@@ -88,10 +93,22 @@ AS_A_NOTE_NAMES_IT: Dict[str, str] = {
     "Pathology": r"patholog",
 }
 
+# What a note says when the specialty is the visit itself, "presents for routine cardiology follow-up",
+# "attended the cardiology clinic". A specialty named as a referral, a future follow-up, a past review,
+# an examination heading ("neurological examination") or a differential ("endocrine disorders") is
+# said about someone else, and so is the signature, which restates the label rather than checking it.
+A_HYPHEN_OR_SPACE = r"[\s\-\u2010\u2011]"
+AS_THE_VISIT_OPENS = r"(?:attend(?:s|ed)|presents?|presented|seen)(?: (?:to|for|at|in))?"
+AS_THE_VISIT_IS_NAMED = (rf"{A_HYPHEN_OR_SPACE}(?:clinic|follow{A_HYPHEN_OR_SPACE}?up|review|consultation"
+                         rf"|visit|appointment)")
+
 NOTES_AT_A_HEALTH_CENTRE = 5470
 OF_THOSE_A_DOCTOR_WITH_A_HOSPITAL_SPECIALTY = 564
 OF_THOSE_WHOSE_NOTE_NEVER_NAMES_IT = 417
 OF_THOSE_WHOSE_NOTE_NAMES_IT = 147
+# Read again, a hundred and forty-seven names are mostly a referral, a follow-up due or an earlier review.
+OF_THOSE_WHOSE_NOTE_ONLY_MENTIONS_IT = 138
+OF_THOSE_WHOSE_NOTE_IS_THE_VISIT_ITSELF = 9
 # And seventy-one paediatricians, every one of them seeing a child, which this tier staffs for.
 PAEDIATRICIANS_SEEING_A_CHILD = 71
 GENERALISTS_THE_TIER_ALREADY_HOLDS = 2925
@@ -103,6 +120,24 @@ def the_prose_of(event: Dict[str, Any]) -> str:
     return " ".join(str(value) for value in body.values() if isinstance(value, str)).lower()
 
 
+def the_note_is_the_visit_of(specialty: str, prose: str) -> bool:
+    """Whether a note's own visit is a clinic of this specialty rather than a mention of one.
+
+    Args:
+        specialty: The hospital specialty the author holds.
+        prose: The note's text, lowercased.
+
+    Returns:
+        `True` where the note says it is attending, presenting to or seeing the patient for that
+        specialty's clinic, follow-up or review.
+    """
+    named = AS_A_NOTE_NAMES_IT.get(specialty)
+    if named is None:
+        return False
+    opening = rf"{AS_THE_VISIT_OPENS}{A_HYPHEN_OR_SPACE}+(?:(?:the|his|her|their|a|an|routine|outpatient|scheduled){A_HYPHEN_OR_SPACE}+)*"
+    return bool(re.search(rf"{opening}(?:{named})\w*{AS_THE_VISIT_IS_NAMED}", prose))
+
+
 def the_specialty_only_labelling_the_note(event: Dict[str, Any]) -> Optional[str]:
     """The hospital specialty a health centre note carries and never mentions.
 
@@ -112,7 +147,7 @@ def the_specialty_only_labelling_the_note(event: Dict[str, Any]) -> Optional[str
     Returns:
         The specialty to move off it, or `None` where the note is not one of these -- because the
         author is not a doctor at a health centre, because the specialty is one the tier is staffed
-        by, or because the note names the specialty and so asserts the specialist itself.
+        by, or because the note is itself a visit to that specialty's clinic.
     """
     author = (event.get("note") or {}).get("author_role") or {}
     if str(author.get("facility_tier") or "") != AT_A_HEALTH_CENTRE:
@@ -124,7 +159,7 @@ def the_specialty_only_labelling_the_note(event: Dict[str, Any]) -> Optional[str
         return None
     if specialty not in AS_A_NOTE_NAMES_IT:
         return None
-    if re.search(AS_A_NOTE_NAMES_IT[specialty], the_prose_of(event)):
+    if the_note_is_the_visit_of(specialty, the_prose_of(event)):
         return None
     return specialty
 

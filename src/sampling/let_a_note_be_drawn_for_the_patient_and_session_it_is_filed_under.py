@@ -35,10 +35,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import read, write
-from data.presentation_axes import _everything_a_day_could_hand_a_patient
+from data.presentation_axes import _RAN_OUT_OF_TABLETS, _everything_a_day_could_hand_a_patient
 from sampling.add_segment_details import _diversity_note
 from sampling.let_a_dispatch_be_prompted_by_something_urgent import (
     WHAT_AN_EMERGENCY_DENIES, the_clause_removed)
+from sampling.let_a_fresh_severe_presentation_not_be_prompted_by_a_lapsed_refill import (
+    is_a_fresh_severe_presentation)
 from sampling.let_the_brief_name_the_day_the_clock_says import the_day_settled
 from sampling.let_the_diversity_note_match_its_conversation import the_note_standing
 
@@ -81,6 +83,24 @@ def lacks_only_a_motive_an_urgency_denies(said: str, wanted: str) -> bool:
                for motive in WHAT_AN_EMERGENCY_DENIES if motive in wanted)
 
 
+def lacks_only_a_lapsed_refill_a_fresh_emergency_denies(segment: Dict[str, Any], said: str, wanted: str) -> bool:
+    """Whether a stored note is the generator's note with the lapsed-refill motive taken out of an emergency.
+
+    Args:
+        segment: The conversation the note belongs to.
+        said: The stored note.
+        wanted: The note the generator draws now.
+
+    Returns:
+        `True` where the conversation is a fresh severe presentation and taking the lapsed refill
+        out of `wanted` gives `said`, which is a note this pass leaves as it is, as is one that also lacks a motive an urgency denies.
+    """
+    if not is_a_fresh_severe_presentation(segment):
+        return False
+    without_it = the_clause_removed(wanted, _RAN_OUT_OF_TABLETS)
+    return without_it == said or lacks_only_a_motive_an_urgency_denies(said, without_it)
+
+
 def settled(cohort: str, patient: Dict[str, Any], record: Dict[str, Any]) -> int:
     """Draw again every note of one record whose keys moved, in place.
 
@@ -105,6 +125,8 @@ def settled(cohort: str, patient: Dict[str, Any], record: Dict[str, Any]) -> int
             if said.strip() == wanted.strip():
                 continue
             if lacks_only_a_motive_an_urgency_denies(said.strip(), wanted.strip()):
+                continue
+            if lacks_only_a_lapsed_refill_a_fresh_emergency_denies(segment, said.strip(), wanted.strip()):
                 continue
             if not (moved_to or lacks_only_a_motive_the_record_rules_out(said.strip(), wanted.strip())):
                 continue

@@ -186,3 +186,38 @@ def test_no_note_prints_the_escape_for_a_newline_any_more():
     assert standing == LITERAL_NEWLINES_LEFT
     assert records == set()
     assert LITERAL_NEWLINES_SINCE_REPAIRED == 1743 and ACROSS_RECORDS == 213
+
+
+# ==========================================================================
+# THE ARRIVAL A DISCHARGE SUMMARY STATES
+# ==========================================================================
+
+A_SUMMARY_STATING_ITS_ARRIVAL = (
+    "Day 1 - Admission to the medical ward. Arrival observations: BP 117/76 mmHg, PR 75 bpm.",
+    "Day 1 - Rania was admitted for review. Initial observations at 06:00 were BP 136/85 mmHg.",
+    "Day 1 - Admitted with BP 117/76 mmHg.",
+    "On arrival her blood pressure was 117/76 mmHg.",
+)
+
+
+@pytest.mark.parametrize("prose", A_SUMMARY_STATING_ITS_ARRIVAL)
+def test_a_summary_stating_its_arrival_observations_is_read_as_stating_them(prose):
+    """The two phrasings sit in the sentence after the one naming the day, which a pattern
+    that cannot cross a full stop reads as naming nothing."""
+    assert the_audit().ON_ARRIVAL.search(prose)
+
+
+@pytest.mark.parametrize("prose", (
+    "Day 1 - Admission to the medical ward. The patient was comfortable throughout.",
+    "She improved steadily and went home well.",
+))
+def test_a_summary_that_states_no_arrival_figure_is_still_reported(prose):
+    assert the_audit().ON_ARRIVAL.search(prose) is None
+
+
+def test_every_discharge_summary_in_the_corpus_states_its_arrival():
+    silent = [(cohort, mrn, event["metadata"]["event_index"])
+              for cohort, mrn, event, prose in every_admission()
+              if str(event["note"]["note_type"]).startswith("Hospital Discharge")
+              and not the_audit().ON_ARRIVAL.search(prose)]
+    assert silent == []

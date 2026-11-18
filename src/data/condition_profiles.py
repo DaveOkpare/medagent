@@ -741,7 +741,9 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Infantile colic": _profile(K.CONCERN, (0.02, 0.4), sev=(MI, MO)),
     "Feeding Difficulty": _profile(K.CONCERN, (0, 2), sev=(MI, MO), category="Child & Pediatric Health (incl. IMCI Danger Signs)"),
     "Teething-related GI complaint (myth vs. reality)": _profile(K.CONCERN, (0.3, 3), sev=(MI, MO)),
-    "Congenital heart disease": _profile(K.CONGENITAL, (0, 18), sev=(MI, SV)),
+    "Congenital heart disease": _profile(
+        K.CONGENITAL, (0, 18), sev=(MI, SV),
+        category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
     "Congenital limb deformity": _profile(K.CONGENITAL, (0, 2), sev=(S, MO)),
     "Cleft lip / palate management query": _profile(K.CONGENITAL, (0, 5), sev=(S, MO)),
     "Clubfoot (talipes) management": _profile(K.CONGENITAL, (0, 5), sev=(S, MO)),
@@ -772,7 +774,9 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Malnutrition risk assessment in a child": _profile(K.CONCERN, (0.5, 12), sev=(S, MO)),
 
     # --- adolescent --------------------------------------------------------------
-    "Academic stress and burnout": _profile(K.CONCERN, (12, 30), sev=(MI, MO)),
+    "Academic stress and burnout": _profile(
+        K.CONCERN, (12, 30), sev=(MI, MO),
+        category="Mental, Behavioural & Substance Use Health"),
     "Adolescent depression / self-harm risk": _profile(K.ACUTE, (12, 19), sev=(MO, SV)),
     "Adolescent pregnancy": _profile(K.VISIT, (12, 19), sex="F", sev=(S, MO), req=[R.PREGNANCY_EXPOSED]),
     "Body image or disordered-eating concern": _profile(

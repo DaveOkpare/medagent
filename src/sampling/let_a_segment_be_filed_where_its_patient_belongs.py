@@ -3,7 +3,8 @@
 A chat segment carries a `category`, and four of the corpus's categories claim an age or a sex by
 their names alone: Child & Pediatric Health, Adolescent Health, Geriatric & Elderly Care, and
 Maternal, Reproductive & Sexual Health. `audit_session_seeds` reads each segment's category
-against its patient, and seventeen segments are filed under one their patient cannot be in.
+against its patient, and seventeen segments are filed under one their patient cannot be in (twenty-one
+with the four the closing paragraphs reconcile).
 
 Sixteen are Adolescent Health on an adult. Eight are an acne management plan for a patient of
 twenty-one to thirty-four, and eight a body image or disordered-eating concern for one of
@@ -26,6 +27,20 @@ disease takes is right and the row's own correction no longer applies. Raising s
 in the file, which is the cost of a roster that cannot tell a segment it was written about from
 one that has become something else, so each row now names its topic and a row whose segment has
 moved on reports nothing.
+
+One more segment was left by the first reading because it cites a visit, and a visit can be about a
+younger patient than the one now asking. PT000083's walkthrough of a diphtheria seen at twenty-six is
+filed where the corpus files the same infection for an adult.
+
+Four segments were the same shape and stayed until the two rules that file them were reconciled. The
+corpus's profile for academic stress and burnout allowed only Adolescent Health, and the age gate refuses
+that for a university student of twenty-three or twenty-five (PT000369 S-004, PT000498 S-001 and S-004);
+the profile for congenital heart disease allowed only Child, which the gate refuses for PT000369 S-010, a
+walkthrough of a visit at eighteen asked about at twenty-three. Each profile now names the adult home
+that the corpus already gives its sibling: burnout joins the body image concern under Mental, Behavioural &
+Substance Use Health, and congenital heart disease, which lasts a lifetime, joins the other lasting
+heart diseases under Chronic Disease & Non-Communicable Disease (NCD) Management. Adolescent Health and
+Child stay allowed, so no segment that was filed correctly moves.
 
 Two kinds are left as they are, and they are the audit's heuristics meeting their own edges. Six
 segments are filed under Geriatric & Elderly Care for a patient of fifty-three to fifty-five, and
@@ -81,6 +96,10 @@ AS_THE_SEGMENT_IS_FILED: Dict[str, Tuple[AsTheSegmentIsFiled, ...]] = {
                             "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 23"),
+        AsTheSegmentIsFiled("PT000083", "S-009", "SEG-01",
+                            "Diphtheria",
+                            "Child & Pediatric Health (incl. IMCI Danger Signs)",
+                            "Communicable & Infectious Diseases", "a walkthrough of diphtheria at 27"),
         AsTheSegmentIsFiled("PT000094", "S-005", "SEG-02",
                             "Diphtheria",
                             "Child & Pediatric Health (incl. IMCI Danger Signs)",
@@ -115,6 +134,15 @@ AS_THE_SEGMENT_IS_FILED: Dict[str, Tuple[AsTheSegmentIsFiled, ...]] = {
         AsTheSegmentIsFiled("PT000369", "S-017", "SEG-01",
                             "Acne management", "Adolescent Health",
                             "Dermatology & Wound Care", "acne management at 23"),
+        AsTheSegmentIsFiled("PT000369", "S-004", "SEG-01",
+                            "Academic stress and burnout", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "academic stress and burnout at 23"),
+        AsTheSegmentIsFiled("PT000369", "S-010", "SEG-01",
+                            "Congenital heart disease",
+                            "Child & Pediatric Health (incl. IMCI Danger Signs)",
+                            "Chronic Disease & Non-Communicable Disease (NCD) Management",
+                            "a walkthrough of congenital heart disease at 23"),
         AsTheSegmentIsFiled("PT000458", "S-008", "SEG-03",
                             "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
@@ -131,6 +159,14 @@ AS_THE_SEGMENT_IS_FILED: Dict[str, Tuple[AsTheSegmentIsFiled, ...]] = {
                             "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",
                             "a body image concern at 24"),
+        AsTheSegmentIsFiled("PT000498", "S-001", "SEG-01",
+                            "Academic stress and burnout", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "academic stress and burnout at 25"),
+        AsTheSegmentIsFiled("PT000498", "S-004", "SEG-01",
+                            "Academic stress and burnout", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "academic stress and burnout at 25"),
     ),
     "eval": (
         AsTheSegmentIsFiled("EV000224", "S-002", "SEG-01",
