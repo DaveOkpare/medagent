@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { TopNav } from "@/components/top-nav";
+import { getCurrentDoctor } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "MedAgent Review",
@@ -20,14 +21,15 @@ const themeScript = `
 })();
 `;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const doctor = await getCurrentDoctor();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen">
-        <TopNav />
+        <TopNav doctor={doctor} />
         <main>{children}</main>
       </body>
     </html>

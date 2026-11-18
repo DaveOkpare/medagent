@@ -11,15 +11,19 @@ import {
   Cloud,
   CloudOff,
   Gavel,
+  ListChecks,
   Loader2,
+  Lock,
   Plus,
   ShieldCheck,
   User,
   Terminal,
 } from "lucide-react";
-import type { ChatTurn, ReviewBundle, ReviewStatus, Role } from "@/lib/types";
+import type { ChatTurn, RatingEntry, ReviewBundle, ReviewStatus, Role, SessionCriterion } from "@/lib/types";
 import { ContextPanel } from "./context-panel";
+import { RubricMarkingModal } from "./rubric-marking-modal";
 import { TurnCard } from "./turn-card";
+import { useRubricRatings } from "./use-rubric-ratings";
 
 let uid = 0;
 const nextId = () => `n${Date.now()}-${uid++}`;
@@ -55,8 +59,23 @@ function InsertBar({ onInsert }: { onInsert: (role: Role) => void }) {
   );
 }
 
-export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
+export function ReviewWorkspace({
+  bundle,
+  raterId,
+  criteria,
+  initialRatings,
+  initialSubmittedAt,
+}: {
+  bundle: ReviewBundle;
+  raterId: string;
+  criteria: SessionCriterion[];
+  initialRatings: RatingEntry[];
+  initialSubmittedAt: string | null;
+}) {
   const { patient, encounterSummaries, objectives } = bundle;
+  const rating = useRubricRatings(bundle.session.sessionId, initialRatings, initialSubmittedAt);
+  const [showRubricMarking, setShowRubricMarking] = useState(false);
+  const ratedCount = criteria.filter((c) => rating.ratings[c.id]).length;
   const [turns, setTurns] = useState<ChatTurn[]>(bundle.session.turns);
   const [status, setStatus] = useState<ReviewStatus>(bundle.session.reviewStatus);
   const [save, setSave] = useState<SaveState>("idle");
@@ -144,15 +163,32 @@ export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
             onToggleUserJudge={() => setShowUserJudge((s) => !s)}
           />
           <SaveIndicator state={save} />
+          <span className="chip hidden font-mono text-[11px] sm:inline-flex" title="Your rater id">
+            {raterId}
+          </span>
           {status === "verified" ? (
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-ok/10 px-3 py-1.5 text-sm font-medium text-ok">
+            <span
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ok/10 px-3 py-1.5 text-sm font-medium text-ok"
+              title="The transcript is marked verified (separate from the rubric review)"
+            >
               <CheckCircle2 className="h-4 w-4" /> Verified
             </span>
           ) : (
-            <button onClick={markVerified} className="btn-primary h-9">
+            <button
+              onClick={markVerified}
+              className="btn-ghost h-9"
+              title="Mark the transcript itself verified (separate from the rubric review)"
+            >
               <Check className="h-4 w-4" /> Mark verified
             </button>
           )}
+          <button onClick={() => setShowRubricMarking(true)} className="btn-primary h-9">
+            {rating.submittedAt ? <Lock className="h-4 w-4" /> : <ListChecks className="h-4 w-4" />}
+            Rubric
+            <span className="rounded bg-white/20 px-1.5 text-xs">
+              {ratedCount}/{criteria.length}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -219,6 +255,16 @@ export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
           </div>
         </section>
       </div>
+
+      {showRubricMarking && (
+        <RubricMarkingModal
+          sessionId={bundle.session.sessionId}
+          raterId={raterId}
+          criteria={criteria}
+          rating={rating}
+          onClose={() => setShowRubricMarking(false)}
+        />
+      )}
     </div>
   );
 }

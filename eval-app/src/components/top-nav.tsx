@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { Stethoscope } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import type { Doctor } from "@/lib/types";
 import { UserMenu } from "./user-menu";
 
 const LINKS = [
@@ -14,8 +15,14 @@ const LINKS = [
   { href: "/how-to", label: "How to use" },
 ];
 
-export function TopNav() {
+const ADMIN_LINKS = [
+  { href: "/admin", label: "Admin" },
+  { href: "/agreement", label: "Agreement" },
+];
+
+export function TopNav({ doctor }: { doctor: Doctor | null }) {
   const pathname = usePathname();
+  const links = doctor?.isAdmin ? [...LINKS.slice(0, 2), ...ADMIN_LINKS, ...LINKS.slice(2)] : LINKS;
 
   // The review workspace is full-bleed; keep the chrome minimal but present.
   return (
@@ -29,7 +36,7 @@ export function TopNav() {
         </Link>
 
         <nav className="flex items-center gap-1">
-          {LINKS.map((l) => {
+          {links.map((l) => {
             const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
             return (
               <Link
@@ -48,7 +55,7 @@ export function TopNav() {
 
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
-          <UserMenu />
+          <UserMenu doctor={doctor} />
         </div>
       </div>
     </header>

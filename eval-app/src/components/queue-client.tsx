@@ -4,30 +4,34 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { ArrowRight, Search } from "lucide-react";
-import type { QueueItem, ReviewStatus } from "@/lib/types";
+import type { QueueItem } from "@/lib/types";
 import { StatusBadge } from "./status-badge";
 
-const FILTERS: { key: ReviewStatus | "all"; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "untouched", label: "Not started" },
-  { key: "in_progress", label: "In progress" },
-  { key: "verified", label: "Verified" },
+type QueueTab = "active" | "finished";
+
+const TABS: { key: QueueTab; label: string }[] = [
+  { key: "active", label: "To review" },
+  { key: "finished", label: "Finished" },
 ];
+
+function tabOf(item: QueueItem): QueueTab {
+  return item.raterStatus === "submitted" ? "finished" : "active";
+}
 
 export function QueueClient({ items }: { items: QueueItem[] }) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<ReviewStatus | "all">("all");
+  const [tab, setTab] = useState<QueueTab>("active");
 
   const counts = useMemo(() => {
-    const c = { all: items.length, untouched: 0, in_progress: 0, verified: 0 };
-    for (const i of items) c[i.reviewStatus]++;
+    const c = { active: 0, finished: 0 };
+    for (const i of items) c[tabOf(i)]++;
     return c;
   }, [items]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter((i) => {
-      if (filter !== "all" && i.reviewStatus !== filter) return false;
+      if (tabOf(i) !== tab) return false;
       if (!q) return true;
       return (
         i.patientName.toLowerCase().includes(q) ||
@@ -36,7 +40,7 @@ export function QueueClient({ items }: { items: QueueItem[] }) {
         i.topics.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [items, query, filter]);
+  }, [items, query, tab]);
 
   return (
     <div className="space-y-5">
@@ -51,17 +55,18 @@ export function QueueClient({ items }: { items: QueueItem[] }) {
           />
         </div>
         <div className="flex items-center gap-1 rounded-lg border border-border bg-surface p-1">
-          {FILTERS.map((f) => (
+          {TABS.map((t) => (
             <button
-              key={f.key}
-              onClick={() => setFilter(f.key)}
+              key={t.key}
+              onClick={() => setTab(t.key)}
+              aria-pressed={tab === t.key}
               className={clsx(
                 "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-                filter === f.key ? "bg-surface-2 text-ink" : "text-ink-muted hover:text-ink",
+                tab === t.key ? "bg-surface-2 text-ink" : "text-ink-muted hover:text-ink",
               )}
             >
-              {f.label}
-              <span className="ml-1.5 text-xs text-ink-faint">{counts[f.key]}</span>
+              {t.label}
+              <span className="ml-1.5 text-xs text-ink-faint">{counts[t.key]}</span>
             </button>
           ))}
         </div>
@@ -69,7 +74,9 @@ export function QueueClient({ items }: { items: QueueItem[] }) {
 
       <div className="overflow-hidden card">
         {visible.length === 0 ? (
-          <div className="p-10 text-center text-sm text-ink-muted">No sessions match.</div>
+          <div className="p-10 text-center text-sm text-ink-muted">
+            {items.length === 0 ? "No sessions assigned to you yet." : "No sessions match."}
+          </div>
         ) : (
           <ul className="divide-y divide-border">
             {visible.map((i) => (
@@ -101,10 +108,12 @@ export function QueueClient({ items }: { items: QueueItem[] }) {
                           {t}
                         </span>
                       ))}
-                      <span className="text-xs text-ink-faint">· {i.turnCount} turns</span>
+                      <span className="text-xs text-ink-faint">
+                        · {i.turnCount} turns · {i.ratedCount}/{i.criteriaCount} criteria rated
+                      </span>
                     </div>
                   </div>
-                  <StatusBadge status={i.reviewStatus} />
+                  <StatusBadge status={i.raterStatus} />
                   <ArrowRight className="h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
                 </Link>
               </li>

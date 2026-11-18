@@ -31,6 +31,7 @@ export default async function ContributorsPage() {
                   </span>
                   <div className="min-w-0">
                     <p className="truncate font-medium text-ink">
+                      <span className="mr-2 font-mono text-xs text-ink-faint">{r.doctor.raterId}</span>
                       {r.doctor.fullName}
                       {r.doctor.id === me?.id && <span className="ml-2 text-xs text-accent">you</span>}
                       {r.doctor.isAdmin && <span className="ml-2 chip py-0 text-[10px]">admin</span>}

@@ -15,6 +15,8 @@
 
 export interface Doctor {
   id: string;
+  /** Stable anonymised rater id (e.g. "R001"); the only identity exports carry. */
+  raterId: string;
   email: string;
   fullName: string;
   isAdmin: boolean;
@@ -386,6 +388,68 @@ export interface QueueItem {
   language?: string | null;
   topics: string[];
   turnCount: number;
-  reviewStatus: ReviewStatus;
+  /** The signed-in rater's own progress on this session. */
+  raterStatus: RaterStatus;
+  /** Criteria this rater has marked so far, of `criteriaCount`. */
+  ratedCount: number;
+  criteriaCount: number;
   isEval: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// Rubric rating, assignment and agreement (the double-rating workflow).
+// Verdict mirrors schema/rubrics.py's RubricVerdict.met: met=true -> "met",
+// met=false -> "not_met", met=null (not applicable) -> "na". Pure logic over
+// these types lives in scoring.ts, agreement.ts, assignment.ts and csv.ts.
+// ---------------------------------------------------------------------------
+
+export type Verdict = "met" | "not_met" | "na";
+
+/** Which of the two live agents a criterion judges. */
+export type Side = "assistant" | "patient";
+
+export type CriterionSource = "generic" | "theme";
+
+/** A criterion applicable to one session: from the generic list for its side
+ * or from the theme list of one of the session's discussion types. */
+export interface SessionCriterion extends RubricCriterion {
+  side: Side;
+  source: CriterionSource;
+  /** Discussion type that contributed this criterion; null for generic ones. */
+  theme: string | null;
+}
+
+export interface RatingEntry {
+  criterionId: string;
+  verdict: Verdict;
+  comment: string;
+}
+
+export type RaterStatus = "not_started" | "in_progress" | "submitted";
+
+export interface AssigneeSummary {
+  userId: string;
+  raterId: string;
+  fullName: string;
+  status: RaterStatus;
+  ratedCount: number;
+  submittedAt: string | null;
+}
+
+/** One row of the admin overview: a session and who is rating it. */
+export interface AdminSessionRow {
+  sessionId: string;
+  mrnNo: string;
+  patientName: string;
+  criteriaCount: number;
+  assignees: AssigneeSummary[];
+  isDoubleRated: boolean;
+}
+
+export interface RaterAccount {
+  userId: string;
+  raterId: string;
+  fullName: string;
+  isAdmin: boolean;
+  assignedCount: number;
 }

@@ -1,10 +1,8 @@
 /**
- * Data repository seam — every data-reading/writing function the app needs,
- * backed by realistic mock data for now (see eval-app/README.md, "Wiring the
- * real database"). The Python migration in src/migrations/ already builds
- * the Postgres schema these shapes map to; when that's live, only the
- * function bodies below change — no caller (page, component, API route)
- * needs to know the difference.
+ * Realistic mock data: patients, EMR, segment objectives, and the sessions
+ * loaded into the SQLite database on first run (see db.ts). Patients, EMR
+ * and objectives are still read straight from here by repo.ts; only sessions
+ * (and everything reviewers produce) live in the database.
  */
 import type {
   ChatSession,
@@ -12,9 +10,6 @@ import type {
   EncounterFull,
   EncounterSummary,
   Patient,
-  QueueItem,
-  ReviewBundle,
-  ReviewStatus,
   SegmentObjective,
 } from "./types";
 
@@ -22,7 +17,7 @@ import type {
 // Mock patients
 // ---------------------------------------------------------------------------
 
-const PATIENTS: Record<string, Patient> = {
+export const PATIENTS: Record<string, Patient> = {
   PT000001: {
     mrnNo: "PT000001",
     name: "Amaka Okafor",
@@ -129,7 +124,7 @@ const PATIENTS: Record<string, Patient> = {
 // same full encounters below so the two views can't drift apart.
 // ---------------------------------------------------------------------------
 
-const EMR_FULL: Record<string, EncounterFull[]> = {
+export const EMR_FULL: Record<string, EncounterFull[]> = {
   PT000001: [
     {
       eventIndex: 1,
@@ -213,7 +208,7 @@ const EMR_FULL: Record<string, EncounterFull[]> = {
   ],
 };
 
-function toSummary(mrn: string, e: EncounterFull): EncounterSummary {
+export function toSummary(mrn: string, e: EncounterFull): EncounterSummary {
   const linked = e.diagnoses[0]?.name ?? null;
   const layLine =
     mrn === "PT000001" && e.eventIndex === 1
@@ -235,7 +230,7 @@ function toSummary(mrn: string, e: EncounterFull): EncounterSummary {
 // Mock chat sessions + review objectives
 // ---------------------------------------------------------------------------
 
-const OBJECTIVES: Record<string, SegmentObjective[]> = {
+export const OBJECTIVES: Record<string, SegmentObjective[]> = {
   "S-001": [
     {
       segmentId: "SEG-01",
@@ -299,22 +294,17 @@ function turn(partial: Partial<ChatTurn> & Pick<ChatTurn, "id" | "turnIndex" | "
   };
 }
 
-// Pinned to `globalThis`, not a plain module-scope `const`: Next.js's dev
-// server compiles each route/page as its own on-demand entry, and a mutable
-// module-level singleton can end up instantiated more than once across
-// different bundles in the same process (e.g. the review page's server
-// component and the PATCH /api/sessions/[sessionId] route silently holding
-// two separate copies -- a save that "succeeds" but never shows up on
-// reload). See eval-app/src/lib/auth.ts for the same pattern and fuller
-// rationale.
-const INITIAL_SESSIONS: Record<string, ChatSession> = {
+export const SEED_SESSIONS: Record<string, ChatSession> = {
   "S-001": {
     sessionId: "S-001",
     scenarioId: "SCN-2026-0114",
     patientMrn: "PT000001",
     reviewStatus: "verified",
     isEval: true,
-    themes: ["New Case Presentation -> Triage -> Recommendation/Booking"],
+    themes: [
+      "New Case Presentation -> Triage -> Recommendation/Booking",
+      "Educational Inquiry (drug info, myths/beliefs, disease education)",
+    ],
     rubrics: {
       userAgent: [
         { id: "UA-01", title: "Reveals chief complaint gradually", category: "disposition_disclosure", matchCriteria: "Ensures that fever/headache severity, duration, and associated symptoms are revealed only in response to being asked, not volunteered as a complete organized history in one turn.", weight: 6 },
@@ -661,61 +651,3 @@ const INITIAL_SESSIONS: Record<string, ChatSession> = {
   },
 };
 
-const globalForRepo = globalThis as unknown as { __medagentSessions?: Record<string, ChatSession> };
-const SESSIONS: Record<string, ChatSession> = globalForRepo.__medagentSessions ?? (globalForRepo.__medagentSessions = INITIAL_SESSIONS);
-
-// ---------------------------------------------------------------------------
-// Public repo functions
-// ---------------------------------------------------------------------------
-
-export async function listQueue(): Promise<QueueItem[]> {
-  return Object.values(SESSIONS).map((session) => {
-    const patient = PATIENTS[session.patientMrn];
-    const topics = (OBJECTIVES[session.sessionId] ?? []).map((o) => o.specificConditionName);
-    return {
-      sessionId: session.sessionId,
-      mrnNo: patient.mrnNo,
-      patientName: patient.name,
-      patientAge: patient.age,
-      patientSex: patient.sex,
-      language: patient.language,
-      topics,
-      turnCount: session.turns.length,
-      reviewStatus: session.reviewStatus,
-      isEval: session.isEval,
-    };
-  });
-}
-
-export async function getPatient(mrn: string): Promise<Patient | null> {
-  return PATIENTS[mrn] ?? null;
-}
-
-export async function getEncounterSummaries(mrn: string): Promise<EncounterSummary[]> {
-  const full = EMR_FULL[mrn] ?? [];
-  return full.map((e) => toSummary(mrn, e));
-}
-
-export async function getFullEmr(mrn: string): Promise<EncounterFull[]> {
-  return EMR_FULL[mrn] ?? [];
-}
-
-export async function getReviewBundle(sessionId: string): Promise<ReviewBundle | null> {
-  const session = SESSIONS[sessionId];
-  if (!session) return null;
-  const patient = PATIENTS[session.patientMrn];
-  const encounterSummaries = await getEncounterSummaries(session.patientMrn);
-  const objectives = OBJECTIVES[sessionId] ?? [];
-  return { session, patient, encounterSummaries, objectives };
-}
-
-export async function saveSession(
-  sessionId: string,
-  patch: Partial<Pick<ChatSession, "turns" | "reviewStatus" | "systemPrompt">>,
-): Promise<ChatSession | null> {
-  const existing = SESSIONS[sessionId];
-  if (!existing) return null;
-  const updated: ChatSession = { ...existing, ...patch };
-  SESSIONS[sessionId] = updated;
-  return updated;
-}
