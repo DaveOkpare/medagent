@@ -78,15 +78,25 @@ A fresh pass across the corpus rather than a re-run of the audits. Every probe r
 
 ### What the review found that is still open
 
-1. **PT000189 event 9** is the only visit with no diagnosis (a 16-month-old's immunization and growth check).
-2. **Diagnosis coding is coarse.** 90 ICD-10 codes carry 6 or more distinct diagnosis names, and "Hypertensive
-   emergency" is coded I10 three times against I16.x elsewhere. Harmless to the conversations; noted for a reader of the codes.
-3. **PT000585's Parkland entry (age 10)** lists one 840 mL half where every adult lists both.
-4. **PT000279's visits** are stored out of event-index order (known; the corpus addresses a visit by its own index).
-5. **Standing, by decision:** 74 persona twins, 15 eval partial panels, the 1,345 derivation conventions, 446 catalog
+1. **None of the review's small findings is open.** PT000189's bare well-child visit, the three `I10` hypertensive emergencies
+   and PT000279's visit order are fixed below; PT000585's Parkland entry was checked and stands (840 mL every 8 hours for
+   24 hours is the paediatric 3 mL x 28 kg x 30% TBSA).
+2. **Noted, not changed:** diagnosis coding is coarse (90 ICD-10 codes carry six or more distinct names, which is how a
+   code is meant to work), and one session (PT000367 S-002) plans more turns than it totals while 14 segments plan over 3x
+   their estimate; neither affects a conversation's grading.
+3. **Standing, by decision:** 74 persona twins, 15 eval partial panels, the 1,345 derivation conventions, 446 catalog
    flags, the educational waiver, the "detail clarified" booking.
 
 ## Fixed
+
+### Three small slips (found by the review)
+
+`let_a_well_child_visit_be_diagnosed_with_what_it_was_for` codes PT000189's visit 9 (an immunisation round and growth
+check, the only visit with no diagnosis) `Z00.1` and `Z23`, the codes the corpus's other routine child checks carry.
+`let_a_hypertensive_emergency_carry_its_own_code` recodes three "Hypertensive emergency" diagnoses from `I10` to
+`I16.1` and the one sentence that quoted the code. `let_a_chart_be_kept_in_the_order_it_happened` sorts PT000279's two
+visits (stored 2 then 1) into event order; its three bookings named the facility of the older visit, and were rebuilt.
+26 tests.
 
 ### Pregnancy language for a patient it cannot touch (found by the review)
 
@@ -243,5 +253,5 @@ presentation.
 
 ## Test status
 
-Full suite, one process per file, 8 workers: 473 files, 15,301 passed, 1 skipped, 0 failed, 0 collection errors.
+Full suite, one process per file, 8 workers: 476 files, 15,334 passed, 1 skipped, 0 failed, 0 collection errors.
 The skip is conditional (a row that changes grading rather than topic, a missing sidecar). Nothing is committed.
