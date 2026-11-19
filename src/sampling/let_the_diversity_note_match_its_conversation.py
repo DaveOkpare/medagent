@@ -118,7 +118,10 @@ OF_THOSE_A_LIVE_PRESENTATION = 9
 # by definition the note the draw gives. Fourteen of the fifteen were exceptions beforehand, each
 # leading with a stored symptom fragment its own keys no longer produce, and the fifteenth
 # reproduced already.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2915
+# And six fewer when seven dementia segments were refiled and `let_the_eval_cohort_ask_for_administrative_
+# help` recast thirty eval questions as administrative requests: six of those conversations had a stored
+# note the old keys no longer gave and the new ones do.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2909
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7

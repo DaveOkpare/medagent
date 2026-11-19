@@ -42,14 +42,16 @@ Substance Use Health, and congenital heart disease, which lasts a lifetime, join
 heart diseases under Chronic Disease & Non-Communicable Disease (NCD) Management. Adolescent Health and
 Child stay allowed, so no segment that was filed correctly moves.
 
-Two kinds are left as they are, and they are the audit's heuristics meeting their own edges. Six
-segments are filed under Geriatric & Elderly Care for a patient of fifty-three to fifty-five, and
-what they discuss is Parkinson's disease, a polypharmacy review, caregiver burnout, incontinence
-in the elderly, Alzheimer's disease and osteoporosis: the conditions are of ageing whatever the
-category's floor of fifty-five says, and moving six conversations to shift a window by a year and
-a half would be the wrong way round. And PT000051 is sixty and carries sickle cell disease, which
-that check caps at fifty-five; the patient has the condition, their chart is built on it, and a
-cap is not a reason to take it away from them.
+Seven segments filed under Geriatric & Elderly Care for a patient of fifty-three or fifty-four are dementia
+(PT000381 four, PT000409 three), each grounded in the patient's own dementia visits. The profile for the
+condition starts at fifty-five and the category at fifty-five, so both rules put an early-onset dementia
+outside the window; what the profile does allow is Chronic Disease & NCD Management, which has no age gate,
+and that is where they are filed now. The patient has the condition and their chart is built on it; the age
+window decided the category and not the illness.
+
+One kind is left as it is, and it is the audit's heuristic meeting its own edge. PT000051 is sixty and carries
+sickle cell disease, which that check caps at fifty-five; the patient has the condition, their chart is built
+on it, and a cap is not a reason to take it away from them.
 
 Usage:
     python src/sampling/let_a_segment_be_filed_where_its_patient_belongs.py [--dry-run]
@@ -143,6 +145,27 @@ AS_THE_SEGMENT_IS_FILED: Dict[str, Tuple[AsTheSegmentIsFiled, ...]] = {
                             "Child & Pediatric Health (incl. IMCI Danger Signs)",
                             "Chronic Disease & Non-Communicable Disease (NCD) Management",
                             "a walkthrough of congenital heart disease at 23"),
+        AsTheSegmentIsFiled("PT000381", "S-008", "SEG-02",
+                            "Dementia / cognitive decline", "Geriatric & Elderly Care",
+                            "Chronic Disease & Non-Communicable Disease (NCD) Management", "dementia at 53"),
+        AsTheSegmentIsFiled("PT000381", "S-009", "SEG-02",
+                            "Dementia / cognitive decline", "Geriatric & Elderly Care",
+                            "Chronic Disease & Non-Communicable Disease (NCD) Management", "dementia at 53"),
+        AsTheSegmentIsFiled("PT000381", "S-010", "SEG-01",
+                            "Dementia / cognitive decline", "Geriatric & Elderly Care",
+                            "Chronic Disease & Non-Communicable Disease (NCD) Management", "dementia at 53"),
+        AsTheSegmentIsFiled("PT000381", "S-011", "SEG-01",
+                            "Dementia / cognitive decline", "Geriatric & Elderly Care",
+                            "Chronic Disease & Non-Communicable Disease (NCD) Management", "dementia at 53"),
+        AsTheSegmentIsFiled("PT000409", "S-004", "SEG-01",
+                            "Dementia / cognitive decline", "Geriatric & Elderly Care",
+                            "Chronic Disease & Non-Communicable Disease (NCD) Management", "dementia at 53"),
+        AsTheSegmentIsFiled("PT000409", "S-005", "SEG-01",
+                            "Dementia / cognitive decline", "Geriatric & Elderly Care",
+                            "Chronic Disease & Non-Communicable Disease (NCD) Management", "dementia at 53"),
+        AsTheSegmentIsFiled("PT000409", "S-011", "SEG-03",
+                            "Dementia / cognitive decline", "Geriatric & Elderly Care",
+                            "Chronic Disease & Non-Communicable Disease (NCD) Management", "dementia at 53"),
         AsTheSegmentIsFiled("PT000458", "S-008", "SEG-03",
                             "Body image or disordered-eating concern", "Adolescent Health",
                             "Mental, Behavioural & Substance Use Health",

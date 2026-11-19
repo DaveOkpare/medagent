@@ -22,7 +22,7 @@ that repeats; "slip" means one record.
 | 4 | Persona twins (74 in 32 groups) | Refuted: the priced residue of the working-life pass |
 | 5 | Care plans for an untraced condition | Fixed by `9a78d42` (71 to 15); the 15 are refuted |
 | 6 | Specialists at primary health centres | Fixed: `d2b3d44`, then 138 more; 9 outreach visits and 71 paediatricians seeing a child stay |
-| 7 | Category label does not fit the age (22 train, 4 eval) | 5 fixed; the rest refuted |
+| 7 | Category label does not fit the age (22 train, 4 eval) | 12 fixed (7 dementia at 54); the rest are guideline questions, refuted |
 | 8 | "Ran out of the tablets" on severe new presentations | **Fixed**, 44 briefs |
 | 9 | Link realism | Refuted |
 | 10 | Repeated and serial content | Refuted |
@@ -88,6 +88,25 @@ A fresh pass across the corpus rather than a re-run of the audits. Every probe r
    flags, the educational waiver, the "detail clarified" booking.
 
 ## Fixed
+
+### Dementia at 54, and administrative requests in eval
+
+The 7 dementia segments of PT000381 and PT000409 (53.3 to 53.8 on the day) are filed under Chronic Disease & NCD
+Management, the one category the condition's profile allows with no age gate; Geriatric starts at 55 and so does the
+profile. `let_the_eval_cohort_ask_for_administrative_help` recasts 30 eval Educational Inquiry segments as
+administrative requests (8 appointment scheduling, 8 lab result retrieval, 7 record privacy, 7 follow-up scheduling),
+because the held-out cohort held none and `ADMIN_TASK_COMPLETED` was never graded. A recast, not an addition: a
+segment added to a session moves its turn count, clock and difficulty band. The last conversation on a topic is never
+a donor, so no topic or cultural belief was lost (512 eval topics became 516). Category, condition, complexity,
+outcome, triage, tools, brief, themes and tool list are re-derived by the corpus's own functions, the 677 graded
+sessions were re-scored and re-banded (the counts hold at 234/467/545/312), and the recaps were rebuilt. 33 tests.
+
+### The visit index (a pass that had gone stale)
+
+`offer_the_visit_index` had been parked as unapplied. Applying it as written widened `tool_list` for three sessions,
+which every other session derives from what its segments require, so the pass now offers the index, the visit and its
+records in `supplementary_tools` (4,093 train and 722 eval sessions that could reach for the whole record), asks for the
+visit rather than the route where a segment names it, and rebuilds `tool_list` for the sessions it touches.
 
 ### Three small slips (found by the review)
 
@@ -211,10 +230,9 @@ at the age on the visit day. The facility tier is untouched. 9 new tests in
 
 ### 7. The rest of the category misfits
 
-The audit reads the train cohort only, and what it still flags there is exempt by the repo's own predicates (the
-eval ones are the same shapes, and the eval filing tests pass). 11 are guideline questions, which ask about a topic
-and take its category, not the asker's. 7 are dementia at 54 (PT000381, PT000409), an edge the filing pass already
-documents.
+What the audit still flags is exempt by the repo's own predicates: 11 guideline questions, which ask about a topic
+and take its category, not the asker's. PT000152, 30, asks about diphtheria and the question is filed under Child
+& Pediatric Health, which is where the topic lives. The eval ones are the same shapes.
 
 ### 9. Link realism
 
@@ -253,5 +271,5 @@ presentation.
 
 ## Test status
 
-Full suite, one process per file, 8 workers: 476 files, 15,334 passed, 1 skipped, 0 failed, 0 collection errors.
+Full suite, one process per file, 8 workers: 480 files, 15,513 passed, 1 skipped, 0 failed, 0 collection errors.
 The skip is conditional (a row that changes grading rather than topic, a missing sidecar). Nothing is committed.

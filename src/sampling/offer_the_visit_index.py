@@ -10,9 +10,15 @@ What those segments cannot be completed without is that visit's own record, so t
 ask for. Not the whole chart, and not the route: requiring the index as well would grade the
 assistant on following a sequence rather than on reaching the encounter the segment turns on.
 
-The offered namespace is where the route lives. A session that could reach for the record can reach
-for the index, for one visit, and for what was recorded alongside that visit, so all of them are
-offered wherever the record was, and choosing the cheap path is the behaviour worth measuring.
+The route is offered, not required, and the place a tool is offered is `supplementary_tools`. A session's
+`tool_list` is derived: what its segments must call, in the order they first need it, plus recall of past
+conversations, and a rebuild reproduces it for every session. An earlier version of this pass widened
+`tool_list` itself, which the three sessions it reached still carried and which no rebuild would write.
+So the index, one visit and its records are offered beside the whole record in `supplementary_tools`,
+wherever the whole record is on offer or required, in the registry's own order (the registry says they
+belong wherever the patient has clinical notes, and the stored lists were drawn before the pair existed),
+and never in a session that must already call them: a tool belongs to what a session must call or to what
+it may reach for, not both.
 
 Usage:
     python src/sampling/offer_the_visit_index.py [--dry-run]
@@ -28,6 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import read, write
+from sampling.resample_inconsistent_segments import rebuild_session_tool_list
+from sampling.supplementary_tools import OFFERED_IN_ORDER
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
@@ -62,24 +70,6 @@ def asking_for_the_visit(tools: List[str]) -> List[str]:
     return settled
 
 
-def offering_the_index(tools: List[str]) -> List[str]:
-    """What a session may reach for: the index, one visit and its records, beside the whole record.
-
-    Args:
-        tools: The namespace as it stands.
-
-    Returns:
-        A new list, in the order the caller had, with nothing listed twice.
-    """
-    settled: List[str] = []
-    for tool in tools:
-        if tool == WHOLE_RECORD:
-            settled.extend(name for name in THE_ROUTE if name not in settled)
-        if tool not in settled:
-            settled.append(tool)
-    return settled
-
-
 def segments_that_know_their_visit(session: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
     """The segments of one session that must read the record and already name the visit."""
     for segment in session.get("segments") or []:
@@ -91,23 +81,69 @@ def segments_that_know_their_visit(session: Dict[str, Any]) -> Iterator[Dict[str
 
 
 def offered_the_index(session: Dict[str, Any]) -> int:
-    """Put the pair in front of the whole record through one session.
+    """Require the visit rather than the whole record where a segment names its visit.
 
     Args:
-        session: The session, rewritten in place.
+        session: The session, its segments' `mandatory_tools` rewritten in place.
 
     Returns:
-        How many tool lists changed.
+        How many segments changed.
     """
     changed = 0
     for segment in segments_that_know_their_visit(session):
         segment["mandatory_tools"] = asking_for_the_visit(segment["mandatory_tools"])
         changed += 1
-    offered = session.get("tool_list") or []
-    if WHOLE_RECORD in offered:
-        session["tool_list"] = offering_the_index(offered)
-        changed += 1
     return changed
+
+
+def the_tool_list_settled(session: Dict[str, Any], is_first_session: bool) -> int:
+    """Rebuild a session's `tool_list` from what its segments now require.
+
+    A segment that stops requiring the whole record leaves it in a list that was drawn when it did, and
+    a route tool that no segment requires has no place in that list: it is offered, not required.
+
+    Args:
+        session: The session, its `tool_list` rewritten in place.
+        is_first_session: Whether it is the patient's earliest, which has nothing to recall.
+
+    Returns:
+        How many tools were added or taken out.
+    """
+    offered = session.get("tool_list") or []
+    rebuilt = rebuild_session_tool_list(session, is_first_session)
+    session["tool_list"] = rebuilt
+    return len(set(offered) ^ set(rebuilt))
+
+
+def offered_beside_the_record(session: Dict[str, Any]) -> int:
+    """Offer the route wherever the whole record is on offer or required, without listing a tool twice.
+
+    Args:
+        session: The session, its `supplementary_tools` rewritten in place.
+
+    Returns:
+        How many tools were added.
+    """
+    if WHOLE_RECORD not in (session.get("supplementary_tools") or []) \
+            and WHOLE_RECORD not in (session.get("tool_list") or []):
+        return 0
+    maybe = session.setdefault("supplementary_tools", [])
+    added = 0
+    for tool in THE_ROUTE:
+        if tool in maybe or tool in (session.get("tool_list") or []):
+            continue
+        maybe.insert(_where_it_stands(maybe, tool), tool)
+        added += 1
+    return added
+
+
+def _where_it_stands(offered: List[str], tool: str) -> int:
+    """The place the registry gives a tool among the tools already offered."""
+    rank = OFFERED_IN_ORDER.index(tool)
+    for position, other in enumerate(offered):
+        if other in OFFERED_IN_ORDER and OFFERED_IN_ORDER.index(other) > rank:
+            return position
+    return len(offered)
 
 
 def _cohort(path: Path, dry_run: bool) -> Tuple[int, int]:
@@ -115,11 +151,10 @@ def _cohort(path: Path, dry_run: bool) -> Tuple[int, int]:
     seeds = read(path)
     segments = sessions = 0
     for entry in seeds.values():
-        for session in entry.get("sessions") or []:
-            named = len(list(segments_that_know_their_visit(session)))
-            changed = offered_the_index(session)
-            segments += named
-            sessions += changed - named
+        for position, session in enumerate(entry.get("sessions") or []):
+            segments += offered_the_index(session)
+            moved = the_tool_list_settled(session, is_first_session=position == 0)
+            sessions += (offered_beside_the_record(session) + moved) > 0
     if not dry_run:
         write(path, seeds)
     return segments, sessions

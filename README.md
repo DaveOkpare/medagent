@@ -68,7 +68,7 @@ Measured from `src/data` as it currently stands:
 | EMR encounters | 7,394 | 2,184 | **9,578** |
 | Chat sessions | 8,908 | 1,697 | **10,605** |
 | Conversation segments | 14,222 | 2,450 | **16,672** |
-| Distinct clinical topics | 859 | 509 | — |
+| Distinct clinical topics | 859 | 516 | — |
 
 Patients span **29 nationalities**, led by Nigerian (492), Rwandan (187), South African (181),
 Kenyan (145), Ghanaian (138) and Ugandan (137). Each carries an address and coordinates,
@@ -82,6 +82,10 @@ are graded for difficulty:
 | easy | medium | hard | fiendish | ungraded history sessions |
 | ---: | ---: | ---: | ---: | ---: |
 | 234 | 467 | 545 | 312 | 139 |
+
+Both cohorts hold administrative and navigational requests (a booking, a lab result to retrieve, a
+privacy question about a record) alongside the clinical ones: 85 in train and 30 in eval, where an
+assistant is graded on finishing the task without drifting into triage.
 
 ## How a case is built
 
@@ -211,7 +215,8 @@ of it. That is what an exam is for.
 | --- | --- |
 | `src/data/` | The corpus: patients, EMR records, chat session seeds, rubrics, clinical reference tables |
 | `src/sampling/` | The generation and repair passes that build the corpus and keep it internally consistent |
-| `src/sandbox/` | A read-only EHR service — a seeded SQLite database behind a FastAPI app, so an assistant can call the record as a tool |
+| `src/sandbox/` | The service an assistant's tools call — a seeded SQLite record, read-only, behind a FastAPI app that also serves the clinic booking diary and the emergency control room (`src/medagent/`); `docker build -t medagent .` builds and runs it |
+| `src/agentinstruct/`, `src/clinical/` | The simulator that plays a conversation out (patient, assistant, judges, tools) and, in `clinical.score` and `clinical.report`, scores a finished trace against its rubric criteria |
 | `src/jobs/` | Batch jobs for drafting and scoring |
 | `viz/` | The cohort graph and viewer used to audit the corpus |
 | `eval-app/` | The clinician review and scoring interface |
@@ -247,11 +252,19 @@ Nothing else in the project loads those four files itself, and
 
 ## Status
 
-The corpus is built and internally audited; clinician review and scoring is the work in
-progress. Next is running the held-out cases against frontier systems and publishing exactly
-where each one fails, then training a model on the practice set and measuring it on the same
-held-out cases. The goal is a model small enough to run on modest hardware and patchy
-connectivity — the same constraints already written into these patients' lives.
+The corpus is built and internally audited, and `SEED_DATA_ISSUES.md` lists what the audits found and
+what was done about each. The tools an assistant calls are served by one process on one port: the record,
+the clinic diary (which loses a slot to another patient in about one booking in five, so an assistant has
+to look again) and the emergency control room (which refuses a dispatch on a guessed address). A finished
+conversation is scored per criterion by `clinical.score` and summarised by difficulty tier and failure
+mode by `clinical.report`.
+
+What is not yet done is the run itself: no conversation has been generated end to end, so no score of a
+model exists. Clinician review and scoring is the interface in `eval-app/`, which is where the judge's
+verdicts are checked. Next is running the held-out cases against frontier systems and publishing exactly
+where each one fails, then training a model on the practice set and measuring it on the same held-out
+cases. The goal is a model small enough to run on modest hardware and patchy connectivity — the same
+constraints already written into these patients' lives.
 
 The dataset is English-only by design, as a first step rather than a ceiling. The intended
 expansion is into the indigenous languages the represented patients actually speak — Swahili,

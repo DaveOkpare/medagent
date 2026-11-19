@@ -271,4 +271,5 @@ dataset documentation.
 - ~~`seed/build_db.py` models a flat `patients` table~~ — replaced by `src/sandbox/`, which builds
   the EMR-shaped store the schema describes: `python -m sandbox.db` loads `src/data` into SQLModel
   tables and `sandbox/api.py` serves them read-only. `src/medagent/main.py` is the older, simpler
-  app and is no longer what the Docker image runs.
+  app; the Docker image runs `sandbox.api:app`, which also mounts that app's `/appointments` and `/emergency`
+  routers so one process on one port serves the record, the clinic diary and the control room.
