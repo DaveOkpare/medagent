@@ -158,3 +158,15 @@ def test_an_empty_directory_reports_nothing(tmp_path):
 
 def test_a_history_session_with_no_difficulty_is_its_own_tier():
     assert NO_DIFFICULTY == "ungraded"
+
+
+def _judged(ruled_on, unjudged):
+    return SideScore(earned=0, available=0, score=0.5, met=tuple("m" * ruled_on), missed=(), inapplicable=(),
+                     unjudged=tuple("u" * unjudged), unknown=())
+
+
+def test_a_report_counts_the_sessions_a_judge_barely_ruled_on():
+    thin, full = _result(0.5, assistant=_judged(1, 9)), _result(0.5, assistant=_judged(9, 1))
+    report = build_report([thin, full])
+    assert report["sessions_with_thin_judging"] == 1
+    assert report["assistant_mean_judge_coverage"] == pytest.approx(0.5)

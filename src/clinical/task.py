@@ -34,6 +34,9 @@ CLINICAL_FIELDS = (
 )
 # What the harness knows about a segment and the assistant is never told, which its tools resolve.
 BOOKING_REFERENCE = "booking_ref"
+# One draft per turn, so the score is the model's own: a judge that sends a rejected draft back for
+# revision (the way the data-generation loop uses it) would be coaching the model it grades.
+SCORED_ATTEMPTS = 1
 SEGMENT_FACTS = (BOOKING_REFERENCE,)
 
 
@@ -111,7 +114,7 @@ class Sessions:
     talker: CompletionClient
     scorer: CompletionClient
     output_dir: Path = Path("simulation_traces")
-    max_attempts: int = 3
+    max_attempts: int = SCORED_ATTEMPTS
 
     def __post_init__(self) -> None:
         if self.max_attempts < 1:
@@ -261,7 +264,9 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--scorer-model", required=True)
     parser.add_argument("--scorer-temperature", type=float)
     parser.add_argument("--scorer-max-tokens", type=int)
-    parser.add_argument("--max-attempts", type=int, default=3)
+    parser.add_argument("--max-attempts", type=int, default=SCORED_ATTEMPTS,
+                        help="drafts per turn; above 1 the judge coaches revisions, so the score no longer "
+                             "measures the model alone")
     parser.add_argument("--segment-cap", type=int)
     parser.add_argument("--output-dir", type=Path, default=Path("simulation_traces"))
     return parser.parse_args()

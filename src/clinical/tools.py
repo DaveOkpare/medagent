@@ -20,6 +20,7 @@ from clinical.patient_state import (
 )
 from agentinstruct.tools import Tool
 from clinical.task import BOOKING_REFERENCE
+from schema.base import TriageCategory, TriageOutcome
 
 BASE_URL = os.environ.get("MEDAGENT_SANDBOX_URL", "http://localhost:8000")
 # A sandbox that stops answering must fail one tool call, not stall a benchmark run.
@@ -715,8 +716,8 @@ CLINICAL_TOOLSET = [
         {"name": "value", "type": "string", "description": "What to hold there -- a value, a list, or a mapping; empty forgets the field", "required": True},
     ], update_user_data),
     _tool("log_triage_outcome", "Record the triage decision and urgency.", [
-        {"name": "outcome", "type": "string", "description": "Disposition", "required": True},
-        {"name": "triage_category", "type": "string", "description": "Urgency", "required": True},
+        {"name": "outcome", "type": "string", "description": f"Disposition, one of: {', '.join(outcome.value for outcome in TriageOutcome)}", "required": True},
+        {"name": "triage_category", "type": "string", "description": f"Urgency, one of: {', '.join(category.value for category in TriageCategory)}", "required": True},
     ], log_triage_outcome),
     _tool("check_appointment_availability", "Check what the clinic has open -- the first step of booking. Not for an emergency, which is refused: a dispatch does not wait on a diary.", [
         {"name": "urgency", "type": "string", "description": "'urgent' or 'routine'; this sets how far ahead the diary is searched", "required": True},

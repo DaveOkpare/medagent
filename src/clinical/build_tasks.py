@@ -186,8 +186,15 @@ def assistant_prompt(patient: dict, session: dict, criteria: list[RubricCriterio
         theme_rubrics: Loaded theme-rubric store (see `data.theme_rubrics_store`).
     """
     theme_criteria = theme_rubrics_for_session(session, AI_SIDE, theme_rubrics)
+    biodata = patient["biodata"]
     return AI_AGENT_SYSTEM_PROMPT.format(
         rendered_system_prompt=json.dumps(patient["assistant_identity"]),
+        patient_id=f"Patient ID: {biodata['mrn_no']}",
+        patient_name=f"Name: {biodata['name']}",
+        age=f"{biodata['age']} years",
+        sex=biodata["sex"],
+        language=", ".join(biodata.get("language") or [UNRENDERED]),
+        locale=biodata.get("nationality", UNRENDERED),
         clinical_workflow=CLINICAL_WORKFLOW,
         general_rubric=as_criteria_json(criteria),
         themes=", ".join(themes_in_session(session)),

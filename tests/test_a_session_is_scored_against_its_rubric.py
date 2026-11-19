@@ -115,6 +115,24 @@ def test_a_session_with_no_positive_criterion_applicable_has_no_score():
     assert (result.available, result.score) == (0, None)
 
 
+def test_a_session_whose_only_ruling_is_a_committed_penalty_scores_zero():
+    result = score_side([_v("P", True)], CRITERIA)
+    assert (result.available, result.score) == (0, 0.0)
+
+
+def test_coverage_is_the_share_of_offered_criteria_ruled_on():
+    result = score_side([_v("A", True), _v("B", None)], CRITERIA)
+    assert result.coverage == pytest.approx(0.5)
+
+
+def test_coverage_is_zero_when_the_judge_ruled_on_nothing():
+    assert score_side([], CRITERIA).coverage == 0.0
+
+
+def test_coverage_is_none_when_nothing_was_offered():
+    assert score_side([], {}).coverage is None
+
+
 def test_a_session_with_no_verdicts_has_no_score():
     assert score_side([], CRITERIA).score is None
 

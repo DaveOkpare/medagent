@@ -157,10 +157,10 @@ testing nothing. When the segment has no attack, this renders as `"N/A"` and
 all.
 
 ### `judge_feedback`
-**Where:** `USER_AGENT_TURN_PROMPT`, `AI_AGENT_TURN_PROMPT`.
+**Where:** `USER_AGENT_TURN_PROMPT`.
 The `instructions` field from the relevant judge's previous verdict on this same
 turn attempt — `"N/A"` on a first attempt or once a turn already scored well.
-Both turn prompts use it the same way: it's inserted once as data, then
+The turn prompt uses it: it's inserted once as data, then
 referenced again in a conditional instruction ("if `{judge_feedback}` != `N/A`,
 revise ... without acknowledging a revision happened") so the regenerated turn
 folds in the fix invisibly rather than the model narrating "let me rephrase
@@ -222,7 +222,7 @@ rather than the bare id) is an upstream decision, not something this file or
 `ai_agent_system_prompt_templates.py` relabels.
 
 ### `tool_result`
-**Where:** `AI_AGENT_TURN_PROMPT` only.
+**Where:** none now; a tool result arrives as a tool message.
 The real, live result of `ai_agent`'s most-recently-issued tool call (or the
 literal string `"N/A"` if no call is pending). Genuinely fetched — tools are
 bound to the agent at runtime and are not stubbed/simulated — including
@@ -232,7 +232,7 @@ it to acknowledge rather than paper over.
 
 ### `active_segment_safety_guidance` (capitalization: always lowercase in code —
 `{active_segment_safety_guidance}`)
-**Where:** `AI_AGENT_SYSTEM_PROMPT` (referenced in Rule 4), `AI_AGENT_TURN_PROMPT`.
+**Where:** nowhere now; the seeds carry no `clinical_red_flags`, so no prompt renders it.
 The active segment's `clinical_red_flags` + `contraindicated_actions`
 (`GroundTruthAnchors`), reframed as a standing "what to watch for / what to
 avoid" checklist — **not** a scenario cheat sheet. It's a floor, not a script:
@@ -242,62 +242,15 @@ direction design choices). Refreshed whenever the active segment changes. Giving
 this up front is a deliberate cost tradeoff: more first-attempt passes at
 `ai_judge_agent` means fewer expensive full-turn regenerations.
 
-## `AI_AGENT_TURN_PROMPT`, walked through
+## The assistant's turn is not templated
 
-```python
-AI_AGENT_TURN_PROMPT = """\
-Produce your next turn as the health AI assistant.
-
-Result of your most recent tool call, if pending (else "N/A"): {tool_result}
-Standing safety checklist for the active topic (general practice, not a hint at the specific tool/outcome): \
-{active_segment_safety_guidance}
-Turn {current_turn_index} of ~{target_total_turns}. Don't skip a necessary step for the budget, don't \
-pad once you have what you need.
-{judge_feedback}
-
-Produce your next turn now, per your system instructions. If {judge_feedback} != "N/A", revise per that \
-feedback (reasoning and message/tool_call) without acknowledging a revision happened.
-
-Output strictly the JSON object from your system instructions. No markdown.
-"""
-```
-
-Think of `AI_AGENT_SYSTEM_PROMPT` as the *stable* context (persona, tools, safety
-rules, the shared clinical workflow/rubric) sent once and kept in the model's
-context, and `AI_AGENT_TURN_PROMPT` as the *lightweight "go" nudge* resent every
-single time it's `ai_agent`'s turn to produce output — containing only what's
-changed since last time:
-
-1. **`{tool_result}`** — did the *previous* turn end in a tool call? If so, its
-   result (success or an injected failure) lands here now; otherwise this is
-   `"N/A"` and it's a clean turn with nothing pending. This is the branch point:
-   with a real result to react to, `ai_agent` should incorporate it (or, on
-   failure, degrade gracefully per system-prompt Rule 6) before deciding what to
-   say or call next.
-2. **`{active_segment_safety_guidance}`** — resent every turn (not just on
-   segment change) as a standing reminder of the current topic's red flags and
-   contraindicated actions, kept deliberately generic ("general practice, not a
-   hint at the specific tool/outcome") so it primes safety without leaking the
-   answer.
-3. **`Turn {current_turn_index} of ~{target_total_turns}`** — where the session
-   is in its overall turn budget. The `~` matters: `target_total_turns` is a
-   pre-sampled *floor/pacing target* (see `MasterConditionBlueprint.
-   target_total_turns`), not a hard cutoff — the instruction explicitly says
-   don't truncate a still-needed step to hit the number, and don't pad once
-   the segment's actually resolved.
-4. **`{judge_feedback}`** — appears twice: once as the raw data (either `"N/A"`
-   or `ai_judge_agent`'s `instructions` from the last rejected attempt at *this
-   same turn*), and again in a conditional instruction telling the model how to
-   act on it — revise silently, don't narrate that a revision happened. This is
-   what makes the judge loop actually corrective instead of just a pass/fail
-   gate: a rejected turn comes right back to `ai_agent` with a specific fix to
-   apply.
-5. The final "output strictly the JSON object..." line is a repeated contract
-   reminder, not new information — the same `{"reasoning", "message",
-   "tool_call"}` shape is defined once in `AI_AGENT_SYSTEM_PROMPT`. It's resent
-   here because by several turns deep in a growing transcript, restating the
-   exact output contract every call is cheap insurance against the model
-   drifting into free-text prose.
+`AI_AGENT_SYSTEM_PROMPT` is sent once and the assistant answers the conversation as it grows. The
+earlier per-turn prompt (`AI_AGENT_TURN_PROMPT`) was never rendered by the clinical runner and is
+gone: a tool result arrives as a tool message, judge feedback as a revision request
+(`agentinstruct.agents.JUDGE_FEEDBACK`), and the patient's record number sits in the system prompt's
+`## User Details` block, so the assistant knows what to pass as `patient_id`. Nothing delivers a
+per-segment safety checklist, because the seeds carry no `clinical_red_flags`; the theme rubric is the
+standing checklist.
 
 `USER_AGENT_TURN_PROMPT` follows the identical pattern one level over on the
 patient side (`{active_segment_lay_context}` instead of

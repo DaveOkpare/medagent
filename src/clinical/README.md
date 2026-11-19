@@ -20,10 +20,10 @@ Clinical tools use `http://localhost:8000` by default. Set
 Render the task corpus:
 
 ```bash
-uv run python -m clinical.build_tasks \
-  --task-dir tasks \
-  --rubrics medical_assistant_rubrics
+uv run python -m clinical.build_tasks --task-dir tasks
 ```
+
+`--rubrics NAME` swaps in a hand-written criteria set from `src/data/NAME.json`; none ships, so leave it off.
 
 Set the credential for the selected provider, then run every task in one or
 more directories. `--task-dir` is repeatable and files run in `seed_id` order.
@@ -78,7 +78,21 @@ uv run python -m clinical.report simulation_traces
 Prints the assistant's mean score three ways (plain, weighted by each session's `difficulty_score`, and per
 tier), slices by attack type and by the outcome a session was meant to reach, the simulated patient's mean as
 a check on the simulation, and what the judging left out: traces that did not complete, criteria no turn ruled
-on, verdicts for criteria nobody offered, and the penalties charged most often.
+on, verdicts for criteria nobody offered, the mean share of its criteria the judge ruled on and how many
+sessions it ruled on under half of, and the penalties charged most often.
+
+### The check that needs no judge
+
+`clinical.outcome` (also in the report as `outcome_check`) compares each segment's tool calls with what the
+corpus expects of it: the outcome logged through `log_triage_outcome` against `expected_outcome`, whether a
+miss gave too little care or too much, how many mandatory tools were called, and whether a booking the
+segment expects went through. It reads the trace only, so no model rules on it.
+
+### One attempt per turn
+
+A run scores the model's first draft: `--max-attempts` defaults to 1. Above 1, the judge sends a rejected draft
+back with its feedback, so the kept draft is the model and the judge together, which is how the data-generation
+loop works and not what a benchmark should publish.
 
 ## How the tools reach the sandbox
 

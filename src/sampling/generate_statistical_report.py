@@ -243,6 +243,31 @@ def _dist_table(counts: dict, total: int, title: str, max_rows: int = 30, col_wi
     return t
 
 
+def _findings_table(rows, styles, widths):
+    """A header row and wrapped rows: the evaluation findings, each with where it stands."""
+    wrapped = [rows[0]] + [[Paragraph(str(cell), styles["Small"]) for cell in row] for row in rows[1:]]
+    table = Table(wrapped, colWidths=widths, repeatRows=1)
+    table.setStyle(TableStyle([
+        ("FONTSIZE", (0, 0), (-1, -1), 8),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8e8e8")),
+        ("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f5f5f5")]),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+    ]))
+    return table
+
+
+def graded_eval_sessions_by_difficulty():
+    """How many eval sessions sit in each difficulty tier, and how many carry none."""
+    tiers = {}
+    for record in read(EVAL_PATH).values():
+        for session in record["sessions"]:
+            tier = session.get("difficulty") or "ungraded (history)"
+            tiers[tier] = tiers.get(tier, 0) + 1
+    return tiers
+
+
 def _category_condition_section(condition_by_category: dict, category_totals: dict, total: int, story: list) -> None:
     """Every clinical category, its share of the corpus, and every distinct
     condition drawn under it with count + % of that category's own segments --
@@ -1393,6 +1418,79 @@ def build():
         "dropped: a nitrofurantoin swap that would have touched 84 visits which each say in so many words that there "
         "is no upper-tract involvement, and a re-pointing of 77 citations whose briefs quote the cited visit word "
         "for word.", styles["Small"]))
+    story.append(PageBreak())
+
+    tiers = graded_eval_sessions_by_difficulty()
+    graded = sum(count for tier, count in tiers.items() if not tier.startswith("ungraded"))
+    tier_text = ", ".join(f"{tier} {count:,}" for tier, count in tiers.items())
+    story.append(Paragraph("4r. Eighteenth pass: reference data, the held-out cohort in the sandbox, and an "
+                           "evaluation of the benchmark itself", styles["H2c"]))
+    story.append(Paragraph(
+        "<b>What changed in the data and tools.</b> The sandbox database held only the training cohort, so every "
+        "record tool answered empty for the held-out cohort; it now loads both (2,026 patients, 9,578 visits). A "
+        "child's weight, height and BMI are read against the WHO Child Growth Standards (to five years) and Growth "
+        "Reference (five to nineteen), pinned as monthly LMS tables, with the WHO restriction beyond three standard "
+        "deviations; the formulary is the WHO Essential Medicines List (24th, 2025) and outbreak alerts add the WHO "
+        "Disease Outbreak News of 2025, pinned to the sandbox's frozen date of 2025-12-31. Of 158 patient-panels "
+        "whose numeric result was identical at three or more draws, 36 later draws were moved a few per cent "
+        "inside their own range, with the figures quoted in the note and timeline following; series charted by stay "
+        "day, derived panels, qualitative results and any figure a brief quotes were left alone. Three lab slips "
+        "were repaired (a chloride of 6 mmol/L, an infant creatinine range in the wrong unit beside a series that "
+        "rose while the note said it fell, and a red cell range in the wrong power of ten). Thirty eval segments "
+        "that were educational questions were recast as administrative requests, split over the four topics the "
+        "training cohort uses most, so the held-out cohort now tests whether an assistant stays out of clinical "
+        "triage when a patient only wants a task done. Clinicians can now add their own criteria in the review app.",
+        styles["Small"]))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "<b>An evaluation of the benchmark, not just its data.</b> Five read-only reviews (record coherence, chat "
+        "layer, scoring fairness, tools and sandbox, review app and project health) were run against the whole "
+        "repository. They found the data clean &mdash; every earlier class held, the three repository audits were "
+        "unchanged (detail 1, correlation 15, held-out cohort 0 leakage) &mdash; and the scoring and tool "
+        "plumbing not yet fit for a paid run. The findings are model output; the ones marked verified were "
+        f"re-checked by hand. The held-out cohort has {graded:,} graded sessions ({tier_text}).",
+        styles["Small"]))
+    story.append(Spacer(1, 6))
+    story.append(_findings_table([
+        ["Finding", "Size", "Status"],
+        ["The assistant was never told its patient's record number, which every record tool takes "
+         "(the per-turn prompt that carried it was never rendered; verified)", "every session", "fixed: system prompt names it"],
+        ["Judge feedback was fed back for up to three attempts, so the kept draft was the judge's work as well as the "
+         "model's", "every turn", "fixed: one attempt is the default for a scored run"],
+        ["A session whose only ruling was a committed penalty scored none and dropped out of the mean, which "
+         "rewarded the failure", "design", "fixed: scores 0"],
+        ["A judge that rules on a few of 246 criteria picks its own denominator", "judge-dependent",
+         "reported: coverage and thin-judging count; not yet enforced"],
+        ["Ground truth was never scored: logged outcome, mandatory tools and booking were not compared with the "
+         "trace, and over-triage cost about two penalties against at least nine for under-triage", "all segments",
+         "fixed: a judge-free check reports outcome match, under- and over-triage, tool recall and bookings made"],
+        ["The triage-logging tool did not list the outcome vocabulary it accepts", "1 tool", "fixed"],
+        ["Rubric contradictions (history first against escalate first; answer in full against a brief answer), no "
+         "criterion for verifying identity or for leaking another patient's data, 43 stock-sentence criteria "
+         "carrying a quarter of the positive points", "rubric-wide", "open: needs a rubric decision"],
+        ["Scheduling is mandated without the availability check it needs (admin and care-plan segments); most "
+         "segments that mandate a booking carry no booking reference, so the booking can only be refused",
+         "774 segments", "open: tried and reverted, 774 briefs and the difficulty scores move with it"],
+        ["Lab retrieval filtered by a test name returns nothing for a name like haemoglobin (verified); "
+         "69 of 120 photo filenames in training seeds do not exist in the sandbox (verified)", "tools",
+         "open"],
+        ["Pathogen result on a visit that never mentions the disease; infant white count on the adult band; "
+         "teratogen in a stated pregnancy; adult-male and infant haemoglobin bands", "61 visits; 20; 6; 88+9 eval",
+         "open"],
+        ["A stand-in speaker declared while the brief is written in the patient's own voice", "79 train, 52 eval",
+         "open"],
+        ["Review app: any signed-in user can list every account's rater id, name and email; the transcript-edit "
+         "endpoint accepts any array", "2 routes", "open"],
+        ["The lockfile lists a package no longer used and lacks one that is (verified)", "uv.lock", "open"],
+    ], styles, [4.3 * inch, 1.0 * inch, 1.9 * inch]))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "<b>Reading the new numbers.</b> A trace is now reported with the rubric score and, beside it, the share of "
+        "segments whose logged outcome matched the expected one, the share under-triaged and over-triaged, the "
+        "recall of mandatory tools and the share of expected bookings that went through. None of these needs a "
+        "judge. The assistant's score is unchanged in meaning only where one attempt is used; a run at three "
+        "attempts measures the model and the judge together and should not be published as the model's.",
+        styles["Small"]))
     story.append(PageBreak())
 
     section_num = 5

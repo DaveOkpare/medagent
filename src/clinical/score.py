@@ -18,7 +18,9 @@ is the sum of the positive weights of the applicable criteria, which is what a p
 have earned. The score is `earned / available` clipped to [0, 1], the convention HealthBench uses, so
 two sessions with different applicable criteria are comparable and a session that earns every positive
 and commits one penalty scores below 1. A session with no applicable positive criterion has nothing to
-score against and gets `None`, which an average skips rather than reading as zero.
+score against and gets `None`, which an average skips rather than reading as zero, unless it was charged
+a penalty: a session whose only ruling is a committed penalty earned nothing and lost something, so it
+scores 0 and is not dropped from the mean, which would reward the failure.
 
 The candidate criteria are the generic file for the side, the theme file's list for each discussion type
 the session covers, and the session's own set where one has been generated. The assistant's turns are
@@ -88,6 +90,13 @@ class SideScore:
     inapplicable: Tuple[str, ...]
     unjudged: Tuple[str, ...]
     unknown: Tuple[str, ...]
+
+    @property
+    def coverage(self) -> Optional[float]:
+        """The share of offered criteria the judge ruled on at all, or `None` if none were offered."""
+        ruled_on = len(self.met) + len(self.missed) + len(self.inapplicable)
+        offered = ruled_on + len(self.unjudged)
+        return ruled_on / offered if offered else None
 
 
 def _the_criteria_in(path: Path) -> List[RubricCriterion]:
@@ -162,6 +171,13 @@ def _pooled(verdicts: Iterable[RubricVerdict]) -> Dict[str, Optional[bool]]:
     return pooled
 
 
+def _score_of(earned: int, available: int) -> Optional[float]:
+    """`earned / available` clipped to [0, 1]; 0 for a penalty with nothing to earn; else `None`."""
+    if available:
+        return min(MOST_SCORE, max(LEAST_SCORE, earned / available))
+    return LEAST_SCORE if earned < 0 else None
+
+
 def score_side(verdicts: Iterable[RubricVerdict], criteria: Mapping[str, RubricCriterion]) -> SideScore:
     """Score one participant's verdicts against the criteria they were offered.
 
@@ -178,8 +194,7 @@ def score_side(verdicts: Iterable[RubricVerdict], criteria: Mapping[str, RubricC
     earned = sum(criteria[cid].weight for cid in met)
     available = sum(criteria[cid].weight for cid in applicable if criteria[cid].weight > 0)
     return SideScore(
-        earned=earned, available=available,
-        score=min(MOST_SCORE, max(LEAST_SCORE, earned / available)) if available else None,
+        earned=earned, available=available, score=_score_of(earned, available),
         met=met, missed=tuple(sorted(set(applicable) - set(met))),
         inapplicable=tuple(sorted(cid for cid, met_ in pooled.items() if met_ is None and cid in criteria)),
         unjudged=tuple(sorted(set(criteria) - set(pooled))),

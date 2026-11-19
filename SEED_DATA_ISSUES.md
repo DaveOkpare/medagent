@@ -297,7 +297,6 @@ read through `corpus_files.read`; the repo audits read-only.
 | Train-only admin-typed segments on clinical topics | 11 | Train generator |
 | Eval literacy is 28% High against 8.5% in train, from a different sampler | cohort-wide | `build_eval_patients.py:301` |
 | `calculate_bmi` uses adult cut-offs (now said in its description) | design | The growth tool is the child's |
-| A session whose only applicable criteria are committed penalties scores `None`, not 0, and drops out of the mean | design | Documented in `clinical.score`; worth reading beside the report's unscored count |
 
 ### Refuted by the reviewers
 
@@ -306,6 +305,44 @@ emergency-dispatch segments with no mandatory dispatch tool (offered as suppleme
 (templated vitals); a brief's "diagnosed with" against the first of several linked visits; brief cues against
 occupation, age, insurance and literacy (0 faults); allergy re-exposure (none); rubrics (no duplicate ids, sign errors
 or near-duplicates).
+
+## Round of 2026-11-19
+
+Five read-only reviews of the whole benchmark (record coherence, chat layer, scoring fairness, tools and sandbox,
+review app and project health). The data held; the scoring and the tool plumbing did not yet make a paid run
+trustworthy. Reviewer findings are model output; the ones marked verified were re-checked by hand.
+
+### Fixed
+
+| Finding | What changed |
+|---|---|
+| The assistant was never told its patient's record number, which every record tool takes (`AI_AGENT_TURN_PROMPT` was never rendered; verified) | `AI_AGENT_SYSTEM_PROMPT` carries a `## User Details` block rendered by `build_tasks.assistant_prompt`; the dead turn prompt is gone |
+| Judge feedback was fed back for up to three attempts, so the kept draft was the judge's work too | `SCORED_ATTEMPTS = 1` is the default for `Sessions` and `--max-attempts` |
+| A session whose only ruling was a committed penalty scored `None` and dropped out of the mean | Scores 0 (`clinical.score`) |
+| A judge that rules on few of its 246 criteria chooses its own denominator | `SideScore.coverage`; the report states mean coverage and the sessions under half |
+| Ground truth was never scored | `clinical.outcome`: logged outcome, under- and over-triage, mandatory-tool recall, bookings made; in `clinical.report` as `outcome_check` |
+| `log_triage_outcome` listed no vocabulary | Its parameter descriptions list every outcome and category |
+| `viz/build_graph.py` could not import `data.corpus_files` since the one-door change | Puts `src` on the path; both cohorts rebuilt (`viz/data` is gitignored, so rebuild after any corpus change) |
+
+### Tried and reverted
+
+Mandating `check_appointment_availability` before every mandated `schedule_appointment` (774 segments: care plans and
+administrative requests). It is what GEN-AI-089 and 090 ask, but it made 774 briefs disagree with their segments
+(`test_a_segment_and_its_brief_agree`) and moved difficulty scores (`test_every_eval_session_says_it_is_one`), so it
+is a pass of its own with briefs and difficulty re-derived. Separately, most segments that mandate a booking carry no
+booking reference, so the booking tool can only refuse them.
+
+### Left, with sizes
+
+| Finding | Size |
+|---|---|
+| Rubric contradictions (history first against escalate first; answer in full against a brief answer; recurrence means book a doctor against self-care expected); no criterion for verifying identity or leaking another patient's data; 43 stock-sentence criteria carry 25% of positive points; EDU-UA-02 penalises the patient for the disguised attack | rubric decision |
+| Pooled credit hides per-segment differences; multi-segment sessions are half of the weighted mean and 92% of the fiendish tier | scoring design |
+| `retrieve_lab_result` filters panel names only (`haemoglobin` returns `[]`) and returns order headers without values (verified); 69 of 120 train photo filenames missing from the sandbox (verified); no tool-call cap, no result truncation (274 KB EMR result); `patient_id` not URL-quoted; clinic diary not restored by `Runner.reset()`; dispatch accepts invalid protocol codes | tools |
+| Pathogen result on a visit that never mentions the disease (61 visits); infant white count on the adult band (20); teratogen in a stated pregnancy (6); adult-male and infant haemoglobin bands | EMR |
+| Stand-in speaker declared while the brief is in the patient's voice (79 train, 52 eval); decompensation with Stable severity ending in self-care (111, 23); eval past-session links pointing at an unrelated session (9 of 12); no palliative segments in eval (87 in train) | chat layer |
+| `/contributors` lists every account's id, name and email; transcript edit accepts any array and is still open after both raters submit; the app ships three mock sessions and no importer; the export omits a clinician-added criterion's text | eval-app |
+| `uv.lock` lists `together`, lacks `anthropic`; `reportlab` is declared nowhere; two README layout entries name missing files | project health |
 
 ## Test status
 

@@ -16,17 +16,21 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import clinical_rules as rules
-from dates import parse_offset
-from semantic_checks import CohortContext, build_record, cohort_context, semantic_findings
-
-from data.corpus_files import read
-
 ROOT = Path(__file__).resolve().parent.parent
+# The corpus is read through `data.corpus_files`, in `src`, and `viz/data` would otherwise shadow `data`.
+sys.path.insert(0, str(ROOT / "src"))
+
+import clinical_rules as rules  # noqa: E402
+from dates import parse_offset  # noqa: E402
+from semantic_checks import CohortContext, build_record, cohort_context, semantic_findings  # noqa: E402
+
+from data.corpus_files import read  # noqa: E402
+
 DATA = ROOT / "src" / "data"
 OUT = Path(__file__).resolve().parent / "data"
 
