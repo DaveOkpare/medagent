@@ -89,3 +89,20 @@ clinic diary is reset for it before a run so a replay sees the diary the first r
 referral has no diary, and the tools say so. The sandbox answers a refusal (a lost slot, a placeholder
 address) as data the assistant has to act on, not as an error.
 
+### Where the reference answers come from
+
+Four tools answer from public WHO material held as pinned snapshots in `src/data/`, never fetched at run time,
+so a benchmark is run against the same tables however often it is run:
+
+| Tool | Source | File | Built by |
+|---|---|---|---|
+| `calculate_growth_percentile` | WHO Child Growth Standards (0-5 y) and Growth Reference (5-19 y): the LMS parameters of weight-for-age (to 10 y), length/height-for-age and BMI-for-age, by sex, monthly. With the child's sex it gives a z-score, percentile and clinical band; with a height it adds height-for-age and BMI-for-age. Without a sex it falls back to a ratio against the sex-averaged median and says so. | `who_growth_lms.json` | `jobs/fetch_who_growth_tables.py` |
+| `lookup_medication_formulary` | WHO Model List of Essential Medicines, 24th list (2025): dosage forms and strengths, beside how the drug is prescribed in this record | `who_essential_medicines.json` | `jobs/build_essential_medicines.py` (needs `pdfplumber`, a one-off, not a project dependency) |
+| `get_outbreak_alert` | WHO Disease Outbreak News of 2025, the year up to the sandbox's clock: items naming the patient's country, the African region or the world, beside the cases the record itself holds | `who_outbreak_news.json` | `jobs/build_outbreak_news.py` |
+| `check_drug_interaction` | A curated list of 68 dangerous pairs; a drug it knows nothing about is reported, never cleared | `data/clinical_reference.py` | by hand |
+
+WHO's file servers serve an ordinary download and refuse a script that gives itself another client's name, so
+the build jobs read files you download (`fetch_who_growth_tables.py --urls` lists them; the other two give the
+`curl` in their docstrings). The formulary is not a dose for a patient, and the Essential Medicines List is a
+list of what to stock, not of what a clinician must prescribe.
+

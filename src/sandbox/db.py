@@ -1,5 +1,6 @@
 """
-SQLModel storage for data/patients.json and data/emr.json.
+SQLModel storage for the train and eval cohorts: data/patients.json and emr.json, patient_eval.json and
+emr_eval.json.
 
 schema/patients.py and schema/EMR.py stay the validation source of truth: rows are
 built from validated Pydantic objects, since SQLModel does not validate table=True
@@ -34,6 +35,7 @@ from sqlalchemy import JSON, Column, UniqueConstraint, func
 from sqlmodel import Field, Relationship, Session, SQLModel, create_engine, select
 
 from data import emr_store, media_findings_store, past_session_summaries_store, patients_store
+from data.corpus_files import DATA_DIR, read
 from schema.base import (
     AcuityLevel,
     ComorbidityBurden,
@@ -592,9 +594,22 @@ def _emr_row(event: EMRTimelineEventModel, patient: Patient, cache: dict, anchor
     return row
 
 
+EVAL_PATIENTS_FILE, EVAL_EMR_FILE = "patient_eval.json", "emr_eval.json"
+
+
+def _every_patient() -> list:
+    """Both cohorts' patients: the held-out cohort's tools reach this service as well as the train one's."""
+    return patients_store.load_patients() + read(DATA_DIR / EVAL_PATIENTS_FILE)
+
+
+def _every_chart() -> dict:
+    """Both cohorts' records, by record number."""
+    return {**emr_store.load_emr(), **read(DATA_DIR / EVAL_EMR_FILE)}
+
+
 def load_patients(session: Session, anchor: datetime = ANCHOR) -> int:
-    """Validates against PatientBiodata, then inserts. Returns rows read."""
-    raw = patients_store.load_patients()
+    """Validates against PatientBiodata, then inserts both cohorts. Returns rows read."""
+    raw = _every_patient()
     conditions: dict = {}
     for record in raw:
         session.add(_patient_row(PatientBiodata.model_validate(record), conditions, anchor))
@@ -608,7 +623,7 @@ def load_emr(session: Session, anchor: datetime = ANCHOR) -> int:
     patients = {p.mrn_no: p for p in session.exec(select(Patient)).all()}
     cache: dict = {}
     count = 0
-    for mrn_no, events in emr_store.load_emr().items():
+    for mrn_no, events in _every_chart().items():
         for event in events:
             session.add(_emr_row(EMRTimelineEventModel.model_validate(event), patients[mrn_no], cache, anchor))
             count += 1

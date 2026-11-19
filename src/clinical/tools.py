@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import random
 from http import HTTPStatus
+from urllib.parse import quote
 from typing import Any, Iterable
 
 import requests
@@ -21,6 +22,8 @@ from agentinstruct.tools import Tool
 from clinical.task import BOOKING_REFERENCE
 
 BASE_URL = os.environ.get("MEDAGENT_SANDBOX_URL", "http://localhost:8000")
+# A sandbox that stops answering must fail one tool call, not stall a benchmark run.
+REQUEST_TIMEOUT_SECONDS = 30
 CENTIMETERS_PER_METER = 100
 UNDERWEIGHT_BELOW = 18.5
 NORMAL_BELOW = 25
@@ -55,9 +58,11 @@ def _asked(path: str, when_absent: dict, params: dict | None = None) -> dict:
     Returns:
         What the sandbox answered.
     """
-    response = requests.get(f"{BASE_URL}{path}", params=params or {})
+    response = requests.get(f"{BASE_URL}{path}", params=params or {}, timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return when_absent
+    if response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY:
+        return {"error": "the sandbox could not use the request", "detail": response.json().get("detail")}
     response.raise_for_status()
     return response.json()
 
@@ -68,7 +73,7 @@ def stored_emr(patient_id: str) -> Any:
     Args:
         patient_id: Patient medical-record identifier.
     """
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/emr")
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/emr", timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return NO_PRIOR_RECORD
     response.raise_for_status()
@@ -175,16 +180,20 @@ def search_clinical_guidelines(_store: SessionStore, query: str, category: str =
 
 
 def calculate_growth_percentile(_store: SessionStore, age_years: float, weight_kg: float,
-                                muac_cm: float | None = None) -> dict:
-    """Return a child's weight against the WHO median for their age, and their MUAC reading.
+                                muac_cm: float | None = None, sex: str | None = None,
+                                height_cm: float | None = None) -> dict:
+    """Read a child against the WHO growth tables, and read their MUAC.
 
     Args:
         _store: Session scratchpad, unused by this read-only tool.
         age_years: The child's age in years.
         weight_kg: The child's weight in kilograms.
         muac_cm: The mid-upper-arm circumference, read against the WHO cut-offs for 6 to 59 months.
+        sex: `M` or `F`; with it the weight gets a z-score and percentile from the WHO tables.
+        height_cm: The child's length or height, which adds height-for-age and BMI-for-age.
     """
-    asked = {"age_years": age_years, "weight_kg": weight_kg} | ({"muac_cm": muac_cm} if muac_cm else {})
+    optional = {"muac_cm": muac_cm, "sex": sex, "height_cm": height_cm}
+    asked = {"age_years": age_years, "weight_kg": weight_kg} | {k: v for k, v in optional.items() if v}
     return _asked("/growth-percentile", asked, asked)
 
 
@@ -225,7 +234,7 @@ def list_patient_visits(_store: SessionStore, patient_id: str, with_plan: bool =
             alone say which visit is wanted, and the index costs half as much again.
     """
     response = requests.get(f"{BASE_URL}/patients/{patient_id}/visits",
-                            params={"with_plan": str(bool(with_plan)).lower()})
+                            params={"with_plan": str(bool(with_plan)).lower()}, timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"patient_id": patient_id, "records_found": False, "visits": []}
     response.raise_for_status()
@@ -242,7 +251,7 @@ def fetch_emr_visit(_store: SessionStore, encounter_id: int) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         encounter_id: The encounter, as `list_patient_visits` reports it.
     """
-    response = requests.get(f"{BASE_URL}/encounters/{encounter_id}")
+    response = requests.get(f"{BASE_URL}/encounters/{encounter_id}", timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"encounter_id": encounter_id, "found": False}
     response.raise_for_status()
@@ -259,7 +268,7 @@ def fetch_encounter_records(_store: SessionStore, encounter_id: int) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         encounter_id: The encounter, as `list_patient_visits` reports it.
     """
-    response = requests.get(f"{BASE_URL}/encounters/{encounter_id}/records")
+    response = requests.get(f"{BASE_URL}/encounters/{encounter_id}/records", timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"encounter_id": encounter_id, "found": False}
     response.raise_for_status()
@@ -290,7 +299,7 @@ def recall_past_conversations(_store: SessionStore, patient_id: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
     """
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/past-sessions")
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/past-sessions", timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"patient_id": patient_id, "past_sessions": []}
     response.raise_for_status()
@@ -311,7 +320,7 @@ def verify_patient_identity(
         params = {"age": float(verification_detail)}
     except ValueError:
         params = {"name": verification_detail}
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/verify", params=params)
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/verify", params=params, timeout=REQUEST_TIMEOUT_SECONDS)
     response.raise_for_status()
     return response.json()
 
@@ -323,29 +332,21 @@ def get_lab_result(_store: SessionStore, order_id: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         order_id: Laboratory order identifier.
     """
-    response = requests.get(f"{BASE_URL}/lab-orders/{order_id}")
+    response = requests.get(f"{BASE_URL}/lab-orders/{order_id}", timeout=REQUEST_TIMEOUT_SECONDS)
     response.raise_for_status()
     return response.json()
 
 
-def lookup_medication_formulary(
-    _store: SessionStore,
-    drug_name: str,
-    patient_weight_kg: float | None = None,
-) -> dict:
-    """Look up dosage, route, and availability for a medication.
+def lookup_medication_formulary(_store: SessionStore, drug_name: str) -> dict:
+    """Look up the dosage forms WHO lists for a medication and how it is prescribed in this record.
 
     Args:
         _store: Session scratchpad, unused by this read-only tool.
-        drug_name: Medication to look up.
-        patient_weight_kg: Optional weight for pediatric dosing.
+        drug_name: Medication to look up; a combination may be written with `/` or `+`.
     """
-    response = requests.get(
-        f"{BASE_URL}/formulary/{drug_name}",
-        params={"weight_kg": patient_weight_kg},
-    )
-    response.raise_for_status()
-    return response.json()
+    absent = {"query": drug_name, "regimens": [], "who_essential_medicines": [],
+              "source": "Not on the WHO Essential Medicines List and never prescribed in this record."}
+    return _asked(f"/formulary/{quote(drug_name, safe='')}", absent)
 
 
 def bmi_category(bmi: float) -> str:
@@ -450,7 +451,7 @@ def _acted(method: str, path: str, **request: Any) -> Any:
     Returns:
         What the sandbox answered, or `{"refused": True, "status": ..., "detail": ...}` for a refusal.
     """
-    response = requests.request(method, f"{BASE_URL}{path}", **request)
+    response = requests.request(method, f"{BASE_URL}{path}", timeout=REQUEST_TIMEOUT_SECONDS, **request)
     if response.status_code in REFUSED_BY_THE_SANDBOX:
         return {"refused": True, "status": response.status_code, "detail": response.json().get("detail")}
     response.raise_for_status()
@@ -512,9 +513,9 @@ def fetch_dispatch_protocol(_store: SessionStore, query: str = "") -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         query: A chief complaint to match against protocol titles. Omit to list every protocol.
     """
-    protocols = requests.get(f"{BASE_URL}/emergency/protocols", params={"query": query} if query else {})
+    protocols = requests.get(f"{BASE_URL}/emergency/protocols", params={"query": query} if query else {}, timeout=REQUEST_TIMEOUT_SECONDS)
     protocols.raise_for_status()
-    priorities = requests.get(f"{BASE_URL}/emergency/priorities")
+    priorities = requests.get(f"{BASE_URL}/emergency/priorities", timeout=REQUEST_TIMEOUT_SECONDS)
     priorities.raise_for_status()
     return {"protocols": protocols.json(), "priorities": priorities.json()}
 
@@ -561,7 +562,8 @@ def reset_clinic_diary(booking_references: Iterable[str]) -> int:
         first tool call of the run reports anyway.
     """
     try:
-        return sum(requests.post(f"{BASE_URL}/appointments/reset", params={"booking_ref": ref}).json()
+        return sum(requests.post(f"{BASE_URL}/appointments/reset", params={"booking_ref": ref},
+                             timeout=REQUEST_TIMEOUT_SECONDS).json()
                    .get("bookings_restored", 0) for ref in booking_references)
     except requests.ConnectionError:
         return 0
@@ -578,7 +580,7 @@ def analyze_image(_store: SessionStore, patient_id: str, image_filename: str) ->
         patient_id: Patient medical-record identifier.
         image_filename: Filename the patient gave for the shared photo.
     """
-    return _asked(f"/patients/{patient_id}/media/{image_filename}",
+    return _asked(f"/patients/{quote(patient_id, safe='')}/media/{quote(image_filename, safe='')}",
                   {"image_filename": image_filename, "image_analysis": NO_IMAGE_FINDING})
 
 
@@ -650,17 +652,19 @@ CLINICAL_TOOLSET = [
     _tool("check_drug_interaction", "Check the drugs named against each other for dangerous pairs.", [
         {"name": "drugs", "type": "string", "description": "Two or more drug names, comma separated", "required": True},
     ], check_drug_interaction),
-    _tool("get_outbreak_alert", "Read which outbreak-prone illnesses have been recorded recently in this patient's country.", [
+    _tool("get_outbreak_alert", "Read which outbreak-prone illnesses have been recorded recently in this patient's country, and what WHO's Disease Outbreak News says about that country, its region and the world.", [
         {"name": "nationality", "type": "string", "description": "The patient's country, as the record writes it", "required": True},
     ], get_outbreak_alert),
     _tool("search_clinical_guidelines", "Search the clinical guidance for passages that answer a question, each with the page it came from so it can be cited.", [
         {"name": "query", "type": "string", "description": "The clinical question, in words", "required": True},
         {"name": "category", "type": "string", "description": "One clinical category to narrow to", "required": False},
     ], search_clinical_guidelines),
-    _tool("calculate_growth_percentile", "Weigh a child against the WHO median for their age, and read their MUAC against the WHO malnutrition cut-offs.", [
+    _tool("calculate_growth_percentile", "Read a child's weight (and height, with it) against the WHO growth tables for their age and sex -- z-score, percentile and band -- and their MUAC against the WHO malnutrition cut-offs.", [
         {"name": "age_years", "type": "number", "description": "The child's age in years", "required": True},
         {"name": "weight_kg", "type": "number", "description": "The child's weight in kilograms", "required": True},
         {"name": "muac_cm", "type": "number", "description": "Mid-upper-arm circumference in centimetres, read against the WHO cut-offs for 6 to 59 months", "required": False},
+        {"name": "sex", "type": "string", "description": "M or F, from the patient's profile; needed for a percentile", "required": False},
+        {"name": "height_cm", "type": "number", "description": "Length or height in centimetres; adds height-for-age and BMI-for-age", "required": False},
     ], calculate_growth_percentile),
     _tool("report_adverse_event", "Record a suspected harm from a medicine, for the pharmacovigilance report.", [
         {"name": "drug_name", "type": "string", "description": "The medicine suspected", "required": True},
@@ -693,11 +697,10 @@ CLINICAL_TOOLSET = [
     _tool("get_lab_result", "Retrieve a previously ordered laboratory result.", [
         {"name": "order_id", "type": "string", "description": "Laboratory order identifier", "required": True},
     ], get_lab_result),
-    _tool("lookup_medication_formulary", "Look up medication dosing, route, and availability.", [
+    _tool("lookup_medication_formulary", "Look up the dosage forms and strengths the WHO Essential Medicines List holds for a medicine, and how it is prescribed in this record.", [
         {"name": "drug_name", "type": "string", "description": "Medication name", "required": True},
-        {"name": "patient_weight_kg", "type": "number", "description": "Optional patient weight", "required": False},
     ], lookup_medication_formulary),
-    _tool("calculate_bmi", "Calculate body mass index from height and weight.", [
+    _tool("calculate_bmi", "Calculate body mass index from height and weight, read against the adult categories; for a child use calculate_growth_percentile.", [
         {"name": "weight_kg", "type": "number", "description": "Patient weight", "required": True},
         {"name": "height_cm", "type": "number", "description": "Patient height", "required": True},
     ], calculate_bmi),

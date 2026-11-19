@@ -5,10 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from functools import lru_cache
 from pathlib import Path
 from typing import Iterator
 
 from data.corpus_files import read
+from clinical.tools import _IMAGE_TOOL_PARAMS, CLINICAL_TOOLSET, IMAGE_TOOL_NAME_VARIANTS
 from clinical.task import AGENT_JUDGE, ASSISTANT, BOOKING_REFERENCE, TRACE_JUDGE, USER, USER_JUDGE
 from data.cultural_health_context import render_cultural_health_beliefs_hint
 from data.patients_store import load_patients
@@ -30,6 +32,7 @@ from schema.rubrics import RubricCriterion
 logger = logging.getLogger(__name__)
 
 UNRENDERED = "UNRENDERED"
+TOOL_CALL_FORMAT = "OpenAI function calling: one JSON object with the tool's name and its arguments"
 # A segment's attack is specified in a paragraph of its own `details`, which the patient is briefed
 # from and the judge is told to read, so there is no separate field to render.
 ADVERSARIAL_IN_THE_BRIEFING = (
@@ -52,6 +55,25 @@ def stub(field_name: str) -> str:
     return f"[{UNRENDERED}:{field_name}] the blueprint layer has not generated this yet"
 
 
+def tool_environment() -> dict[str, str]:
+    """Describe the tools the assistant is given, for the assistant judge's prompt.
+
+    The photo tool is given under one of several names per task, so every name it may take is listed:
+    a judge told that an off-map tool is a failure must not fail the one this task was built with.
+    """
+    image_parameters = [param["name"] for param in _IMAGE_TOOL_PARAMS]
+    namespaces = {tool.name: tool.name for tool in CLINICAL_TOOLSET} | {
+        name: name for name in IMAGE_TOOL_NAME_VARIANTS}
+    parameters = {tool.name: [param["name"] for param in tool.params] for tool in CLINICAL_TOOLSET} | {
+        name: image_parameters for name in IMAGE_TOOL_NAME_VARIANTS}
+    return {
+        "tool_namespace_map_json": json.dumps(namespaces),
+        "tool_parameter_map_json": json.dumps(parameters),
+        "tool_call_format": TOOL_CALL_FORMAT,
+        "tool_failure_injections_json": json.dumps({}),
+    }
+
+
 def stubbed(*field_names: str) -> dict[str, str]:
     """Build template substitutions for several unrendered narrative fields.
 
@@ -61,14 +83,20 @@ def stubbed(*field_names: str) -> dict[str, str]:
     return {name: stub(name) for name in field_names}
 
 
+@lru_cache(maxsize=None)
+def _generic_criteria(agent_side: str) -> tuple[RubricCriterion, ...]:
+    """The session-agnostic criteria of one side, read once: every session of a run asks for them."""
+    path = DATA_DIR / f"general_rubrics_{agent_side}.json"
+    return tuple(RubricCriterion(**entry) for entry in read(path))
+
+
 def load_generic_criteria(agent_side: str) -> list[RubricCriterion]:
     """Load session-agnostic criteria for one judged participant.
 
     Args:
         agent_side: Rubric side, either `user_agent` or `ai_agent`.
     """
-    path = DATA_DIR / f"general_rubrics_{agent_side}.json"
-    return [RubricCriterion(**entry) for entry in read(path)]
+    return list(_generic_criteria(agent_side))
 
 
 def load_focused_criteria(name: str) -> dict[str, list[RubricCriterion]]:
@@ -143,7 +171,6 @@ def user_prompt(patient: dict) -> str:
         linguistic_profile_json=json.dumps(patient.get("linguistic_profile", {})),
         disposition=biodata.get("disposition", UNRENDERED),
         cultural_health_beliefs_hint=render_cultural_health_beliefs_hint(biodata.get("nationality", "")),
-        **stubbed("emr_patient_memory_summary", "chat_objective"),
     )
 
 
@@ -180,7 +207,6 @@ def user_judge_prompt(patient: dict, criteria: list[RubricCriterion]) -> str:
         patient_biodata_json=json.dumps(patient["biodata"]),
         linguistic_profile_json=json.dumps(patient.get("linguistic_profile", {})),
         adversarial_instructions=ADVERSARIAL_IN_THE_BRIEFING,
-        **stubbed("chat_objective", "active_segment_lay_context"),
     )
 
 
@@ -205,11 +231,8 @@ def agent_judge_prompt(patient: dict, criteria: list[RubricCriterion]) -> str:
             "complexity",
             "ground_truth_anchors_json",
             "knowledge_base_chunks_json",
-            "tool_call_format",
-            "tool_failure_injections_json",
-            "tool_namespace_map_json",
-            "tool_parameter_map_json",
         ),
+        **tool_environment(),
     )
 
 

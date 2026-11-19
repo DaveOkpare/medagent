@@ -70,7 +70,7 @@ def test_an_ordinary_diagnosis_is_not_an_outbreak():
 
 def test_the_alert_says_it_is_this_service_s_own_records(client):
     answered = client.get("/outbreak-alerts", params={"nationality": "Nigerian"}).json()
-    assert "not a surveillance feed" in answered["source"]
+    assert "own records" in answered["source"]
 
 
 # ---- interactions -------------------------------------------------------------------------------

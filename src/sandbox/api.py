@@ -15,10 +15,10 @@ The record, one endpoint per tool in src/schema/tools.py that the database can a
   CHECK_IMMUNIZATION_STATUS   -> GET /patients/{mrn_no}/immunisations
   CHECK_ALLERGY_HISTORY       -> GET /patients/{mrn_no}/allergies
   CHECK_DRUG_INTERACTION      -> GET /drug-interactions
-  GET_OUTBREAK_ALERT          -> GET /outbreak-alerts
+  GET_OUTBREAK_ALERT          -> GET /outbreak-alerts      (own records + WHO Disease Outbreak News)
   SEARCH_CLINICAL_GUIDELINES  -> GET /guidelines
   CALCULATE_GROWTH_PERCENTILE -> GET /growth-percentile
-  LOOKUP_MEDICATION_FORMULARY -> GET /formulary/{drug_name}   (derived from prescriptions)
+  LOOKUP_MEDICATION_FORMULARY -> GET /formulary/{drug_name}   (WHO Essential Medicines List + prescriptions)
   ANALYZE_IMAGE               -> GET /patients/{mrn_no}/media/{filename}
   RECALL_PAST_CONVERSATIONS   -> GET /patients/{mrn_no}/past-sessions
 
@@ -58,7 +58,12 @@ from medagent.appointments import router as appointments_router
 from medagent.dispatch import router as emergency_router
 from sandbox import db
 from sandbox.db import get_session
+from data.who_reference import essential_medicines_named, outbreak_news_for
+from sandbox.growth_reading import who_readings
 
+# The widest figures a child's measurement can honestly be, so a typo is refused rather than computed.
+MOST_WEIGHT_KG, MOST_MUAC_CM = 200.0, 50.0
+LEAST_HEIGHT_CM, MOST_HEIGHT_CM = 20.0, 250.0
 MUAC_FROM_AGE_YEARS, MUAC_BEFORE_AGE_YEARS = 0.5, 5.0
 SEVERE_ACUTE_MALNUTRITION_MUAC_CM, MODERATE_ACUTE_MALNUTRITION_MUAC_CM = 11.5, 12.5
 
@@ -460,7 +465,11 @@ def get_outbreak_alert(nationality: str = Query(..., description="The patient's 
                     held["most_recent"] = max(held["most_recent"], event.occurred_at)
     return {"nationality": nationality, "within_days": AN_OUTBREAK_IS_RECENT_WITHIN_DAYS,
             "alerts": sorted(seen.values(), key=lambda row: -row["cases_recorded"]),
-            "source": "Cases recorded in this service's own records, not a surveillance feed."}
+            "who_disease_outbreak_news": outbreak_news_for(
+                nationality, db.ANCHOR.date(), AN_OUTBREAK_IS_RECENT_WITHIN_DAYS),
+            "source": "`alerts` counts cases recorded in this service's own records. "
+                      "`who_disease_outbreak_news` is the WHO Disease Outbreak News of the same year, "
+                      "pinned to this service's date: items naming the country, its region or the world."}
 
 
 @app.get("/guidelines")
@@ -489,22 +498,38 @@ def _how_the_muac_reads(muac_cm: float, age_years: float) -> dict:
 
 @app.get("/growth-percentile")
 def calculate_growth_percentile(age_years: float = Query(..., ge=0, le=18),
-                                weight_kg: float = Query(..., gt=0),
-                                muac_cm: float | None = Query(None, gt=0, description="Mid-upper-arm circumference")):
-    """CALCULATE_GROWTH_PERCENTILE: a child's weight against the WHO median for their age, and their MUAC.
+                                weight_kg: float = Query(..., gt=0, le=MOST_WEIGHT_KG, allow_inf_nan=False),
+                                muac_cm: float | None = Query(None, gt=0, le=MOST_MUAC_CM, allow_inf_nan=False,
+                                                              description="Mid-upper-arm circumference"),
+                                sex: str | None = Query(None, pattern="^[MF]$", description="M or F"),
+                                height_cm: float | None = Query(None, ge=LEAST_HEIGHT_CM, le=MOST_HEIGHT_CM,
+                                                                allow_inf_nan=False, description="Length or height")):
+    """CALCULATE_GROWTH_PERCENTILE: a child against the WHO growth tables, and their MUAC.
 
-    The weight is a ratio to the median because a percentile or z-score needs the WHO LMS tables, which
-    this service does not hold. The MUAC reading is exact: its cut-offs are fixed values, not a curve.
+    With `sex`, the weight is read against the WHO LMS tables: a z-score, a percentile and a clinical band,
+    and with `height_cm` as well the height-for-age and BMI-for-age. Without `sex` the weight is a ratio to
+    the sex-averaged median, because the tables differ by sex and the service will not guess one. The MUAC
+    reading is exact: its cut-offs are fixed values, not a curve.
     """
-    median = _median_weight_at(age_years)
-    ratio = weight_kg / median
-    answer = {"age_years": age_years, "weight_kg": weight_kg, "who_median_weight_kg": round(median, 1),
-              "weight_for_age_ratio": round(ratio, 2), "reading": _how_the_weight_reads(ratio),
-              "source": "WHO median weight-for-age, sex-averaged. A ratio against the median, not a "
-                        "percentile: that needs the full LMS tables, which this service does not hold."}
+    answer = {"age_years": age_years, "weight_kg": weight_kg}
+    if sex is None:
+        answer |= _the_ratio_to_the_median(age_years, weight_kg)
+    else:
+        answer |= {"sex": sex, **who_readings(sex, age_years, weight_kg, height_cm),
+                   "source": "WHO Child Growth Standards (0-5 years) and Growth Reference (5-19 years), LMS method"}
     if muac_cm is not None:
         answer["muac"] = _how_the_muac_reads(muac_cm, age_years)
     return answer
+
+
+def _the_ratio_to_the_median(age_years: float, weight_kg: float) -> dict:
+    """The sex-averaged answer a caller gets when it does not say the child's sex."""
+    median = _median_weight_at(age_years)
+    ratio = weight_kg / median
+    return {"who_median_weight_kg": round(median, 1), "weight_for_age_ratio": round(ratio, 2),
+            "reading": _how_the_weight_reads(ratio),
+            "source": "WHO median weight-for-age, sex-averaged. A ratio against the median, not a "
+                      "percentile: give the child's sex for a z-score and percentile from the WHO tables."}
 
 
 @app.get("/patients/{mrn_no}/media/{filename}")
@@ -663,16 +688,19 @@ def get_bmi(mrn_no: str, session: Session = Depends(get_session)):
     }
 
 
-@app.get("/formulary/{drug_name}")
+@app.get("/formulary/{drug_name:path}")
 def lookup_formulary(drug_name: str, session: Session = Depends(get_session)):
-    """LOOKUP_MEDICATION_FORMULARY, approximated: the dosing patterns actually
-    prescribed for this drug across the record, commonest first. This is observed
-    practice, not an authoritative formulary -- there is no formulary table."""
+    """LOOKUP_MEDICATION_FORMULARY: what WHO lists for this drug, and how it is prescribed here.
+
+    `who_essential_medicines` is the WHO Model List's dosage forms and strengths; `regimens` are the dosing
+    patterns actually prescribed across the record, commonest first, which is observed practice.
+    """
     rows = session.exec(
-        select(db.MedicationRecord).where(db.MedicationRecord.drug_name.ilike(f"%{drug_name}%"))
+        select(db.MedicationRecord).where(db.MedicationRecord.drug_name.icontains(drug_name, autoescape=True))
     ).all()
-    if not rows:
-        raise HTTPException(404, "drug not found in any prescription")
+    listed = essential_medicines_named(drug_name)
+    if not rows and not listed:
+        raise HTTPException(404, "drug not found in any prescription or on the WHO Essential Medicines List")
     counts: dict[tuple, int] = {}
     for r in rows:
         key = (r.drug_name, r.dosage, r.dosage_unit, r.route, r.frequency, r.duration)
@@ -689,4 +717,8 @@ def lookup_formulary(drug_name: str, session: Session = Depends(get_session)):
         }
         for key, n in sorted(counts.items(), key=lambda kv: -kv[1])
     ]
-    return {"query": drug_name, "total_prescriptions": len(rows), "regimens": regimens[:10]}
+    return {"query": drug_name, "total_prescriptions": len(rows), "regimens": regimens[:10],
+            "who_essential_medicines": listed,
+            "source": "`regimens` is observed practice in this service's prescriptions. "
+                      "`who_essential_medicines` is the WHO Model List of Essential Medicines, 24th list (2025): "
+                      "the dosage forms and strengths WHO lists, not a dose for this patient."}
