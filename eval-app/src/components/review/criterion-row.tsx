@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import clsx from "clsx";
-import { MessageSquarePlus } from "lucide-react";
+import { Lock, MessageSquarePlus, Pencil, Trash2, UserPen } from "lucide-react";
 import type { RatingEntry, SessionCriterion, Verdict } from "@/lib/types";
 import { WeightBadge } from "./rubric-verdict-modal";
 
@@ -23,6 +23,45 @@ function verdictButtonClass(verdict: Verdict, selected: boolean, isPenalty: bool
   if (verdict === "met") return isPenalty ? "border-danger bg-danger text-white" : "border-ok bg-ok text-white";
   if (verdict === "not_met") return "border-ink-muted bg-ink-muted text-surface";
   return "border-dashed border-ink-faint bg-surface-2 text-ink";
+}
+
+function CustomBadge({ info }: { info: NonNullable<SessionCriterion["custom"]> }) {
+  return (
+    <span
+      className="chip py-0 text-[10px]"
+      title={info.mine ? "You added this criterion" : "Added by a clinician reviewing this session"}
+    >
+      <UserPen className="h-3 w-3" /> {info.mine ? "Added by you" : "Clinician-added"}
+    </span>
+  );
+}
+
+function CustomControls({
+  info,
+  onEdit,
+  onDelete,
+}: {
+  info: NonNullable<SessionCriterion["custom"]>;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  if (!info.editable) {
+    return (
+      <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-ink-faint">
+        <Lock className="h-3 w-3" /> {info.lockedReason}
+      </p>
+    );
+  }
+  return (
+    <div className="mt-1 flex gap-3 text-[11px] text-ink-muted">
+      <button type="button" tabIndex={-1} onClick={onEdit} className="inline-flex items-center gap-1 hover:text-accent">
+        <Pencil className="h-3 w-3" /> Edit
+      </button>
+      <button type="button" tabIndex={-1} onClick={onDelete} className="inline-flex items-center gap-1 hover:text-danger">
+        <Trash2 className="h-3 w-3" /> Delete
+      </button>
+    </div>
+  );
 }
 
 function CommentField({
@@ -71,6 +110,8 @@ export function CriterionRow({
   onVerdict,
   onComment,
   onNavigate,
+  onEdit,
+  onDelete,
 }: {
   criterion: SessionCriterion;
   entry: RatingEntry | undefined;
@@ -78,6 +119,8 @@ export function CriterionRow({
   onVerdict: (verdict: Verdict | null, advance: boolean) => void;
   onComment: (comment: string) => void;
   onNavigate: (direction: RowNavigation) => void;
+  onEdit: () => void;
+  onDelete: () => void;
 }) {
   const [commentOpen, setCommentOpen] = useState(false);
   const isPenalty = criterion.weight < 0;
@@ -127,12 +170,16 @@ export function CriterionRow({
                 Theme
               </span>
             )}
+            {criterion.custom && <CustomBadge info={criterion.custom} />}
           </div>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">{criterion.matchCriteria}</p>
           {isPenalty && (
             <p className="mt-1 text-[11px] text-danger">
               Penalty — mark <b>Met</b> only if this undesirable behaviour actually occurred.
             </p>
+          )}
+          {criterion.custom?.mine && !locked && (
+            <CustomControls info={criterion.custom} onEdit={onEdit} onDelete={onDelete} />
           )}
         </div>
 

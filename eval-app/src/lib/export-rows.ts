@@ -7,6 +7,8 @@
 import { scoreVerdicts } from "./scoring.ts";
 import type { Side, Verdict } from "./types.ts";
 
+export type ExportCriterionSource = "corpus" | "clinician";
+
 export interface RatingExportRow {
   session_id: string;
   mrn: string;
@@ -17,7 +19,13 @@ export interface RatingExportRow {
   verdict: Verdict;
   comment: string;
   submitted_at: string;
+  /** "clinician" for a criterion a rater added during review. */
+  source: ExportCriterionSource;
+  /** Anonymised rater id of the author of a clinician criterion; empty otherwise. */
+  author_rater_id: string;
 }
+
+export type StoredRatingRow = Omit<RatingExportRow, "source" | "author_rater_id">;
 
 export interface ScoreExportRow {
   session_id: string;
@@ -40,6 +48,8 @@ export const RATING_COLUMNS: (keyof RatingExportRow)[] = [
   "verdict",
   "comment",
   "submitted_at",
+  "source",
+  "author_rater_id",
 ];
 
 export const SCORE_COLUMNS: (keyof ScoreExportRow)[] = [
@@ -51,6 +61,17 @@ export const SCORE_COLUMNS: (keyof ScoreExportRow)[] = [
   "available",
   "score",
 ];
+
+/** Flags each rating row with where its criterion came from, given the
+ * clinician-authored criteria of the sessions (criterion id -> author rater id). */
+export function flagCriterionSources(rows: StoredRatingRow[], authorByCriterionId: Map<string, string>): RatingExportRow[] {
+  return rows.map((row) => {
+    const author = authorByCriterionId.get(row.criterion_id);
+    return author === undefined
+      ? { ...row, source: "corpus", author_rater_id: "" }
+      : { ...row, source: "clinician", author_rater_id: author };
+  });
+}
 
 const SCORE_DECIMALS = 4;
 

@@ -408,7 +408,7 @@ export type Verdict = "met" | "not_met" | "na";
 /** Which of the two live agents a criterion judges. */
 export type Side = "assistant" | "patient";
 
-export type CriterionSource = "generic" | "theme";
+export type CriterionSource = "generic" | "theme" | "clinician";
 
 /** A criterion applicable to one session: from the generic list for its side
  * or from the theme list of one of the session's discussion types. */
@@ -417,6 +417,22 @@ export interface SessionCriterion extends RubricCriterion {
   source: CriterionSource;
   /** Discussion type that contributed this criterion; null for generic ones. */
   theme: string | null;
+  /** Present only on criteria a clinician added during review. */
+  custom?: CustomCriterionInfo;
+}
+
+/** Authorship and edit rights of a clinician-added criterion, from the
+ * viewer's point of view (see custom-criteria.ts). */
+export interface CustomCriterionInfo {
+  /** Anonymised id of the author; null unless the viewer is an admin. */
+  authorRaterId: string | null;
+  createdAt: string;
+  /** The viewer added it. */
+  mine: boolean;
+  /** The viewer may still edit or delete it. */
+  editable: boolean;
+  /** Why a criterion the viewer added is locked; null when editable. */
+  lockedReason: string | null;
 }
 
 export interface RatingEntry {

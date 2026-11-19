@@ -2,13 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
-import { CheckCircle2, Loader2, Lock } from "lucide-react";
+import { CheckCircle2, Loader2, Lock, Plus } from "lucide-react";
 import { formatCategory, groupBySideAndCategory, SIDES, SIDE_LABEL } from "@/lib/rubrics";
 import { formatScore, scoreVerdicts, type ScoreResult } from "@/lib/scoring";
 import type { SessionCriterion, Side } from "@/lib/types";
+import type { CustomCriterionInput } from "@/lib/custom-criteria";
+import { CriterionForm } from "./criterion-form";
 import { CriterionRow, type RowNavigation } from "./criterion-row";
 import { ModalShell } from "./rubric-verdict-modal";
 import type { RubricRatings } from "./use-rubric-ratings";
+import type { SessionCriteria } from "./use-session-criteria";
 
 type SideFilter = Side | "all";
 
@@ -48,11 +51,13 @@ function Toolbar({
   onSideFilter,
   unratedOnly,
   onUnratedOnly,
+  onAddCriterion,
 }: {
   sideFilter: SideFilter;
   onSideFilter: (filter: SideFilter) => void;
   unratedOnly: boolean;
   onUnratedOnly: (value: boolean) => void;
+  onAddCriterion: (() => void) | null;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-2">
@@ -75,6 +80,11 @@ function Toolbar({
         <input type="checkbox" checked={unratedOnly} onChange={(e) => onUnratedOnly(e.target.checked)} />
         Unrated only
       </label>
+      {onAddCriterion && (
+        <button type="button" className="btn-ghost h-8 px-2.5 text-xs" onClick={onAddCriterion}>
+          <Plus className="h-3.5 w-3.5" /> Add criterion
+        </button>
+      )}
       <p className="ml-auto hidden text-[11px] text-ink-faint lg:block">
         Keys on a row: <kbd>M</kbd> met · <kbd>N</kbd> not met · <kbd>A</kbd> n/a · <kbd>X</kbd> clear · <kbd>C</kbd>{" "}
         comment · <kbd>J</kbd>/<kbd>K</kbd> next/previous
@@ -133,17 +143,25 @@ function Footer({
 export function RubricMarkingModal({
   sessionId,
   raterId,
-  criteria,
+  themes,
+  sessionCriteria,
   rating,
   onClose,
 }: {
   sessionId: string;
   raterId: string;
-  criteria: SessionCriterion[];
+  /** The session's discussion types, offered as tags on a new criterion. */
+  themes: string[];
+  sessionCriteria: SessionCriteria;
   rating: RubricRatings;
   onClose: () => void;
 }) {
-  const { ratings, submittedAt, setVerdict, saveComment, submit } = rating;
+  const { criteria } = sessionCriteria;
+  const { ratings, submittedAt, setVerdict, saveComment, submit, forget } = rating;
+  const [formMode, setFormMode] = useState<"closed" | "adding">("closed");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const pendingFocusId = useRef<string | null>(null);
   const [sideFilter, setSideFilter] = useState<SideFilter>("all");
   const [unratedOnly, setUnratedOnly] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -180,7 +198,40 @@ export function RubricMarkingModal({
 
   useEffect(() => {
     focusRow(rowElements()[0]?.dataset.criterionId ?? null);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- focus the first row once, on open
+    // The other rater may have added criteria since the page loaded.
+    void sessionCriteria.refresh();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on open
+
+  useEffect(() => {
+    if (pendingFocusId.current === null) return;
+    focusRow(pendingFocusId.current);
+    pendingFocusId.current = null;
+  }, [criteria]); // eslint-disable-line react-hooks/exhaustive-deps -- focus runs after the new row renders
+
+  async function addCriterion(input: CustomCriterionInput) {
+    const created = await sessionCriteria.add(input);
+    setSideFilter("all");
+    setUnratedOnly(false);
+    pendingFocusId.current = created.id;
+    setFormMode("closed");
+  }
+
+  async function editCriterion(criterionId: string, input: CustomCriterionInput) {
+    await sessionCriteria.update(criterionId, input);
+    setEditingId(null);
+  }
+
+  async function deleteCriterion(criterion: SessionCriterion) {
+    if (!window.confirm("Delete this criterion and your rating of it?")) return;
+    setActionError(null);
+    try {
+      await sessionCriteria.remove(criterion.id);
+      forget(criterion.id);
+    } catch (e) {
+      setActionError(e instanceof Error ? e.message : "Request failed.");
+      await sessionCriteria.refresh();
+    }
+  }
 
   function navigate(criterionId: string, direction: RowNavigation) {
     focusRow(neighbourId(criterionId, direction === "next" ? 1 : -1));
@@ -196,7 +247,8 @@ export function RubricMarkingModal({
 
   async function onSubmit() {
     const message = `Submit your review of ${sessionId}? Your ${criteria.length} ratings are locked once submitted.`;
-    if (window.confirm(message)) await submit();
+    if (!window.confirm(message)) return;
+    if (!(await submit())) await sessionCriteria.refresh();
   }
 
   return (
@@ -226,9 +278,16 @@ export function RubricMarkingModal({
         onSideFilter={setSideFilter}
         unratedOnly={unratedOnly}
         onUnratedOnly={setUnratedOnly}
+        onAddCriterion={locked ? null : () => setFormMode("adding")}
       />
+      {formMode === "adding" && (
+        <div className="shrink-0 border-b border-border px-4 py-3">
+          <CriterionForm themes={themes} submitLabel="Add criterion" onSubmit={addCriterion} onCancel={() => setFormMode("closed")} />
+        </div>
+      )}
 
       <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+        {actionError && <p className="pt-2 text-xs text-danger">{actionError}</p>}
         {groups.length === 0 && (
           <p className="p-8 text-center text-sm text-ink-muted">
             {unratedOnly ? "Every criterion in this view is rated." : "No criteria apply to this session."}
@@ -245,17 +304,36 @@ export function RubricMarkingModal({
                   {formatCategory(category)} · {items.length}
                 </h4>
                 <ul className="space-y-2 py-2">
-                  {items.map((criterion) => (
-                    <CriterionRow
-                      key={criterion.id}
-                      criterion={criterion}
-                      entry={ratings[criterion.id]}
-                      locked={locked}
-                      onVerdict={(verdict, advance) => onVerdict(criterion.id, verdict, advance)}
-                      onComment={(comment) => saveComment(criterion.id, comment)}
-                      onNavigate={(direction) => navigate(criterion.id, direction)}
-                    />
-                  ))}
+                  {items.map((criterion) =>
+                    editingId === criterion.id ? (
+                      <li key={criterion.id}>
+                        <CriterionForm
+                          initial={{
+                            text: criterion.matchCriteria,
+                            side: criterion.side,
+                            weight: criterion.weight,
+                            theme: criterion.theme,
+                          }}
+                          themes={themes}
+                          submitLabel="Save changes"
+                          onSubmit={(input) => editCriterion(criterion.id, input)}
+                          onCancel={() => setEditingId(null)}
+                        />
+                      </li>
+                    ) : (
+                      <CriterionRow
+                        key={criterion.id}
+                        criterion={criterion}
+                        entry={ratings[criterion.id]}
+                        locked={locked}
+                        onVerdict={(verdict, advance) => onVerdict(criterion.id, verdict, advance)}
+                        onComment={(comment) => saveComment(criterion.id, comment)}
+                        onNavigate={(direction) => navigate(criterion.id, direction)}
+                        onEdit={() => setEditingId(criterion.id)}
+                        onDelete={() => void deleteCriterion(criterion)}
+                      />
+                    ),
+                  )}
                 </ul>
               </div>
             ))}

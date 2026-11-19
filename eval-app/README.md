@@ -57,6 +57,7 @@ module.
 | `sessions`           | transcript (turns as JSON), transcript review status, themes, seed rubrics              |
 | `assignments`        | (session, user) pairs; at most 2 per session                                            |
 | `ratings`            | one row per session x rater x criterion: verdict, comment, timestamps, rater id, and the side and weight at rating time |
+| `custom_criteria`, `custom_criterion_counters` | criteria raters add during review (see below), and the per-session counter behind their ids |
 | `rater_submissions`  | a rater's completed review of a session                                                 |
 
 The first registered account becomes admin (the rule is evaluated inside the
@@ -98,6 +99,32 @@ criterion's signed weight (a met negative-weight criterion is a penalty),
 clipped to [0, 1], or "no score" when available is 0. Unrated criteria are left
 out, so a partial rating shows the score so far.
 
+### Clinician-added criteria
+
+In the rubric window, **Add criterion** lets a rater add a criterion to the
+session: text (required, trimmed, 300 characters at most), side (`ai_agent` or
+`user_agent` in the API), an integer weight from -10 to 10 excluding 0 (the
+corpus scale: positive is desired behaviour, negative a penalty), and an
+optional tag from the session's own themes. It is stored on the session
+(`id` = `CUSTOM-<session>-<n>`, never reused, plus the author's rater id and
+`created_at`), so both raters mark the same list. It is marked, scored and
+required for submit like any corpus criterion.
+
+- The author can edit or delete it only while no other rater has rated it;
+  after that it shows as locked. Raters see "Added by you" or "Clinician-added",
+  never the other rater's id.
+- Adding is refused once any rater of the session has submitted (the list is
+  frozen so both reviews cover the same criteria), and at 25 per rater per
+  session. The other rater sees new criteria when they next open the rubric
+  window; a submit that misses one reports it as unrated.
+- API: `GET`/`POST /api/sessions/[id]/criteria`, `PATCH`/`DELETE
+  /api/sessions/[id]/criteria/[criterionId]`; assigned raters only (401 / 403
+  like the ratings route), validated server-side. Deleting also removes the
+  author's rating of it.
+- Comparison, agreement and exports include them. Export rows gain `source`
+  (`corpus` or `clinician`) and `author_rater_id` (empty for corpus criteria);
+  the comparison page marks them with the author's rater id.
+
 ## Assignment, rating and double rating
 
 - Every account is a rater with a stable id (`R001`...) shown in the header and
@@ -131,12 +158,15 @@ Admin-only, submitted reviews only, raters as anonymised ids (never email or nam
 
 | Request                          | Rows                                                                                 |
 |----------------------------------|--------------------------------------------------------------------------------------|
-| `GET /api/export?format=csv`     | one per session x rater x criterion: `session_id, mrn, rater_id, side, criterion_id, weight, verdict (met/not_met/na), comment, submitted_at` |
+| `GET /api/export?format=csv`     | one per session x rater x criterion: `session_id, mrn, rater_id, side, criterion_id, weight, verdict (met/not_met/na), comment, submitted_at, source, author_rater_id` |
 | `GET /api/export?format=json`    | the same rows as JSON                                                                |
 | `GET /api/export?format=scores`  | one per session x rater x side: `earned, available, score` (CSV; add `&as=json`)     |
 
 CSV follows RFC 4180 (CRLF records; fields with commas, quotes or line breaks are
-quoted with doubled quotes). Buttons are on `/admin`.
+quoted with doubled quotes). A text cell beginning with `=`, `+`, `-`, `@`,
+tab or CR gets a leading apostrophe so a spreadsheet does not run it as a
+formula (numbers are written as they are; JSON is unchanged). Buttons are on
+`/admin`.
 
 ## Choices worth reviewing
 
@@ -153,8 +183,9 @@ quoted with doubled quotes). Buttons are on `/admin`.
 - Auto-assign excludes admin accounts; an admin can be assigned by hand.
 - A rater must rate every criterion before submitting (there is no bulk
   "mark rest N/A").
-- CSV values are exported verbatim; a comment starting with `=` is not
-  neutralised for spreadsheet formula injection.
+- Clinician-added criteria are not part of the synced rubric files, so they
+  never reach the Python pipeline unless an admin copies them over from the
+  export.
 
 ## Routes
 

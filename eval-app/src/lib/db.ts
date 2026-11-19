@@ -96,6 +96,26 @@ CREATE TABLE IF NOT EXISTS rater_submissions (
   FOREIGN KEY (session_id, user_id) REFERENCES assignments(session_id, user_id)
 );
 
+CREATE TABLE IF NOT EXISTS custom_criteria (
+  id TEXT PRIMARY KEY,
+  session_id TEXT NOT NULL REFERENCES sessions(session_id),
+  seq INTEGER NOT NULL,
+  side TEXT NOT NULL CHECK (side IN ('assistant', 'patient')),
+  weight INTEGER NOT NULL CHECK (weight BETWEEN -10 AND 10 AND weight <> 0),
+  text TEXT NOT NULL,
+  theme TEXT,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  rater_id TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  UNIQUE (session_id, seq)
+);
+
+CREATE TABLE IF NOT EXISTS custom_criterion_counters (
+  session_id TEXT PRIMARY KEY REFERENCES sessions(session_id),
+  last_seq INTEGER NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_assignments_user ON assignments(user_id);
 CREATE INDEX IF NOT EXISTS idx_ratings_session ON ratings(session_id);
 `;

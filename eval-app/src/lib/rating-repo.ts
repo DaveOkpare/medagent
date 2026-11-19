@@ -12,15 +12,18 @@ import {
   sessionAgreement,
   type AgreementResult,
 } from "./agreement";
+import type { CriteriaViewer } from "./custom-criteria";
 import { getDb, nowIso } from "./db";
-import type { RatingExportRow, ScoreExportRow } from "./export-rows";
-import { scoreRowsFromRatings } from "./export-rows";
+import type { RatingExportRow, ScoreExportRow, StoredRatingRow } from "./export-rows";
+import { flagCriterionSources, scoreRowsFromRatings } from "./export-rows";
 import { getSession, listSessions } from "./repo";
 import { REQUIRED_RATERS_PER_SESSION } from "./assignment";
-import { criteriaForSession, getSubmittedAt, isAssigned, ReviewError } from "./review-shared";
+import { allCriteriaForSession, listCustomAuthors } from "./criteria-repo";
+import { getSubmittedAt, isAssigned, requireAssignedSession, ReviewError } from "./review-shared";
 import { scoreVerdicts, type ScoreResult } from "./scoring";
 import type { RatingEntry, SessionCriterion, Side, Verdict } from "./types";
 
+const NO_VIEWER: CriteriaViewer = { kind: "none" };
 const VERDICTS: Verdict[] = ["met", "not_met", "na"];
 export const MAX_COMMENT_LENGTH = 2000;
 
@@ -32,13 +35,6 @@ interface RatingRow {
 
 function isVerdict(value: unknown): value is Verdict {
   return typeof value === "string" && (VERDICTS as string[]).includes(value);
-}
-
-function requireAssignedSession(sessionId: string, userId: string) {
-  const session = getSession(sessionId);
-  if (!session) throw new ReviewError(404, "Session not found.");
-  if (!isAssigned(sessionId, userId)) throw new ReviewError(403, "This session is not assigned to you.");
-  return session;
 }
 
 function readRatings(sessionId: string, userId: string): RatingEntry[] {
@@ -76,7 +72,7 @@ export async function saveRating(input: RatingInput): Promise<void> {
   db.transaction(() => {
     const session = requireAssignedSession(sessionId, userId);
     if (getSubmittedAt(sessionId, userId)) throw new ReviewError(409, "You have already submitted this review.");
-    const criterion = criteriaForSession(session).find((c) => c.id === criterionId);
+    const criterion = allCriteriaForSession(session, NO_VIEWER).find((c) => c.id === criterionId);
     if (!criterion) throw new ReviewError(400, "That criterion does not apply to this session.");
     if (verdict === null) {
       db.prepare("DELETE FROM ratings WHERE session_id = ? AND user_id = ? AND criterion_id = ?").run(
@@ -106,7 +102,7 @@ export async function submitReview(sessionId: string, userId: string): Promise<s
     const session = requireAssignedSession(sessionId, userId);
     if (getSubmittedAt(sessionId, userId)) throw new ReviewError(409, "You have already submitted this review.");
     const rated = new Set(readRatings(sessionId, userId).map((r) => r.criterionId));
-    const unrated = criteriaForSession(session).filter((c) => !rated.has(c.id)).length;
+    const unrated = allCriteriaForSession(session, NO_VIEWER).filter((c) => !rated.has(c.id)).length;
     if (unrated > 0) {
       throw new ReviewError(409, `${unrated} criteri${unrated === 1 ? "on is" : "a are"} still unrated.`);
     }
@@ -134,7 +130,7 @@ export async function getReviewState(sessionId: string, userId: string): Promise
   const session = getSession(sessionId);
   if (!session || !isAssigned(sessionId, userId)) return null;
   return {
-    criteria: criteriaForSession(session),
+    criteria: allCriteriaForSession(session, { kind: "rater", userId }),
     ratings: readRatings(sessionId, userId),
     submittedAt: getSubmittedAt(sessionId, userId),
   };
@@ -206,7 +202,7 @@ export async function getComparison(sessionId: string): Promise<SessionCompariso
   const [raterA, raterB] = raters;
   const byA = new Map(readRatings(sessionId, raterA.userId).map((r) => [r.criterionId, r]));
   const byB = new Map(readRatings(sessionId, raterB.userId).map((r) => [r.criterionId, r]));
-  const rows: ComparisonRow[] = criteriaForSession(session).map((criterion) => {
+  const rows: ComparisonRow[] = allCriteriaForSession(session, { kind: "admin" }).map((criterion) => {
     const a = byA.get(criterion.id) ?? null;
     const b = byB.get(criterion.id) ?? null;
     return { criterion, a, b, isDisagreement: isDisagreement(a?.verdict ?? null, b?.verdict ?? null) };
@@ -251,7 +247,7 @@ export async function getAgreementSummary(): Promise<AgreementSummary> {
 // ---------------------------------------------------------------------------
 
 export async function exportRatingRows(): Promise<RatingExportRow[]> {
-  return getDb()
+  const stored = getDb()
     .prepare(
       `SELECT r.session_id, s.patient_mrn AS mrn, r.rater_id, r.side, r.criterion_id, r.weight, r.verdict,
               r.comment, sub.submitted_at
@@ -260,7 +256,8 @@ export async function exportRatingRows(): Promise<RatingExportRow[]> {
        JOIN sessions s ON s.session_id = r.session_id
        ORDER BY r.session_id, r.rater_id, r.side, r.criterion_id`,
     )
-    .all() as RatingExportRow[];
+    .all() as StoredRatingRow[];
+  return flagCriterionSources(stored, listCustomAuthors());
 }
 
 export async function exportScoreRows(): Promise<ScoreExportRow[]> {

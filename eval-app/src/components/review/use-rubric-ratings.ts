@@ -96,6 +96,15 @@ export function useRubricRatings(sessionId: string, initial: RatingEntry[], init
     [ratings, send, submittedAt],
   );
 
+  /** Drops a rating locally after its criterion was deleted on the server. */
+  const forget = useCallback((criterionId: string) => {
+    setRatings((prev) => {
+      const next = { ...prev };
+      delete next[criterionId];
+      return next;
+    });
+  }, []);
+
   const submit = useCallback(async (): Promise<boolean> => {
     setError(null);
     await queue.current;
@@ -113,5 +122,5 @@ export function useRubricRatings(sessionId: string, initial: RatingEntry[], init
     }
   }, [sessionId]);
 
-  return { ratings, submittedAt, saveState, error, setVerdict, saveComment, submit };
+  return { ratings, submittedAt, saveState, error, setVerdict, saveComment, forget, submit };
 }

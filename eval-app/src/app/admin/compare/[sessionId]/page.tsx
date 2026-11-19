@@ -36,6 +36,11 @@ function CompareRow({ row }: { row: ComparisonRow }) {
           <WeightBadge weight={row.criterion.weight} />
           <span className="text-sm font-medium text-ink">{row.criterion.title}</span>
           <span className="font-mono text-[11px] text-ink-faint">{row.criterion.id}</span>
+          {row.criterion.custom && (
+            <span className="chip py-0 text-[10px]" title="Added by a clinician during review">
+              clinician · {row.criterion.custom.authorRaterId}
+            </span>
+          )}
           {row.isDisagreement && <span className="chip border-warn/40 bg-warn/10 py-0 text-[10px] text-warn">disagree</span>}
         </div>
         <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">{row.criterion.matchCriteria}</p>

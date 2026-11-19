@@ -24,6 +24,7 @@ import { ContextPanel } from "./context-panel";
 import { RubricMarkingModal } from "./rubric-marking-modal";
 import { TurnCard } from "./turn-card";
 import { useRubricRatings } from "./use-rubric-ratings";
+import { useSessionCriteria } from "./use-session-criteria";
 
 let uid = 0;
 const nextId = () => `n${Date.now()}-${uid++}`;
@@ -62,7 +63,7 @@ function InsertBar({ onInsert }: { onInsert: (role: Role) => void }) {
 export function ReviewWorkspace({
   bundle,
   raterId,
-  criteria,
+  criteria: initialCriteria,
   initialRatings,
   initialSubmittedAt,
 }: {
@@ -73,6 +74,8 @@ export function ReviewWorkspace({
   initialSubmittedAt: string | null;
 }) {
   const { patient, encounterSummaries, objectives } = bundle;
+  const sessionCriteria = useSessionCriteria(bundle.session.sessionId, initialCriteria);
+  const { criteria } = sessionCriteria;
   const rating = useRubricRatings(bundle.session.sessionId, initialRatings, initialSubmittedAt);
   const [showRubricMarking, setShowRubricMarking] = useState(false);
   const ratedCount = criteria.filter((c) => rating.ratings[c.id]).length;
@@ -260,7 +263,8 @@ export function ReviewWorkspace({
         <RubricMarkingModal
           sessionId={bundle.session.sessionId}
           raterId={raterId}
-          criteria={criteria}
+          themes={bundle.session.themes}
+          sessionCriteria={sessionCriteria}
           rating={rating}
           onClose={() => setShowRubricMarking(false)}
         />

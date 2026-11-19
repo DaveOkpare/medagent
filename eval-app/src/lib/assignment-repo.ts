@@ -7,7 +7,8 @@ import { planAutoAssignments, REQUIRED_RATERS_PER_SESSION } from "./assignment";
 import { getDb, nowIso } from "./db";
 import { getSession, getSessionTopics, listSessions } from "./repo";
 import { PATIENTS } from "./seed-data";
-import { criteriaForSession, ReviewError } from "./review-shared";
+import { allCriteriaForSession } from "./criteria-repo";
+import { ReviewError } from "./review-shared";
 import type { AdminSessionRow, AssigneeSummary, QueueItem, RaterAccount, RaterStatus } from "./types";
 
 interface AssigneeRow {
@@ -66,7 +67,7 @@ export async function listQueue(userId: string): Promise<QueueItem[]> {
       turnCount: session.turns.length,
       raterStatus: statusOf(row.rated_count, row.submitted_at),
       ratedCount: row.rated_count,
-      criteriaCount: criteriaForSession(session).length,
+      criteriaCount: allCriteriaForSession(session, { kind: "none" }).length,
       isEval: session.isEval,
     });
   }
@@ -81,7 +82,7 @@ export async function listAdminSessions(): Promise<AdminSessionRow[]> {
       sessionId: session.sessionId,
       mrnNo: session.patientMrn,
       patientName: PATIENTS[session.patientMrn].name,
-      criteriaCount: criteriaForSession(session).length,
+      criteriaCount: allCriteriaForSession(session, { kind: "none" }).length,
       assignees: mine,
       isDoubleRated:
         mine.length === REQUIRED_RATERS_PER_SESSION && mine.every((a) => a.status === "submitted"),

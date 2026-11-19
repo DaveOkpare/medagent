@@ -10,6 +10,8 @@ function row(partial: Partial<RatingExportRow> & Pick<RatingExportRow, "criterio
     side: "assistant",
     comment: "",
     submitted_at: "2026-11-18T10:00:00.000Z",
+    source: "corpus",
+    author_rater_id: "",
     ...partial,
   };
 }

@@ -2,6 +2,7 @@
  * Small helpers shared by the assignment and rating repositories.
  */
 import { getDb } from "./db";
+import { getSession } from "./repo";
 import { criteriaForThemes } from "./rubrics-data";
 import type { ChatSession, SessionCriterion } from "./types";
 
@@ -27,6 +28,14 @@ export function criteriaForSession(session: ChatSession): SessionCriterion[] {
     criteriaByThemes.set(key, criteria);
   }
   return criteria;
+}
+
+/** The session, or a 404 / 403 if it is missing or not assigned to the user. */
+export function requireAssignedSession(sessionId: string, userId: string): ChatSession {
+  const session = getSession(sessionId);
+  if (!session) throw new ReviewError(404, "Session not found.");
+  if (!isAssigned(sessionId, userId)) throw new ReviewError(403, "This session is not assigned to you.");
+  return session;
 }
 
 export function isAssigned(sessionId: string, userId: string): boolean {
