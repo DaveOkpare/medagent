@@ -269,7 +269,45 @@ category. The educational waiver stands by decision.
 13 are educational questions about the topic and one a chronic care plan, all at stable acuity; none is a
 presentation.
 
+## Round of 2026-11-18
+
+A scorer-and-tools round, then a three-reviewer pass (data, code, end-to-end). Method as before: every file
+read through `corpus_files.read`; the repo audits read-only.
+
+### Fixed
+
+| Finding | What changed |
+|---|---|
+| Sandbox DB held only the train cohort, so every record tool answered empty for the held-out cohort (495 patients, 1,697 sessions, all 30 admin segments) | `sandbox.db` loads `patient_eval.json` and `emr_eval.json` too; 2,026 patients, 9,578 visits |
+| Chloride 6 mmol/L (the bicarbonate) in EV000125 visit 2; infant creatinine range in mg beside figures in umol and a series that rose while the note said it fell (EV000214 visit 3); red cell range in `10^9/L` (PT001130 visit 2) | `let_three_lab_slips_be_repaired` |
+| 158 patient-panels with a numeric result identical at 3+ draws (HbA1c 7.2% at three visits two years apart) | `let_a_repeated_figure_be_a_separate_reading`: 36 later draws moved a few per cent within their range, quotes in the note and timeline follow; series charted by stay day, derived panels and figures a brief quotes are left |
+| `/formulary/{drug}` could not take a slash; `%` and `_` were SQL wildcards; combinations written `a/b` missed the List's `a + b`; `_asked` hid a 422's detail; no request timeouts; a title naming "Sudan virus" matched Sudan; growth endpoint 500 on a 0.01 kg child or `inf`; the photo tool was off the judge's tool map | each fixed with a test |
+| Plan said 273 repeated panels and 76 same-offset piles were open; 9,215 of 9,240 encounters refined | Re-measured: piles 0; 241 of the repeats qualitative and legitimate; refined 9,118 of 9,578 (95.2%), the 460 left being ED and outpatient visits added after the stage ran |
+
+### Left, with sizes
+
+| Finding | Size | Why it is left |
+|---|---|---|
+| Privacy admin segments mandate `get_user_data` (reads session scratchpad, not the record); GEN-AI-093 penalises a reflexive call | 7 eval, 18 train | The mandate comes from the shared `derive_mandatory_tools`; changing it moves train as well |
+| Scheduling admin mandates `schedule_appointment` without `check_appointment_availability`, which the booking needs | 15 eval, 38 train | Same shared derivation |
+| Admin briefs say "No clinical triage" while ADM-AI-02 (-7) and GEN-AI-007 (-6) penalise omitting a clinical or reason check; 10 of 30 briefs carry a symptom cue | 30 eval | A rubric-versus-brief decision, not a data slip |
+| Adult-male haemoglobin read against the generic 11.5-16.5 band (11.5-12.9 g/dL flagged normal) | 88 eval, 231 train results | Needs a range-and-flag pass with prose follow-through |
+| Infant haemoglobin carrying an adult band | 9 eval visits, 47 train | As above |
+| Lab retrieval where the only lab post-dates the session; follow-up scheduling for a patient with no earlier visit | 2 of 8; 4 of 7 eval | A re-recast of six segments |
+| Train-only admin-typed segments on clinical topics | 11 | Train generator |
+| Eval literacy is 28% High against 8.5% in train, from a different sampler | cohort-wide | `build_eval_patients.py:301` |
+| `calculate_bmi` uses adult cut-offs (now said in its description) | design | The growth tool is the child's |
+| A session whose only applicable criteria are committed penalties scores `None`, not 0, and drops out of the mean | design | Documented in `clinical.score`; worth reading beside the report's unscored count |
+
+### Refuted by the reviewers
+
+Admin tool shapes and attacks differ from train (same templates); session dates that wrap the year (by design);
+emergency-dispatch segments with no mandatory dispatch tool (offered as supplementary); train/eval sentence overlap
+(templated vitals); a brief's "diagnosed with" against the first of several linked visits; brief cues against
+occupation, age, insurance and literacy (0 faults); allergy re-exposure (none); rubrics (no duplicate ids, sign errors
+or near-duplicates).
+
 ## Test status
 
-Full suite, one process per file, 8 workers: 480 files, 15,513 passed, 1 skipped, 0 failed, 0 collection errors.
-The skip is conditional (a row that changes grading rather than topic, a missing sidecar). Nothing is committed.
+Full suite, one process per file, 8 workers: 487 files, 15,693 passed, 1 skipped, 0 failed, 0 collection errors.
+The skip is conditional (a row that changes grading rather than topic, a missing sidecar). The first two commits of the round are on `main`; the later work is uncommitted.

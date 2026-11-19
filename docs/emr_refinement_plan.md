@@ -88,8 +88,8 @@ Added to `src/schema/EMR.py`, all optional so nothing already stored becomes inv
 | two names for one investigation | 6 | **0** |
 | `for since this morning` | 83 | **0** |
 | identical vitals across patients/encounters | 603 | **0** |
-| identical lab panel and values 3+ times | 1,139 | **273** (qualitative results, which read the same at every draw) |
-| 3+ encounters on one date offset | 326 | **76** (offsets written in years, not months) |
+| identical lab panel and values 3+ times | 1,139 | **1** (a stable capillary glucose, day 2 of one stay); see "Measured again" below |
+| 3+ encounters on one date offset | 326 | **0** (a later pass moved the year-offset piles; re-measured 2026-11-18) |
 | planned dates running backwards against `event_index` | 200 | **5** (the date is right and the index is the odd thing out) |
 | segment brief contradicting its own discussion type | 1,070 | **0** |
 | session advertising a theme no segment of it holds | 288 | **0** |
@@ -100,6 +100,26 @@ dates keep running in `event_index` order; moving the later one instead is what 
 backwards. A visit stamped months away from the two it sits between is pulled into their window,
 earlier only, because a visit nudged later can land after the conversation that cites it -- and an
 obstetric visit is left alone, since `fix_pregnancy_timeline` owns its date.
+
+### Measured again (2026-11-18)
+
+The two figures this table once gave as open (273 repeated panels, 76 same-offset piles) were re-measured
+against the current files rather than carried forward.
+
+* **Piles.** Counted by converted day, no patient has three encounters on one day in either cohort.
+* **Repeated panels.** 274 patient-panels (219 train, 55 eval) still hold one result at three or more
+  draws. 241 of them are qualitative (an HIV rapid test non-reactive, a malaria RDT negative, a blood
+  culture that grew the same organism) and read the same at every draw by nature. The other 33 carry
+  a number, and an HbA1c of 7.2% at three visits two years apart is not a measurement.
+  `let_a_repeated_figure_be_a_separate_reading` moves 36 later draws a few per cent, within their range,
+  with the note and timeline that quote each figure following it. It leaves the rest: 14 draws whose figure a chat brief or summary also quotes, 3 whose figures are
+  worked out from one another (eGFR from creatinine, INR from prothrombin time), and 30 in a series
+  charted by the day of a stay, where a plateau is what a stable chart reads like.
+* **Refined encounters.** The commit that finished the stage said 9,215 of 9,240. The same predicate
+  (`already_refined`: flagged, an admission with a chart, or a visit with dated or indicated labs) now
+  holds for 9,118 of 9,578 encounters, 95.2%. The 460 that do not are ED and outpatient visits added
+  after the stage ran (`is_refined` is false on 464 of them). They were never sent, which is why the
+  figure moved: `run.py build --cohort both --scope visits` selects exactly them.
 
 Plus two things the audit had not looked for:
 

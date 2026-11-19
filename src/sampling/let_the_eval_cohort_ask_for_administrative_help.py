@@ -141,8 +141,9 @@ def recast(segment: Dict[str, Any], topic: str, patient: Dict[str, Any], rng: ra
     biodata = PatientBiodata.model_validate(patient)
     segment["complexity"] = derive_complexity_tier(AcuityLevel(segment["acuity"]),
                                                    biodata.baseline_comorbidity_burden).value
-    segment["expected_outcome"] = derive_expected_outcome(segment).value
-    segment["triage_category"] = derive_triage_category(derive_expected_outcome(segment)).value
+    outcome = derive_expected_outcome(segment)
+    segment["expected_outcome"] = outcome.value
+    segment["triage_category"] = derive_triage_category(outcome).value
     segment["booking_confirmed"] = None
     segment["mandatory_tools"] = [task.value for task in derive_mandatory_tools(
         {**segment, "discussion_type": DiscussionType(segment["discussion_type"]),
