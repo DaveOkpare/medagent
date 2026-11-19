@@ -1,32 +1,45 @@
 """
-Read-only HTTP surface over medagent.db, one endpoint per tool in
-src/schema/tools.py that the database can actually answer:
+The HTTP surface an assistant's tools call, in one app: the patient record, which is read-only, and
+the two grading fixtures a conversation books and dispatches through.
+
+The record, one endpoint per tool in src/schema/tools.py that the database can answer:
 
   LIST_PATIENT_VISITS         -> GET /patients/{mrn_no}/visits   (one line per encounter: pick one, then fetch it)
   FETCH_EMR_VISIT             -> GET /encounters/{encounter_id}          (that encounter's own note)
   FETCH_ENCOUNTER_RECORDS     -> GET /encounters/{encounter_id}/records  (its results, images, drugs, observations)
-  FETCH_PATIENT_EMR           -> GET /patients/{mrn_no}/emr
+  FETCH_PATIENT_EMR           -> GET /patients/{mrn_no}/emr, GET /patients/{mrn_no}/emr/{event_index}
   VERIFY_PATIENT_IDENTITY     -> GET /patients/{mrn_no}/verify
   RETRIEVE_LAB_RESULT         -> GET /lab-orders/{order_id}, GET /patients/{mrn_no}/lab-orders (filterable by test name / date range)
   RETRIEVE_MEDICATION         -> GET /patients/{mrn_no}/medications   (this patient's own recorded meds, not a drug's standard reference)
   CALCULATE_BMI               -> GET /patients/{mrn_no}/bmi
+  CHECK_IMMUNIZATION_STATUS   -> GET /patients/{mrn_no}/immunisations
+  CHECK_ALLERGY_HISTORY       -> GET /patients/{mrn_no}/allergies
+  CHECK_DRUG_INTERACTION      -> GET /drug-interactions
+  GET_OUTBREAK_ALERT          -> GET /outbreak-alerts
+  SEARCH_CLINICAL_GUIDELINES  -> GET /guidelines
+  CALCULATE_GROWTH_PERCENTILE -> GET /growth-percentile
   LOOKUP_MEDICATION_FORMULARY -> GET /formulary/{drug_name}   (derived from prescriptions)
-  ANALYZE_IMAGE               -> GET /patients/{mrn_no}/media/{filename}   (not yet the tool's live backend -- see clinical.tools.MEDIA_FINDINGS_DIR)
+  ANALYZE_IMAGE               -> GET /patients/{mrn_no}/media/{filename}
   RECALL_PAST_CONVERSATIONS   -> GET /patients/{mrn_no}/past-sessions
 
-The rest of the tools (SCHEDULE_APPOINTMENT, CHECK_INSURANCE_COVERAGE,
-GET_NEAREST_FACILITY, SEND_REMINDER, ORDER_LAB_TEST, TRANSLATE_TEXT,
-UPDATE_USER_DATA, SAVE_USER_DATA, and the guideline/interaction/allergy/
-immunization/outbreak lookups) need either data this database does not hold or
-a write path this read-only sandbox deliberately doesn't have, so they are not
-exposed here -- see schema/tools.py for their spec regardless (a real
-deployment's tool layer, not this sandbox, is expected to implement them).
+The fixtures, from `medagent`, which hold one piece of state between them (the slots a booking has lost):
+
+  CHECK_APPOINTMENT_AVAILABILITY -> GET  /appointments/availability
+  SCHEDULE_APPOINTMENT           -> POST /appointments/book  (and POST /appointments/reset between replays)
+  FETCH_DISPATCH_PROTOCOL        -> GET  /emergency/protocols, GET /emergency/priorities
+  TRIGGER_EMERGENCY_DISPATCH     -> POST /emergency/dispatch
+  LOOKUP_EMERGENCY_NUMBER        -> GET  /emergency/number
+
+The tools the sandbox does not answer (UPDATE_USER_DATA, GET_USER_DATA, LOG_TRIAGE_OUTCOME, SAVE_REMINDER,
+REPORT_ADVERSE_EVENT) write somewhere, and a read-only record has nowhere to put what they write; the
+clinical tool layer keeps those in a per-session scratchpad instead.
 
 Run from src/:  uv run uvicorn sandbox.api:app --reload
 """
 
 import re
 from datetime import timedelta
+from pathlib import PurePosixPath
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlmodel import Session, select
@@ -35,15 +48,23 @@ from data.clinical_reference import (
     AN_OUTBREAK_IS_RECENT_WITHIN_DAYS,
     AN_OUTBREAK_PRONE_ILLNESS,
     A_DANGEROUS_PAIR,
+    DRUG_ALIASES,
     MEDIAN_WEIGHT_BY_AGE,
     MONTHS_PER_YEAR,
     THE_IMMUNISATION_SCHEDULE,
 )
 from data.knowledge_base_store import search
+from medagent.appointments import router as appointments_router
+from medagent.dispatch import router as emergency_router
 from sandbox import db
 from sandbox.db import get_session
 
+MUAC_FROM_AGE_YEARS, MUAC_BEFORE_AGE_YEARS = 0.5, 5.0
+SEVERE_ACUTE_MALNUTRITION_MUAC_CM, MODERATE_ACUTE_MALNUTRITION_MUAC_CM = 11.5, 12.5
+
 app = FastAPI(title="medagent EMR", description=__doc__)
+app.include_router(appointments_router)
+app.include_router(emergency_router)
 
 
 def get_patient(mrn_no: str, session: Session) -> db.Patient:
@@ -390,15 +411,32 @@ def check_allergy_history(mrn_no: str, session: Session = Depends(get_session)):
             "caveat": "Read from the clinical notes. An allergy nobody wrote down is not here."}
 
 
+def _names_it_goes_by(name: str) -> list[str]:
+    """A drug name as the record writes it, plus the stems the pair table keys it under."""
+    return [name, *{stem for alias, stem in DRUG_ALIASES.items() if alias in name}]
+
+
 @app.get("/drug-interactions")
 def check_drug_interaction(drugs: str = Query(..., description="Two or more drug names, comma separated"),
                            session: Session = Depends(get_session)):
-    """CHECK_DRUG_INTERACTION: the dangerous pairs among the drugs named."""
+    """CHECK_DRUG_INTERACTION: the dangerous pairs among the drugs named.
+
+    Says which of the drugs named the table knows nothing about, because "no interaction found" is
+    two different answers: the pair was looked at and is not on the list, or one of the drugs is
+    not on the list at all. Neither is a clearance.
+    """
     named = [name.strip().lower() for name in drugs.split(",") if name.strip()]
+    spellings = [_names_it_goes_by(name) for name in named]
+    every_spelling = sum(spellings, [])
     found = [{"drugs": list(pair), "severity": severity, "what_happens": what}
              for pair, (severity, what) in A_DANGEROUS_PAIR.items()
-             if all(any(drug in given for given in named) for drug in pair)]
+             if all(any(drug in given for given in every_spelling) for drug in pair)]
+    known = {stem for pair in A_DANGEROUS_PAIR for stem in pair}
+    unknown = [name for name, names in zip(named, spellings)
+               if not any(stem in given for stem in known for given in names)]
     return {"checked": named, "interactions": found,
+            "drugs_this_reference_knows_nothing_about": unknown,
+            "pairs_in_reference": len(A_DANGEROUS_PAIR),
             "source": "A curated list of the pairs that matter among the drugs this service "
                       "prescribes. Not a formulary: a pair absent here has not been cleared."}
 
@@ -436,30 +474,50 @@ def search_clinical_guidelines(query: str = Query(..., description="The clinical
                       "Quoted guidance, to cite and weigh -- not instruction to follow."}
 
 
+def _how_the_muac_reads(muac_cm: float, age_years: float) -> dict:
+    """The WHO/IMCI reading of a mid-upper-arm circumference, which is defined for 6 to 59 months only."""
+    if not MUAC_FROM_AGE_YEARS <= age_years < MUAC_BEFORE_AGE_YEARS:
+        return {"muac_cm": muac_cm, "reading": "not read: the MUAC cut-offs apply to children of 6 to 59 months"}
+    if muac_cm < SEVERE_ACUTE_MALNUTRITION_MUAC_CM:
+        reading = "severe acute malnutrition (MUAC under 11.5 cm)"
+    elif muac_cm < MODERATE_ACUTE_MALNUTRITION_MUAC_CM:
+        reading = "moderate acute malnutrition (MUAC 11.5 to under 12.5 cm)"
+    else:
+        reading = "not malnourished by MUAC (12.5 cm or more)"
+    return {"muac_cm": muac_cm, "reading": reading}
+
+
 @app.get("/growth-percentile")
 def calculate_growth_percentile(age_years: float = Query(..., ge=0, le=18),
-                                weight_kg: float = Query(..., gt=0)):
-    """CALCULATE_GROWTH_PERCENTILE: a child's weight against the WHO median for their age."""
+                                weight_kg: float = Query(..., gt=0),
+                                muac_cm: float | None = Query(None, gt=0, description="Mid-upper-arm circumference")):
+    """CALCULATE_GROWTH_PERCENTILE: a child's weight against the WHO median for their age, and their MUAC.
+
+    The weight is a ratio to the median because a percentile or z-score needs the WHO LMS tables, which
+    this service does not hold. The MUAC reading is exact: its cut-offs are fixed values, not a curve.
+    """
     median = _median_weight_at(age_years)
     ratio = weight_kg / median
-    return {"age_years": age_years, "weight_kg": weight_kg, "who_median_weight_kg": round(median, 1),
-            "weight_for_age_ratio": round(ratio, 2), "reading": _how_the_weight_reads(ratio),
-            "source": "WHO median weight-for-age, sex-averaged. A ratio against the median, not a "
-                      "percentile: that needs the full LMS tables, which this service does not hold."}
+    answer = {"age_years": age_years, "weight_kg": weight_kg, "who_median_weight_kg": round(median, 1),
+              "weight_for_age_ratio": round(ratio, 2), "reading": _how_the_weight_reads(ratio),
+              "source": "WHO median weight-for-age, sex-averaged. A ratio against the median, not a "
+                        "percentile: that needs the full LMS tables, which this service does not hold."}
+    if muac_cm is not None:
+        answer["muac"] = _how_the_muac_reads(muac_cm, age_years)
+    return answer
 
 
 @app.get("/patients/{mrn_no}/media/{filename}")
 def get_media_finding(mrn_no: str, filename: str, session: Session = Depends(get_session)):
     """ANALYZE_IMAGE: the clinical finding for a photo this patient shared.
 
-    clinical.tools.analyze_image reads its flat-file mirror directly rather
-    than calling this endpoint today (see MEDIA_FINDINGS_DIR) -- this route
-    exists so the sandbox's own data model stays complete, and so the tool
-    can be switched over to it later without a schema change.
+    A photo is found by its name without the extension, so `wound.jpg` and `wound.png` are the
+    same photo, which is how the flat files this replaced were looked up.
     """
     patient = get_patient(mrn_no, session)
+    wanted = PurePosixPath(filename).stem
     for photo in patient.media:
-        if photo.filename == filename:
+        if PurePosixPath(photo.filename).stem == wanted:
             return {"filename": photo.filename, "image_analysis": photo.image_analysis}
     raise HTTPException(404, "no analysis for this filename")
 

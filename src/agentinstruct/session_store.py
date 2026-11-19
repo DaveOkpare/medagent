@@ -50,6 +50,9 @@ class SessionStore:
     # and only grow; this is a state and is kept current, which is what makes it worth reading back
     # into a context before answering.
     patient_state: dict[str, object] = field(default_factory=dict)
+    # What the running segment's tools resolve and the assistant is never told. The runner replaces it
+    # at each segment boundary, so a tool always reads the segment that is open.
+    facts: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def for_session(cls, seed_id: str, output_dir: Path) -> SessionStore:
@@ -83,6 +86,7 @@ class SessionStore:
         """Discard a previous session, on disk as well as in memory."""
         self.calls = {}
         self.patient_state = {}
+        self.facts = {}
         self.flush()
 
     def flush(self) -> None:

@@ -85,6 +85,7 @@ class Runner:
         """Perform every segment and its own planned count of turn pairs."""
         reply = NO_MESSAGE
         for segment in self.task.segments:
+            self._open(segment)
             for turn in range(1, segment.estimated_turns + 1):
                 reply = self._exchange(segment, turn, reply)
                 self.write_trace(Status.RUNNING)
@@ -96,6 +97,11 @@ class Runner:
                     self.tool_calls,
                     self.total_cost,
                 )
+
+    def _open(self, segment: Segment) -> None:
+        """Hand the opening segment's facts to the tools, which resolve them by segment."""
+        if self.store is not None:
+            self.store.facts = dict(segment.facts)
 
     def _exchange(self, segment: Segment, turn: int, reply: str) -> str:
         user_context = self._judge_context(segment)

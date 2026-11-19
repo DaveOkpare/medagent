@@ -18,12 +18,15 @@ class Segment:
         estimated_turns: The number of turn pairs to generate in this stretch.
         details: Briefing material for the scripted participant.
         context: Domain-owned facts rendered for judges while this segment runs.
+        facts: Domain-owned facts the tools resolve while this segment runs, which no participant is
+            shown: what the harness knows and the assistant cannot, such as a booking reference.
     """
 
     segment_id: str
     estimated_turns: int
     details: str
     context: dict[str, str] = field(default_factory=dict)
+    facts: dict[str, str] = field(default_factory=dict)
 
     @property
     def summary(self) -> str:

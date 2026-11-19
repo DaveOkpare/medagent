@@ -37,6 +37,7 @@ import argparse
 import json
 import sys
 from collections import defaultdict
+from functools import lru_cache
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -227,6 +228,33 @@ def mean_by_group(scored: Iterable[Tuple[str, SideScore]]) -> Dict[str, Optional
     return {group: mean_score(ones) for group, ones in groups.items()}
 
 
+@lru_cache(maxsize=2)
+def _seeds_in(filename: str) -> Dict[str, Any]:
+    """One cohort's session seeds, read once: a report reads one session per trace."""
+    return read(DATA_DIR / filename)
+
+
+def session_of(seed_id: str) -> Dict[str, Any]:
+    """A session's seed, as the corpus holds it.
+
+    Args:
+        seed_id: `PT000001/S-001` or `EV000001/S-001`.
+
+    Returns:
+        The session: its themes, difficulty, segments and the rest.
+
+    Raises:
+        ValueError: If the corpus holds no such session.
+    """
+    mrn, session_id = seed_id.split("/")
+    name = "session_seeds_eval.json" if mrn.startswith(EVAL_RECORD_PREFIX) else "session_seeds.json"
+    for session in (_seeds_in(name).get(mrn) or {}).get("sessions") or []:
+        if session["session_id"] == session_id:
+            return session
+    msg = f"No session {seed_id!r} in {name}"
+    raise ValueError(msg)
+
+
 def themes_of(seed_id: str) -> List[str]:
     """The discussion types a session covers, read from its seed.
 
@@ -239,13 +267,7 @@ def themes_of(seed_id: str) -> List[str]:
     Raises:
         ValueError: If the corpus holds no such session.
     """
-    mrn, session_id = seed_id.split("/")
-    name = "session_seeds_eval.json" if mrn.startswith(EVAL_RECORD_PREFIX) else "session_seeds.json"
-    for session in (read(DATA_DIR / name).get(mrn) or {}).get("sessions") or []:
-        if session["session_id"] == session_id:
-            return list(session["themes"])
-    msg = f"No session {seed_id!r} in {name}"
-    raise ValueError(msg)
+    return list(session_of(seed_id)["themes"])
 
 
 def _summary(path: Path) -> Dict[str, Any]:

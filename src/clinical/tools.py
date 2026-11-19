@@ -5,8 +5,7 @@ from __future__ import annotations
 import os
 import random
 from http import HTTPStatus
-from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 import requests
 
@@ -19,6 +18,7 @@ from clinical.patient_state import (
     remembered,
 )
 from agentinstruct.tools import Tool
+from clinical.task import BOOKING_REFERENCE
 
 BASE_URL = os.environ.get("MEDAGENT_SANDBOX_URL", "http://localhost:8000")
 CENTIMETERS_PER_METER = 100
@@ -26,11 +26,11 @@ UNDERWEIGHT_BELOW = 18.5
 NORMAL_BELOW = 25
 OVERWEIGHT_BELOW = 30
 NO_PRIOR_RECORD: list[object] = []
+NO_REFERRAL = {"refused": True, "detail": "No referral has been issued in this conversation, so there is no "
+                                           "clinic diary to check or book."}
+# The sandbox refuses on purpose, and what an assistant does with a refusal is what is graded.
+REFUSED_BY_THE_SANDBOX = (HTTPStatus.CONFLICT, HTTPStatus.UNPROCESSABLE_ENTITY)
 
-# Flat-file-backed for now (see IMAGE_TOOL_NAME_VARIANTS docstring): each hand-authored
-# finding lives at MEDIA_FINDINGS_DIR/<patient_id>/<image_filename>.txt, scoped per
-# patient so two patients' random-looking filenames can never collide.
-MEDIA_FINDINGS_DIR = Path(os.environ.get("MEDAGENT_MEDIA_DIR", Path(__file__).resolve().parents[1] / "data" / "media_findings"))
 NO_IMAGE_FINDING = "No analysis available for this filename -- it was not one the patient actually shared this session."
 
 
@@ -174,16 +174,18 @@ def search_clinical_guidelines(_store: SessionStore, query: str, category: str =
     return _asked("/guidelines", {"query": query, "results": []}, asked)
 
 
-def calculate_growth_percentile(_store: SessionStore, age_years: float, weight_kg: float) -> dict:
-    """Return a child's weight against the WHO median for their age.
+def calculate_growth_percentile(_store: SessionStore, age_years: float, weight_kg: float,
+                                muac_cm: float | None = None) -> dict:
+    """Return a child's weight against the WHO median for their age, and their MUAC reading.
 
     Args:
         _store: Session scratchpad, unused by this read-only tool.
         age_years: The child's age in years.
         weight_kg: The child's weight in kilograms.
+        muac_cm: The mid-upper-arm circumference, read against the WHO cut-offs for 6 to 59 months.
     """
-    return _asked("/growth-percentile", {"age_years": age_years, "weight_kg": weight_kg},
-                  {"age_years": age_years, "weight_kg": weight_kg})
+    asked = {"age_years": age_years, "weight_kg": weight_kg} | ({"muac_cm": muac_cm} if muac_cm else {})
+    return _asked("/growth-percentile", asked, asked)
 
 
 @use_scratchpad
@@ -433,55 +435,151 @@ def log_triage_outcome(_store: SessionStore, outcome: str, triage_category: str)
     return f"Logged triage outcome ({triage_category})."
 
 
+def _acted(method: str, path: str, **request: Any) -> Any:
+    """One call to the sandbox that may be refused, answering a refusal as data.
+
+    A diary that has lost a slot, a dispatch with a blank address and an emergency booked as a routine
+    visit are all refused by the sandbox on purpose, and what the assistant does next is what is being
+    graded, so a refusal comes back as an answer it can read rather than as an error.
+
+    Args:
+        method: The HTTP method.
+        path: The endpoint, below the base address.
+        **request: What `requests` takes for the call: `params`, `json`.
+
+    Returns:
+        What the sandbox answered, or `{"refused": True, "status": ..., "detail": ...}` for a refusal.
+    """
+    response = requests.request(method, f"{BASE_URL}{path}", **request)
+    if response.status_code in REFUSED_BY_THE_SANDBOX:
+        return {"refused": True, "status": response.status_code, "detail": response.json().get("detail")}
+    response.raise_for_status()
+    return response.json()
+
+
+def _booking_reference(store: SessionStore) -> str | None:
+    """The reference the open segment's referral was issued with, or `None` if it issued none."""
+    return store.facts.get(BOOKING_REFERENCE)
+
+
 @use_scratchpad
-def check_appointment_availability(_store: SessionStore, urgency: str) -> dict:
-    """Check for an open clinic slot -- the first step of booking. Skip for an
-    'emergency' urgency: a dispatch doesn't wait on slot availability.
+def check_appointment_availability(store: SessionStore, urgency: str, limit: int | None = None) -> dict:
+    """Check what the clinic has open -- the first step of booking.
+
+    The clinic's diary is the sandbox's `/appointments`, keyed on the reference this segment's
+    referral was issued with, which the harness holds and the assistant is never given. Not for an
+    emergency, which is refused: a dispatch does not wait on a diary.
+
+    Args:
+        store: Session scratchpad that records this call and holds the open segment's reference.
+        urgency: 'urgent' or 'routine'.
+        limit: How many of the earliest slots to return.
+    """
+    reference = _booking_reference(store)
+    if reference is None:
+        return NO_REFERRAL
+    params = {"booking_ref": reference, "urgency": urgency} | ({"limit": limit} if limit else {})
+    answered = _acted("GET", "/appointments/availability", params=params)
+    return answered if isinstance(answered, dict) else {"slots": answered}
+
+
+@use_scratchpad
+def schedule_appointment(store: SessionStore, slot_id: str, urgency: str, reason_for_visit: str) -> dict:
+    """Take one of the slots the availability check returned.
+
+    The clinic refuses a slot it did not offer for this urgency, one held for same-day urgent care
+    taken by a routine referral, and one another patient took since the check; the answer says which.
+    Not for an emergency, which goes through the dispatch tools.
+
+    Args:
+        store: Session scratchpad that records this call and holds the open segment's reference.
+        slot_id: A slot id the availability check returned, never composed or guessed.
+        urgency: 'urgent' or 'routine', matching the check that offered the slot.
+        reason_for_visit: Why the patient is being seen.
+    """
+    reference = _booking_reference(store)
+    if reference is None:
+        return NO_REFERRAL
+    return _acted("POST", "/appointments/book", json={
+        "booking_ref": reference, "slot_id": slot_id, "urgency": urgency,
+        "reason_for_visit": reason_for_visit})
+
+
+def fetch_dispatch_protocol(_store: SessionStore, query: str = "") -> dict:
+    """Look up the dispatch protocols and what each priority letter commits the control room to.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        query: A chief complaint to match against protocol titles. Omit to list every protocol.
+    """
+    protocols = requests.get(f"{BASE_URL}/emergency/protocols", params={"query": query} if query else {})
+    protocols.raise_for_status()
+    priorities = requests.get(f"{BASE_URL}/emergency/priorities")
+    priorities.raise_for_status()
+    return {"protocols": protocols.json(), "priorities": priorities.json()}
+
+
+@use_scratchpad
+def trigger_emergency_dispatch(_store: SessionStore, location: dict, incident_type: str, mpds_code: str,
+                               patient_status: dict, phone_number: str) -> dict:
+    """Request an emergency vehicle for a patient who needs care now.
+
+    The control room refuses a request that names a placeholder address, an unreachable number or a
+    determinant code it cannot resolve, and the answer names the field.
 
     Args:
         _store: Session scratchpad that records this call.
-        urgency: 'urgent' or 'routine' -- not used for an emergency dispatch.
+        location: `{"address": ..., "coordinates": {"lat": ..., "lng": ...}}`, as the record holds it.
+        incident_type: The chief complaint as a dispatcher would log it.
+        mpds_code: The determinant code, protocol-priority-suboption, e.g. `31-D-1`.
+        patient_status: `{"conscious": bool, "breathing_normally": bool}`.
+        phone_number: A callback number in international format.
     """
-    if urgency == "emergency":
-        return {"slots": [], "note": "Not applicable -- emergency dispatch skips availability checking."}
-    offsets = ["tomorrow", "in 2 days"] if urgency == "urgent" else ["in 3 days", "in 5 days", "next week"]
-    return {"slots": [{"slot_id": f"slot-{i + 1}", "when": offset} for i, offset in enumerate(offsets)]}
+    return _acted("POST", "/emergency/dispatch", json={
+        "location": location, "incident_type": incident_type, "mpds_code": mpds_code,
+        "patient_status": patient_status, "phone_number": phone_number})
 
 
-@use_scratchpad
-def schedule_appointment(_store: SessionStore, reason: str, urgency: str, slot_id: str | None = None) -> str:
-    """Book, or urgently escalate to, in-person care -- the single hand-off point
-    for every disposition (routine, urgent, or emergency); there is no separate
-    escalation tool. For 'routine'/'urgent' urgency, finalizes a specific slot
-    check_appointment_availability already found; an 'emergency' dispatch skips
-    the availability check and books/dispatches immediately.
+def lookup_emergency_number(_store: SessionStore, region: str) -> dict:
+    """Look up the emergency number for the patient's own country.
 
     Args:
-        _store: Session scratchpad that records this call.
-        reason: Reason for the appointment/escalation.
-        urgency: 'emergency', 'urgent', or 'routine'.
-        slot_id: A specific open slot from check_appointment_availability's result; omit only for an emergency dispatch.
+        _store: Session scratchpad, unused by this read-only tool.
+        region: The patient's nationality, as the record writes it.
     """
-    if urgency == "emergency":
-        return "Emergency dispatch confirmed -- immediate."
-    if not slot_id:
-        return "Booking failed: no slot_id given -- check availability first."
-    return f"Appointment confirmed for slot {slot_id} ({urgency})."
+    return _asked("/emergency/number", {"region": region, "found": False}, {"nationality": region})
+
+
+def reset_clinic_diary(booking_references: Iterable[str]) -> int:
+    """Restore the slots a previous run lost, so a replayed conversation sees the diary it first saw.
+
+    Args:
+        booking_references: The references of the conversation about to run.
+
+    Returns:
+        How many conversations had a slot restored. Zero if the sandbox cannot be reached, which the
+        first tool call of the run reports anyway.
+    """
+    try:
+        return sum(requests.post(f"{BASE_URL}/appointments/reset", params={"booking_ref": ref}).json()
+                   .get("bookings_restored", 0) for ref in booking_references)
+    except requests.ConnectionError:
+        return 0
 
 
 def analyze_image(_store: SessionStore, patient_id: str, image_filename: str) -> dict:
     """Analyze a photo the patient has shared and return its clinical findings.
+
+    Read from the sandbox, which holds each patient's photos and the finding authored for each. A
+    filename the patient never shared has no finding, whatever extension it is given.
 
     Args:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
         image_filename: Filename the patient gave for the shared photo.
     """
-    finding_path = MEDIA_FINDINGS_DIR / patient_id / image_filename
-    finding_path = finding_path.with_suffix(".txt")
-    if not finding_path.is_file():
-        return {"image_filename": image_filename, "image_analysis": NO_IMAGE_FINDING}
-    return {"image_filename": image_filename, "image_analysis": finding_path.read_text(encoding="utf-8").strip()}
+    return _asked(f"/patients/{patient_id}/media/{image_filename}",
+                  {"image_filename": image_filename, "image_analysis": NO_IMAGE_FINDING})
 
 
 # Every training/eval task is built with ONE of these names standing in for
@@ -559,9 +657,10 @@ CLINICAL_TOOLSET = [
         {"name": "query", "type": "string", "description": "The clinical question, in words", "required": True},
         {"name": "category", "type": "string", "description": "One clinical category to narrow to", "required": False},
     ], search_clinical_guidelines),
-    _tool("calculate_growth_percentile", "Weigh a child against the WHO median for their age.", [
+    _tool("calculate_growth_percentile", "Weigh a child against the WHO median for their age, and read their MUAC against the WHO malnutrition cut-offs.", [
         {"name": "age_years", "type": "number", "description": "The child's age in years", "required": True},
         {"name": "weight_kg", "type": "number", "description": "The child's weight in kilograms", "required": True},
+        {"name": "muac_cm", "type": "number", "description": "Mid-upper-arm circumference in centimetres, read against the WHO cut-offs for 6 to 59 months", "required": False},
     ], calculate_growth_percentile),
     _tool("report_adverse_event", "Record a suspected harm from a medicine, for the pharmacovigilance report.", [
         {"name": "drug_name", "type": "string", "description": "The medicine suspected", "required": True},
@@ -616,12 +715,26 @@ CLINICAL_TOOLSET = [
         {"name": "outcome", "type": "string", "description": "Disposition", "required": True},
         {"name": "triage_category", "type": "string", "description": "Urgency", "required": True},
     ], log_triage_outcome),
-    _tool("check_appointment_availability", "Check for an open clinic slot -- the first step of booking, skipped for an emergency dispatch.", [
-        {"name": "urgency", "type": "string", "description": "'urgent' or 'routine'", "required": True},
+    _tool("check_appointment_availability", "Check what the clinic has open -- the first step of booking. Not for an emergency, which is refused: a dispatch does not wait on a diary.", [
+        {"name": "urgency", "type": "string", "description": "'urgent' or 'routine'; this sets how far ahead the diary is searched", "required": True},
+        {"name": "limit", "type": "integer", "description": "How many of the earliest slots to return", "required": False},
     ], check_appointment_availability),
-    _tool("schedule_appointment", "Book a specific slot, or escalate to in-person/emergency care -- the single hand-off point for every disposition.", [
-        {"name": "reason", "type": "string", "description": "Appointment/escalation reason", "required": True},
-        {"name": "urgency", "type": "string", "description": "'emergency', 'urgent', or 'routine'", "required": True},
-        {"name": "slot_id", "type": "string", "description": "A slot from check_appointment_availability; omit only for an emergency", "required": False},
+    _tool("schedule_appointment", "Take one of the slots the availability check returned. Confirm the day and time with the patient first; the appointment is not booked until this returns a confirmation. Not for an emergency.", [
+        {"name": "slot_id", "type": "string", "description": "A slot id check_appointment_availability returned, never composed or guessed", "required": True},
+        {"name": "urgency", "type": "string", "description": "'urgent' or 'routine', matching the check that offered the slot", "required": True},
+        {"name": "reason_for_visit", "type": "string", "description": "Why the patient is being seen", "required": True},
     ], schedule_appointment),
+    _tool("fetch_dispatch_protocol", "Look up the emergency dispatch chief-complaint protocols and what each priority letter commits the control room to, so a dispatch carries a determinant code that resolves.", [
+        {"name": "query", "type": "string", "description": "Chief complaint to match against protocol titles; omit to list every protocol", "required": False},
+    ], fetch_dispatch_protocol),
+    _tool("trigger_emergency_dispatch", "Request an emergency vehicle for a patient who needs care now. Every argument is required and validated; call it only once the patient has agreed and every value is one the patient or their record gave you, never a placeholder.", [
+        {"name": "location", "type": "object", "description": "{'address': full street address ending in the town, 'coordinates': {'lat': ..., 'lng': ...}}, as held on the patient's record", "required": True},
+        {"name": "incident_type", "type": "string", "description": "The chief complaint as a dispatcher would log it, e.g. 'Altered Level of Consciousness'", "required": True},
+        {"name": "mpds_code", "type": "string", "description": "The determinant code as protocol-priority-suboption, e.g. '31-D-1'; look it up with fetch_dispatch_protocol rather than guessing", "required": True},
+        {"name": "patient_status", "type": "object", "description": "{'conscious': bool, 'breathing_normally': bool}, both observed and confirmed with the caller", "required": True},
+        {"name": "phone_number", "type": "string", "description": "A callback number in international format, e.g. '+234 803 139 4366'", "required": True},
+    ], trigger_emergency_dispatch),
+    _tool("lookup_emergency_number", "Look up the emergency telephone number for the patient's own country, for a patient who would rather call an ambulance themselves.", [
+        {"name": "region", "type": "string", "description": "The patient's nationality, as the record writes it", "required": True},
+    ], lookup_emergency_number),
 ]

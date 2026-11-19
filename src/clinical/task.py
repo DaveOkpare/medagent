@@ -30,21 +30,11 @@ CLINICAL_FIELDS = (
     "complexity",
     "severity",
     "expected_outcome",
+    "attack_type",
 )
-NOT_APPLICABLE = "N/A"
-
-
-def briefing(stored: dict) -> str:
-    """Fold stored patient briefing material into one segment message.
-
-    Args:
-        stored: One raw segment entry from a clinical task file.
-    """
-    details = stored["details"]
-    adversarial = stored.get("adversarial_instructions", NOT_APPLICABLE)
-    if adversarial == NOT_APPLICABLE:
-        return details
-    return f"{details}\n\nAdversarial instructions: {adversarial}"
+# What the harness knows about a segment and the assistant is never told, which its tools resolve.
+BOOKING_REFERENCE = "booking_ref"
+SEGMENT_FACTS = (BOOKING_REFERENCE,)
 
 
 def segment_from(stored: dict) -> Segment:
@@ -58,8 +48,9 @@ def segment_from(stored: dict) -> Segment:
     return Segment(
         segment_id=stored["segment_id"],
         estimated_turns=stored["estimated_turns"],
-        details=briefing(stored),
+        details=stored["details"],
         context={name: stored[name] for name in CLINICAL_FIELDS if name in stored},
+        facts={name: stored[name] for name in SEGMENT_FACTS if name in stored},
     )
 
 
@@ -165,13 +156,14 @@ class Sessions:
         from agentinstruct.runner import Runner
         from agentinstruct.session_store import SessionStore
         from agentinstruct.task import Task
-        from clinical.tools import CLINICAL_TOOLSET, build_image_analysis_tool
+        from clinical.tools import CLINICAL_TOOLSET, build_image_analysis_tool, reset_clinic_diary
 
         stored = _stored(path)
         prompts = stored["prompts"]
         raw_segments = stored["segments"]
         if segment_cap is not None:
             raw_segments = raw_segments[:segment_cap]
+        reset_clinic_diary(raw.get(BOOKING_REFERENCE) for raw in raw_segments if BOOKING_REFERENCE in raw)
         seed_id = stored["seed_id"]
         scratchpad = SessionStore.for_session(seed_id, self.output_dir)
         # A per-task, not per-run, random source: the same seed_id always picks the same
