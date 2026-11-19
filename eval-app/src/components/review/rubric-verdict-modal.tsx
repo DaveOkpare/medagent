@@ -1,19 +1,96 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import clsx from "clsx";
 import { Ban, Check, ListChecks, Minus, X } from "lucide-react";
+import { contribution, scoreVerdicts, verdictFromMet } from "@/lib/scoring";
 import type { ChatTurn, TurnRubricVerdict } from "@/lib/types";
 
-/** met=true always awards this criterion's own signed weight (a negative-lead-in
- * criterion being met means the bad thing happened, so it's a penalty); met=false
- * awards 0 regardless of polarity; met=null is excluded entirely — see
- * schema.rubrics.RubricVerdict's own docstring for why this is the whole formula. */
-function scoreContribution(v: TurnRubricVerdict): number {
-  return v.met === true ? v.weight : 0;
+/** Shared modal chrome for every rubric window: the judge's per-turn verdicts
+ * below, and the reviewer's own marking window in rubric-marking-modal.tsx.
+ * Escape closes it, except that Escape inside a text field only leaves the
+ * field, so a half-typed comment is not lost by a stray key. */
+export function ModalShell({
+  title,
+  label,
+  onClose,
+  widthClass = "max-w-lg",
+  children,
+}: {
+  title: ReactNode;
+  label: string;
+  onClose: () => void;
+  widthClass?: string;
+  children: ReactNode;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const active = document.activeElement;
+      if (active instanceof HTMLTextAreaElement || active instanceof HTMLInputElement) {
+        active.blur();
+        return;
+      }
+      onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      onClick={onClose}
+      role="presentation"
+    >
+      <div
+        className={clsx(
+          "flex max-h-[88vh] w-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-card",
+          widthClass,
+        )}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+      >
+        <div className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3">
+          <ListChecks className="h-4 w-4 text-accent" />
+          <div className="min-w-0 flex-1 text-sm font-semibold text-ink">{title}</div>
+          <button onClick={onClose} className="btn-subtle h-7 w-7 p-0" title="Close" aria-label="Close">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** A criterion's signed weight. Penalties (negative weights) are spelled out in
+ * red so a reviewer cannot mistake "met" on one for a good outcome. */
+export function WeightBadge({ weight }: { weight: number }) {
+  const isPenalty = weight < 0;
+  return (
+    <span
+      className={clsx(
+        "inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold",
+        isPenalty ? "bg-danger/15 text-danger" : "bg-ok/10 text-ok",
+      )}
+      title={
+        isPenalty
+          ? "Penalty: if this is met, its negative weight is subtracted from the score"
+          : "Weight: points earned if this is met"
+      }
+    >
+      {weight > 0 ? "+" : ""}
+      {weight}
+      {isPenalty && <span className="font-sans text-[10px] uppercase tracking-wide">penalty</span>}
+    </span>
+  );
 }
 
 function VerdictRow({ v }: { v: TurnRubricVerdict }) {
+  const points = contribution(v.weight, verdictFromMet(v.met));
   const icon =
     v.met === null ? (
       <Minus className="h-3.5 w-3.5 text-ink-faint" />
@@ -55,9 +132,9 @@ function VerdictRow({ v }: { v: TurnRubricVerdict }) {
           {v.met !== null && (
             <>
               <span>·</span>
-              <span className={clsx("font-medium", scoreContribution(v) !== 0 ? (scoreContribution(v) > 0 ? "text-ok" : "text-danger") : "text-ink-faint")}>
-                {scoreContribution(v) > 0 ? "+" : ""}
-                {scoreContribution(v)} pts
+              <span className={clsx("font-medium", points !== 0 ? (points > 0 ? "text-ok" : "text-danger") : "text-ink-faint")}>
+                {points > 0 ? "+" : ""}
+                {points} pts
               </span>
             </>
           )}
@@ -67,66 +144,42 @@ function VerdictRow({ v }: { v: TurnRubricVerdict }) {
   );
 }
 
+/** The live judge's verdicts for one turn (read-only). The reviewer's own
+ * session-level marking is in rubric-marking-modal.tsx. */
 export function RubricVerdictModal({ turn, onClose }: { turn: ChatTurn; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
   const verdicts = turn.rubricVerdicts ?? [];
-  const applicable = verdicts.filter((v) => v.met !== null);
-  const total = applicable.reduce((sum, v) => sum + scoreContribution(v), 0);
-  const maxPossible = applicable.filter((v) => v.weight > 0).reduce((sum, v) => sum + v.weight, 0);
+  const { earned, available, applicable } = scoreVerdicts(
+    verdicts.map((v) => ({ weight: v.weight, verdict: verdictFromMet(v.met) })),
+  );
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onClick={onClose}
-      role="presentation"
+    <ModalShell
+      title={`Rubric scores · #${turn.turnIndex} · ${turn.role === "user" ? "Patient" : "AI assistant"}`}
+      label={`Rubric scores for turn ${turn.turnIndex}`}
+      onClose={onClose}
     >
-      <div
-        className="max-h-[85vh] w-full max-w-lg overflow-hidden rounded-xl border border-border bg-surface shadow-card"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`Rubric scores for turn ${turn.turnIndex}`}
-      >
-        <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-          <ListChecks className="h-4 w-4 text-accent" />
-          <p className="text-sm font-semibold text-ink">
-            Rubric scores · #{turn.turnIndex} · {turn.role === "user" ? "Patient" : "AI assistant"}
-          </p>
-          <button onClick={onClose} className="btn-subtle ml-auto h-7 w-7 p-0" title="Close" aria-label="Close">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        {verdicts.length === 0 ? (
-          <p className="p-6 text-center text-sm text-ink-muted">
-            Not yet scored — no judge has run against this turn yet.
-          </p>
-        ) : (
-          <>
-            <div className="flex items-center justify-between border-b border-border bg-surface-2/40 px-4 py-2.5">
-              <span className="text-xs text-ink-faint">
-                {applicable.length} applicable of {verdicts.length} candidate criteria
-              </span>
-              <span className="text-sm font-semibold text-ink">
-                {total > 0 ? "+" : ""}
-                {total} <span className="font-normal text-ink-faint">/ {maxPossible} pts</span>
-              </span>
-            </div>
-            <ul className="max-h-[60vh] space-y-2 overflow-y-auto p-4">
-              {verdicts.map((v) => (
-                <VerdictRow key={v.id} v={v} />
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
-    </div>
+      {verdicts.length === 0 ? (
+        <p className="p-6 text-center text-sm text-ink-muted">
+          Not yet scored — no judge has run against this turn yet.
+        </p>
+      ) : (
+        <>
+          <div className="flex items-center justify-between border-b border-border bg-surface-2/40 px-4 py-2.5">
+            <span className="text-xs text-ink-faint">
+              {applicable} applicable of {verdicts.length} candidate criteria
+            </span>
+            <span className="text-sm font-semibold text-ink">
+              {earned > 0 ? "+" : ""}
+              {earned} <span className="font-normal text-ink-faint">/ {available} pts</span>
+            </span>
+          </div>
+          <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto p-4">
+            {verdicts.map((v) => (
+              <VerdictRow key={v.id} v={v} />
+            ))}
+          </ul>
+        </>
+      )}
+    </ModalShell>
   );
 }

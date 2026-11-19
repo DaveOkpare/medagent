@@ -23,16 +23,17 @@ export interface SessionClaims {
   isAdmin: boolean;
 }
 
+const DEV_FALLBACK_SECRET = "medagent-eval-app-insecure-dev-secret";
+
+/** AUTH_SECRET in production; the insecure dev default only outside it. Throws
+ * rather than signing production cookies with a publicly known key. */
 function secretKey(): Uint8Array {
-  const secret = process.env.AUTH_SECRET || "medagent-eval-app-insecure-dev-secret";
-  if (!process.env.AUTH_SECRET && process.env.NODE_ENV === "production") {
-    // Loud, not silent: an insecure fallback signing production session
-    // cookies is a real vulnerability, not just a dev inconvenience.
-    console.warn(
-      "[auth] AUTH_SECRET is not set in production — falling back to an insecure default signing key.",
-    );
+  const secret = process.env.AUTH_SECRET;
+  if (secret) return new TextEncoder().encode(secret);
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET must be set in production.");
   }
-  return new TextEncoder().encode(secret);
+  return new TextEncoder().encode(DEV_FALLBACK_SECRET);
 }
 
 export async function signSession(doctor: Doctor): Promise<string> {
@@ -45,8 +46,11 @@ export async function signSession(doctor: Doctor): Promise<string> {
 }
 
 export async function verifySession(token: string): Promise<SessionClaims | null> {
+  // Resolved outside the try so a missing production secret fails loudly
+  // instead of looking like an invalid cookie.
+  const key = secretKey();
   try {
-    const { payload } = await jwtVerify(token, secretKey());
+    const { payload } = await jwtVerify(token, key);
     if (typeof payload.sub !== "string" || typeof payload.email !== "string") return null;
     return {
       sub: payload.sub,

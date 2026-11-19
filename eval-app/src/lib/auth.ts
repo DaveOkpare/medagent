@@ -1,72 +1,77 @@
 /**
- * Doctor accounts + per-reviewer contribution tracking, currently backed by
- * in-memory mock stores (see the "Wiring the real database" section of
- * eval-app/README.md). This is intentionally the same seam pattern as
- * repo.ts: every function here is `async` even though the mock
- * implementation doesn't need to be, so swapping in real DB queries later
- * touches no caller.
+ * Accounts, rater ids and per-reviewer contribution tracking, persisted in the
+ * SQLite database (see db.ts). Every function stays `async` even where the
+ * driver is synchronous, so moving to a networked database later touches no
+ * caller.
  *
- * Known mock-phase limitation: this state does not survive a serverless cold
- * start or persist across multiple deployed instances. Fine for local dev /
- * a single long-lived process; not fine for a multi-instance Vercel deploy —
- * that's exactly the gap DATABASE_URL wiring closes.
- *
- * Pinned to `globalThis`, not plain module-scope `const`s: Next.js's dev
- * server compiles each route handler as its own on-demand entry, and a
- * plain module-level singleton can end up instantiated more than once across
- * different route bundles in the same process (e.g. /api/auth/register and
- * /api/auth/login silently holding two separate, empty Maps) -- a register
- * that "succeeds" but a login that then can't find the account. `globalThis`
- * is the one object actually shared process-wide regardless of which bundle
- * created it; this is the same fix commonly used for Prisma-client
- * singletons in Next.js apps. See eval-app/src/lib/repo.ts for the same
- * pattern applied to session data.
+ * The first account ever registered becomes the admin. Every account gets a
+ * stable, anonymised rater id ("R001", "R002", ...) allocated at registration;
+ * it is stored on every rating and is the only identity exports carry.
  */
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
+import { getDb, nowIso, type Db } from "./db";
 import { SESSION_COOKIE, SESSION_MAX_AGE, signSession, verifySession } from "./jwt";
 import type { Contribution, ContributorRow, Doctor } from "./types";
 
-interface DoctorRecord extends Doctor {
-  passwordHash: string;
+const MIN_PASSWORD_LENGTH = 8;
+const BCRYPT_COST = 10;
+const RATER_ID_PREFIX = "R";
+const RATER_ID_DIGITS = 3;
+
+interface UserRow {
+  id: string;
+  rater_id: string;
+  email: string;
+  full_name: string;
+  password_hash: string;
+  is_admin: number;
 }
 
-interface AuthStore {
-  doctorsById: Map<string, DoctorRecord>;
-  doctorsByEmail: Map<string, string>; // normalized email -> id
-  contributions: Map<string, Contribution>; // doctorId -> counts
-  verifiedSessionKeys: Set<string>; // `${doctorId}:${sessionId}`, dedupes recordVerified
-}
-
-const globalForAuth = globalThis as unknown as { __medagentAuthStore?: AuthStore };
-
-const store: AuthStore =
-  globalForAuth.__medagentAuthStore ??
-  (globalForAuth.__medagentAuthStore = {
-    doctorsById: new Map(),
-    doctorsByEmail: new Map(),
-    contributions: new Map(),
-    verifiedSessionKeys: new Set(),
-  });
-
-const { doctorsById, doctorsByEmail, contributions, verifiedSessionKeys } = store;
+const USER_COLUMNS = "id, rater_id, email, full_name, password_hash, is_admin";
 
 function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
-function toPublicDoctor(rec: DoctorRecord): Doctor {
-  const { passwordHash: _passwordHash, ...doctor } = rec;
-  return doctor;
+function toDoctor(row: Omit<UserRow, "password_hash">): Doctor {
+  return {
+    id: row.id,
+    raterId: row.rater_id,
+    email: row.email,
+    fullName: row.full_name,
+    isAdmin: row.is_admin === 1,
+  };
 }
 
-function ensureContribution(doctorId: string): Contribution {
-  let c = contributions.get(doctorId);
-  if (!c) {
-    c = { sessionsVerified: 0, turnsEdited: 0 };
-    contributions.set(doctorId, c);
-  }
-  return c;
+function formatRaterId(sequence: number): string {
+  return `${RATER_ID_PREFIX}${String(sequence).padStart(RATER_ID_DIGITS, "0")}`;
+}
+
+function nextRaterId(db: Db): string {
+  const { highest } = db
+    .prepare("SELECT COALESCE(MAX(CAST(SUBSTR(rater_id, 2) AS INTEGER)), 0) AS highest FROM users")
+    .get() as { highest: number };
+  return formatRaterId(highest + 1);
+}
+
+function insertUser(db: Db, fields: { email: string; fullName: string; passwordHash: string }): Doctor {
+  return db.transaction((): Doctor => {
+    const { count } = db.prepare("SELECT COUNT(*) AS count FROM users").get() as { count: number };
+    const row = {
+      id: crypto.randomUUID(),
+      rater_id: nextRaterId(db),
+      email: fields.email,
+      full_name: fields.fullName,
+      is_admin: count === 0 ? 1 : 0,
+    };
+    db.prepare(
+      `INSERT INTO users (id, rater_id, email, full_name, password_hash, is_admin, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    ).run(row.id, row.rater_id, row.email, row.full_name, fields.passwordHash, row.is_admin, nowIso());
+    db.prepare("INSERT INTO contributions (user_id) VALUES (?)").run(row.id);
+    return toDoctor(row);
+  })();
 }
 
 export async function registerDoctor(
@@ -74,38 +79,31 @@ export async function registerDoctor(
   fullName: string,
   password: string,
 ): Promise<{ ok: true; doctor: Doctor } | { ok: false; error: string }> {
+  const db = getDb();
   const normalized = normalizeEmail(email);
-  if (doctorsByEmail.has(normalized)) {
+  if (db.prepare("SELECT 1 FROM users WHERE email = ?").get(normalized)) {
     return { ok: false, error: "An account with that email already exists." };
   }
-  if (password.length < 8) {
-    return { ok: false, error: "Password must be at least 8 characters." };
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return { ok: false, error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters.` };
   }
-
-  const isFirstAccount = doctorsById.size === 0;
-  const id = crypto.randomUUID();
-  const passwordHash = await bcrypt.hash(password, 10);
-  const record: DoctorRecord = {
-    id,
-    email: normalized,
-    fullName: fullName.trim() || normalized.split("@")[0],
-    isAdmin: isFirstAccount,
-    passwordHash,
-  };
-  doctorsById.set(id, record);
-  doctorsByEmail.set(normalized, id);
-  ensureContribution(id);
-
-  return { ok: true, doctor: toPublicDoctor(record) };
+  const passwordHash = await bcrypt.hash(password, BCRYPT_COST);
+  const displayName = fullName.trim() || normalized.split("@")[0];
+  try {
+    return { ok: true, doctor: insertUser(db, { email: normalized, fullName: displayName, passwordHash }) };
+  } catch {
+    // A concurrent registration took the email between the check and the insert.
+    return { ok: false, error: "An account with that email already exists." };
+  }
 }
 
 export async function verifyCredentials(email: string, password: string): Promise<Doctor | null> {
-  const id = doctorsByEmail.get(normalizeEmail(email));
-  if (!id) return null;
-  const record = doctorsById.get(id);
-  if (!record) return null;
-  const valid = await bcrypt.compare(password, record.passwordHash);
-  return valid ? toPublicDoctor(record) : null;
+  const row = getDb()
+    .prepare(`SELECT ${USER_COLUMNS} FROM users WHERE email = ?`)
+    .get(normalizeEmail(email)) as UserRow | undefined;
+  if (!row) return null;
+  const valid = await bcrypt.compare(password, row.password_hash);
+  return valid ? toDoctor(row) : null;
 }
 
 export async function createSessionCookie(doctor: Doctor): Promise<void> {
@@ -131,37 +129,47 @@ export async function getCurrentDoctor(): Promise<Doctor | null> {
   if (!token) return null;
   const claims = await verifySession(token);
   if (!claims) return null;
-  const record = doctorsById.get(claims.sub);
-  return record ? toPublicDoctor(record) : null;
+  const row = getDb().prepare(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`).get(claims.sub) as
+    | UserRow
+    | undefined;
+  return row ? toDoctor(row) : null;
+}
+
+/** Every account, oldest first -- each one is also a rater. */
+export function listDoctors(): Doctor[] {
+  const rows = getDb().prepare(`SELECT ${USER_COLUMNS} FROM users ORDER BY rater_id`).all() as UserRow[];
+  return rows.map(toDoctor);
 }
 
 /** One edit-save event. Called once per PATCH that includes a `turns` diff,
  * regardless of how many individual turns changed in that save. */
 export function recordEdits(doctorId: string, count: number): void {
-  const c = ensureContribution(doctorId);
-  c.turnsEdited += count;
+  getDb()
+    .prepare("UPDATE contributions SET turns_edited = turns_edited + ? WHERE user_id = ?")
+    .run(count, doctorId);
 }
 
-/** Idempotent per (doctor, session) pair — re-saving an already-verified
+/** Idempotent per (doctor, session) pair -- re-saving an already-verified
  * session (e.g. a stray PATCH after the button was already clicked) must not
  * inflate the count. */
 export function recordVerified(doctorId: string, sessionId: string): void {
-  const key = `${doctorId}:${sessionId}`;
-  if (verifiedSessionKeys.has(key)) return;
-  verifiedSessionKeys.add(key);
-  const c = ensureContribution(doctorId);
-  c.sessionsVerified += 1;
+  const db = getDb();
+  const inserted = db
+    .prepare("INSERT INTO session_verifications (user_id, session_id) VALUES (?, ?) ON CONFLICT DO NOTHING")
+    .run(doctorId, sessionId);
+  if (inserted.changes === 0) return;
+  db.prepare("UPDATE contributions SET sessions_verified = sessions_verified + 1 WHERE user_id = ?").run(doctorId);
 }
 
 export function contributionFor(doctorId: string): Contribution {
-  return { ...ensureContribution(doctorId) };
+  const row = getDb()
+    .prepare("SELECT sessions_verified, turns_edited FROM contributions WHERE user_id = ?")
+    .get(doctorId) as { sessions_verified: number; turns_edited: number } | undefined;
+  return { sessionsVerified: row?.sessions_verified ?? 0, turnsEdited: row?.turns_edited ?? 0 };
 }
 
 export function allContributions(): ContributorRow[] {
-  return Array.from(doctorsById.values())
-    .map((doctor) => ({
-      doctor: toPublicDoctor(doctor),
-      ...ensureContribution(doctor.id),
-    }))
+  return listDoctors()
+    .map((doctor) => ({ doctor, ...contributionFor(doctor.id) }))
     .sort((a, b) => b.sessionsVerified - a.sessionsVerified || b.turnsEdited - a.turnsEdited);
 }

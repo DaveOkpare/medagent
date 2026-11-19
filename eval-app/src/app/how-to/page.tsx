@@ -2,9 +2,11 @@ import {
   Brain,
   CheckCircle2,
   FileText,
+  ListChecks,
   MessageSquare,
   MousePointerClick,
   Plus,
+  Send,
   Wrench,
 } from "lucide-react";
 
@@ -78,12 +80,43 @@ const STEPS = [
   },
   {
     n: 6,
-    title: "Save and mark verified",
+    title: "Save and mark the transcript verified",
     icon: <Brain className="h-5 w-5" />,
     body: (
       <>
         Your edits save automatically — watch the indicator in the header. When a conversation is clinically correct, safe,
-        and natural, click <b>Mark verified</b>. It moves to the Verified group and is counted toward your contribution.
+        and natural, click <b>Mark verified</b>. It is counted toward your contribution. This verifies the transcript; the
+        rubric review below is separate.
+      </>
+    ),
+  },
+  {
+    n: 7,
+    title: "Mark every rubric criterion",
+    icon: <ListChecks className="h-5 w-5" />,
+    body: (
+      <>
+        Click <b>Rubric</b> in the header. Each criterion that applies to this session — grouped by the AI assistant and the
+        simulated patient, then by category — gets <b>Met</b>, <b>Not met</b>, or <b>N/A</b> (it does not apply to this
+        conversation), with an optional comment. Weights show their sign: a red <b>penalty</b> criterion describes
+        something undesirable, so mark it <b>Met</b> only if that behaviour actually happened. Met awards the weight, Not
+        met awards nothing, and N/A is left out of the score, which updates live. Use <b>Unrated only</b> to find what is
+        left; on a row, <kbd>M</kbd> <kbd>N</kbd> <kbd>A</kbd> mark it, <kbd>X</kbd> clears, <kbd>C</kbd> comments, and{" "}
+        <kbd>J</kbd>/<kbd>K</kbd> move up and down. Each mark saves immediately.
+      </>
+    ),
+  },
+  {
+    n: 8,
+    title: "Submit your review",
+    icon: <Send className="h-5 w-5" />,
+    body: (
+      <>
+        When every criterion is marked, click <b>Submit review</b>. This locks your ratings. Every session is rated
+        independently by two reviewers, assigned to you by an admin, and you cannot see the other reviewer&apos;s verdicts —
+        so rate on your own judgment. Your rater id (shown in the header) is attached to your ratings; exports use only
+        that id, never your name or email. Once both reviewers have submitted, an admin compares the two ratings and
+        measures agreement. Finished sessions stay available under <b>Finished</b> in the queue.
       </>
     ),
   },
@@ -94,7 +127,7 @@ export default function HowToPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <h1 className="text-3xl font-semibold tracking-tight text-ink">How to use this tool</h1>
       <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
-        A good review takes context first, then judgment. Follow these six steps for every session.
+        A good review takes context first, then judgment. Follow these steps for every session assigned to you.
       </p>
 
       <ol className="mt-8 space-y-4">
