@@ -14,8 +14,8 @@ and the corpus changes once, in one step, when the rewrite is complete and has b
 
 Run from `src/`:
 
-    uv run python -m briefs.run build  [--limit N]            # write and price the requests only
-    uv run python -m briefs.run submit [--limit N]            # start the batches
+    uv run python -m briefs.run build  [--limit N | --pilot]  # write and price the requests only
+    uv run python -m briefs.run submit [--limit N | --pilot]  # start the batches
     uv run python -m briefs.run collect <run_dir> [--wait]    # check the replies, store the briefs
     uv run python -m briefs.run apply                        # join the briefs into the corpus
 
@@ -30,12 +30,12 @@ import sys
 from datetime import datetime, timezone
 from itertools import islice
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Collection, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from briefs import DATA_DIR
-from briefs.batch_messages import (MODEL, as_requests_are_batched, every_request,
+from briefs.batch_messages import (MODEL, as_requests_are_batched, every_request, pilot_ids,
                                    what_a_run_would_cost)
 from briefs.quoted_recap import what_the_quote_is_missing
 from data.corpus_files import read, write
@@ -126,16 +126,17 @@ def what_a_reply_is_rejected_for(result: Any, segments: Dict[str, Dict[str, Any]
     return details_id, (None if problems else brief), problems
 
 
-def build(limit: Optional[int]) -> Tuple[Path, List[List[Dict[str, Any]]]]:
+def build(limit: Optional[int], only: Optional[Collection[str]] = None) -> Tuple[Path, List[List[Dict[str, Any]]]]:
     """Write the requests out and price them, calling nothing.
 
     Args:
         limit: Only the first N requests, for a smoke test.
+        only: Custom ids to build requests for, such as a pilot's; every segment when `None`.
 
     Returns:
         The run directory and the batches the requests were split into.
     """
-    asked = list(islice(every_request(), limit))
+    asked = list(islice(every_request(only), limit))
     if not asked:
         sys.exit("Nothing to rewrite -- no segment produced a request.")
     requests = [one.request for one in asked]
@@ -156,16 +157,17 @@ def build(limit: Optional[int]) -> Tuple[Path, List[List[Dict[str, Any]]]]:
     return run_dir, as_requests_are_batched(requests)
 
 
-def submit(limit: Optional[int]) -> None:
+def submit(limit: Optional[int], only: Optional[Collection[str]] = None) -> None:
     """Build the requests and start one batch per chunk.
 
     Args:
         limit: Only the first N requests, for a smoke test.
+        only: Custom ids to build requests for; every segment when `None`.
     """
     # Imported here rather than at the top so `build` and `apply` run with no key and no SDK.
     from briefs import batches
 
-    run_dir, chunks = build(limit)
+    run_dir, chunks = build(limit, only)
     client = batches.connect()
     state_path = run_dir / "batch_state.json"
     started: List[Dict[str, str]] = []
@@ -281,6 +283,8 @@ def _as_the_commands_are_given() -> argparse.ArgumentParser:
     for name in ("build", "submit"):
         command = commands.add_parser(name)
         command.add_argument("--limit", type=int, help="only the first N requests (smoke test)")
+        command.add_argument("--pilot", action="store_true",
+                             help="only a pilot: one segment of each kind a full run will meet")
     collecting = commands.add_parser("collect")
     collecting.add_argument("run_dir", type=Path)
     collecting.add_argument("--wait", action="store_true", help="poll until the batches finish")
@@ -292,9 +296,9 @@ def main() -> None:
     """Rewrite every chat segment's brief on the Message Batches API."""
     arguments = _as_the_commands_are_given().parse_args()
     if arguments.command == "build":
-        build(arguments.limit)
+        build(arguments.limit, pilot_ids() if arguments.pilot else None)
     elif arguments.command == "submit":
-        submit(arguments.limit)
+        submit(arguments.limit, pilot_ids() if arguments.pilot else None)
     elif arguments.command == "collect":
         collect(arguments.run_dir, arguments.wait)
     else:

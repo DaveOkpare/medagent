@@ -21,7 +21,7 @@ without a key or a network.
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, Collection, Dict, Iterator, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -31,7 +31,7 @@ from briefs.quoted_recap import (AS_THE_QUOTE_IS_HANDED_OVER, AS_THE_RULE_IS_GIV
                                  the_quote_a_rewrite_owes)
 from data.segment_details import as_a_details_id, every_brief_of
 from jobs.common.prompt_utils import split_system_user
-from jobs.segment_details.build_batch_input import COHORTS, parse_custom_id, segment_prompts
+from jobs.segment_details.build_batch_input import COHORTS, custom_id, parse_custom_id, segment_prompts
 from jobs.segment_details.parse_batch_output import PARAGRAPH_LABELS
 from prompts.prompts import SEGMENT_DETAILS_PROMPT
 
@@ -66,6 +66,8 @@ A_MILLION = 1_000_000
 # ceiling is reported next to it, because the two differ by more than threefold and a run priced
 # only at the ceiling reads as unaffordable when it is not.
 EXPECTED_OUTPUT_TOKENS_A_BRIEF = 2500
+# How many segments a pilot covers: one of each kind of segment, not a sample to measure a rate from.
+PILOT_SEGMENTS = 10
 
 
 def the_system_prompt() -> List[Dict[str, Any]]:
@@ -93,6 +95,40 @@ class ARequestAndWhatItOwes:
     owes: Optional[str]
 
 
+def pilot_ids(how_many: int = PILOT_SEGMENTS) -> List[str]:
+    """Custom ids of a small pilot that covers the kinds of segment a full run will meet.
+
+    The first segment, in corpus order, of each kind in turn -- an emergency, a stand-in speaker, a scripted
+    booking, one from the held-out cohort, then one of each discussion type -- skipping any already chosen.
+
+    Args:
+        how_many: How many segments to choose.
+
+    Returns:
+        At most `how_many` custom ids, in the order the kinds are listed.
+    """
+    first_of: Dict[str, str] = {}
+    for cohort, _patients_file, _emr_file, seeds_file in COHORTS:
+        for mrn, record in read(DATA_DIR / seeds_file).items():
+            for session in record["sessions"]:
+                for segment in session["segments"]:
+                    identifier = custom_id(cohort, mrn, session["session_id"], segment["segment_id"])
+                    kinds = [f"type: {segment['discussion_type']}", f"cohort: {cohort}"]
+                    kinds += [name for name, present in (("emergency", segment.get("emergency_escalation")),
+                                                         ("speaker", segment.get("speaker")),
+                                                         ("booking", segment.get("appointment_booking"))) if present]
+                    for kind in kinds:
+                        first_of.setdefault(kind, identifier)
+    chosen: List[str] = []
+    wanted = ["emergency", "speaker", "booking", "cohort: eval"]
+    wanted += sorted(kind for kind in first_of if kind.startswith("type: "))
+    for kind in wanted:
+        identifier = first_of.get(kind)
+        if identifier is not None and identifier not in chosen:
+            chosen.append(identifier)
+    return chosen[:how_many]
+
+
 def every_brief_by_cohort() -> Dict[str, Dict[str, str]]:
     """Every brief the corpus holds now, by cohort and then by the address of its segment.
 
@@ -107,11 +143,14 @@ def every_brief_by_cohort() -> Dict[str, Dict[str, str]]:
             for cohort, _patients_file, _emr_file, seeds_file in COHORTS}
 
 
-def every_request() -> Iterator[ARequestAndWhatItOwes]:
+def every_request(only: Optional[Collection[str]] = None) -> Iterator[ARequestAndWhatItOwes]:
     """One batch request per segment, across both cohorts.
 
     Yielded rather than returned so a smoke run of a handful of requests renders a handful of
     prompts instead of all 16,672 and then discards them.
+
+    Args:
+        only: Custom ids to build requests for; every segment when `None`.
 
     Yields:
         Each request -- a `custom_id` and the `params` of a non-streaming message -- beside the
@@ -122,7 +161,7 @@ def every_request() -> Iterator[ARequestAndWhatItOwes]:
     briefs = every_brief_by_cohort()
     for cohort, patients_file, emr_file, seeds_file in COHORTS:
         for identifier, written in segment_prompts(cohort, patients_file, emr_file, seeds_file,
-                                                   user_template):
+                                                   user_template, only):
             _cohort, mrn, session_id, segment_id = parse_custom_id(identifier)
             owed = the_quote_a_rewrite_owes(
                 briefs[cohort].get(as_a_details_id(mrn, session_id, segment_id), ""))

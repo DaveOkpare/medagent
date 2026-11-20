@@ -17,7 +17,7 @@ the addendum is re-attached when the results are merged, not sent to the model.
 """
 
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Tuple
+from typing import Any, Collection, Dict, Iterator, List, Optional, Tuple
 
 from data.corpus_files import read
 from jobs.common.config import BatchJobConfig
@@ -80,7 +80,7 @@ def _load(name: str) -> Any:
 
 
 def segment_prompts(cohort: str, patients_file: str, emr_file: str, seeds_file: str,
-                    user_template: str) -> Iterator[Tuple[str, str]]:
+                    user_template: str, only: Optional[Collection[str]] = None) -> Iterator[Tuple[str, str]]:
     """One (custom_id, user prompt) per segment in a cohort.
 
     Args:
@@ -89,6 +89,7 @@ def segment_prompts(cohort: str, patients_file: str, emr_file: str, seeds_file: 
         emr_file: The cohort's EMR file name.
         seeds_file: The cohort's session-seeds file name.
         user_template: The prompt's user half.
+        only: Custom ids to render; every segment when `None`.
 
     Yields:
         The id and filled prompt for every segment.
@@ -108,6 +109,9 @@ def segment_prompts(cohort: str, patients_file: str, emr_file: str, seeds_file: 
         for position, session in enumerate(record["sessions"], start=1):
             when = session_block(session, position, len(record["sessions"]))
             for segment in session["segments"]:
+                identifier = custom_id(cohort, mrn, session["session_id"], segment["segment_id"])
+                if only is not None and identifier not in only:
+                    continue
                 prompt = user_template.format(
                     patient_block=who,
                     session_block=when,
@@ -125,7 +129,7 @@ def segment_prompts(cohort: str, patients_file: str, emr_file: str, seeds_file: 
                     media_block=media_block(segment, photos),
                     presentation_axes=presentation_axes(segment, patient, session["session_id"]),
                 )
-                yield custom_id(cohort, mrn, session["session_id"], segment["segment_id"]), prompt
+                yield identifier, prompt
 
 
 def build_requests(config: BatchJobConfig) -> List[Dict[str, Any]]:

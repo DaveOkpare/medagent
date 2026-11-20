@@ -26,8 +26,10 @@ THE_SEEDS = read(DATA_DIR / "session_seeds_eval.json")
 THE_PATIENTS = {p["mrn_no"]: p for p in read(DATA_DIR / "patient_eval.json")}
 THE_CHARTS = read(DATA_DIR / "emr_eval.json")
 EVAL_SEGMENTS = 2450
-# Distinct topics the eval cohort held before the recast, which gains the four administrative ones.
+# Distinct topics the eval cohort held before the recast, which gains the four administrative ones and,
+# from `let_the_eval_cohort_hold_palliative_care`, the seven palliative ones.
 EVAL_TOPICS_BEFORE = 512
+PALLIATIVE_TOPICS_ADDED = 7
 
 
 def _admin():
@@ -156,7 +158,7 @@ def test_recasting_a_question_derives_what_follows_from_the_new_type():
 def test_no_topic_was_lost_to_the_recast():
     topics = {segment["specific_condition_name"] for record in THE_SEEDS.values() for session in record["sessions"]
               for segment in session["segments"]}
-    assert len(topics) == EVAL_TOPICS_BEFORE + len(THE_TOPICS)
+    assert len(topics) == EVAL_TOPICS_BEFORE + len(THE_TOPICS) + PALLIATIVE_TOPICS_ADDED
 
 
 def test_the_last_conversation_on_a_topic_is_never_a_donor():

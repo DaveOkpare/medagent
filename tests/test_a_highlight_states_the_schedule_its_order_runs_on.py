@@ -209,6 +209,10 @@ TAKEN_BY_THE_DUPLICATE_ANALGESICS = 6
 # and the dolutegravir that two hepatitis B records ordered; the lamivudine highlight beside each
 # of them stands.
 TAKEN_BY_THE_WITHDRAWN_ANTIRETROVIRALS = 4
+# And five went when `let_an_order_answer_to_the_gestation_its_note_states` held the tamoxifen of
+# PT000371 and the hydroxyurea of EV000046 for the pregnancy each of their notes states, taking the
+# order and the highlight that quoted it (1 + 4). Its two swaps replaced a highlight one for one.
+TAKEN_BY_THE_ORDERS_HELD_FOR_A_PREGNANCY = 5
 
 
 def test_the_corpus_holds_the_highlights_the_docstring_counted():
@@ -221,7 +225,8 @@ def test_the_corpus_holds_the_highlights_the_docstring_counted():
                        + ADDED_BY_THE_HYPEROSMOLAR_REHYDRATION
                        - TAKEN_BY_THE_VISITS_THAT_COULD_NOT_BE_PLACED
                        - TAKEN_BY_THE_DUPLICATE_ANALGESICS
-                       - TAKEN_BY_THE_WITHDRAWN_ANTIRETROVIRALS)
+                       - TAKEN_BY_THE_WITHDRAWN_ANTIRETROVIRALS
+                       - TAKEN_BY_THE_ORDERS_HELD_FOR_A_PREGNANCY)
 
 
 def test_no_medication_highlight_denies_the_order_it_quotes():

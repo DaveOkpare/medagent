@@ -172,7 +172,10 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # were already in the residue above. And three more since the same reading reached the care plans
 # whose outcome is a referral rather than a plan agreed: three asserted an inguinal hernia no
 # record records and took the diabetes their records do.
-NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 48
+# And ten more since `let_the_eval_cohort_hold_palliative_care` recast fifteen eval questions as palliative
+# topics: all fifteen notes redraw under the new name, and five of them were already in the residue
+# above. What they say is how the patient talks, which the name of the question does not change.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 58
 
 # And seventy-one whose motive an emergency denies. `prompted_today` draws what brought the
 # patient in from the patient alone, so severity never reaches it, and 87 segments ending in an

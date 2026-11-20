@@ -333,6 +333,6 @@ def test_accepted_rubrics_are_added_to_each_cohorts_store_and_rejections_are_lis
     monkeypatch.setattr(run, "DATA_DIR", tmp_path)
     (tmp_path / "segment_rubrics.json").write_text(json.dumps({"OLD|S-001|SEG-01": {"ai_agent": [], "user_agent": []}}))
     run.store({"train": {"PT000001|S-004|SEG-02": rubrics_of(_reply())}, "eval": {}}, [("id", "why")], tmp_path)
-    held = json.loads((tmp_path / "segment_rubrics.json").read_text())
+    held = read(tmp_path / "segment_rubrics.json")
     assert sorted(held) == ["OLD|S-001|SEG-01", "PT000001|S-004|SEG-02"]
-    assert json.loads((tmp_path / "rejected.json").read_text()) == [["id", "why"]]
+    assert read(tmp_path / "rejected.json") == [["id", "why"]]

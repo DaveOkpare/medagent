@@ -215,3 +215,28 @@ def test_a_request_carries_the_span_it_owes_beside_it() -> None:
     assert asked.owes == A_RECAP
     with pytest.raises(AttributeError):
         asked.owes = None
+
+
+# ==========================================================================
+# THE PILOT
+# ==========================================================================
+
+def test_a_pilot_is_ten_distinct_segments_of_both_cohorts() -> None:
+    from briefs.batch_messages import PILOT_SEGMENTS, pilot_ids
+
+    ids = pilot_ids()
+    assert len(ids) == len(set(ids)) == PILOT_SEGMENTS
+    assert {identifier.split("::")[1] for identifier in ids} == {"train", "eval"}
+
+
+def test_a_pilot_can_be_smaller_than_the_kinds_it_would_cover() -> None:
+    from briefs.batch_messages import pilot_ids
+
+    assert len(pilot_ids(3)) == 3 and pilot_ids(0) == []
+
+
+def test_only_the_chosen_segments_are_rendered() -> None:
+    from briefs.batch_messages import every_request, pilot_ids
+
+    ids = pilot_ids(2)
+    assert {one.request["custom_id"] for one in every_request(set(ids))} == set(ids)
