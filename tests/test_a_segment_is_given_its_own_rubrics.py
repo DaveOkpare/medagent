@@ -82,7 +82,7 @@ def test_an_id_this_stage_did_not_write_is_refused(value):
 
 def test_the_system_half_is_one_cached_block_carrying_the_standing_library():
     (block,) = the_system_prompt()
-    assert block["cache_control"] == {"type": "ephemeral"}
+    assert block["cache_control"] == {"type": "ephemeral", "ttl": "1h"}
     first_assistant = read(DATA_DIR / "general_rubrics_ai_agent.json")[0]
     first_patient = read(DATA_DIR / "general_rubrics_user_agent.json")[0]
     assert first_assistant["match_criteria"] in block["text"] and first_patient["id"] in block["text"]
@@ -96,7 +96,7 @@ def test_no_placeholder_is_left_unfilled_in_the_system_half():
 
 def test_the_user_half_asks_for_the_two_lists_and_nothing_per_patient_is_repeated():
     _system, user = split_system_user(SEGMENT_RUBRIC_PROMPT)
-    for field in ("{segment_facts}", "{brief_fields}", "{theme_library}", "{guidance}"):
+    for field in ("{segment_facts}", "{brief_fields}", "{theme_library}", "{guidance}", "{photo}", "{presentation}"):
         assert field in user
     for left_out in ("{patient_block}", "{tools_block}", "{earlier_sessions_block}", "{presentation_axes}"):
         assert left_out not in user
@@ -336,3 +336,18 @@ def test_accepted_rubrics_are_added_to_each_cohorts_store_and_rejections_are_lis
     held = read(tmp_path / "segment_rubrics.json")
     assert sorted(held) == ["OLD|S-001|SEG-01", "PT000001|S-004|SEG-02"]
     assert read(tmp_path / "rejected.json") == [["id", "why"]]
+
+
+def test_the_system_half_asks_for_a_criterion_on_the_photo_and_on_what_the_patient_leads_with():
+    (block,) = the_system_prompt()
+    assert "the photo, where one is offered" in block["text"] and "what it leads with" in block["text"]
+
+
+def test_a_real_request_carries_the_photo_and_presentation_sections(monkeypatch):
+    import segment_rubrics.batch_messages as batch_messages
+
+    monkeypatch.setattr(batch_messages, "has_a_rewritten_brief", lambda segment: True)
+    request = next(batch_messages.every_request())
+    user = request["params"]["messages"][0]["content"]
+    assert "A PHOTO THE PATIENT COULD SHARE" in user and "WHAT MAKES THIS PERSON'S VERSION OF IT THEIRS" in user
+    assert "{photo}" not in user and "{presentation}" not in user

@@ -14,6 +14,7 @@ Run from `src/`:
     uv run python -m segment_rubrics.run build  [--limit N]
     uv run python -m segment_rubrics.run submit [--limit N]
     uv run python -m segment_rubrics.run collect <run_dir> [--wait]
+    uv run python -m segment_rubrics.run spend <run_dir>
 
 The batch calls are `briefs.batches`'s; nothing here needs a key until `submit` or `collect`.
 """
@@ -29,7 +30,7 @@ from typing import Any, Dict, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from briefs.batch_messages import as_requests_are_batched
-from briefs.run import AS_THE_STAGE_NAMES_A_COHORT, ERRORS_TO_PRINT, the_segments_read
+from briefs.run import AS_THE_STAGE_NAMES_A_COHORT, ERRORS_TO_PRINT, report_spend, the_segments_read
 from data.corpus_files import read, write
 from segment_rubrics import DATA_DIR
 from segment_rubrics.batch_messages import (
@@ -178,6 +179,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("build", "submit"):
         commands.add_parser(name).add_argument("--limit", type=int, help="only the first N requests (smoke test)")
+    commands.add_parser("spend").add_argument("run_dir", type=Path)
     collecting = commands.add_parser("collect")
     collecting.add_argument("run_dir", type=Path)
     collecting.add_argument("--wait", action="store_true", help="poll until the batches finish")
@@ -186,6 +188,8 @@ def main() -> None:
         build(arguments.limit)
     elif arguments.command == "submit":
         submit(arguments.limit)
+    elif arguments.command == "spend":
+        report_spend(arguments.run_dir)
     else:
         collect(arguments.run_dir, arguments.wait)
 

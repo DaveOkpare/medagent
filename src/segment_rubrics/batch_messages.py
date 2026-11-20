@@ -10,12 +10,13 @@ written out and priced with no key and no network.
 import json
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
-from briefs.batch_messages import price_requests
+from briefs.batch_messages import A_BATCH_CACHE, price_requests
 from clinical.patient_state import THE_PATIENT_STATE
 from data.corpus_files import DATA_DIR, read
 from data.segment_details import as_a_details_id
 from jobs.common.prompt_utils import split_system_user
 from jobs.segment_details.build_batch_input import COHORTS
+from jobs.segment_details.context import media_block, presentation_axes
 from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, PARAGRAPH_LABELS, paragraphs_in
 from prompts.segment_rubric_prompt import SEGMENT_RUBRIC_PROMPT
 from segment_rubrics import context
@@ -68,7 +69,7 @@ def the_system_prompt() -> List[Dict[str, Any]]:
         assistant_library=context.library_lines(read(DATA_DIR / "general_rubrics_ai_agent.json")),
         patient_library=context.library_lines(read(DATA_DIR / "general_rubrics_user_agent.json")),
         patient_state_fields="\n".join(f"- {name}: {means}" for name, means in THE_PATIENT_STATE.items()))
-    return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
+    return [{"type": "text", "text": text, "cache_control": A_BATCH_CACHE}]
 
 
 def has_a_rewritten_brief(segment: Dict[str, Any]) -> bool:
@@ -77,15 +78,17 @@ def has_a_rewritten_brief(segment: Dict[str, Any]) -> bool:
             and set(paragraphs_in(segment.get("details") or "")) == set(PARAGRAPH_LABELS))
 
 
-def _user_message(user_template: str, segment: Dict[str, Any], record: Dict[str, Any],
-                  plan_items: Dict[int, Dict[str, Any]], themes: Dict[str, Any]) -> str:
+def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, Any], themes: Dict[str, Any]) -> str:
+    """One segment's user half, from the segment and what surrounds it (`record`, `patient`, `plan_items`, `photos`)."""
     return user_template.format(
         segment_facts=context.segment_facts(segment),
         brief_fields=context.brief_fields(segment["details"]),
-        encounter_summary=context.encounter_summary(segment, plan_items),
+        encounter_summary=context.encounter_summary(segment, who["plan_items"]),
+        photo=media_block(segment, who["photos"]),
+        presentation=presentation_axes(segment, who["patient"], who["session_id"]),
         guidance=context.guidance(segment),
         escalation_and_booking=context.escalation_and_booking(segment),
-        carried_forward=context.carried_forward(segment, record),
+        carried_forward=context.carried_forward(segment, who["record"]),
         theme_library=context.theme_library(segment["discussion_type"], themes))
 
 
@@ -100,11 +103,14 @@ def every_request(skipped: Optional[List[int]] = None) -> Iterator[Dict[str, Any
     """
     _system, user_template = split_system_user(SEGMENT_RUBRIC_PROMPT)
     system, themes = the_system_prompt(), read(DATA_DIR / "theme_based_rubrics.json")
+    media = read(DATA_DIR / "media_findings.json")
     for cohort, patients_file, _emr_file, seeds_file in COHORTS:
         patients = {patient["mrn_no"]: patient for patient in read(DATA_DIR / patients_file)}
         for mrn, record in read(DATA_DIR / seeds_file).items():
-            plan_items = {item["event_index"]: item
-                          for item in (patients.get(mrn) or {}).get("expected_event_timeline") or []}
+            patient = patients.get(mrn)
+            if patient is None:
+                continue
+            plan_items = {item["event_index"]: item for item in patient.get("expected_event_timeline") or []}
             for session in record["sessions"]:
                 for segment in session["segments"]:
                     if not has_a_rewritten_brief(segment):
@@ -115,7 +121,10 @@ def every_request(skipped: Optional[List[int]] = None) -> Iterator[Dict[str, Any
                            "params": {"model": MODEL, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
                                       "output_config": {"effort": AN_EFFORT, "format": AS_RUBRICS_ARE_RETURNED},
                                       "messages": [{"role": "user", "content": _user_message(
-                                          user_template, segment, record, plan_items, themes)}]}}
+                                          user_template, segment,
+                                          {"record": record, "patient": patient, "plan_items": plan_items,
+                                           "photos": media.get(mrn, []), "session_id": session["session_id"]},
+                                          themes)}]}}
 
 
 def what_a_run_would_cost(requests: List[Dict[str, Any]]) -> Dict[str, float]:

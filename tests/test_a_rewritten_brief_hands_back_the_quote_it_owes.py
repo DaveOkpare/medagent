@@ -132,7 +132,7 @@ def test_a_span_trimmed_by_a_character_is_not_the_span() -> None:
 def test_the_system_prompt_is_one_cached_block_carrying_the_rule() -> None:
     blocks = the_system_prompt()
     assert len(blocks) == 1
-    assert blocks[0]["cache_control"] == {"type": "ephemeral"}
+    assert blocks[0]["cache_control"] == {"type": "ephemeral", "ttl": "1h"}
     assert blocks[0]["text"].endswith(AS_THE_RULE_IS_GIVEN)
 
 

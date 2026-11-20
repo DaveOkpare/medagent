@@ -17,6 +17,7 @@ Run from `src/`:
     uv run python -m briefs.run build  [--limit N | --pilot]  # write and price the requests only
     uv run python -m briefs.run submit [--limit N | --pilot]  # start the batches
     uv run python -m briefs.run collect <run_dir> [--wait]    # check the replies, store the briefs
+    uv run python -m briefs.run spend <run_dir>              # what a finished run cost, from its replies' usage
     uv run python -m briefs.run apply                        # join the briefs into the corpus
 
 The corpus keeps its own briefs in `data/segment_details.json`, which `data.corpus_files.read`
@@ -182,6 +183,30 @@ def submit(limit: Optional[int], only: Optional[Collection[str]] = None) -> None
     print(f"   uv run python -m briefs.run collect {run_dir} --wait")
 
 
+def report_spend(run_dir: Path) -> None:
+    """Tally what a run cost from its replies' usage, print it and save it beside the run.
+
+    Args:
+        run_dir: The run directory `submit` wrote.
+    """
+    from briefs import batches
+    from briefs.spend import Spend, spend_of
+
+    client = batches.connect()
+    total = Spend()
+    for entry in read(run_dir / "batch_state.json")["batches"]:
+        counted = spend_of(batches.every_result(client, entry["batch_id"]))
+        total.replies += counted.replies
+        total.input_tokens += counted.input_tokens
+        total.cache_read_tokens += counted.cache_read_tokens
+        total.output_tokens += counted.output_tokens
+        for lifetime, tokens in counted.cache_write_tokens.items():
+            total.cache_write_tokens[lifetime] += tokens
+    (run_dir / "spend.json").write_text(json.dumps(total.as_dict(), indent=1), encoding="utf-8")
+    for name, figure in total.as_dict().items():
+        print(f"   {name:32} {figure}")
+
+
 def an_ended_batch(client: Any, entry: Dict[str, str], wait: bool) -> Optional[Any]:
     """One batch once it has stopped running, or nothing while it is still going.
 
@@ -289,6 +314,7 @@ def _as_the_commands_are_given() -> argparse.ArgumentParser:
     collecting.add_argument("run_dir", type=Path)
     collecting.add_argument("--wait", action="store_true", help="poll until the batches finish")
     commands.add_parser("apply")
+    commands.add_parser("spend").add_argument("run_dir", type=Path)
     return parser
 
 
@@ -301,6 +327,8 @@ def main() -> None:
         submit(arguments.limit, pilot_ids() if arguments.pilot else None)
     elif arguments.command == "collect":
         collect(arguments.run_dir, arguments.wait)
+    elif arguments.command == "spend":
+        report_spend(arguments.run_dir)
     else:
         apply_briefs()
 

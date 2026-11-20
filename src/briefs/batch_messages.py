@@ -35,6 +35,9 @@ from jobs.segment_details.build_batch_input import COHORTS, custom_id, parse_cus
 from jobs.segment_details.parse_batch_output import PARAGRAPH_LABELS
 from prompts.prompts import SEGMENT_DETAILS_PROMPT
 
+# A batch runs for minutes to hours, so the default five-minute lifetime would let the cached system prompt
+# lapse between requests; the one-hour lifetime keeps it warm for the whole run.
+A_BATCH_CACHE = {"type": "ephemeral", "ttl": "1h"}
 MODEL = "claude-opus-5-5"
 # A brief is a writing task against a packet of facts, not a problem to reason over at length.
 AN_EFFORT = "medium"
@@ -79,7 +82,7 @@ def the_system_prompt() -> List[Dict[str, Any]]:
     """
     system, _user_template = split_system_user(SEGMENT_DETAILS_PROMPT)
     return [{"type": "text", "text": system + AS_THE_RULE_IS_GIVEN,
-             "cache_control": {"type": "ephemeral"}}]
+             "cache_control": A_BATCH_CACHE}]
 
 
 @dataclass(frozen=True)
