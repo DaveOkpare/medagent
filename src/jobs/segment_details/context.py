@@ -83,16 +83,13 @@ def patient_block(patient: Dict[str, Any], linguistic: Dict[str, Any]) -> str:
         A labelled block for the prompt.
     """
     sociocultural = patient.get("sociocultural") or {}
-    digital = sociocultural.get("digital_access") or {}
     proxy = patient.get("proxy_details")
-    coordinates = patient.get("coordinates") or {}
     return "\n".join([
         _line("Name", patient["name"]),
         _line("Age / sex", f"{patient['age']} / {patient['sex']}"),
         _line("Nationality / languages", f"{patient['nationality']} / {_spoken_by(patient)}"),
         _line("Occupation", patient.get("occupation")),
         _line("Lives at", patient.get("address")),
-        _line("Coordinates / phone", f"{coordinates.get('lat')}, {coordinates.get('lng')} / {patient.get('phone_number')}"),
         _line("Weight / height", f"{patient.get('weight_kg')} kg / {patient.get('height_cm')} cm"),
         _line("Who is typing", f"{patient['consultation_type']}" + (f" -- {proxy}" if proxy else "")),
         _line("Health literacy", patient.get("health_literacy")),
@@ -104,16 +101,13 @@ def patient_block(patient: Dict[str, Any], linguistic: Dict[str, Any]) -> str:
         _line("Insured", patient.get("has_insurance")),
         _line("Income", sociocultural.get("socioeconomic_status")),
         _line("Education", sociocultural.get("education_level")),
-        _line("Lives in", f"{sociocultural.get('residence_type')}, "
-                          f"{sociocultural.get('distance_to_nearest_facility_km')} km from the nearest facility"),
+        _line("Lives in", sociocultural.get("residence_type")),
         _line("Household", sociocultural.get("household_structure")),
         _line("Who decides about care", sociocultural.get("health_decision_maker")),
         _line("Religion / ethnicity", f"{sociocultural.get('religion')} / {sociocultural.get('ethnicity')}"),
         _line("Traditional medicine", sociocultural.get("traditional_medicine_use")),
         _line("Stigma concerns", sociocultural.get("stigma_sensitivity")),
         _line("Displacement", sociocultural.get("displacement_status")),
-        _line("Phone and connection", f"{digital.get('device_type')}, {digital.get('connectivity_quality')}"
-                                      f"{', watches every megabyte' if digital.get('data_cost_sensitivity') else ''}"),
         _line("How they write", linguistic.get("phrasing_style")),
         _line("Whole record", f"{patient.get('expected_num_encounters')} recorded encounters"
                               if patient.get("has_clinical_notes") else "no records in this EHR at all"),

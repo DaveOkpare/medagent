@@ -41,7 +41,7 @@ AS_THE_RULE_IS_GIVEN = """
 
 ONE SPAN THAT MUST COME BACK WORD FOR WORD
 Some segments arrive with a span marked THE QUOTE THAT MUST COME BACK WORD FOR WORD. Where one is
-given, your TRANSITION paragraph must carry it in full and unchanged, inside double quotes,
+given, your `transition` field must carry it in full and unchanged, inside double quotes,
 introduced by exactly one of these three openers:
 
     Back then: "<the span, word for word>"

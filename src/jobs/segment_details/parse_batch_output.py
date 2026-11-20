@@ -5,8 +5,11 @@ The custom_id names the cohort, patient, session and segment, so merging is a di
 rather than a reconciliation, and a response that names a segment the request did not ask
 about is rejected outright.
 
-A brief is only stored if it is usable: all six labelled paragraphs present and in order,
-each substantial, and clean against the rules the prompt set -- no product or app, no
+The model returns the brief as six JSON fields (`setting` ... `tools`); `brief_from_fields` joins them into
+the labelled paragraphs the corpus stores as a segment's `details`, so nothing downstream changes.
+
+A brief is only stored if it is usable: all six paragraphs present and in order, each inside its word
+range, and clean against the rules the prompt set -- no product or app, no
 ambulance or emergency-number language on a segment whose escalation does not call for it,
 no patient who calls the assistant a doctor, and no reference forward to a session or segment that has not happened yet. Anything that
 fails is reported rather than written, so a bad generation costs coverage instead of quietly
@@ -20,7 +23,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from data.session_seeds_store import DATA_PATH, EVAL_DATA_PATH, load_session_seeds, load_session_seeds_eval
 from jobs.common.io_utils import read_jsonl
@@ -32,8 +35,13 @@ from data.corpus_files import write
 # sampling/fix_session_integrity.py leaves it alone instead of overwriting it.
 GENERATED_DETAILS = "llm"
 
-PARAGRAPH_LABELS = ("SETTING", "TRANSITION", "CONVERSATION", "PATIENT", "ASSISTANT", "TOOLS")
-MIN_PARAGRAPH_CHARACTERS = 200
+# The word range the prompt gives each field, which is the one place these numbers live: the prompt's
+# own wording is checked against it in tests. Ranges are limits, not targets.
+WORDS_PER_FIELD = {"SETTING": (50, 90), "TRANSITION": (50, 90), "CONVERSATION": (100, 160),
+                   "PATIENT": (140, 200), "ASSISTANT": (100, 160), "TOOLS": (100, 180)}
+PARAGRAPH_LABELS = tuple(WORDS_PER_FIELD)
+# A count a little outside its range is a rounding of the model's, not padding or thinness.
+WORD_COUNT_LEEWAY = 0.15
 
 # Words for a product the patient is supposedly using. There is no app in this corpus.
 _PRODUCT_LANGUAGE = re.compile(r"\b(the app|this app|an app|the platform|the service|the product|subscription)\b", re.I)
@@ -50,6 +58,39 @@ _SEGMENT_REFERENCE = re.compile(r"\bSEG-(\d{2})\b")
 
 _ROUTES_ALLOWING_DISPATCH_LANGUAGE = frozenset({"DISPATCH_REQUESTED"})
 _ROUTES_ALLOWING_NUMBER_LANGUAGE = frozenset({"DISPATCH_REQUESTED", "EMERGENCY_NUMBER_GIVEN"})
+
+
+def brief_from_fields(reply: Mapping[str, Any]) -> Tuple[str, List[str]]:
+    """Join a reply's six fields into the labelled brief the corpus stores.
+
+    Args:
+        reply: The model's JSON object, with a field per paragraph (`setting`, `transition`, ...).
+
+    Returns:
+        The brief, and the labels of the fields that were absent or blank. A field's own line breaks are
+        collapsed, so each paragraph stays one block.
+    """
+    paragraphs, missing = [], []
+    for label in PARAGRAPH_LABELS:
+        text = " ".join(str(reply.get(label.lower()) or "").split())
+        if text:
+            paragraphs.append(f"{label}: {text}")
+        else:
+            missing.append(label)
+    return "\n\n".join(paragraphs), missing
+
+
+def _word_count_problems(found: Mapping[str, str]) -> List[str]:
+    """Paragraphs that fall outside their word range, allowing for the leeway."""
+    problems = []
+    for label, body in found.items():
+        least, most = WORDS_PER_FIELD[label]
+        words = len(body.split())
+        if words < least * (1 - WORD_COUNT_LEEWAY):
+            problems.append(f"too thin to direct anyone: {label} ({words} words, wants {least} to {most})")
+        elif words > most * (1 + WORD_COUNT_LEEWAY):
+            problems.append(f"padded: {label} ({words} words, wants {least} to {most})")
+    return problems
 
 
 def paragraphs_in(details: str) -> Dict[str, str]:
@@ -87,9 +128,7 @@ def brief_problems(details: str, segment: Dict[str, Any], session_id: str) -> Li
         problems.append(f"missing paragraphs: {', '.join(missing)}")
     if [label for label in PARAGRAPH_LABELS if label in found] != list(found):
         problems.append("paragraphs are out of order")
-    thin = [label for label, body in found.items() if len(body) < MIN_PARAGRAPH_CHARACTERS]
-    if thin:
-        problems.append(f"too thin to direct anyone: {', '.join(thin)}")
+    problems.extend(_word_count_problems(found))
     if _PRODUCT_LANGUAGE.search(details):
         problems.append("refers to an app, platform or service")
     route = (segment.get("emergency_escalation") or {}).get("escalation_route")
@@ -115,16 +154,16 @@ def _forward_references(details: str, segment: Dict[str, Any], session_id: str) 
     return problems
 
 
-def _details_in(response: Dict[str, Any]) -> Optional[str]:
-    body = response.get("response", {}).get("body", {})
-    choices = body.get("choices") or []
+def _reply_in(response: Dict[str, Any]) -> Dict[str, Any]:
+    """The JSON object a batch response carries, or an empty one if it carries none."""
+    choices = response.get("response", {}).get("body", {}).get("choices") or []
     if not choices:
-        return None
-    content = choices[0].get("message", {}).get("content") or "{}"
+        return {}
     try:
-        return (json.loads(content).get("details") or "").strip() or None
+        reply = json.loads(choices[0].get("message", {}).get("content") or "{}")
     except json.JSONDecodeError:
-        return None
+        return {}
+    return reply if isinstance(reply, dict) else {}
 
 
 def parse_and_merge(output_path: Path) -> Tuple[int, List[str]]:
@@ -152,9 +191,9 @@ def parse_and_merge(output_path: Path) -> Tuple[int, List[str]]:
         if segment is None:
             errors.append((identifier, "no such segment in this cohort"))
             continue
-        details = _details_in(response)
-        if details is None:
-            errors.append((identifier, "no brief in the response"))
+        details, missing = brief_from_fields(_reply_in(response))
+        if missing:
+            errors.append((identifier, f"the response holds no {', '.join(missing)}"))
             continue
         problems = brief_problems(details, segment, session_id)
         if problems:

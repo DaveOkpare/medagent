@@ -41,7 +41,7 @@ from briefs.quoted_recap import what_the_quote_is_missing
 from data.corpus_files import read, write
 from data.segment_details import as_a_details_id, the_segments_by_address
 from jobs.segment_details.build_batch_input import parse_custom_id
-from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, brief_problems
+from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, brief_from_fields, brief_problems
 from sampling.segment_addenda import details_with_addenda
 
 RUNS_DIR = DATA_DIR / "brief_runs"
@@ -96,8 +96,8 @@ def the_brief_returned(result: Any, segment_id: str) -> Tuple[Optional[str], str
         return None, "the reply is not the JSON object it was constrained to"
     if answered.get("segment_id") != segment_id:
         return None, f"the reply answers for {answered.get('segment_id')!r}, not {segment_id!r}"
-    brief = (answered.get("details") or "").strip()
-    return (brief, "") if brief else (None, "the reply holds no brief")
+    brief, missing = brief_from_fields(answered)
+    return (None, f"the reply holds no {', '.join(missing)}") if missing else (brief, "")
 
 
 def what_a_reply_is_rejected_for(result: Any, segments: Dict[str, Dict[str, Any]],

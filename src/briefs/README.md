@@ -83,7 +83,7 @@ in one step, when the rewrite is complete and has been read.
 
 A reply is stored only if it is usable, and rejected otherwise, so a bad generation costs coverage
 rather than quietly corrupting the corpus. `jobs/segment_details/parse_batch_output.brief_problems`
-owns most of the rules -- the six labelled paragraphs present, in order and substantial; no app,
+owns most of the rules -- the six paragraphs present, in order and each inside its word range (the model returns them as six JSON fields, `setting` to `tools`, which `brief_from_fields` joins into the labelled paragraphs stored above); no app,
 platform or product; no ambulance or emergency-number language on a segment whose escalation does
 not call for it; no reference forward to a session or segment that has not happened yet. On top of
 those, `collect` rejects a reply that is not the JSON object it was constrained to, one that

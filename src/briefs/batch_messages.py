@@ -32,26 +32,27 @@ from briefs.quoted_recap import (AS_THE_QUOTE_IS_HANDED_OVER, AS_THE_RULE_IS_GIV
 from data.segment_details import as_a_details_id, every_brief_of
 from jobs.common.prompt_utils import split_system_user
 from jobs.segment_details.build_batch_input import COHORTS, parse_custom_id, segment_prompts
+from jobs.segment_details.parse_batch_output import PARAGRAPH_LABELS
 from prompts.prompts import SEGMENT_DETAILS_PROMPT
 
 MODEL = "claude-opus-5-5"
 # A brief is a writing task against a packet of facts, not a problem to reason over at length.
 AN_EFFORT = "medium"
-# Six paragraphs of at least 200 characters each come to roughly a thousand tokens; the rest is
-# headroom for the thinking that counts against the same ceiling.
+# Six fields of 550 to 880 words come to roughly 1,500 tokens; the rest is headroom for the thinking
+# that counts against the same ceiling.
 MAX_OUTPUT_TOKENS = 8000
 # Well under the API's 100,000 requests and 256 MB, so one oversized request cannot reject a whole
 # cohort's work and no single failure loses more than a chunk.
 REQUESTS_TO_A_BATCH = 2000
-# What the reply holds. `session_id` and `segment_id` come back so a reply that answers for another
+# What the reply holds: a field per paragraph of the brief, joined into the stored brief by
+# `brief_from_fields`. `session_id` and `segment_id` come back so a reply that answers for another
 # segment is caught rather than written onto the wrong one.
+_BRIEF_FIELDS = tuple(label.lower() for label in PARAGRAPH_LABELS)
 AS_A_BRIEF_IS_RETURNED: Dict[str, Any] = {
     "type": "json_schema",
     "schema": {"type": "object",
-               "properties": {"session_id": {"type": "string"},
-                              "segment_id": {"type": "string"},
-                              "details": {"type": "string"}},
-               "required": ["session_id", "segment_id", "details"],
+               "properties": {name: {"type": "string"} for name in ("session_id", "segment_id", *_BRIEF_FIELDS)},
+               "required": ["session_id", "segment_id", *_BRIEF_FIELDS],
                "additionalProperties": False}}
 # Batch requests are billed at half the standard rate. Claude Opus 5.5 is $4 and $20 per million
 # tokens, so a batch pays $2 and $10.
@@ -60,8 +61,8 @@ DOLLARS_PER_MILLION_OUTPUT_TOKENS = 10.0
 # Characters to a token, near enough for an estimate printed before anything is spent.
 CHARACTERS_TO_A_TOKEN = 4
 A_MILLION = 1_000_000
-# What one brief is expected to cost in output: six paragraphs of a few hundred characters each is
-# around a thousand tokens, and thinking at medium effort is billed as output alongside it. The
+# What one brief is expected to cost in output: six fields of 550 to 880 words is
+# around fifteen hundred tokens, and thinking at medium effort is billed as output alongside it. The
 # ceiling is reported next to it, because the two differ by more than threefold and a run priced
 # only at the ceiling reads as unaffordable when it is not.
 EXPECTED_OUTPUT_TOKENS_A_BRIEF = 2500

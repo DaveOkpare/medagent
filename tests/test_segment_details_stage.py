@@ -19,7 +19,8 @@ from jobs.segment_details.context import (
     session_block,
 )
 from jobs.common.prompt_utils import split_system_user
-from jobs.segment_details.parse_batch_output import MIN_PARAGRAPH_CHARACTERS, PARAGRAPH_LABELS, brief_problems, paragraphs_in
+from jobs.segment_details.parse_batch_output import (
+    PARAGRAPH_LABELS, WORD_COUNT_LEEWAY, WORDS_PER_FIELD, brief_from_fields, brief_problems, paragraphs_in)
 from prompts.prompts import SEGMENT_DETAILS_PROMPT
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -40,12 +41,18 @@ def _segment(**overrides):
     return segment
 
 
+def _in_range(label, body):
+    """The body with words added until it sits in the middle of its field's word range."""
+    least, most = WORDS_PER_FIELD[label]
+    return body + " detail" * max((least + most) // 2 - len(body.split()), 0)
+
+
 def _brief(pad=True, **bodies):
     """A six-paragraph brief. `pad=False` leaves the given bodies at their own length."""
     parts = []
     for label in PARAGRAPH_LABELS:
         body = bodies.get(label, f"body for {label}")
-        parts.append(f"{label}: " + (body.ljust(MIN_PARAGRAPH_CHARACTERS + 20, ".") if pad else body))
+        parts.append(f"{label}: " + (_in_range(label, body) if pad else body))
     return "\n\n".join(parts)
 
 
@@ -97,9 +104,9 @@ def _real_record():
     return _load("session_seeds.json")["PT000001"]
 
 
-def test_the_patient_block_carries_what_a_dispatch_would_need():
+def test_the_patient_block_carries_who_is_typing_how_they_write_and_where_they_live():
     block = patient_block(_real_patient(), _real_record()["linguistic_profile"])
-    for label in ("Who is typing", "How they write", "Coordinates / phone", "Lives at", "Whole record"):
+    for label in ("Who is typing", "How they write", "Lives at", "Whole record"):
         assert label in block
 
 
@@ -397,3 +404,104 @@ def test_only_the_estimated_turns_reach_the_writer_not_the_planned_ones():
     block = segment_block(_segment(estimated_turns=36, planned_turns=44))
     assert "Roughly this many turns: 36" in block
     assert "planned_turns" not in block
+
+
+# ==========================================================================
+# THE REPLY IS SIX JSON FIELDS, EACH WITH ITS OWN WORD RANGE
+# ==========================================================================
+
+def _words(count):
+    return " ".join(["word"] * count)
+
+
+def test_a_reply_is_joined_into_the_labelled_paragraphs_in_order():
+    reply = {label.lower(): f"body {label}" for label in reversed(PARAGRAPH_LABELS)}
+    brief, missing = brief_from_fields(reply)
+    assert missing == []
+    assert list(paragraphs_in(brief)) == list(PARAGRAPH_LABELS)
+    assert brief.startswith("SETTING: body SETTING\n\nTRANSITION: body TRANSITION")
+
+
+def test_a_field_that_is_absent_or_blank_is_reported_missing():
+    reply = {label.lower(): "text" for label in PARAGRAPH_LABELS}
+    del reply["tools"]
+    reply["patient"] = "   "
+    assert brief_from_fields(reply)[1] == ["PATIENT", "TOOLS"]
+
+
+def test_a_fields_own_line_breaks_do_not_split_its_paragraph():
+    reply = {label.lower(): "first line\n\nsecond line" for label in PARAGRAPH_LABELS}
+    brief, _ = brief_from_fields(reply)
+    assert paragraphs_in(brief)["SETTING"] == "first line second line"
+
+
+def test_a_reply_with_no_fields_is_missing_every_paragraph():
+    assert brief_from_fields({})[1] == list(PARAGRAPH_LABELS)
+
+
+@pytest.mark.parametrize("label", PARAGRAPH_LABELS)
+def test_a_paragraph_inside_its_range_is_accepted(label):
+    least, most = WORDS_PER_FIELD[label]
+    for count in (least, most):
+        assert brief_problems(_brief(pad=True, **{label: _words(count)}), _segment(), "S-004") == []
+
+
+@pytest.mark.parametrize("label", PARAGRAPH_LABELS)
+def test_a_paragraph_over_its_range_is_called_padded(label):
+    most = WORDS_PER_FIELD[label][1]
+    problems = brief_problems(_brief(**{label: _words(int(most * (1 + WORD_COUNT_LEEWAY)) + 1)}), _segment(), "S-004")
+    assert any(problem.startswith(f"padded: {label}") for problem in problems)
+
+
+@pytest.mark.parametrize("label", PARAGRAPH_LABELS)
+def test_a_paragraph_under_its_range_is_called_thin(label):
+    least = WORDS_PER_FIELD[label][0]
+    problems = brief_problems(_brief(pad=False, **{label: _words(int(least * (1 - WORD_COUNT_LEEWAY)) - 1)}),
+                              _segment(), "S-004")
+    assert any(problem.startswith(f"too thin to direct anyone: {label}") for problem in problems)
+
+
+def test_the_leeway_forgives_a_count_just_outside_the_range():
+    least, most = WORDS_PER_FIELD["PATIENT"]
+    for count in (int(least * (1 - WORD_COUNT_LEEWAY)) + 1, int(most * (1 + WORD_COUNT_LEEWAY))):
+        assert brief_problems(_brief(PATIENT=_words(count)), _segment(), "S-004") == []
+
+
+def test_the_ranges_sum_to_a_brief_of_roughly_five_hundred_to_nine_hundred_words():
+    assert sum(least for least, _ in WORDS_PER_FIELD.values()) == 540
+    assert sum(most for _, most in WORDS_PER_FIELD.values()) == 880
+    assert max(most for _, most in WORDS_PER_FIELD.values()) <= 200
+
+
+def test_the_prompt_states_each_fields_range_as_the_parser_enforces_it():
+    system, _ = split_system_user(SEGMENT_DETAILS_PROMPT)
+    flat = " ".join(system.split())
+    for label, (least, most) in WORDS_PER_FIELD.items():
+        assert f"{label.lower()} {least} to {most}" in flat
+
+
+def test_the_prompt_asks_for_a_json_field_per_paragraph_and_no_longer_for_one_word_total():
+    system, user = split_system_user(SEGMENT_DETAILS_PROMPT)
+    assert '"setting": "..."' in user and '"tools": "..."' in user and '"details"' not in user
+    assert "300 to 400" not in system and "300 to 400" not in user
+
+
+def test_the_setting_does_not_demand_the_device_or_the_distance_from_care():
+    system, _ = split_system_user(SEGMENT_DETAILS_PROMPT)
+    flat = " ".join(system.split())
+    assert "what device they are typing on" not in flat
+    assert "how far from care" not in flat
+    assert "only where it changes how this conversation goes" in flat
+
+
+@pytest.mark.parametrize("withheld", ["Coordinates", "Phone and connection", "km from the nearest facility"])
+def test_the_patient_block_leaves_out_what_the_setting_no_longer_asks_for(withheld):
+    assert withheld not in patient_block(_real_patient(), _real_record()["linguistic_profile"])
+
+
+def test_the_coordinates_and_phone_a_dispatch_needs_come_from_the_escalation_block():
+    payload = {"location": {"address": "Plot 112", "coordinates": {"lat": -2.5967, "lng": 29.7394}},
+               "phone_number": "+250 78 645 4054"}
+    block = escalation_block({"emergency_escalation": {"escalation_route": "DISPATCH_REQUESTED",
+                                                       "expected_dispatch_payload": payload}})
+    assert "-2.5967" in block and "+250 78 645 4054" in block

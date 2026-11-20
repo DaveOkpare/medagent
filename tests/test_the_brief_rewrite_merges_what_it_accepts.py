@@ -22,28 +22,37 @@ from briefs.run import (
 )
 from data.corpus_files import SIDECARS, write
 from jobs.segment_details.build_batch_input import custom_id
-from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, PARAGRAPH_LABELS
+from jobs.segment_details.parse_batch_output import (
+    GENERATED_DETAILS, PARAGRAPH_LABELS, WORDS_PER_FIELD, paragraphs_in)
 from sampling.media_findings_templates import ADDENDUM_MARKER as PHOTO_MARKER
 
 A_RECAP = "Seen in clinic with four weeks of itchy ring-shaped lesions. KOH positive."
 AN_ADDRESS = ("train", "PT000001", "S-001", "SEG-01")
-# Each paragraph has to clear the parser's own floor, so the fixture is written to clear it
-# rather than to a length of its own choosing.
+# Each paragraph has to sit inside the parser's word range for its field, so the fixture repeats this
+# sentence until it reaches the middle of the range rather than a length of its own choosing.
 A_PARAGRAPH = ("He has been turning this over for a fortnight and opens by asking whether the "
                "patches on his trunk are the same thing he was treated for before, naming the "
                "cream by sight rather than by name and saying it ran out before the course was "
                "finished, which is the detail that has to come out early here. ")
 
 
+def _a_body(label: str, opening: str = "") -> str:
+    """One paragraph's text, in the middle of its field's word range."""
+    least, most = WORDS_PER_FIELD[label]
+    repeats = max(1, round((least + most) / 2 / len(A_PARAGRAPH.split())))
+    return f"{opening}{A_PARAGRAPH * repeats}".strip()
+
+
 def _as_a_brief(transition: str = "") -> str:
     """One brief in the six labelled paragraphs the parser requires."""
-    return "\n\n".join(f"{label}: {transition if label == 'TRANSITION' else ''}{A_PARAGRAPH}"
-                       for label in PARAGRAPH_LABELS)
+    return "\n\n".join(f"{label}: {_a_body(label, transition if label == 'TRANSITION' else '')}"
+                        for label in PARAGRAPH_LABELS)
 
 
 def _as_a_reply(brief: str, segment_id: str = "SEG-01", kind: str = "succeeded") -> Any:
-    """One batch result, shaped as the SDK returns it."""
-    answered = json.dumps({"session_id": "S-001", "segment_id": segment_id, "details": brief})
+    """One batch result, shaped as the SDK returns it: a JSON field per paragraph."""
+    fields = {label.lower(): body for label, body in paragraphs_in(brief).items()}
+    answered = json.dumps({"session_id": "S-001", "segment_id": segment_id, **fields})
     return SimpleNamespace(
         custom_id=custom_id(*AN_ADDRESS),
         result=SimpleNamespace(type=kind, message=SimpleNamespace(
@@ -70,9 +79,9 @@ def _as_a_cohort(tmp_path: Path, segment: Dict[str, Any], briefs: Dict[str, str]
 
 
 def test_a_succeeded_reply_gives_up_its_brief() -> None:
-    """The brief comes back stripped, which is why the fixture's own padding is stripped too."""
+    """The six fields come back joined into the labelled paragraphs the corpus stores."""
     brief = _as_a_brief()
-    assert the_brief_returned(_as_a_reply(brief), "SEG-01") == (brief.strip(), "")
+    assert the_brief_returned(_as_a_reply(brief), "SEG-01") == (brief, "")
 
 
 @pytest.mark.parametrize("kind", ["errored", "canceled", "expired"])
@@ -101,7 +110,7 @@ def test_a_reply_answering_for_another_segment_is_refused() -> None:
 def test_a_reply_holding_an_empty_brief_is_refused() -> None:
     brief, why = the_brief_returned(_as_a_reply("   "), "SEG-01")
     assert brief is None
-    assert "no brief" in why
+    assert "the reply holds no" in why
 
 
 def test_a_usable_brief_is_accepted() -> None:
