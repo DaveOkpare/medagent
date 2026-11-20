@@ -330,6 +330,7 @@ trustworthy. Reviewer findings are model output; the ones marked verified were r
 | No cap on tool results or calls; patient id not URL-quoted; diary not restored by `Runner.reset()`; dispatch accepted a priority above its protocol's ceiling | 60,000-character result cap with a narrowing hint, 300 calls a session, `_path_segment` quoting, `restore_world` hook, determinant validation |
 | The brief writer saw both `planned_turns` and `estimated_turns` (planned exceeds estimated in 92%) and was not told the patient never calls the assistant a doctor or that dialogue must be efficient | Only `estimated_turns` is shown; two hard rules added to `SEGMENT_DETAILS_PROMPT`; `brief_problems` rejects a patient who calls the assistant a doctor |
 | `/contributors` showed every account's name and email; transcript edit took any array and stayed open after every rater submitted; the export dropped a clinician-added criterion's wording | Names show to admins and the viewer only, email only with the name; `transcript-edit.ts` validates turns and closes the transcript (409) once every assigned rater has submitted; the export gains `criterion_text` |
+| Pooled credit hid per-segment differences; multi-segment sessions are half of the weighted mean and 92% of the fiendish tier | `clinical.score.score_segments` scores each segment on the turns it owns against the generic and its own discussion type's criteria; the report adds the segment mean, the mean of each session's segment mean, and segment means by difficulty and by discussion type. The session score stays as the whole-conversation view; criteria are not yet tagged by scope |
 
 ### Tried and reverted
 
@@ -340,7 +341,6 @@ The first attempt mandated the check before every booking and left the declined 
 | Finding | Size |
 |---|---|
 | 43 stock-sentence criteria carry 25% of positive points; GEN-AI-020 penalises encouraging a medicine the patient already named (strict, left) | rubric decision |
-| Pooled credit hides per-segment differences; multi-segment sessions are half of the weighted mean and 92% of the fiendish tier | scoring design |
 | `fetch_patient_emr` (p95 122 KB) and unfiltered lab lists (max ~133 KB) are now cut at 60,000 characters, oldest first, so the newest results go; `retrieve_lab_result` exposes no date filter though the endpoint has one; EV000026 has a `Hemoglobin A1c` metric whose value is the string `HbA1c`; `src/medagent/main.py` is a legacy app apparently unused | tools |
 | Pathogen result on a visit that never mentions the disease (61 visits); infant white count on the adult band (20); teratogen in a stated pregnancy (6); adult-male and infant haemoglobin bands | EMR |
 | Stand-in speaker declared while the brief is in the patient's voice (79 train, 52 eval); decompensation with Stable severity ending in self-care (111, 23); eval past-session links pointing at an unrelated session (9 of 12); no palliative segments in eval (87 in train) | chat layer |

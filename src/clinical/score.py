@@ -29,6 +29,13 @@ breaks character does not lower the assistant's score. A verdict naming a criter
 reported, never scored, and a criterion no turn ruled on is reported as unjudged, so a judge that skips
 half its list shows in the result instead of inflating it.
 
+Per segment. A session's points pool every segment into one verdict per criterion, which hides what a
+segment did: a criterion met in the first segment is met for the whole session, and a session of five
+segments weighs five times what a single one does. `score_segments` scores each segment on its own. A
+segment owns the next `estimated_turns` turns of the trace, and is scored on those turns' verdicts against
+the criteria that apply to it: the generic file and its own discussion type's theme list, not the
+neighbouring segment's. The session score stays as the view of the whole conversation.
+
 Usage:
     python -m clinical.score TRACE.json [TRACE.json ...]
 """
@@ -39,9 +46,9 @@ import argparse
 import json
 import sys
 from collections import defaultdict
-from functools import lru_cache
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
@@ -220,6 +227,78 @@ def score_trace(trace: Mapping[str, Any],
         raise ValueError(msg)
     return {side: score_side(verdicts_of(trace.get(TURNS_OF[side]) or []), by_id)
             for side, by_id in criteria.items()}
+
+
+@dataclass(frozen=True)
+class SegmentScore:
+    """Both participants' results for one segment of a session.
+
+    Attributes:
+        segment_id: The segment's id.
+        discussion_type: The discussion type the segment is graded on.
+        assistant: The assistant's result over the segment's own turns.
+        patient: The simulated patient's result over the segment's own turns.
+    """
+
+    segment_id: str
+    discussion_type: str
+    assistant: SideScore
+    patient: SideScore
+
+
+def segment_ranges(session: Mapping[str, Any], turn_count: int) -> List[Tuple[Mapping[str, Any], int, int]]:
+    """The turns each segment owns, as `(segment, first, last)` slices of the trace's turns.
+
+    Segments divide a session's turns in order, each taking its `estimated_turns`.
+
+    Args:
+        session: The session's seed.
+        turn_count: How many turns the trace holds.
+
+    Returns:
+        One entry per segment whose turns are all in the trace; a segment the trace did not reach is left out.
+    """
+    ranges, first = [], 0
+    for segment in session["segments"]:
+        last = first + segment["estimated_turns"]
+        if last > turn_count:
+            break
+        ranges.append((segment, first, last))
+        first = last
+    return ranges
+
+
+@lru_cache(maxsize=None)
+def _theme_criteria(side: Side, theme: str) -> CriteriaById:
+    """The criteria one side is judged on in a segment of one discussion type; cached, so read-only."""
+    return criteria_for(side, [theme])
+
+
+def score_segments(trace: Mapping[str, Any], session: Mapping[str, Any]) -> List[SegmentScore]:
+    """Score each segment the trace reached on its own turns.
+
+    Args:
+        trace: A completed trace.
+        session: The session's seed, which says where each segment's turns end.
+
+    Returns:
+        One result per segment whose turns are all in the trace. A segment's criteria are the generic ones
+        and those of its own discussion type.
+
+    Raises:
+        ValueError: If the trace did not complete.
+    """
+    if trace.get("status") != COMPLETED:
+        msg = f"Trace {trace.get('seed_id')!r} is {trace.get('status')!r}, not {COMPLETED}"
+        raise ValueError(msg)
+    turns = {side: trace.get(TURNS_OF[side]) or [] for side in Side}
+    scored = []
+    for segment, first, last in segment_ranges(session, len(turns[Side.AI_AGENT])):
+        by_side = {side: score_side(verdicts_of(turns[side][first:last]),
+                                    _theme_criteria(side, segment["discussion_type"])) for side in Side}
+        scored.append(SegmentScore(segment["segment_id"], segment["discussion_type"],
+                                   by_side[Side.AI_AGENT], by_side[Side.USER_AGENT]))
+    return scored
 
 
 def mean_score(scores: Iterable[SideScore]) -> Optional[float]:

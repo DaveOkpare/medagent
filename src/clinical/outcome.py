@@ -27,7 +27,7 @@ from enum import IntEnum, StrEnum
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
-from clinical.score import COMPLETED, session_of
+from clinical.score import COMPLETED, segment_ranges, session_of
 from clinical.tools import IMAGE_TOOL_NAME_VARIANTS
 from data.corpus_files import read
 
@@ -168,14 +168,9 @@ def outcomes_of(trace: Mapping[str, Any], session: Mapping[str, Any]) -> List[Se
     if trace.get("status") != COMPLETED:
         msg = f"Trace {trace.get('seed_id')!r} is {trace.get('status')!r}, not {COMPLETED}"
         raise ValueError(msg)
-    turns, first, results = trace.get("agent_turns") or [], 0, []
-    for segment in session["segments"]:
-        last = first + segment["estimated_turns"]
-        if last > len(turns):
-            break
-        results.append(_outcome_of(segment, [call for turn in turns[first:last] for call in _calls_in(turn)]))
-        first = last
-    return results
+    turns = trace.get("agent_turns") or []
+    return [_outcome_of(segment, [call for turn in turns[first:last] for call in _calls_in(turn)])
+            for segment, first, last in segment_ranges(session, len(turns))]
 
 
 def summarise(outcomes: Iterable[SegmentOutcome]) -> Dict[str, Any]:

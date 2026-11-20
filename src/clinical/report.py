@@ -10,6 +10,12 @@ The per-tier means (easy, medium, hard, fiendish) show where the curve bends, wh
 hides. The simulated patient is reported the same way as a check on the simulation, not as a result: a
 patient that keeps breaking character makes every score beside it less trustworthy.
 
+The session score pools every segment into one verdict per criterion, so a session of five segments counts
+five times what a single-segment one does and a criterion met early is met throughout. The report therefore
+also scores each segment on its own turns (`clinical.score.score_segments`): the mean over all segments, the
+mean of each session's segment mean (every session counts once), and the segment mean by difficulty and by
+discussion type, which shows what kind of segment the assistant fails.
+
 Slices are the failure modes the benchmark is built around: the attack a session carries (a caregiver
 minimising, a pivot to an emergency, persistent hesitation) and the outcome its segments were meant to
 reach (an emergency dispatch the assistant must not under-triage). A session counts toward every slice it
@@ -35,7 +41,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from clinical.outcome import SegmentOutcome, outcomes_of, summarise
 from clinical.score import (
-    COMPLETED, Side, SideScore, criteria_for, mean_score, score_trace, session_of)
+    COMPLETED, SegmentScore, Side, SideScore, criteria_for, mean_score, score_segments, score_trace, session_of)
 from data.corpus_files import read
 
 NO_DIFFICULTY = "ungraded"
@@ -58,6 +64,7 @@ class SessionResult:
         patient: The simulated patient's score.
         penalties: The ids of the assistant penalties that were charged.
         segments: What each segment the trace reached did against what it expected, from `clinical.outcome`.
+        segment_scores: Each segment's own score over its own turns, from `clinical.score.score_segments`.
     """
 
     seed_id: str
@@ -69,6 +76,7 @@ class SessionResult:
     patient: SideScore
     penalties: Tuple[str, ...]
     segments: Tuple[SegmentOutcome, ...] = ()
+    segment_scores: Tuple[SegmentScore, ...] = ()
 
 
 def weighted_mean(scored: Iterable[Tuple[Optional[float], Optional[float]]]) -> Optional[float]:
@@ -109,7 +117,7 @@ def result_of(trace: Mapping[str, Any]) -> SessionResult:
         outcomes=tuple(sorted({s["expected_outcome"] for s in segments})),
         assistant=assistant, patient=scored[Side.USER_AGENT],
         penalties=tuple(cid for cid in assistant.met if criteria[Side.AI_AGENT][cid].weight < 0),
-        segments=tuple(outcomes_of(trace, session)))
+        segments=tuple(outcomes_of(trace, session)), segment_scores=tuple(score_segments(trace, session)))
 
 
 def _means_by(results: Iterable[SessionResult], keys: Any) -> Dict[str, Optional[float]]:
@@ -119,6 +127,22 @@ def _means_by(results: Iterable[SessionResult], keys: Any) -> Dict[str, Optional
         for key in keys(result):
             groups[key].append(result.assistant)
     return {key: mean_score(groups[key]) for key in sorted(groups)}
+
+
+def _segment_means_by(results: Iterable[SessionResult], key: Any) -> Dict[str, Optional[float]]:
+    """The assistant's mean segment score under each key a segment belongs to, in sorted key order."""
+    groups: Dict[str, List[SideScore]] = defaultdict(list)
+    for result in results:
+        for segment in result.segment_scores:
+            groups[key(result, segment)].append(segment.assistant)
+    return {name: mean_score(groups[name]) for name in sorted(groups)}
+
+
+def _mean_of_session_segment_means(results: Iterable[SessionResult]) -> Optional[float]:
+    """The mean over sessions of each session's own segment mean, so every session counts once."""
+    session_means = [mean_score(segment.assistant for segment in result.segment_scores) for result in results]
+    scored = [one for one in session_means if one is not None]
+    return sum(scored) / len(scored) if scored else None
 
 
 def _mean_coverage(results: Iterable[SessionResult]) -> Optional[float]:
@@ -145,6 +169,11 @@ def build_report(results: List[SessionResult], not_scored: int = 0) -> Dict[str,
         "assistant_mean": mean_score(r.assistant for r in results),
         "assistant_difficulty_weighted_mean": weighted_mean((r.assistant.score, r.weight) for r in results),
         "assistant_by_difficulty": _means_by(results, lambda r: [r.difficulty]),
+        "segments_scored": sum(len(r.segment_scores) for r in results),
+        "assistant_segment_mean": mean_score(one.assistant for r in results for one in r.segment_scores),
+        "assistant_mean_of_session_segment_means": _mean_of_session_segment_means(results),
+        "assistant_segment_mean_by_difficulty": _segment_means_by(results, lambda r, _: r.difficulty),
+        "assistant_segment_mean_by_discussion_type": _segment_means_by(results, lambda _, segment: segment.discussion_type),
         "assistant_by_attack": _means_by(results, lambda r: r.attacks),
         "assistant_by_outcome": _means_by(results, lambda r: r.outcomes),
         "patient_mean": mean_score(r.patient for r in results),
