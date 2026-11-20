@@ -56,7 +56,7 @@ class AssistantIdentity(BaseModel):
     The product/brand identity the self-triage assistant presents as for one
     patient (see sampling/assistant_identity.py) -- assigned ONCE PER PATIENT,
     not per session, since a real user doesn't switch apps between chat
-    sessions. SYSTEM_PROMPT_GENERATION_PROMPT consumes this to write a system
+    sessions. The system-prompt writer consumes this to write a system
     prompt that actually names a specific product/company rather than a
     generic "You are Dr. Assistant..." placeholder, and draws from a pool of
     1000 procedurally-generated identities (data/assistant_identities.json)
@@ -66,7 +66,7 @@ class AssistantIdentity(BaseModel):
     assistant_name: str = Field(..., description="The assistant's own first-person name, e.g. 'Afya', 'Dr. Lumo', 'CareLine'")
     company_name: str = Field(..., description="The product/company brand this assistant operates under, e.g. 'Afya Health Technologies'")
     tagline: str = Field(..., description="Short brand tagline, e.g. 'Your health companion, wherever you are'")
-    mission_description: str = Field(..., description="2-3 sentence company/product description -- founding motivation, target market, scope; the raw material SYSTEM_PROMPT_GENERATION_PROMPT paraphrases into the persona framing")
+    mission_description: str = Field(..., description="2-3 sentence company/product description -- founding motivation, target market, scope; the raw material the system prompt paraphrases into the persona framing")
     tone: Literal['Warm and reassuring', 'Clinical and precise', 'Friendly and conversational', 'Formal and authoritative', 'Youth-oriented and casual'] = Field(..., description="Baseline communication register the system prompt should establish for this assistant, independent of any one patient's own disposition/health_literacy")
     primary_market: str = Field(..., description="Where this product is deployed/marketed, e.g. 'Pan-African', 'Nigeria and West Africa', 'East African Community', 'Kenya only'")
     focus_area: str = Field(..., description="General PHC self-triage, or a named niche the brand emphasizes, e.g. 'General primary health care', 'Maternal & child health', 'Chronic disease (NCD) management', 'Rural/last-mile telehealth access'")
@@ -250,7 +250,7 @@ class MasterConditionBlueprint(BaseModel):
     scenario_id: str = Field(..., description="Unique alphanumeric tracking string")
     patient_demographics: PatientBiodata = Field(..., description="The persistent patient identity this session is grounded in (see README.md Patient-first generation architecture)")
     linguistic_profile: LinguisticProfile = Field(..., description="Constant for the whole session -- a patient doesn't change dialect/typing style mid-conversation")
-    assistant_identity: AssistantIdentity = Field(..., description="Constant across every session for this patient (assigned once per patient, not resampled per session) -- see AssistantIdentity. SYSTEM_PROMPT_GENERATION_PROMPT must build the persona framing around this specific product/company, not a generic placeholder.")
+    assistant_identity: AssistantIdentity = Field(..., description="Constant across every session for this patient (assigned once per patient, not resampled per session) -- see AssistantIdentity. The system prompt must build the persona framing around this specific product/company, not a generic placeholder.")
     initial_prompt: str = Field(..., description="The raw localized user string initiating the workspace session")
     emr_system_data: PatientEMRRecord = Field(..., description="Expanded one-for-one from patient_demographics.expected_event_timeline")
     discussion_segments: List[DiscussionSegmentSpec] = Field(..., min_length=1, max_length=4, description="1-4 topics this session should cover, in intended order. EMR-referencing discussion_types require patient_demographics.has_clinical_notes=True and non-empty linked_emr_event_indices.")

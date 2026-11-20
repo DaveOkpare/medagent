@@ -138,11 +138,11 @@ def brief_problems(details: str, segment: Dict[str, Any], session_id: str) -> Li
         problems.append("offers an emergency number where the escalation does not call for it")
     if _ASSISTANT_CALLED_A_DOCTOR.search(details):
         problems.append("has the patient call the assistant a doctor")
-    problems.extend(_forward_references(details, segment, session_id))
+    problems.extend(forward_references(details, segment, session_id))
     return problems
 
 
-def _forward_references(details: str, segment: Dict[str, Any], session_id: str) -> List[str]:
+def forward_references(details: str, segment: Dict[str, Any], session_id: str) -> List[str]:
     """References to a session or segment that has not happened yet."""
     problems = []
     for referenced in set(_SESSION_REFERENCE.findall(details)):

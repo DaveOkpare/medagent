@@ -182,8 +182,7 @@ still scores lower than the same answer reached soundly."
 The already-generated, session-specific system prompt for the *simulated
 assistant* — persona/brand voice (from `AssistantIdentity`), safety
 non-negotiables, and the exact rendered tool declarations for this session's
-`tool_namespace_map`/`tool_call_format` (produced upstream by
-`prompts.py`'s `SYSTEM_PROMPT_GENERATION_PROMPT`, see legacy note above). This
+`tool_namespace_map`/`tool_call_format` (produced upstream). This
 is what makes `ai_agent`'s outer system prompt effectively "a system prompt
 containing another system prompt": `AI_AGENT_SYSTEM_PROMPT` is the meta-
 instructions for *simulating* an assistant; `rendered_system_prompt` is the
@@ -195,8 +194,8 @@ tool names/args verbatim."
 only (not in the base `AI_AGENT_SYSTEM_PROMPT` in `ai_agent_prompt.py`).
 Optional brand/persona blurb for `ai_agent`'s own outer wrapper, filled by
 `render_system_prompt()` from an `AssistantIdentity` dict
-(`data/assistant_identities.json`, same pool `SYSTEM_PROMPT_GENERATION_PROMPT` draws
-`rendered_system_prompt`'s identity from) when one is passed, or `""` when it isn't —
+(`data/assistant_identities.json`, same pool the rendered system prompt draws its
+identity from) when one is passed, or `""` when it isn't —
 every variant reads fine either way, since not every simulated session should carry
 a fixed, memorizable persona at this outer layer. Distinct from `rendered_system_prompt`
 above, which already carries its own persona/brand voice for the *simulated assistant*;

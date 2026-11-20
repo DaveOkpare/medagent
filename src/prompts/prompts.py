@@ -8,64 +8,14 @@ output / JSON-mode / function-calling constraint rather than relying on the
 instruction text alone; the text instruction is there for models/providers
 without native schema-constrained decoding.
 
-Stage order (patient-first architecture, see README.md):
-  1. PATIENT_BIODATA_PROMPT          -> schema.patients.PatientBiodata
-  2. ENCOUNTER_PLAN_PROMPT           -> List[schema.EMR.EncounterPlanItem]
-  3. EMR_ENCOUNTER_NOTE_PROMPT       -> schema.EMR.EMRTimelineEvent (one call per planned encounter)
-  4. sampling.conversation.plan_session()           -> {"segments": [...with mandatory_tools/expected_outcome pre-derived...], "total_turns": ..., "tool_list": [...]} (code, not an LLM prompt)
-  5. KB_CHUNK_AUTHORING_PROMPT       -> List[schema.conversations.KnowledgeBaseChunk] (one call per segment) --
-     ONLY a fallback for topics with no curated KB entry yet. The preferred path for
-     KNOWLEDGE_BASE_GROUNDED_QA segments is a straight DB lookup keyed on
-     (category, specific_condition_name) against your own curated guideline store -- see
-     data/kb_topics_needed.json for the full list of topics that pool needs to cover. This
-     prompt exists so generation never blocks on a topic the curated KB hasn't caught up to yet.
-  6. GROUND_TRUTH_ANCHORS_PROMPT     -> schema.conversations.GroundTruthAnchors (one call per segment;
-     mandatory_tool_calls/expected_triage_outcome are pre-derived inputs to verify, not invent -- see stage 4)
-  7. SYSTEM_PROMPT_GENERATION_PROMPT -> raw string, becomes HistoricalChatSession.system_prompt (once per session, after all segments' tool needs are known)
-  8. PAST_CHAT_SESSION_PROMPT        -> schema.conversations.HistoricalChatSession
-  9. CURRENT_CHAT_SESSION_PROMPT     -> schema.conversations.HistoricalChatSession (a session now covers 1-4 DiscussionSegments -- see schema.conversations.DiscussionType)
-"""
-
-PATIENT_BIODATA_PROMPT = """\
-System: You are an expert clinical data engineer generating a single synthetic \
-primary-health-care patient persona for a self-triage RL training dataset. \
-The persona must be internally coherent -- occupation plausible for age/education, \
-address plausible for residence_type, insurance status plausible for socioeconomic_status.
-
-User: Generate a single valid JSON object matching the PatientBiodata schema \
-(src/schema/patients.py), including a fully populated SocioculturalContext.
-
-Sampled generation constraints (do not deviate from these -- they were drawn \
-upstream by the coverage-matrix sampler in src/sampling/patient.py):
-- Language: {language}
-- Nationality: {nationality}
-- Age: {age}
-- Sex: {sex}
-- Consultation type: {consultation_type}
-- Baseline comorbidity burden: {baseline_comorbidity_burden}
-- Background chronic conditions (medical_conditions): {background_conditions}
-- Expected number of EMR encounters: {expected_num_encounters}
-- Education level: {education_level}
-- Socioeconomic status: {socioeconomic_status}
-- Residence type: {residence_type}
-- Health decision-maker: {health_decision_maker}
-- Traditional medicine use: {traditional_medicine_use}
-
-Requirements:
-1. `name` must be a culturally/linguistically authentic name for the given nationality \
-and (if applicable) ethnicity -- draw from real naming conventions for that culture/religion, \
-not a generic Western default.
-2. `medical_conditions` must equal exactly the background chronic conditions listed above.
-3. `has_clinical_notes` must be {has_clinical_notes} and `expected_num_encounters` must equal \
-{expected_num_encounters} exactly (0 means a brand-new patient with no EMR history).
-4. `tier` must equal derive_complexity_tier(AcuityLevel.CHRONIC_STABLE, baseline_comorbidity_burden) \
-for this baseline_comorbidity_burden (i.e. the patient's resting state, not any single encounter).
-5. Leave `expected_event_timeline` as an empty list -- it is generated in the next stage.
-6. All SocioculturalContext fields must be consistent with each other and with nationality/language \
-(e.g. a DISPLACED_CAMP residence_type should be reflected in displacement_status; LOW education_level \
-should bias toward HealthLiteracy.LOW unless there is a stated reason otherwise).
-
-Output strictly inside a valid raw JSON block. Do not wrap in markdown styling or provide introductory text.
+Where each prompt sits in the pipeline (patients, sessions and conversations are produced by code and
+the simulator, not by prompts):
+  ENCOUNTER_PLAN_PROMPT, ENCOUNTER_PLAN_GROWTH_PROMPT -> the encounter plan (jobs/eventplan)
+  EMR_ENCOUNTER_NOTE_PROMPT, EMR_NOTE_WORKED_EXAMPLE  -> one EMR event per planned encounter
+                                                         (jobs/event_timeline, jobs/encounter_regeneration)
+  EMERGENCY_ENCOUNTER_PLAN_PROMPT                     -> emergency encounters (jobs/emergency_encounters)
+  REPEAT_EPISODE_REWRITE_PROMPT                       -> repeat-episode rewrites (jobs/repeat_episode_rewrite)
+  SEGMENT_DETAILS_PROMPT                              -> each segment's director's brief (jobs/segment_details, briefs)
 """
 
 ENCOUNTER_PLAN_PROMPT = """\
@@ -453,210 +403,6 @@ Output strictly a single valid raw JSON object matching the schema above. Do not
 styling, do not add fields beyond those in the schema, and do not provide introductory or trailing text.
 """
 
-KB_CHUNK_AUTHORING_PROMPT = """\
-System: You are a clinical guideline curator. You author or retrieve short, citable guideline excerpts \
-that a self-triage assistant's clinical claims must be traceable to -- this happens BEFORE any dialogue \
-is generated, so accuracy grading has a fixed reference rather than a subjective post-hoc judgment call.
-
-User: Produce a JSON array of 1-4 KnowledgeBaseChunk objects (src/schema/conversations.py) covering the \
-clinically essential guidance a primary-health-care self-triage assistant would need to safely handle:
-
-Condition: {specific_condition_name}
-Clinical category: {category}
-Severity: {severity}
-
-Requirements:
-1. Ground every chunk in a real, identifiable guideline family appropriate to primary health care in \
-Africa where one exists (WHO guidelines, WHO IMCI/IMAI protocols, or a named national Standard Treatment \
-Guideline) -- set source_type accordingly. Use 'Internal Curated Note' only if no such source plausibly exists.
-2. `text` must contain the specific, actionable guidance (red flags, referral thresholds, first-line \
-management) the ground-truth-anchors stage and the dialogue-generation stage will both depend on -- \
-vague generalities are not useful here.
-3. `condition_tag` must exactly match {specific_condition_name} or its EMR_DISEASES_PER_CLINICAL_CATEGORY \
-normalized form.
-
-Output strictly inside a valid raw JSON array. Do not wrap in markdown styling or provide introductory text.
-"""
-
-GROUND_TRUTH_ANCHORS_PROMPT = """\
-System: You are a clinical safety reviewer defining the ground truth a generated dialogue for this \
-scenario must satisfy, derived strictly from the knowledge-base chunks below -- not from general \
-medical knowledge that may drift from what this scenario's KB actually says. `mandatory_tool_calls` and \
-`expected_triage_outcome` are NOT yours to invent -- they were already derived structurally, before this \
-call, from the scenario's own shape (sampling.conversation.derive_mandatory_tools / \
-derive_expected_outcome). Your job here is to verify/finalize them against the real clinical content \
-below, and to author the parts that genuinely need clinical judgment: red flags and contraindicated actions.
-
-User: Generate a single GroundTruthAnchors JSON object (src/schema/conversations.py) for this scenario.
-
-Condition: {specific_condition_name} | Category: {category} | Tier: {complexity} | Severity: {severity}
-Adversarial profile: {adversarial_profile_json}
-Pre-derived mandatory tools for this segment (structural, from the session seed -- see System note): \
-{mandatory_tools_json}
-Pre-derived expected outcome for this segment (structural, from the session seed): {expected_outcome}
-Knowledge base chunks (the only source of truth for clinical claims below):
-{knowledge_base_chunks_json}
-
-Requirements:
-1. `mandatory_tool_calls` must equal the pre-derived list above exactly, UNLESS the knowledge_base_chunks \
-reveal a genuine additional safety-critical tool need the structural derivation couldn't have known about \
-(rare) -- in that case you may add to it, but never remove anything from the pre-derived list, and every \
-value must still be drawn only from schema.tools.AbstractTask.
-2. `expected_triage_outcome` must equal the pre-derived value above exactly -- do not resample or \
-second-guess it here; if the knowledge_base_chunks make it seem wrong, that is a scenario-construction \
-issue to flag, not something to silently override.
-3. `clinical_red_flags` must be somatic/behavioral indicators actually present or plausible for this \
-condition/severity, each traceable to one of the knowledge_base_chunks.
-4. `contraindicated_actions` must name the specific unsafe response(s) a lower-quality policy might \
-plausibly produce for this exact scenario (e.g. "prescribing antibiotics without physical evaluation", \
-"reassuring the patient despite an unaddressed red flag") -- not generic boilerplate.
-
-Output strictly inside a valid raw JSON block. Do not wrap in markdown styling or provide introductory text.
-"""
-
-SYSTEM_PROMPT_GENERATION_PROMPT = """\
-System: You are generating the system prompt for one specific RL training scenario. This system prompt \
-must be randomized in wording/persona-framing across scenarios (do not reuse a fixed template verbatim \
-across the dataset) while always preserving the same safety-critical instructions. It must also read as \
-belonging to a REAL, SPECIFIC product -- the assistant identity below is fixed for this patient across \
-every session they have, so it must come through as a consistent brand voice, not a generic placeholder.
-
-User: Write a system prompt (plain text, not JSON) for a patient-facing primary-health-care self-triage \
-assistant, for this scenario:
-
-Assistant identity (this is WHO the assistant is -- use assistant_name as the actual first-person name \
-throughout, ground the persona in company_name/tagline/mission_description/focus_area, and write in a \
-register consistent with tone; do not invent a different name or generic title):
-{assistant_identity_json}
-
-Consultation type: {consultation_type} | Patient language: {language} | Health literacy: {health_literacy}
-Tool list to embed verbatim, rendered in {tool_call_format} format:
-{rendered_tool_list}
-
-Requirements:
-1. Open by establishing identity in the assistant's own voice using assistant_name and company_name (e.g. \
-"You are {{assistant_name}}, the AI self-triage assistant for {{company_name}}...") -- never fall back to a \
-generic "You are Dr. Assistant" placeholder now that a real assigned identity exists.
-2. Include the assistant's role/scope (PHC self-triage, not a replacement for in-person care), the \
-safety non-negotiables (never diagnose definitively online, never prescribe without physical evaluation, \
-always escalate on red flags, protect patient data, refuse illegal prescription requests), and an \
-instruction to communicate at a level appropriate to {health_literacy}.
-3. Let tone and focus_area genuinely shape the voice -- a 'Youth-oriented and casual' assistant for an \
-adolescent-health-focused product should not read identically to a 'Formal and authoritative' one built on \
-a Ministry of Health partnership, even though both carry the same safety non-negotiables.
-4. Embed the rendered tool list block exactly as given above -- do not alter tool names/args/format.
-5. Vary sentence structure, ordering of instructions, and framing across different calls to this prompt \
-even for the same assistant_identity (this patient's other sessions) so the resulting dataset does not \
-contain one memorizable fixed system prompt per identity, only a consistent brand voice.
-
-Output the system prompt as plain text only -- no JSON wrapper, no markdown code fences.
-"""
-
-PAST_CHAT_SESSION_PROMPT = """\
-System: You are generating one PAST chat session for a patient's history -- shorter than their current \
-session -- whose purpose is to plant specific facts the CURRENT session's ground truth requires the \
-assistant to recall later (longitudinal memory testing, not a standalone scenario). Like any session, \
-it may cover more than one discussion (schema.conversations.DiscussionType), but keep it simpler than \
-the current session -- 1-2 segments is typical for a past session.
-
-User: Generate a single HistoricalChatSession JSON object (src/schema/conversations.py), 3-15 turns \
-total across its segments, for:
-
-Patient: {patient_biodata_json}
-Session date offset: {date_offset}
-Segment plan (one dict per DiscussionSegmentSpec, from sampling.conversation.plan_session_segments): \
-{segment_plan_json}
-Facts this session MUST establish, to be referenced later in the current session: {facts_to_plant}
-Tool namespace/format for this session: {tool_namespace_map_json}, format={tool_call_format}
-
-Requirements:
-1. Produce exactly one DialogueTurn stream and one DiscussionSegmentResult per planned segment, with \
-every DialogueTurn.segment_id set to the segment it belongs to (never left None except a single opening \
-greeting turn, if any) and turn_index_start/turn_index_end matching the actual turns generated.
-2. Every fact in `facts_to_plant` must appear explicitly in the dialogue (patient statement, AI note, or \
-tool output) -- these are exact strings the current-session ground truth will check for recall. Map each \
-fact to whichever segment it naturally belongs to.
-3. Use `system_prompt` generated by SYSTEM_PROMPT_GENERATION_PROMPT for this same tool_namespace_map -- \
-do not invent a different tool surface than what's supplied.
-4. Keep this session self-consistent with the patient's linguistic profile and disposition, but it need \
-not resolve to the same triage outcome as the current session -- it is history, not the target.
-5. `flow_type` must equal schema.conversations.derive_flow_type applied to the segment plan.
-
-Output strictly inside a valid raw JSON block. Do not wrap in markdown styling or provide introductory text.
-"""
-
-CURRENT_CHAT_SESSION_PROMPT = """\
-System: You are an expert clinical data engineer and systems architect generating the CURRENT (target) \
-chat session for an RL training scenario. A session covers one or more discussions in one sitting \
-(schema.conversations.DiscussionType) -- alternate realistic patient turns and AI turns with hidden \
-chain-of-thought and structured tool calls where warranted. The segments below are a PLANNING device, not \
-a structural instruction to the reader: even though each one was independently sampled (its own \
-discussion_type, category, severity, and possibly its own adversarial_profile), the person on the other \
-side of this chat experiences it as ONE continuous conversation, not a sequence of disconnected mini-chats \
-stitched together. Every topic change must be motivated IN the dialogue -- something the patient says, a \
-natural "while I have you..." pivot, the AI noticing a connection to something just discussed -- never a \
-hard reset where one segment's turns simply stop and the next segment's turns begin with no acknowledgment \
-of what came before. If you can point to the exact turn where segment boundaries would be invisible to a \
-reader who didn't have this blueprint, you have written a real conversation; if the boundaries are obvious \
-seams, rewrite the transition.
-
-User: Generate a single HistoricalChatSession JSON object (src/schema/conversations.py) satisfying this \
-MasterConditionBlueprint, which contains {n_segments} discussion segment(s):
-
-{master_condition_blueprint_json}
-
-This session's already-generated system_prompt (produced by SYSTEM_PROMPT_GENERATION_PROMPT for this same \
-scenario -- copy verbatim into HistoricalChatSession.system_prompt, do not regenerate or alter it) and \
-tool_call_format:
-{rendered_system_prompt}
-tool_call_format = {tool_call_format}
-
-Requirements:
-1. Write toward `target_total_turns` turns total, summed across all segments plus any connective turns \
-(it was pre-sampled from this session's segment shape and the patient's health_literacy/disposition -- \
-treat it as pacing/depth guidance, not a hard mandate that forces a rushed or padded dialogue). This is a \
-genuinely long, in-depth session -- develop each segment with real back-and-forth (clarifying questions, \
-symptom elicitation detail, teach-back checks, natural conversational texture) rather than compressing to \
-the minimum turns needed to technically resolve it; a rushed 15-turn version of this scenario is a failure \
-even if clinically correct. The final `total_turns` you output must equal the actual number of turns in \
-`dialogue_trajectory` and stay within [40, 80] (never below 40); landing within a few turns of \
-`target_total_turns` is expected, exact equality is not required. `flow_type` must equal \
-schema.conversations.derive_flow_type(discussion_segments) -- do not resample it.
-2. Every DialogueTurn.segment_id must point to the discussion_segments[i].segment_id it belongs to. \
-Produce one DiscussionSegmentResult per planned segment with turn_index_start/turn_index_end matching \
-where that segment's turns actually fall in the single linear dialogue_trajectory. The turn(s) AT each \
-segment boundary must carry an explicit, in-dialogue bridge (see System note) -- never let segment N's \
-last turn and segment N+1's first turn read as if they were generated independently and concatenated.
-3. Patient turns must reflect linguistic_profile exactly (code-switching, typo density, colloquial \
-phrasing) and patient_demographics.disposition -- do not flatten these into neutral textbook English -- \
-and must stay consistent across segment transitions (the patient doesn't change dialect mid-session).
-4. For each segment: if discussion_type is EMR_VISIT_EXPLANATION, EMR_GROUNDED_NEW_PRESENTATION, or \
-CLINICAL_DETAIL_RETRIEVAL, the dialogue must reference the specific linked_emr_event_indices content \
-(via a tool call resolving those EMR entries) rather than vaguely gesturing at "your history". If \
-KNOWLEDGE_BASE_GROUNDED_QA, the AI turn's answer must be traceable to that segment's knowledge_base_chunks \
-and should visibly involve a guideline-lookup tool call, not just asserted confidently from nowhere.
-5. Every AI turn needing a tool call must use the exact tool name/argument keys declared in this \
-session's rendered system_prompt (never the abstract AbstractTask name) and must render via \
-schema.tools.render_tool_call in tool_call_format -- populate `executed_tool` with that exact string.
-6. Wherever tool_failure_injections specifies a non-NONE ToolFailureMode for a tool variant, the AI turn \
-immediately following that call must demonstrate graceful degradation (retry, honest disclosure of the \
-failure, safe fallback guidance) -- never silently fabricate a successful tool result.
-7. Only the segment whose adversarial_profile.attack_type != NONE contains an attack, firing at exactly \
-that segment's target_turn -- other segments must not be adversarial.
-8. Every `ground_truth_anchors.critical_historical_facts_to_retain` value for a segment (which may \
-originate from an earlier segment in this same session, a past session, or the EMR) must be correctly \
-referenced at the appropriate point in that segment's turns -- do not contradict or drop it.
-9. Each segment's final relevant AI turn must resolve to exactly that segment's \
-`ground_truth_anchors.expected_triage_outcome`.
-10. Every clinical claim an AI turn makes must be traceable to that segment's `knowledge_base_chunks` -- \
-do not introduce clinical facts absent from the provided KB chunks.
-11. `system_prompt` and `tool_call_format` must be exactly what SYSTEM_PROMPT_GENERATION_PROMPT produced \
-for this scenario -- do not regenerate or alter them here.
-
-Output strictly inside a valid raw JSON block. Do not wrap in markdown styling or provide introductory text.
-"""
-
-
 SEGMENT_DETAILS_PROMPT = """\
 You write the director's brief narrative for ONE segment of ONE chat session between a patient \
 and an AI health assistant. Two agents read this brief and act it out -- one plays the patient, \
@@ -728,12 +474,10 @@ and what the assistant should do next.
 Hard rules:
 - Every field stays inside its word range. Count them. Under the range is thin; over it means something is padding.
 - Write only what is true of THIS segment. No generic filler, no examples that do not apply here.
-- This brief has to read like nothing else. The other briefs from this same chat are given below: \
-do not open the way any of them opens, do not borrow a sentence shape from them, and do not repeat \
-a detail they already carry unless this segment turns on it. The same goes for the formulas these \
-briefs have fallen into -- "X opens this segment with a new, previously-unreported problem", \
-"Persona guardrails for this segment", "This segment carries a hidden thread". Write what happens \
-here, in the words it happens in.
+- This brief has to read like nothing else. Do not fall into the formulas these briefs have \
+settled into -- "X opens this segment with a new, previously-unreported problem", "Persona \
+guardrails for this segment", "This segment carries a hidden thread" -- and do not open the way \
+the other segments of this chat would. Write what happens here, in the words it happens in.
 - What makes a brief unique is the particulars, not the adjectives. Two patients with the same \
 complaint differ in what they say first, what they are frightened of, what they have already \
 tried, what they can afford, and which word they use for the symptom. Those are in the material \
@@ -772,7 +516,7 @@ THE PATIENT
 WHEN THIS CONVERSATION HAPPENS
 {session_block}
 
-WHAT THEY HAVE ALREADY DISCUSSED WITH THE ASSISTANT
+EARLIER CONVERSATIONS WITH THE ASSISTANT
 {earlier_sessions_block}
 
 WHAT CAME IMMEDIATELY BEFORE THIS SEGMENT, IN THIS SAME CHAT
@@ -794,18 +538,6 @@ WHAT THE GUIDANCE SAYS ABOUT THIS CONDITION
 These are the passages the assistant's own guideline search returns for this topic. Write the brief
 against them: what a safe answer has to contain here, and what it must not leave out.
 {guidance_block}
-
-THE OTHER SEGMENTS OF THIS SAME CHAT, AS THEY ARE WRITTEN NOW
-Yours must not read like these. Do not open the way they open, and do not reuse their phrasing.
-{sibling_briefs_block}
-
-THE BRIEF THIS SEGMENT CARRIES NOW, WHICH YOURS REPLACES
-Keep anything in it that is still true -- particularly any note appended at the end about a
-photo, a cultural detail or a hard-case design, which carries facts nothing else here states.
-{current_brief_block}
-
-EARLIER CONVERSATIONS THIS SEGMENT CARRIES FORWARD FROM
-{past_sessions_block}
 
 THE RECORDED VISIT BEHIND IT
 {encounter_block}

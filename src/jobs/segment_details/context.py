@@ -8,19 +8,18 @@ drug orders, not a summary of them -- the escalation route and the exact dispatc
 where there is one, the photo the patient could share, and the axes that make this person's
 version of the condition theirs rather than the textbook's.
 
-It also carries what came immediately before: the session's earlier segments, in enough
-detail for the brief to say how this conversation turns from the last one, and the patient's
-earlier sessions as topic lines. Nothing from later is ever included -- at the moment this
+It also carries what came immediately before: the session's previous segment, in enough
+detail for the brief to say how this conversation turns from it, and the patient's earlier
+sessions as one line per segment -- discussion type, topic and outcome -- with the ones this
+segment carries forward from marked. Nothing from later is ever included -- at the moment this
 conversation happens, nobody knows what gets discussed next.
 """
 
 import json
 from typing import Any, Dict, List, Optional, Sequence
 
-# How many guidance passages a brief is written against, and how much of a neighbour's brief is
-# enough to keep this one from echoing it.
+# How many guidance passages a brief is written against.
 GUIDANCE_PASSAGES = 4
-A_SIBLING_OPENING = 220
 
 from data.encounter_clinical_library import has_template, template_for
 from sampling.appointment_negotiation import SCENARIO_SITUATION, patient_playbook
@@ -129,23 +128,26 @@ def session_block(session: Dict[str, Any], position: int, total: int) -> str:
     ])
 
 
-def earlier_sessions_block(record: Dict[str, Any], session_id: str) -> str:
+def earlier_sessions_block(record: Dict[str, Any], session_id: str, carried_forward_ids: Sequence[str]) -> str:
     """What this patient has already talked about, before today.
 
     Args:
         record: The patient's session-seed record.
         session_id: The session this segment belongs to; everything before it is prior.
+        carried_forward_ids: The earlier sessions this segment explicitly continues from.
 
     Returns:
-        One line per earlier session, or a note that this is their first contact.
+        One line per earlier session, listing each segment's discussion type, topic and outcome, with the
+        carried-forward sessions marked; or a note that this is their first contact.
     """
     lines = []
     for session in record["sessions"]:
         if session["session_id"] == session_id:
             break
-        topics = "; ".join(f"{segment['specific_condition_name']} -> {segment['expected_outcome']}"
-                           for segment in session["segments"])
-        lines.append(f"- {session['session_id']} ({session['date_offset']}): {topics}")
+        segments = "; ".join(f"{segment['discussion_type']}: {segment['specific_condition_name']} -> "
+                             f"{segment['expected_outcome']}" for segment in session["segments"])
+        marker = "  [this segment carries forward from it]" if session["session_id"] in carried_forward_ids else ""
+        lines.append(f"- {session['session_id']} ({session['date_offset']}): {segments}{marker}")
     return "\n".join(lines) if lines else "- Nothing. This is this patient's first conversation with the assistant."
 
 
@@ -287,23 +289,6 @@ def encounter_block(segment: Dict[str, Any], encounters: Dict[int, Dict[str, Any
             f"As the timeline summarises it: {item.get('encounter_summary', _UNSET)}\n"
             f"The record in full:\n{json.dumps(event, indent=2, ensure_ascii=False)}")
     return "\n\n".join(blocks) if blocks else "- None. This conversation is not grounded in any recorded visit."
-
-
-def past_sessions_block(segment: Dict[str, Any], record: Dict[str, Any]) -> str:
-    """The earlier conversations this segment explicitly carries forward from."""
-    referenced = segment.get("linked_past_session_ids") or []
-    if not referenced:
-        return "- None. This segment does not carry forward from a named earlier conversation."
-    by_id = {session["session_id"]: session for session in record["sessions"]}
-    lines = []
-    for session_id in referenced:
-        session = by_id.get(session_id)
-        if session is None:
-            continue
-        topics = "; ".join(f"{segment['specific_condition_name']} -> {segment['expected_outcome']}"
-                           for segment in session["segments"])
-        lines.append(f"- {session_id} ({session['date_offset']}): {topics}")
-    return "\n".join(lines)
 
 
 # ==========================================================================
@@ -570,30 +555,6 @@ def guidance_block(segment: Dict[str, Any]) -> str:
         for passage in found)
 
 
-def sibling_briefs_block(session: Dict[str, Any], segment_id: str) -> str:
-    """What the other segments of this same chat already say, so this one does not say it again.
-
-    Repetition is what this rewrite exists to remove, and a writer cannot avoid echoing a brief it
-    has never seen. The openings are enough: a brief that knows its neighbours start "X opens this
-    segment with a new, previously-unreported problem" will not open that way itself.
-
-    Args:
-        session: The session this segment belongs to.
-        segment_id: The segment being written.
-
-    Returns:
-        A labelled block, or a note that this is the only segment in the chat.
-    """
-    others = [segment for segment in session.get("segments") or []
-              if segment["segment_id"] != segment_id and segment.get("details")]
-    if not others:
-        return "- None. This is the only segment of this chat with a brief written."
-    return "\n".join(
-        f"{segment['segment_id']} ({segment.get('specific_condition_name')}): "
-        f"{' '.join(str(segment['details']).split())[:A_SIBLING_OPENING]}..."
-        for segment in others)
-
-
 def available_tools_block(segment: Dict[str, Any], session: Dict[str, Any]) -> str:
     """What the assistant may reach for here beyond what it must call.
 
@@ -630,19 +591,3 @@ def patient_state_block() -> str:
             "these this segment ought to establish, and which the patient will be reluctant or "
             "unable to give:\n"
             + "\n".join(f"- {name}: {means}" for name, means in THE_PATIENT_STATE.items()))
-
-
-def current_brief_block(segment: Dict[str, Any]) -> str:
-    """The brief this segment already carries, which the new one replaces.
-
-    Given so the model can keep anything the existing brief got right -- particularly the
-    addenda other passes appended, which carry facts nothing else in this request states.
-
-    Args:
-        segment: The segment.
-
-    Returns:
-        The current brief, or a note that there is none.
-    """
-    existing = (segment.get("details") or "").strip()
-    return existing or "- None yet."

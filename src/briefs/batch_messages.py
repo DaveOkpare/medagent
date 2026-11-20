@@ -154,27 +154,42 @@ def as_requests_are_batched(requests: List[Dict[str, Any]]) -> List[List[Dict[st
 
 
 def what_a_run_would_cost(requests: List[Dict[str, Any]]) -> Dict[str, float]:
-    """What one run of these requests would cost, near enough to decide on.
+    """What one run of the brief requests would cost, near enough to decide on.
+
+    Args:
+        requests: The requests.
+
+    Returns:
+        The estimate `price_requests` gives, for the brief's system prompt and output budget.
+    """
+    system_characters = sum(len(block["text"]) for block in the_system_prompt())
+    return price_requests(requests, system_characters, EXPECTED_OUTPUT_TOKENS_A_BRIEF, MAX_OUTPUT_TOKENS)
+
+
+def price_requests(requests: List[Dict[str, Any]], system_characters: int, expected_output_tokens: int,
+                   max_output_tokens: int) -> Dict[str, float]:
+    """What a run of batch requests would cost, near enough to decide on.
 
     The system prompt is counted once per batch rather than once per request, because every
     request after the first of a batch reads it from the cache.
 
     Args:
         requests: The requests.
+        system_characters: The length of the cached system prompt.
+        expected_output_tokens: What one reply is expected to cost in output, thinking included.
+        max_output_tokens: The output ceiling of one request.
 
     Returns:
         The estimate, in requests, batches, millions of tokens each way, and dollars both as
         expected and at the output ceiling.
     """
-    system_characters = sum(len(block["text"]) for block in the_system_prompt())
-    prompt_characters = sum(len(request["params"]["messages"][0]["content"])
-                            for request in requests)
+    prompt_characters = sum(len(request["params"]["messages"][0]["content"]) for request in requests)
     how_many_batches = len(as_requests_are_batched(requests))
     input_megatokens = (prompt_characters + system_characters * how_many_batches) / (
         CHARACTERS_TO_A_TOKEN * A_MILLION)
     dollars_in = input_megatokens * DOLLARS_PER_MILLION_INPUT_TOKENS
-    expected_out = len(requests) * EXPECTED_OUTPUT_TOKENS_A_BRIEF / A_MILLION
-    ceiling_out = len(requests) * MAX_OUTPUT_TOKENS / A_MILLION
+    expected_out = len(requests) * expected_output_tokens / A_MILLION
+    ceiling_out = len(requests) * max_output_tokens / A_MILLION
     # Three places, not two: a smoke run of a handful of requests is thousandths of a megatoken,
     # and rounding those to a hundredth prints a run that would cost something as costing nothing.
     return {"requests": len(requests),

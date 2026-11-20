@@ -1526,9 +1526,8 @@ def sample_total_turns(patient: PatientBiodata, segment_types: List[DiscussionTy
 # time -- "we can see the end from the beginning" -- so the abstract tool
 # capabilities a segment MUST exercise to resolve safely, and that segment's
 # terminal outcome, are themselves derivable rather than something
-# GROUND_TRUTH_ANCHORS_PROMPT has to invent from scratch. This turns that
-# prompt's mandatory_tool_calls/expected_triage_outcome into a "verify this
-# was honored in the dialogue" check against a pre-decided ground truth,
+# anything has to invent after the fact. This makes mandatory_tools and
+# expected_outcome a "verify this was honored in the dialogue" check against a pre-decided ground truth,
 # rather than a free creative decision made after the fact -- see
 # derive_mandatory_tools / derive_expected_outcome, and
 # build_session_seeds.py for where these get attached (tool_list at the
@@ -1956,7 +1955,7 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
         # Derived, not resampled -- see derive_mandatory_tools/derive_expected_outcome's
         # module section header: the scenario is already fully decided at this point, so
         # these are a deterministic consequence of it, not a fresh creative choice for
-        # GROUND_TRUTH_ANCHORS_PROMPT to make from scratch. Outcome must be computed
+        # anything to make from scratch. Outcome must be computed
         # BEFORE tools: derive_mandatory_tools' referral -> SCHEDULE_APPOINTMENT rule
         # reads segment["expected_outcome"].
         segment["expected_outcome"] = derive_expected_outcome(segment)

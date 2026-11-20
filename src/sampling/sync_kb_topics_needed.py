@@ -3,7 +3,7 @@ Syncs data/kb_topics_needed.json against the current data/session_seeds.json:
 every KNOWLEDGE_BASE_GROUNDED_QA segment names a (category, specific_condition_name)
 topic whose "safe answer specifically requires consulting a treatment guideline" --
 this file is the curation worklist of guideline URLs an editor attaches to each one
-(GROUND_TRUTH_ANCHORS_PROMPT / knowledge_base_chunks generation reads it downstream).
+(knowledge-base chunk authoring reads it downstream).
 
 No script previously existed for this -- prior updates to kb_topics_needed.json were
 done by hand against a specific session_seeds.json snapshot. Re-run this any time

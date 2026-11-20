@@ -89,7 +89,7 @@ against real usage data, not a validated statistic — see the rationale in `sam
 `nationality` conditioned on that language via `sampling.LANGUAGE_NATIONALITY_PRIORS`, a
 many-to-many prior (e.g. Swahili → Kenyan/Tanzanian/Ugandan/Congolese, not a fixed 1:1 mapping) so
 linguistic diversity doesn't collapse into one country per language. Only then generate the rest of
-`PatientBiodata` (`prompts.PATIENT_BIODATA_PROMPT`), including a culturally authentic name for that
+`PatientBiodata`, including a culturally authentic name for that
 nationality/ethnicity — this is an LLM generation step, not a static name bank, since a hand-authored
 list could never cover real naming diversity with any rigor.
 
@@ -131,8 +131,7 @@ visit, not always a `Doctor`).
 
 **Step 5 — Knowledge base grounding and ground truth (before dialogue, not after).**
 For each conversation scenario's condition, author/retrieve `KnowledgeBaseChunk`s
-(`prompts.KB_CHUNK_AUTHORING_PROMPT`) and derive `GroundTruthAnchors`
-(`prompts.GROUND_TRUTH_ANCHORS_PROMPT`) from those chunks specifically — not from general medical
+and derive `GroundTruthAnchors` from those chunks specifically — not from general medical
 knowledge that might drift from what this scenario's KB actually says. This is what makes accuracy
 grading (Stage 7 below) checkable against a fixed reference instead of a subjective call.
 
@@ -142,7 +141,7 @@ For each `AbstractTask` in `ground_truth_anchors.mandatory_tool_calls`, pick one
 task — different function names, different parameter-key aliasing, and a randomized
 docstring-presence style, including some with no description at all) and record it in
 `tool_namespace_map`/`tool_parameter_map`. Render the chosen variants into `system_prompt`
-(`prompts.SYSTEM_PROMPT_GENERATION_PROMPT` + `tools.render_tool_list_for_system_prompt`, in one of
+(`tools.render_tool_list_for_system_prompt`, in one of
 several `ToolCallFormat`s: OpenAI/Gemini/Gemma-style JSON schema, Python function signature, minimal
 no-description JSON, or XML tags). This is the *only* place a tool's name/schema is shown to the
 generating (and, later, the trained) model — never a fixed literal name — which is what forces the
@@ -151,9 +150,9 @@ surface. See the module docstring in `tools.py` for the full name/argument-alias
 randomization mechanism.
 
 **Step 7 — Past sessions, then the current session.**
-Generate 1-20 shorter past `HistoricalChatSession`s (`prompts.PAST_CHAT_SESSION_PROMPT`) that plant
+Generate 1-20 shorter past `HistoricalChatSession`s that plant
 specific facts the current session's ground truth requires the assistant to recall, then generate
-the target session (`prompts.CURRENT_CHAT_SESSION_PROMPT`) — alternating patient/AI turns, patient
+the target session — alternating patient/AI turns, patient
 turns styled per `LinguisticProfile`/`NaturalDisposition`, AI turns carrying hidden CoT and tool
 calls rendered in the scenario's chosen format, with graceful degradation required whenever
 `tool_failure_injections` fires.

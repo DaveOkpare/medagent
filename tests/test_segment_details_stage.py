@@ -145,7 +145,7 @@ def test_a_segment_is_never_shown_a_later_one():
 
 def test_earlier_sessions_stop_at_this_one():
     record = _real_record()
-    block = earlier_sessions_block(record, record["sessions"][3]["session_id"])
+    block = earlier_sessions_block(record, record["sessions"][3]["session_id"], [])
     assert "S-001" in block and "S-003" in block and "S-004" not in block
 
 
@@ -348,12 +348,6 @@ def test_every_tool_the_corpus_uses_has_a_contract():
     assert "no contract on file" not in block
 
 
-def test_the_current_brief_is_shown_so_its_addenda_survive():
-    from jobs.segment_details.context import current_brief_block
-    assert current_brief_block(_segment(details="AVAILABLE PHOTO FOR THIS SEGMENT: ...")).startswith("AVAILABLE PHOTO")
-    assert "None yet" in current_brief_block(_segment())
-
-
 def test_a_brief_needs_six_paragraphs_ending_in_the_tools():
     """Scoring criteria are written by a later stage from this brief, not by the brief itself."""
     assert len(PARAGRAPH_LABELS) == 6
@@ -505,3 +499,30 @@ def test_the_coordinates_and_phone_a_dispatch_needs_come_from_the_escalation_blo
     block = escalation_block({"emergency_escalation": {"escalation_route": "DISPATCH_REQUESTED",
                                                        "expected_dispatch_payload": payload}})
     assert "-2.5967" in block and "+250 78 645 4054" in block
+
+
+def test_an_earlier_session_line_carries_each_segments_type_topic_and_outcome():
+    record = _real_record()
+    session = record["sessions"][0]
+    block = earlier_sessions_block(record, record["sessions"][1]["session_id"], [])
+    for segment in session["segments"]:
+        assert f"{segment['discussion_type']}: {segment['specific_condition_name']} -> {segment['expected_outcome']}" in block
+
+
+def test_a_session_the_segment_carries_forward_from_is_marked_and_the_others_are_not():
+    record = _real_record()
+    block = earlier_sessions_block(record, record["sessions"][3]["session_id"], ["S-002"])
+    marked = [line for line in block.splitlines() if "carries forward from it" in line]
+    assert len(marked) == 1 and marked[0].startswith("- S-002")
+
+
+def test_the_first_session_has_no_earlier_ones():
+    record = _real_record()
+    assert "first conversation" in earlier_sessions_block(record, record["sessions"][0]["session_id"], [])
+
+
+def test_the_prompt_no_longer_hands_over_the_old_briefs_or_a_second_list_of_past_sessions():
+    _, user = split_system_user(SEGMENT_DETAILS_PROMPT)
+    for gone in ("{sibling_briefs_block}", "{current_brief_block}", "{past_sessions_block}"):
+        assert gone not in user
+    assert user.count("{earlier_sessions_block}") == 1

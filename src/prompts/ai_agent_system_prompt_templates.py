@@ -2,7 +2,7 @@
 40 syntactically-distinct variants of AI_AGENT_SYSTEM_PROMPT (ai_agent_prompt.py's
 system prompt for `ai_agent`, the self-triage-assistant simulator in the live 4-agent
 chat-session generation loop). Same rationale as schema/tools.py randomizing tool
-declarations, and SYSTEM_PROMPT_GENERATION_PROMPT (prompts.py) varying its own output's
+declarations, and the rendered system prompt varying its own output's
 wording/persona-framing per scenario: a policy trained against one fixed, memorizable
 wrapper string learns to key off THAT exact string instead of the underlying
 instructions it's meant to generalize from.
@@ -25,7 +25,7 @@ AI_AGENT_SYSTEM_PROMPT, plus the one new one (`agent_persona_description`) added
       reads fine either way -- deliberately, since not every simulated session should
       carry a fixed, memorizable brand identity.
   {rendered_system_prompt}       -- unchanged; see prompts/README.md's
-      `rendered_system_prompt` entry (produced by SYSTEM_PROMPT_GENERATION_PROMPT).
+      `rendered_system_prompt` entry (produced upstream).
   {clinical_workflow_and_rubric} -- unchanged; CLINICAL_WORKFLOW_AND_RUBRIC from
       clinical_rubric.py.
   {themes}, {theme_based_rubric} -- unchanged; assembled by
@@ -49,7 +49,7 @@ start" contract in ai_agent_prompt.py):
     from prompts.ai_agent_system_prompt_templates import build_random_system_prompt
 
     system_prompt = build_random_system_prompt(
-        rendered_system_prompt=rendered_system_prompt,          # from SYSTEM_PROMPT_GENERATION_PROMPT, as today
+        rendered_system_prompt=rendered_system_prompt,          # produced upstream, as today
         clinical_workflow_and_rubric=CLINICAL_WORKFLOW_AND_RUBRIC,
         themes=themes_str, theme_based_rubric=theme_based_rubric_str,
         patient_id=patient_id_line, patient_name=patient_name_line,

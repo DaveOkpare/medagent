@@ -1,0 +1,135 @@
+"""Build the Message Batches requests that write every segment's own rubrics.
+
+One request per segment whose brief has been rewritten, because a rubric written from the old template
+brief would be as generic as the brief. The system half of the prompt carries the standing library and is
+identical in every request, so it is one cached block; the user half carries only what is particular to the
+segment (`segment_rubrics.context`). This module builds dicts and never imports the SDK, so requests can be
+written out and priced with no key and no network.
+"""
+
+import json
+from typing import Any, Dict, Iterator, List, Optional, Tuple
+
+from briefs.batch_messages import price_requests
+from clinical.patient_state import THE_PATIENT_STATE
+from data.corpus_files import DATA_DIR, read
+from data.segment_details import as_a_details_id
+from jobs.common.prompt_utils import split_system_user
+from jobs.segment_details.build_batch_input import COHORTS
+from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, PARAGRAPH_LABELS, paragraphs_in
+from prompts.segment_rubric_prompt import SEGMENT_RUBRIC_PROMPT
+from segment_rubrics import context
+
+MODEL = "claude-opus-5-5"
+AN_EFFORT = "medium"
+# Twenty-nine criteria of some forty words come to about 2,000 tokens; the rest is headroom for thinking.
+MAX_OUTPUT_TOKENS = 8000
+EXPECTED_OUTPUT_TOKENS_A_RUBRIC = 4000
+CUSTOM_ID_PREFIX = "segmentrubrics"
+CUSTOM_ID_PARTS = 5
+_CRITERION: Dict[str, Any] = {
+    "type": "object",
+    "properties": {name: {"type": "string"} for name in ("id", "title", "category", "match_criteria")}
+                  | {"weight": {"type": "integer"}},
+    "required": ["id", "title", "category", "match_criteria", "weight"],
+    "additionalProperties": False}
+AS_RUBRICS_ARE_RETURNED: Dict[str, Any] = {
+    "type": "json_schema",
+    "schema": {"type": "object",
+               "properties": {"session_id": {"type": "string"}, "segment_id": {"type": "string"},
+                              "ai_agent": {"type": "array", "items": _CRITERION},
+                              "user_agent": {"type": "array", "items": _CRITERION}},
+               "required": ["session_id", "segment_id", "ai_agent", "user_agent"],
+               "additionalProperties": False}}
+
+
+def custom_id(cohort: str, mrn: str, session_id: str, segment_id: str) -> str:
+    """The id that names exactly which segment an answer belongs to."""
+    return f"{CUSTOM_ID_PREFIX}::{cohort}::{mrn}::{session_id}::{segment_id}"
+
+
+def parse_custom_id(value: str) -> Tuple[str, str, str, str]:
+    """The cohort, patient, session and segment a custom id names.
+
+    Raises:
+        ValueError: If the id is not one this stage wrote.
+    """
+    parts = value.split("::")
+    if len(parts) != CUSTOM_ID_PARTS or parts[0] != CUSTOM_ID_PREFIX:
+        msg = f"Not a segment-rubrics custom_id: {value!r}"
+        raise ValueError(msg)
+    return parts[1], parts[2], parts[3], parts[4]
+
+
+def the_system_prompt() -> List[Dict[str, Any]]:
+    """The rubric prompt's system half with the standing library filled in, as one cached block."""
+    system, _user = split_system_user(SEGMENT_RUBRIC_PROMPT)
+    text = system.format(
+        assistant_library=context.library_lines(read(DATA_DIR / "general_rubrics_ai_agent.json")),
+        patient_library=context.library_lines(read(DATA_DIR / "general_rubrics_user_agent.json")),
+        patient_state_fields="\n".join(f"- {name}: {means}" for name, means in THE_PATIENT_STATE.items()))
+    return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
+
+
+def has_a_rewritten_brief(segment: Dict[str, Any]) -> bool:
+    """Whether the segment's brief is a rewrite with all six paragraphs, the only kind a rubric is written from."""
+    return (segment.get("details_source") == GENERATED_DETAILS
+            and set(paragraphs_in(segment.get("details") or "")) == set(PARAGRAPH_LABELS))
+
+
+def _user_message(user_template: str, segment: Dict[str, Any], record: Dict[str, Any],
+                  plan_items: Dict[int, Dict[str, Any]], themes: Dict[str, Any]) -> str:
+    return user_template.format(
+        segment_facts=context.segment_facts(segment),
+        brief_fields=context.brief_fields(segment["details"]),
+        encounter_summary=context.encounter_summary(segment, plan_items),
+        guidance=context.guidance(segment),
+        escalation_and_booking=context.escalation_and_booking(segment),
+        carried_forward=context.carried_forward(segment, record),
+        theme_library=context.theme_library(segment["discussion_type"], themes))
+
+
+def every_request(skipped: Optional[List[int]] = None) -> Iterator[Dict[str, Any]]:
+    """One batch request per segment with a rewritten brief, across both cohorts.
+
+    Args:
+        skipped: A one-item list the count of segments without a rewritten brief is added to.
+
+    Yields:
+        Each request: a `custom_id` and the `params` of a non-streaming message.
+    """
+    _system, user_template = split_system_user(SEGMENT_RUBRIC_PROMPT)
+    system, themes = the_system_prompt(), read(DATA_DIR / "theme_based_rubrics.json")
+    for cohort, patients_file, _emr_file, seeds_file in COHORTS:
+        patients = {patient["mrn_no"]: patient for patient in read(DATA_DIR / patients_file)}
+        for mrn, record in read(DATA_DIR / seeds_file).items():
+            plan_items = {item["event_index"]: item
+                          for item in (patients.get(mrn) or {}).get("expected_event_timeline") or []}
+            for session in record["sessions"]:
+                for segment in session["segments"]:
+                    if not has_a_rewritten_brief(segment):
+                        if skipped is not None:
+                            skipped[0] += 1
+                        continue
+                    yield {"custom_id": custom_id(cohort, mrn, session["session_id"], segment["segment_id"]),
+                           "params": {"model": MODEL, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
+                                      "output_config": {"effort": AN_EFFORT, "format": AS_RUBRICS_ARE_RETURNED},
+                                      "messages": [{"role": "user", "content": _user_message(
+                                          user_template, segment, record, plan_items, themes)}]}}
+
+
+def what_a_run_would_cost(requests: List[Dict[str, Any]]) -> Dict[str, float]:
+    """What one run of the rubric requests would cost, near enough to decide on."""
+    system_characters = sum(len(block["text"]) for block in the_system_prompt())
+    return price_requests(requests, system_characters, EXPECTED_OUTPUT_TOKENS_A_RUBRIC, MAX_OUTPUT_TOKENS)
+
+
+def address_of(identifier: str) -> str:
+    """The `mrn|session|segment` address a custom id names."""
+    _cohort, mrn, session_id, segment_id = parse_custom_id(identifier)
+    return as_a_details_id(mrn, session_id, segment_id)
+
+
+def request_json(request: Dict[str, Any]) -> str:
+    """One request as a line of the run's requests file."""
+    return json.dumps(request, ensure_ascii=False)

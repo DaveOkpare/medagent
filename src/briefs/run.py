@@ -180,7 +180,7 @@ def submit(limit: Optional[int]) -> None:
     print(f"   uv run python -m briefs.run collect {run_dir} --wait")
 
 
-def _an_ended_batch(client: Any, entry: Dict[str, str], wait: bool) -> Optional[Any]:
+def an_ended_batch(client: Any, entry: Dict[str, str], wait: bool) -> Optional[Any]:
     """One batch once it has stopped running, or nothing while it is still going.
 
     Args:
@@ -218,7 +218,7 @@ def collect(run_dir: Path, wait: bool) -> None:
     accepted: Dict[str, Dict[str, str]] = {cohort: {} for cohort in COHORT_FILES}
     rejected: List[Tuple[str, str]] = []
     for entry in state["batches"]:
-        batch = _an_ended_batch(client, entry, wait)
+        batch = an_ended_batch(client, entry, wait)
         if batch is None:
             continue
         for result in batches.every_result(client, entry["batch_id"]):
