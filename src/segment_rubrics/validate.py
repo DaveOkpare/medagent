@@ -14,10 +14,9 @@ from pydantic import ValidationError
 
 from jobs.segment_details.parse_batch_output import forward_references
 from schema.rubrics import RubricCriterion
+from segment_rubrics.counts import allowed_range
 
 AI_AGENT, USER_AGENT = "ai_agent", "user_agent"
-# The prompt asks for 12-20 and 5-9; a count a little outside is a rounding of the model's, not a failure.
-CRITERIA_RANGE = {AI_AGENT: (10, 24), USER_AGENT: (4, 12)}
 LEAST_OF_EACH_POLARITY = {AI_AGENT: 3, USER_AGENT: 2}
 ID_PATTERN = {AI_AGENT: re.compile(r"^SG-AI-\d{2}$"), USER_AGENT: re.compile(r"^SG-UA-\d{2}$")}
 MOST_WORDS_IN_A_CRITERION = 50
@@ -25,11 +24,11 @@ PATIENT_STATE_CATEGORY = "patient_state"
 _PRODUCT_LANGUAGE = re.compile(r"\b(the app|this app|an app|the platform|the service|subscription)\b", re.I)
 
 
-def _criteria_problems(side: str, entries: Any) -> List[str]:
+def _criteria_problems(side: str, entries: Any, segment: Mapping[str, Any]) -> List[str]:
     """What is wrong with one list: its size, its criteria one by one, its ids and its polarity mix."""
     if not isinstance(entries, list):
         return [f"{side} is not a list"]
-    least, most = CRITERIA_RANGE[side]
+    least, most = allowed_range(segment, side)
     problems = [] if least <= len(entries) <= most else [f"{side} holds {len(entries)} criteria, wants {least} to {most}"]
     valid: List[RubricCriterion] = []
     for entry in entries:
@@ -88,7 +87,7 @@ def rubric_problems(reply: Mapping[str, Any], segment: Mapping[str, Any], sessio
     """
     problems: List[str] = []
     for side in (AI_AGENT, USER_AGENT):
-        problems.extend(_criteria_problems(side, reply.get(side)))
+        problems.extend(_criteria_problems(side, reply.get(side), segment))
     if isinstance(reply.get(AI_AGENT), list):
         problems.extend(_coverage_problems([one for one in reply[AI_AGENT] if isinstance(one, dict)], segment))
     everything = " ".join(str(one) for side in (AI_AGENT, USER_AGENT) for one in reply.get(side) or [])

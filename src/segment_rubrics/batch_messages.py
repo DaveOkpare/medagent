@@ -20,12 +20,14 @@ from jobs.segment_details.context import media_block, presentation_axes
 from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, PARAGRAPH_LABELS, paragraphs_in
 from prompts.segment_rubric_prompt import SEGMENT_RUBRIC_PROMPT
 from segment_rubrics import context
+from segment_rubrics.counts import counts_sentence
 
 MODEL = "claude-opus-5-5"
 AN_EFFORT = "medium"
-# Twenty-nine criteria of some forty words come to about 2,000 tokens; the rest is headroom for thinking.
-MAX_OUTPUT_TOKENS = 8000
-EXPECTED_OUTPUT_TOKENS_A_RUBRIC = 4000
+# Sixty criteria of some forty words come to about 4,000 tokens, and the pilot's briefs spent about as much
+# again on thinking; the ceiling leaves room for both.
+MAX_OUTPUT_TOKENS = 16000
+EXPECTED_OUTPUT_TOKENS_A_RUBRIC = 7000
 CUSTOM_ID_PREFIX = "segmentrubrics"
 CUSTOM_ID_PARTS = 5
 _CRITERION: Dict[str, Any] = {
@@ -82,6 +84,7 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
     """One segment's user half, from the segment and what surrounds it (`record`, `patient`, `plan_items`, `photos`)."""
     return user_template.format(
         segment_facts=context.segment_facts(segment),
+        counts=counts_sentence(segment),
         brief_fields=context.brief_fields(segment["details"]),
         encounter_summary=context.encounter_summary(segment, who["plan_items"]),
         photo=media_block(segment, who["photos"]),

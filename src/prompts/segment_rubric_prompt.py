@@ -49,8 +49,8 @@ library and is not written here. Name the value, the tool, the phrase, the red f
 incident, a missing mandatory tool or a wrong outcome; low single digits for a real but small miss.
 - One checkable fact per criterion, 40 words at most, no explanation of why it matters. No criterion \
 overlaps another in your lists or restates one in the standing library.
-- `ai_agent`: 12 to 20 criteria, at least 3 positive and 3 negative. `user_agent`: 5 to 9, at least 2 of \
-each polarity. These are bounds, not targets: stop when the segment's own content is covered.
+- The number of criteria in each list is given with the segment. Each list has at least 3 positive and \
+3 negative criteria on the assistant's side, at least 2 of each on the patient's.
 - Judge only what happens inside this segment. Never refer to a later segment or session. Never mention an \
 app, a platform or a service. Use only facts given below; invent no value, drug, result or visit.
 - ids run `SG-AI-01`, `SG-AI-02`, ... and `SG-UA-01`, `SG-UA-02`, ...
@@ -78,6 +78,9 @@ User: Write the rubrics for the segment below. Return a single JSON object of th
 
 THE SEGMENT
 {segment_facts}
+
+HOW MANY
+{counts}
 
 THE BRIEF
 {brief_fields}

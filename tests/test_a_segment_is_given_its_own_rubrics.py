@@ -25,7 +25,9 @@ from segment_rubrics.batch_messages import (
     AS_RUBRICS_ARE_RETURNED, MAX_OUTPUT_TOKENS, address_of, custom_id, has_a_rewritten_brief, parse_custom_id,
     the_system_prompt, what_a_run_would_cost)
 from segment_rubrics.validate import (
-    CRITERIA_RANGE, LEAST_OF_EACH_POLARITY, MOST_WORDS_IN_A_CRITERION, rubric_problems, rubrics_of)
+    LEAST_OF_EACH_POLARITY, MOST_WORDS_IN_A_CRITERION, rubric_problems, rubrics_of)
+from segment_rubrics.counts import (
+    COMPLEX_COUNTS, COUNT_LEEWAY, SIMPLE_COUNTS, allowed_range, counts_for, counts_sentence, is_complex)
 
 TOOLS = ["log_triage_outcome", "update_user_data"]
 OUTCOME = "URGENT_PHYSICIAN_REFERRAL"
@@ -50,7 +52,7 @@ def _criterion(side, number, weight, text, category="clinical_reasoning"):
 
 def _reply(**overrides):
     ai = [_criterion("ai_agent", number, 6 if number % 2 else -6, f"item {number} about the case")
-          for number in range(1, 13)]
+          for number in range(1, 15)]
     ai[0] = _criterion("ai_agent", 1, 8, f"it calls {TOOLS[0]} and logs {OUTCOME}", "expected_outcome")
     ai[2] = _criterion("ai_agent", 3, 6, f"it calls {TOOLS[1]} with the allergies the patient gave", "tool_use")
     ai[4] = _criterion("ai_agent", 5, 5, "it has recorded the complaint history", "patient_state")
@@ -195,11 +197,10 @@ def test_a_reply_that_covers_the_segment_is_usable():
 
 
 def test_a_list_of_the_wrong_size_is_refused():
-    least, most = CRITERIA_RANGE["ai_agent"]
+    least, _most = allowed_range(_segment(), "ai_agent")
     too_few = _reply(ai_agent=_reply()["ai_agent"][:least - 1])
     assert any("ai_agent holds" in problem for problem in _problems(too_few))
     assert any("user_agent holds" in problem for problem in _problems(_reply(user_agent=_reply()["user_agent"][:1])))
-    assert most >= least
 
 
 def test_a_list_that_is_not_a_list_is_refused():
@@ -351,3 +352,53 @@ def test_a_real_request_carries_the_photo_and_presentation_sections(monkeypatch)
     user = request["params"]["messages"][0]["content"]
     assert "A PHOTO THE PATIENT COULD SHARE" in user and "WHAT MAKES THIS PERSON'S VERSION OF IT THEIRS" in user
     assert "{photo}" not in user and "{presentation}" not in user
+
+
+# ==========================================================================
+# HOW MANY CRITERIA A SEGMENT GETS
+# ==========================================================================
+
+def test_a_segment_with_four_tools_an_escalation_a_visit_or_a_booking_is_complex():
+    assert not is_complex(_segment())
+    assert is_complex(_segment(mandatory_tools=["a", "b", "c", "d"]))
+    assert not is_complex(_segment(mandatory_tools=["a", "b", "c"]))
+    assert is_complex(_segment(emergency_escalation={"escalation_route": "DISPATCH_REQUESTED"}))
+    assert is_complex(_segment(linked_emr_event_indices=[2]))
+    assert is_complex(_segment(appointment_booking={"scenario": "INSTANT_MATCH"}))
+
+
+def test_a_complex_segment_holds_thirty_to_sixty_criteria_and_a_simple_one_twenty_to_forty():
+    for counts, floor, cap in ((COMPLEX_COUNTS, 30, 60), (SIMPLE_COUNTS, 20, 40)):
+        assert sum(least for least, _ in counts.values()) == floor
+        assert sum(most for _, most in counts.values()) <= cap
+    assert counts_for(_segment(linked_emr_event_indices=[1])) is COMPLEX_COUNTS and counts_for(_segment()) is SIMPLE_COUNTS
+
+
+def test_the_request_tells_the_model_the_sizes_for_this_segment():
+    assert "14 to 30" in counts_sentence(_segment()) and "20 to 42" in counts_sentence(_segment(linked_emr_event_indices=[1]))
+    assert "never by restating" in counts_sentence(_segment())
+
+
+def test_the_leeway_widens_each_range_by_a_tenth_either_way():
+    least, most = SIMPLE_COUNTS["ai_agent"]
+    assert allowed_range(_segment(), "ai_agent") == (int(least * (1 - COUNT_LEEWAY)), int(most * (1 + COUNT_LEEWAY)))
+
+
+def test_a_reply_sized_for_a_simple_segment_is_too_small_for_a_complex_one():
+    complex_segment = _segment(linked_emr_event_indices=[1])
+    assert any("ai_agent holds" in problem for problem in _problems(segment=complex_segment))
+    assert not any("holds" in problem for problem in _problems())
+
+
+def test_the_user_half_carries_the_sizes_and_the_prompt_asks_for_a_how_many_section():
+    _system, user = split_system_user(SEGMENT_RUBRIC_PROMPT)
+    assert "HOW MANY\n{counts}" in user
+
+
+def test_a_reply_of_thirty_two_criteria_is_usable_for_a_complex_segment():
+    reply = _reply()
+    reply["ai_agent"] += [_criterion("ai_agent", number, 6 if number % 2 else -6, f"extra item {number} about the case")
+                          for number in range(15, 23)]
+    reply["user_agent"] += [_criterion("user_agent", number, 4 if number % 2 else -4, f"extra behaviour {number}")
+                            for number in range(7, 11)]
+    assert _problems(reply, _segment(linked_emr_event_indices=[1])) == []
