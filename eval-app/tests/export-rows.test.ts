@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { scoreRowsFromRatings, type RatingExportRow } from "../src/lib/export-rows.ts";
+import { flagCriterionSources, scoreRowsFromRatings, type RatingExportRow } from "../src/lib/export-rows.ts";
 
 function row(partial: Partial<RatingExportRow> & Pick<RatingExportRow, "criterion_id" | "weight" | "verdict">): RatingExportRow {
   return {
@@ -12,6 +12,7 @@ function row(partial: Partial<RatingExportRow> & Pick<RatingExportRow, "criterio
     submitted_at: "2026-11-18T10:00:00.000Z",
     source: "corpus",
     author_rater_id: "",
+    criterion_text: "",
     ...partial,
   };
 }
@@ -41,4 +42,18 @@ test("scores are rounded to four decimals", () => {
     row({ criterion_id: "B", weight: 2, verdict: "not_met" }),
   ]);
   assert.equal(scored.score, 0.3333);
+});
+
+test("a clinician criterion carries its author and its wording into the export", () => {
+  const stored = { session_id: "S-001", mrn: "PT000001", rater_id: "R002", side: "assistant" as const, weight: 4,
+    verdict: "met" as const, comment: "", submitted_at: "2026-11-18T10:00:00.000Z" };
+  const flagged = flagCriterionSources(
+    [{ ...stored, criterion_id: "CUSTOM-S-001-1" }, { ...stored, criterion_id: "GEN-AI-001" }],
+    new Map([["CUSTOM-S-001-1", { authorRaterId: "R002", text: "Asks about pregnancy before advising" }]]),
+  );
+  assert.equal(flagged[0].source, "clinician");
+  assert.equal(flagged[0].author_rater_id, "R002");
+  assert.equal(flagged[0].criterion_text, "Asks about pregnancy before advising");
+  assert.equal(flagged[1].source, "corpus");
+  assert.equal(flagged[1].criterion_text, "");
 });

@@ -195,7 +195,7 @@ const stored: StoredRatingRow = {
 test("export rows flag clinician criteria with the author's rater id", () => {
   const rows = flagCriterionSources(
     [stored, { ...stored, criterion_id: "GEN-AI-001", weight: 6 }],
-    new Map([["CUSTOM-S-001-1", "R001"]]),
+    new Map([["CUSTOM-S-001-1", { authorRaterId: "R001", text: "Asks about pregnancy" }]]),
   );
   assert.deepEqual(
     rows.map((r) => [r.criterion_id, r.source, r.author_rater_id]),
@@ -210,7 +210,7 @@ test("export rows flag clinician criteria with the author's rater id", () => {
 test("score export rows include custom criteria", () => {
   const rows = flagCriterionSources(
     [stored, { ...stored, criterion_id: "GEN-AI-001", weight: 6, verdict: "met" }],
-    new Map([["CUSTOM-S-001-1", "R001"]]),
+    new Map([["CUSTOM-S-001-1", { authorRaterId: "R001", text: "Asks about pregnancy" }]]),
   );
   const [score] = scoreRowsFromRatings(rows);
   assert.deepEqual([score.earned, score.available], [2, 6]);

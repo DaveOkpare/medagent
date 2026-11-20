@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { getReviewBundle, saveSession } from "@/lib/repo";
 import { recordEdits, recordVerified } from "@/lib/auth";
 import { readJsonObject, requireDoctor, respond } from "@/lib/guard";
+import { getDb } from "@/lib/db";
 import { isAssigned, ReviewError } from "@/lib/review-shared";
+import { transcriptIsClosed, validateTurns } from "@/lib/transcript-edit";
 import type { ChatSession, ReviewStatus } from "@/lib/types";
 
 const REVIEW_STATUSES: ReviewStatus[] = ["untouched", "in_progress", "verified"];
@@ -12,8 +14,9 @@ type SessionPatch = Partial<Pick<ChatSession, "turns" | "reviewStatus" | "system
 function parsePatch(body: Record<string, unknown>): SessionPatch {
   const patch: SessionPatch = {};
   if (body.turns !== undefined) {
-    if (!Array.isArray(body.turns)) throw new ReviewError(400, "turns must be a list.");
-    patch.turns = body.turns as ChatSession["turns"];
+    const checked = validateTurns(body.turns);
+    if (!checked.ok) throw new ReviewError(400, checked.error);
+    patch.turns = checked.turns;
   }
   if (body.reviewStatus !== undefined) {
     if (!REVIEW_STATUSES.includes(body.reviewStatus as ReviewStatus)) {
@@ -28,6 +31,14 @@ function parsePatch(body: Record<string, unknown>): SessionPatch {
     patch.systemPrompt = body.systemPrompt as string | null;
   }
   return patch;
+}
+
+function requireOpenTranscript(sessionId: string): void {
+  const count = (table: string): number =>
+    (getDb().prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE session_id = ?`).get(sessionId) as { n: number }).n;
+  if (transcriptIsClosed({ assignedRaters: count("assignments"), submittedRaters: count("rater_submissions") })) {
+    throw new ReviewError(409, "Every rater has submitted, so the transcript can no longer be edited.");
+  }
 }
 
 export async function GET(
@@ -55,6 +66,7 @@ export async function PATCH(
     const doctor = await requireDoctor();
     if (!isAssigned(sessionId, doctor.id)) throw new ReviewError(403, "This session is not assigned to you.");
     const patch = parsePatch(await readJsonObject(req));
+    if (patch.turns) requireOpenTranscript(sessionId);
     const session = await saveSession(sessionId, patch);
     if (!session) throw new ReviewError(404, "not found");
 

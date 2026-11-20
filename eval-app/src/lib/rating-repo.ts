@@ -18,7 +18,7 @@ import type { RatingExportRow, ScoreExportRow, StoredRatingRow } from "./export-
 import { flagCriterionSources, scoreRowsFromRatings } from "./export-rows";
 import { getSession, listSessions } from "./repo";
 import { REQUIRED_RATERS_PER_SESSION } from "./assignment";
-import { allCriteriaForSession, listCustomAuthors } from "./criteria-repo";
+import { allCriteriaForSession, listClinicianCriteria } from "./criteria-repo";
 import { getSubmittedAt, isAssigned, requireAssignedSession, ReviewError } from "./review-shared";
 import { scoreVerdicts, type ScoreResult } from "./scoring";
 import type { RatingEntry, SessionCriterion, Side, Verdict } from "./types";
@@ -257,7 +257,7 @@ export async function exportRatingRows(): Promise<RatingExportRow[]> {
        ORDER BY r.session_id, r.rater_id, r.side, r.criterion_id`,
     )
     .all() as StoredRatingRow[];
-  return flagCriterionSources(stored, listCustomAuthors());
+  return flagCriterionSources(stored, listClinicianCriteria());
 }
 
 export async function exportScoreRows(): Promise<ScoreExportRow[]> {

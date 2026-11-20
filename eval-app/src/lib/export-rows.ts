@@ -23,9 +23,16 @@ export interface RatingExportRow {
   source: ExportCriterionSource;
   /** Anonymised rater id of the author of a clinician criterion; empty otherwise. */
   author_rater_id: string;
+  /** The wording of a clinician criterion; empty for a corpus criterion, whose text lives in the rubric files. */
+  criterion_text: string;
 }
 
-export type StoredRatingRow = Omit<RatingExportRow, "source" | "author_rater_id">;
+export type StoredRatingRow = Omit<RatingExportRow, "source" | "author_rater_id" | "criterion_text">;
+
+export interface ClinicianCriterionInfo {
+  authorRaterId: string;
+  text: string;
+}
 
 export interface ScoreExportRow {
   session_id: string;
@@ -50,6 +57,7 @@ export const RATING_COLUMNS: (keyof RatingExportRow)[] = [
   "submitted_at",
   "source",
   "author_rater_id",
+  "criterion_text",
 ];
 
 export const SCORE_COLUMNS: (keyof ScoreExportRow)[] = [
@@ -63,13 +71,16 @@ export const SCORE_COLUMNS: (keyof ScoreExportRow)[] = [
 ];
 
 /** Flags each rating row with where its criterion came from, given the
- * clinician-authored criteria of the sessions (criterion id -> author rater id). */
-export function flagCriterionSources(rows: StoredRatingRow[], authorByCriterionId: Map<string, string>): RatingExportRow[] {
+ * clinician-authored criteria of the sessions (criterion id -> author and wording). */
+export function flagCriterionSources(
+  rows: StoredRatingRow[],
+  clinicianCriteria: Map<string, ClinicianCriterionInfo>,
+): RatingExportRow[] {
   return rows.map((row) => {
-    const author = authorByCriterionId.get(row.criterion_id);
-    return author === undefined
-      ? { ...row, source: "corpus", author_rater_id: "" }
-      : { ...row, source: "clinician", author_rater_id: author };
+    const added = clinicianCriteria.get(row.criterion_id);
+    return added === undefined
+      ? { ...row, source: "corpus", author_rater_id: "", criterion_text: "" }
+      : { ...row, source: "clinician", author_rater_id: added.authorRaterId, criterion_text: added.text };
   });
 }
 

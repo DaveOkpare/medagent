@@ -6,6 +6,7 @@
 import { appendCustomCriteria, checkCanAdd, checkCanModify, customCriterionId, toSessionCriterion, validateCustomCriterionInput } from "./custom-criteria";
 import type { CriteriaViewer, CustomCriterionInput, CustomCriterionRow, Permission } from "./custom-criteria";
 import { getDb, nowIso } from "./db";
+import type { ClinicianCriterionInfo } from "./export-rows";
 import { criteriaForSession, getSubmittedAt, ReviewError, requireAssignedSession } from "./review-shared";
 import type { ChatSession, SessionCriterion } from "./types";
 
@@ -195,8 +196,12 @@ export async function deleteCustomCriterion(sessionId: string, criterionId: stri
   })();
 }
 
-/** Criterion id -> author's rater id, for every addition in the database. */
-export function listCustomAuthors(): Map<string, string> {
-  const rows = getDb().prepare("SELECT id, rater_id FROM custom_criteria").all() as { id: string; rater_id: string }[];
-  return new Map(rows.map((row) => [row.id, row.rater_id]));
+/** Criterion id -> author's rater id and wording, for every addition in the database. */
+export function listClinicianCriteria(): Map<string, ClinicianCriterionInfo> {
+  const rows = getDb().prepare("SELECT id, rater_id, text FROM custom_criteria").all() as {
+    id: string;
+    rater_id: string;
+    text: string;
+  }[];
+  return new Map(rows.map((row) => [row.id, { authorRaterId: row.rater_id, text: row.text }]));
 }

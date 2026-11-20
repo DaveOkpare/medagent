@@ -122,7 +122,8 @@ required for submit like any corpus criterion.
   like the ratings route), validated server-side. Deleting also removes the
   author's rating of it.
 - Comparison, agreement and exports include them. Export rows gain `source`
-  (`corpus` or `clinician`) and `author_rater_id` (empty for corpus criteria);
+  (`corpus` or `clinician`), `author_rater_id` and `criterion_text` (both empty for
+  corpus criteria, whose wording lives in the rubric files);
   the comparison page marks them with the author's rater id.
 
 ## Assignment, rating and double rating
@@ -158,7 +159,7 @@ Admin-only, submitted reviews only, raters as anonymised ids (never email or nam
 
 | Request                          | Rows                                                                                 |
 |----------------------------------|--------------------------------------------------------------------------------------|
-| `GET /api/export?format=csv`     | one per session x rater x criterion: `session_id, mrn, rater_id, side, criterion_id, weight, verdict (met/not_met/na), comment, submitted_at, source, author_rater_id` |
+| `GET /api/export?format=csv`     | one per session x rater x criterion: `session_id, mrn, rater_id, side, criterion_id, weight, verdict (met/not_met/na), comment, submitted_at, source, author_rater_id, criterion_text` |
 | `GET /api/export?format=json`    | the same rows as JSON                                                                |
 | `GET /api/export?format=scores`  | one per session x rater x side: `earned, available, score` (CSV; add `&as=json`)     |
 
