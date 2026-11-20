@@ -19,6 +19,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+DEFAULT_OUTPUT_DIR = Path("simulation_traces")
 USER = "user"
 ASSISTANT = "assistant"
 USER_JUDGE = "user_judge"
@@ -113,7 +114,7 @@ class Sessions:
 
     talker: CompletionClient
     scorer: CompletionClient
-    output_dir: Path = Path("simulation_traces")
+    output_dir: Path = DEFAULT_OUTPUT_DIR
     max_attempts: int = SCORED_ATTEMPTS
 
     def __post_init__(self) -> None:
@@ -166,7 +167,7 @@ class Sessions:
         raw_segments = stored["segments"]
         if segment_cap is not None:
             raw_segments = raw_segments[:segment_cap]
-        reset_clinic_diary(raw.get(BOOKING_REFERENCE) for raw in raw_segments if BOOKING_REFERENCE in raw)
+        booking_references = [raw[BOOKING_REFERENCE] for raw in raw_segments if BOOKING_REFERENCE in raw]
         seed_id = stored["seed_id"]
         scratchpad = SessionStore.for_session(seed_id, self.output_dir)
         # A per-task, not per-run, random source: the same seed_id always picks the same
@@ -196,6 +197,7 @@ class Sessions:
             ),
             output_dir=self.output_dir,
             store=scratchpad,
+            restore_world=lambda: reset_clinic_diary(booking_references),
         )
 
     def run_all(
@@ -268,7 +270,7 @@ def parse_arguments() -> argparse.Namespace:
                         help="drafts per turn; above 1 the judge coaches revisions, so the score no longer "
                              "measures the model alone")
     parser.add_argument("--segment-cap", type=int)
-    parser.add_argument("--output-dir", type=Path, default=Path("simulation_traces"))
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     return parser.parse_args()
 
 

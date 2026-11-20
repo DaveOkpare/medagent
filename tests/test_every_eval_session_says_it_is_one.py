@@ -32,7 +32,8 @@ EVERY_GRADED_SESSION = 1558
 # a train session with no supplementary tools, and an eval history session, which is not graded.
 # The thirteen are scored now, by a corpus-wide re-score, and keep only the supplementary tools
 # that are never rebuilt. The 139 are history sessions, which are not graded at all.
-AS_A_SHAPE_IS_HELD = {"train": {("difficulty",): 100, ("supplementary_tools",): 31},
+# Two train sessions now carry the key: a booking their patient declined stays reachable as a supplementary tool.
+AS_A_SHAPE_IS_HELD = {"train": {("difficulty",): 100, ("supplementary_tools",): 29},
                       "eval": {("difficulty", "difficulty_score"): 139,
                                ("supplementary_tools",): 13}}
 EVERY_ROW = [(cohort, row) for cohort, rows in AS_THE_SESSION_IS_FLAGGED.items() for row in rows]

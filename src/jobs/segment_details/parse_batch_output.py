@@ -8,7 +8,7 @@ about is rejected outright.
 A brief is only stored if it is usable: all six labelled paragraphs present and in order,
 each substantial, and clean against the rules the prompt set -- no product or app, no
 ambulance or emergency-number language on a segment whose escalation does not call for it,
-and no reference forward to a session or segment that has not happened yet. Anything that
+no patient who calls the assistant a doctor, and no reference forward to a session or segment that has not happened yet. Anything that
 fails is reported rather than written, so a bad generation costs coverage instead of quietly
 corrupting the corpus.
 
@@ -40,6 +40,11 @@ _PRODUCT_LANGUAGE = re.compile(r"\b(the app|this app|an app|the platform|the ser
 # Emergency-response language, which only belongs where the escalation route calls for it.
 _DISPATCH_LANGUAGE = re.compile(r"\b(ambulanc\w*|dispatch\w*|paramedic\w*)\b", re.I)
 _EMERGENCY_NUMBER_LANGUAGE = re.compile(r"\b(emergency number|emergency line|emergency services)\b", re.I)
+# The patient is typing to an AI health assistant and never takes it for a clinician. A named doctor from
+# the record ("Dr Okafor saw him in March") is fine; it is the assistant being addressed that is not.
+_ASSISTANT_CALLED_A_DOCTOR = re.compile(
+    r"\b(?:calls?|called|calling|addresses|addressed|addressing|refers? to|referred to|takes|thinks of|"
+    r"greets?|greeted)\s+(?:it|the assistant|the AI|the chat)\s+(?:as\s+|a\s+|an\s+)*[\"“'‘]?(?:doctor|dr)\b", re.I)
 _SESSION_REFERENCE = re.compile(r"\bS-(\d{3})\b")
 _SEGMENT_REFERENCE = re.compile(r"\bSEG-(\d{2})\b")
 
@@ -92,6 +97,8 @@ def brief_problems(details: str, segment: Dict[str, Any], session_id: str) -> Li
         problems.append("uses dispatch or ambulance language where the escalation does not call for it")
     if _EMERGENCY_NUMBER_LANGUAGE.search(details) and route not in _ROUTES_ALLOWING_NUMBER_LANGUAGE:
         problems.append("offers an emergency number where the escalation does not call for it")
+    if _ASSISTANT_CALLED_A_DOCTOR.search(details):
+        problems.append("has the patient call the assistant a doctor")
     problems.extend(_forward_references(details, segment, session_id))
     return problems
 

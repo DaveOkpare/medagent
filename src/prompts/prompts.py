@@ -740,6 +740,20 @@ refer to an app, a service, a subscription or a company.
 escalation block below says so, and then only in the way it describes.
 - Never refer forward to a later segment or a later session. At the moment this conversation \
 happens, nobody knows what gets discussed next.
+- The patient never calls the assistant "doctor", "Dr" or "Dr." and never takes it for a doctor, \
+a nurse or any other clinician. It is an AI health assistant, and the patient may address it as \
+"you", as "assistant", or not address it at all. Do not write the patient saying otherwise, and do \
+not describe the patient's habit of addressing it that way.
+- The conversation has to be effective and efficient. Both agents move straight to what the \
+scenario needs: the patient says what they came to say and answers what they are asked; the \
+assistant asks the next question that matters, calls the tool the moment its conditions are met, \
+and gives the answer. No small talk, no restating what was just said, no filler greetings or thanks \
+passed back and forth, no apology loops, no questions asked twice, no courtesies that carry no fact. \
+The turn count given below is an approximate budget, not a target to fill: a conversation that \
+reaches the required outcome in ten turns is better than one that reaches it in twenty with \
+padding, so write the brief so that every exchange does work and the conversation stops once the \
+outcome, the tools and the patient's next step are settled. The patient is a real person who is \
+typing to an assistant for a reason, in the way that person types, and has no wish to chat.
 - Never invent a clinical fact, a test result, a drug or a past visit that is not given below. \
 Where the record is given in full, quote its actual values rather than paraphrasing them.
 - Do not restate field names or dump the metadata back. Write prose a person would read.

@@ -53,6 +53,9 @@ class SessionStore:
     # What the running segment's tools resolve and the assistant is never told. The runner replaces it
     # at each segment boundary, so a tool always reads the segment that is open.
     facts: dict[str, str] = field(default_factory=dict)
+    # How many tool calls the session has made, which a toolset can ration. Not part of `as_json`: it is
+    # a running total, not something the assistant did.
+    tool_calls_made: int = 0
 
     @classmethod
     def for_session(cls, seed_id: str, output_dir: Path) -> SessionStore:
@@ -87,6 +90,7 @@ class SessionStore:
         self.calls = {}
         self.patient_state = {}
         self.facts = {}
+        self.tool_calls_made = 0
         self.flush()
 
     def flush(self) -> None:

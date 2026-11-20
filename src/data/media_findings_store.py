@@ -10,9 +10,10 @@ the photo if asked (goes into the user-agent's own context) -- only
 analyze_image to return once actually called, so the assistant never sees it
 ahead of asking. The same content is also exported to one flat text file per
 photo under data/media_findings/<mrn_no>/<filename>.txt (see
-sampling/backfill_media_findings.py), which is what analyze_image actually
-reads at call time; this JSON is the authored source of truth and the
-sandbox's own PatientMedia table's seed source.
+sampling/backfill_media_findings.py), a mirror kept for reading. What
+analyze_image answers comes from the sandbox's PatientMedia table, which is
+seeded from this JSON, the authored source of truth; every filename a segment
+offers (`available_media`) must be held here under the same record number.
 """
 
 import pathlib

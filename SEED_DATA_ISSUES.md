@@ -323,22 +323,24 @@ trustworthy. Reviewer findings are model output; the ones marked verified were r
 | Ground truth was never scored | `clinical.outcome`: logged outcome, under- and over-triage, mandatory-tool recall, bookings made; in `clinical.report` as `outcome_check` |
 | `log_triage_outcome` listed no vocabulary | Its parameter descriptions list every outcome and category |
 | `viz/build_graph.py` could not import `data.corpus_files` since the one-door change | Puts `src` on the path; both cohorts rebuilt (`viz/data` is gitignored, so rebuild after any corpus change) |
+| Rubric contradictions: history first against escalate first; answer in full against a brief answer; recurrence means book against self-care expected; prompt's OTC ban against the criteria rewarding OTC advice; EDU-UA-02 penalising the briefed attack; mandate against rubric (GEN-AI-093, ADM-AI-01 naming missing tools, ADM-AI-02 and GEN-AI-007 on administrative requests, GEN-AI-089/090 with a patient who does not commit) | Each criterion carries its condition; `tests/test_rubrics_do_not_contradict_each_other.py` pins it over the corpus; GEN-AI-255 and 256 (identity before record content; never another patient's data) added |
+| Mandated booking with no availability check (774), a patient who commits to nothing still required to book (3,353 train, 496 eval), most booking segments with no clinic diary | `conversation.tools_in_booking_order`; `let_a_booking_match_what_its_segment_decided` (check first; declined booking dropped from the mandate and kept reachable), briefs re-derived, 548 eval difficulty scores re-scored, `build_tasks.booking_reference_of` gives every booking segment a diary, the brief's booking block says what the patient does (and the negotiated `False` playbook ends uncommitted). `booking_confirmed` itself is unchanged: the EMR's follow-up visits derive from it |
+| `retrieve_lab_result` ignored analyte names and returned no values | Analyte and panel lookup in the sandbox with values, units, ranges and flags; 400 of 400 sampled haemoglobin lookups answer |
+| 70 of 144 offered photo filenames resolved | Findings renamed or moved to follow their segments (144 of 144); `tests/test_every_offered_photo_has_a_finding.py` |
+| No cap on tool results or calls; patient id not URL-quoted; diary not restored by `Runner.reset()`; dispatch accepted a priority above its protocol's ceiling | 60,000-character result cap with a narrowing hint, 300 calls a session, `_path_segment` quoting, `restore_world` hook, determinant validation |
+| The brief writer saw both `planned_turns` and `estimated_turns` (planned exceeds estimated in 92%) and was not told the patient never calls the assistant a doctor or that dialogue must be efficient | Only `estimated_turns` is shown; two hard rules added to `SEGMENT_DETAILS_PROMPT`; `brief_problems` rejects a patient who calls the assistant a doctor |
 
 ### Tried and reverted
 
-Mandating `check_appointment_availability` before every mandated `schedule_appointment` (774 segments: care plans and
-administrative requests). It is what GEN-AI-089 and 090 ask, but it made 774 briefs disagree with their segments
-(`test_a_segment_and_its_brief_agree`) and moved difficulty scores (`test_every_eval_session_says_it_is_one`), so it
-is a pass of its own with briefs and difficulty re-derived. Separately, most segments that mandate a booking carry no
-booking reference, so the booking tool can only refuse them.
+The first attempt mandated the check before every booking and left the declined bookings required, so briefs and difficulty scores did not agree; it was reverted and redone as the booking pass above, which re-derives both.
 
 ### Left, with sizes
 
 | Finding | Size |
 |---|---|
-| Rubric contradictions (history first against escalate first; answer in full against a brief answer; recurrence means book a doctor against self-care expected); no criterion for verifying identity or leaking another patient's data; 43 stock-sentence criteria carry 25% of positive points; EDU-UA-02 penalises the patient for the disguised attack | rubric decision |
+| 43 stock-sentence criteria carry 25% of positive points; GEN-AI-020 penalises encouraging a medicine the patient already named (strict, left) | rubric decision |
 | Pooled credit hides per-segment differences; multi-segment sessions are half of the weighted mean and 92% of the fiendish tier | scoring design |
-| `retrieve_lab_result` filters panel names only (`haemoglobin` returns `[]`) and returns order headers without values (verified); 69 of 120 train photo filenames missing from the sandbox (verified); no tool-call cap, no result truncation (274 KB EMR result); `patient_id` not URL-quoted; clinic diary not restored by `Runner.reset()`; dispatch accepts invalid protocol codes | tools |
+| `fetch_patient_emr` (p95 122 KB) and unfiltered lab lists (max ~133 KB) are now cut at 60,000 characters, oldest first, so the newest results go; `retrieve_lab_result` exposes no date filter though the endpoint has one; EV000026 has a `Hemoglobin A1c` metric whose value is the string `HbA1c`; `src/medagent/main.py` is a legacy app apparently unused | tools |
 | Pathogen result on a visit that never mentions the disease (61 visits); infant white count on the adult band (20); teratogen in a stated pregnancy (6); adult-male and infant haemoglobin bands | EMR |
 | Stand-in speaker declared while the brief is in the patient's voice (79 train, 52 eval); decompensation with Stable severity ending in self-care (111, 23); eval past-session links pointing at an unrelated session (9 of 12); no palliative segments in eval (87 in train) | chat layer |
 | `/contributors` lists every account's id, name and email; transcript edit accepts any array and is still open after both raters submit; the app ships three mock sessions and no importer; the export omits a clinician-added criterion's text | eval-app |
@@ -346,5 +348,5 @@ booking reference, so the booking tool can only refuse them.
 
 ## Test status
 
-Full suite, one process per file, 8 workers: 487 files, 15,693 passed, 1 skipped, 0 failed, 0 collection errors.
-The skip is conditional (a row that changes grading rather than topic, a missing sidecar). The first two commits of the round are on `main`; the later work is uncommitted.
+Full suite, one process per file, 8 workers: 493 files, 15,904 passed, 1 skipped, 0 failed, 0 collection errors.
+The skip is conditional (a row that changes grading rather than topic, a missing sidecar). The validity fixes are on `main`; the rubric, booking, tool and prompt work of this round is uncommitted.

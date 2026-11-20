@@ -356,3 +356,44 @@ def test_a_brief_needs_six_paragraphs_ending_in_the_tools():
 
 def test_the_prompt_no_longer_asks_for_a_grading_paragraph():
     assert "GRADING" not in SEGMENT_DETAILS_PROMPT
+
+
+# ==========================================================================
+# WHAT THE PROMPT TELLS THE WRITER ABOUT THE TWO AGENTS' CONVERSATION
+# ==========================================================================
+
+def test_the_prompt_forbids_the_patient_calling_the_assistant_a_doctor():
+    system, _ = split_system_user(SEGMENT_DETAILS_PROMPT)
+    assert 'never calls the assistant "doctor", "Dr"' in system
+
+
+def test_the_prompt_asks_for_an_efficient_conversation_and_calls_the_turn_count_a_budget():
+    system, _ = split_system_user(SEGMENT_DETAILS_PROMPT)
+    assert "effective and efficient" in system
+    assert "approximate budget, not a target to fill" in system
+
+
+@pytest.mark.parametrize("sentence", [
+    "The patient calls the assistant doctor and thanks it at length.",
+    "She addresses it as Dr and asks for a prescription.",
+    "He refers to the assistant as a doctor.",
+])
+def test_a_brief_with_the_patient_calling_the_assistant_a_doctor_is_rejected(sentence):
+    problems = brief_problems(_brief(PATIENT=sentence), _segment(), "S-001")
+    assert "has the patient call the assistant a doctor" in problems
+
+
+@pytest.mark.parametrize("sentence", [
+    "Dr Okafor saw him in March and prescribed the tablets.",
+    "The assistant refers the patient to a doctor at the clinic.",
+    "She wants to know whether she should see a doctor.",
+])
+def test_a_doctor_who_is_not_the_assistant_is_allowed(sentence):
+    problems = brief_problems(_brief(PATIENT=sentence), _segment(), "S-001")
+    assert "has the patient call the assistant a doctor" not in problems
+
+
+def test_only_the_estimated_turns_reach_the_writer_not_the_planned_ones():
+    block = segment_block(_segment(estimated_turns=36, planned_turns=44))
+    assert "Roughly this many turns: 36" in block
+    assert "planned_turns" not in block

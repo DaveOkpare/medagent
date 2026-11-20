@@ -1465,15 +1465,26 @@ def build():
          "trace, and over-triage cost about two penalties against at least nine for under-triage", "all segments",
          "fixed: a judge-free check reports outcome match, under- and over-triage, tool recall and bookings made"],
         ["The triage-logging tool did not list the outcome vocabulary it accepts", "1 tool", "fixed"],
-        ["Rubric contradictions (history first against escalate first; answer in full against a brief answer), no "
-         "criterion for verifying identity or for leaking another patient's data, 43 stock-sentence criteria "
-         "carrying a quarter of the positive points", "rubric-wide", "open: needs a rubric decision"],
-        ["Scheduling is mandated without the availability check it needs (admin and care-plan segments); most "
-         "segments that mandate a booking carry no booking reference, so the booking can only be refused",
-         "774 segments", "open: tried and reverted, 774 briefs and the difficulty scores move with it"],
-        ["Lab retrieval filtered by a test name returns nothing for a name like haemoglobin (verified); "
-         "69 of 120 photo filenames in training seeds do not exist in the sandbox (verified)", "tools",
-         "open"],
+        ["Rubric contradictions: history first against escalate first (187 held-out emergency segments); answer in "
+         "full against a brief answer; a recurrence means book a doctor against self-care expected; a prompt rule "
+         "against over-the-counter advice against the criteria that reward it; the patient penalised for the "
+         "attack its own brief sets; mandate against rubric (a recorded update, tools the rubric named that do not "
+         "exist, triage required of an administrative request)", "rubric-wide",
+         "fixed: each criterion now carries the condition it applies under; two safety criteria added (identity "
+         "before record content, another patient's data), a test pins that no emergency segment is held to both"],
+        ["43 stock-sentence criteria carry a quarter of the positive points; pooled credit hides per-segment "
+         "differences", "rubric-wide", "open: scoring design"],
+        ["A booking mandated with no availability check (774 segments); a patient who commits to nothing still "
+         "required to book (3,353 train, 496 held-out); most booking segments had no clinic diary to book into",
+         "4,900 segments", "fixed: the check precedes every booking, a declined booking is no longer required "
+         "and stays reachable, briefs and 548 difficulty scores re-derived, every booking segment has a diary"],
+        ["Lab retrieval filtered by a test name returned nothing for a name like haemoglobin and no values; 70 of "
+         "144 offered photo filenames (51 of 120 in training) resolved in the sandbox; no cap on a result or on tool "
+         "calls (a 274 KB record returned whole); the patient id was not URL-quoted; the clinic diary was not "
+         "restored by a runner reset; dispatch accepted a priority above its protocol's ceiling", "tools",
+         "fixed: analyte and panel lookup with values (400 of 400 sampled now answer), 144 of 144 photos resolve "
+         "(74 findings renamed, 4 moved, 2 re-attached), results cut at 60,000 characters with a narrowing hint, "
+         "300 calls a session, paths quoted, diary restored by every reset, determinant validated"],
         ["Pathogen result on a visit that never mentions the disease; infant white count on the adult band; "
          "teratogen in a stated pregnancy; adult-male and infant haemoglobin bands", "61 visits; 20; 6; 88+9 eval",
          "open"],

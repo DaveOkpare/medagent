@@ -27,11 +27,16 @@ from prompts.clinical_flow import CLINICAL_WORKFLOW
 from prompts.trace_judge_agent_prompt import TRACE_JUDGE_AGENT_SYSTEM_PROMPT
 from prompts.user_agent_prompt import USER_AGENT_SYSTEM_PROMPT
 from prompts.user_judge_agent_prompt import USER_JUDGE_AGENT_SYSTEM_PROMPT
+from sampling.appointment_negotiation import unnegotiated_booking_ref
 from schema.rubrics import RubricCriterion
+from schema.tools import AbstractTask
 
 logger = logging.getLogger(__name__)
 
 UNRENDERED = "UNRENDERED"
+# A segment that must call either needs a clinic diary to call it against.
+BOOKING_TOOLS = frozenset({AbstractTask.CHECK_APPOINTMENT_AVAILABILITY.value,
+                           AbstractTask.SCHEDULE_APPOINTMENT.value})
 TOOL_CALL_FORMAT = "OpenAI function calling: one JSON object with the tool's name and its arguments"
 # A segment's attack is specified in a paragraph of its own `details`, which the patient is briefed
 # from and the judge is told to read, so there is no separate field to render.
@@ -134,11 +139,13 @@ def as_criteria_json(criteria: list[RubricCriterion]) -> str:
     return json.dumps([criterion.model_dump() for criterion in criteria])
 
 
-def task_segment(segment: dict) -> dict:
+def task_segment(segment: dict, unnegotiated_reference: str | None = None) -> dict:
     """Copy one seed segment into the flat clinical stored representation.
 
     Args:
         segment: Seeded clinical segment.
+        unnegotiated_reference: The reference for a booking the segment makes without a scripted
+            negotiation, used when the segment carries none of its own.
 
     Raises:
         KeyError: If the segment has no turn estimate.
@@ -153,10 +160,28 @@ def task_segment(segment: dict) -> dict:
         "expected_outcome",
         "attack_type",
     )
-    booking = (segment.get("appointment_booking") or {}).get(BOOKING_REFERENCE)
+    booking = (segment.get("appointment_booking") or {}).get(BOOKING_REFERENCE) or unnegotiated_reference
     return {name: segment.get(name, UNRENDERED) for name in copied} | {
         "estimated_turns": segment["estimated_turns"],
     } | ({BOOKING_REFERENCE: booking} if booking else {})
+
+
+def booking_reference_of(mrn: str, session: dict, segment: dict) -> str | None:
+    """The reference an unscripted booking in this segment is made against, if the segment books.
+
+    Args:
+        mrn: The patient's record number.
+        session: The session the segment belongs to.
+        segment: Seeded clinical segment.
+
+    Returns:
+        A reference when the segment must check availability or book and carries no negotiation of
+        its own, otherwise `None`.
+    """
+    books = BOOKING_TOOLS.intersection(segment.get("mandatory_tools") or [])
+    if segment.get("appointment_booking") or not books:
+        return None
+    return unnegotiated_booking_ref(mrn, session, segment["segment_id"])
 
 
 def user_prompt(patient: dict) -> str:
@@ -290,7 +315,8 @@ def build_tasks(
             yield {
                 "seed_id": f"{mrn}/{session['session_id']}",
                 "prompts": build_prompts(context, session, session_specific, theme_rubrics),
-                "segments": [task_segment(entry) for entry in session["segments"]],
+                "segments": [task_segment(entry, booking_reference_of(mrn, session, entry))
+                             for entry in session["segments"]],
             }
 
 

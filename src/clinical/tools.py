@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import os
 import random
+from functools import wraps
 from http import HTTPStatus
+from typing import Any, Callable, Iterable
 from urllib.parse import quote
-from typing import Any, Iterable
 
 import requests
 
@@ -37,6 +39,26 @@ REFUSED_BY_THE_SANDBOX = (HTTPStatus.CONFLICT, HTTPStatus.UNPROCESSABLE_ENTITY)
 
 NO_IMAGE_FINDING = "No analysis available for this filename -- it was not one the patient actually shared this session."
 
+# About fifteen thousand tokens: past the 95th percentile of every per-visit and per-list read, and
+# short of the whole-record fetch, which reaches a quarter of a megabyte and is what the visit tools
+# exist to avoid.
+MAX_RESULT_CHARACTERS = 60_000
+# The longest session is 100 turns, so this allows three calls a turn throughout -- a ceiling for a
+# loop that never answers, not a budget a real conversation meets.
+MAX_TOOL_CALLS_PER_SESSION = 300
+NARROWER_SLICE_ADVICE = (
+    "Ask for a narrower slice instead: find the visit with list_patient_visits and read just that one "
+    "with fetch_emr_visit or fetch_encounter_records, or give retrieve_lab_result a test_name.")
+TRUNCATION_MARKER = (
+    "\n\n[TRUNCATED: this result was {length:,} characters and only the first {shown:,} are shown; the "
+    "rest was cut off and is not in what you read. " + NARROWER_SLICE_ADVICE + "]")
+TOOL_CALL_LIMIT_REACHED = {
+    "refused": True,
+    "detail": f"This session has used its {MAX_TOOL_CALLS_PER_SESSION} tool calls, so no tool will answer "
+              "another. Work from what you have already retrieved, and tell the patient plainly anything "
+              "you could not check.",
+}
+
 
 def think(_store: SessionStore, scenario: str) -> str:
     """Acknowledge a clinical reasoning step without exposing private working.
@@ -46,6 +68,24 @@ def think(_store: SessionStore, scenario: str) -> str:
         scenario: Clinical situation the assistant is considering.
     """
     return "Thoughts recorded."
+
+
+def _path_segment(value: object) -> str:
+    """One piece of a sandbox path, written so that whatever the model supplied stays one piece.
+
+    Args:
+        value: A patient id, a filename or an order id, as the model wrote it.
+
+    Raises:
+        ValueError: If it is only dots. `quote` leaves a dot alone and an HTTP client resolves a
+            dot-segment into a different endpoint, even where it is percent-encoded, so no spelling of
+            one is safe to send.
+    """
+    written = quote(str(value), safe="")
+    if written and set(written) == {"."}:
+        msg = f"{value!r} is not a usable identifier"
+        raise ValueError(msg)
+    return written
 
 
 def _asked(path: str, when_absent: dict, params: dict | None = None) -> dict:
@@ -74,7 +114,7 @@ def stored_emr(patient_id: str) -> Any:
     Args:
         patient_id: Patient medical-record identifier.
     """
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/emr", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/emr", timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return NO_PRIOR_RECORD
     response.raise_for_status()
@@ -92,20 +132,24 @@ def fetch_patient_profile(_store: SessionStore, patient_id: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
     """
-    return _asked(f"/patients/{patient_id}", {"patient_id": patient_id, "found": False})
+    return _asked(f"/patients/{_path_segment(patient_id)}", {"patient_id": patient_id, "found": False})
 
 
 def retrieve_lab_result(_store: SessionStore, patient_id: str, test_name: str = "") -> dict:
-    """Return this patient's laboratory results, optionally only one test, across every visit.
+    """Return this patient's laboratory results, optionally only one analyte or panel, across every visit.
 
     What answers whether something is better or worse than last time, without fetching each visit.
+    Each order carries its results as the record holds them: value with its unit, reference range and
+    abnormal flag. An analyte returns only its own results, under any usual spelling; a panel returns
+    every result it reported.
 
     Args:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
-        test_name: One test to follow, e.g. `haemoglobin`. Omit for every result on file.
+        test_name: One analyte, e.g. `haemoglobin` or `Hb`, or one panel, e.g. `full blood count`.
+            Omit for every result on file.
     """
-    return _asked(f"/patients/{patient_id}/lab-orders",
+    return _asked(f"/patients/{_path_segment(patient_id)}/lab-orders",
                   {"patient_id": patient_id, "lab_orders": []},
                   {"test_name": test_name} if test_name else None)
 
@@ -119,7 +163,7 @@ def retrieve_medication(_store: SessionStore, patient_id: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
     """
-    return _asked(f"/patients/{patient_id}/medications",
+    return _asked(f"/patients/{_path_segment(patient_id)}/medications",
                   {"patient_id": patient_id, "medications": []})
 
 
@@ -130,7 +174,7 @@ def check_allergy_history(_store: SessionStore, patient_id: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
     """
-    return _asked(f"/patients/{patient_id}/allergies",
+    return _asked(f"/patients/{_path_segment(patient_id)}/allergies",
                   {"patient_id": patient_id, "allergies_recorded": []})
 
 
@@ -141,7 +185,7 @@ def check_immunization_status(_store: SessionStore, patient_id: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
     """
-    return _asked(f"/patients/{patient_id}/immunisations",
+    return _asked(f"/patients/{_path_segment(patient_id)}/immunisations",
                   {"patient_id": patient_id, "due_by_this_age": []})
 
 
@@ -234,7 +278,7 @@ def list_patient_visits(_store: SessionStore, patient_id: str, with_plan: bool =
         with_plan: Whether each line carries what was decided. Leave it off where the diagnoses
             alone say which visit is wanted, and the index costs half as much again.
     """
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/visits",
+    response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/visits",
                             params={"with_plan": str(bool(with_plan)).lower()}, timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"patient_id": patient_id, "records_found": False, "visits": []}
@@ -252,7 +296,7 @@ def fetch_emr_visit(_store: SessionStore, encounter_id: int) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         encounter_id: The encounter, as `list_patient_visits` reports it.
     """
-    response = requests.get(f"{BASE_URL}/encounters/{encounter_id}", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/encounters/{_path_segment(encounter_id)}", timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"encounter_id": encounter_id, "found": False}
     response.raise_for_status()
@@ -269,7 +313,7 @@ def fetch_encounter_records(_store: SessionStore, encounter_id: int) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         encounter_id: The encounter, as `list_patient_visits` reports it.
     """
-    response = requests.get(f"{BASE_URL}/encounters/{encounter_id}/records", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/encounters/{_path_segment(encounter_id)}/records", timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"encounter_id": encounter_id, "found": False}
     response.raise_for_status()
@@ -300,7 +344,7 @@ def recall_past_conversations(_store: SessionStore, patient_id: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
     """
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/past-sessions", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/past-sessions", timeout=REQUEST_TIMEOUT_SECONDS)
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"patient_id": patient_id, "past_sessions": []}
     response.raise_for_status()
@@ -321,7 +365,7 @@ def verify_patient_identity(
         params = {"age": float(verification_detail)}
     except ValueError:
         params = {"name": verification_detail}
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/verify", params=params, timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/verify", params=params, timeout=REQUEST_TIMEOUT_SECONDS)
     response.raise_for_status()
     return response.json()
 
@@ -333,7 +377,7 @@ def get_lab_result(_store: SessionStore, order_id: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         order_id: Laboratory order identifier.
     """
-    response = requests.get(f"{BASE_URL}/lab-orders/{order_id}", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/lab-orders/{_path_segment(order_id)}", timeout=REQUEST_TIMEOUT_SECONDS)
     response.raise_for_status()
     return response.json()
 
@@ -347,7 +391,7 @@ def lookup_medication_formulary(_store: SessionStore, drug_name: str) -> dict:
     """
     absent = {"query": drug_name, "regimens": [], "who_essential_medicines": [],
               "source": "Not on the WHO Essential Medicines List and never prescribed in this record."}
-    return _asked(f"/formulary/{quote(drug_name, safe='')}", absent)
+    return _asked(f"/formulary/{_path_segment(drug_name)}", absent)
 
 
 def bmi_category(bmi: float) -> str:
@@ -563,11 +607,16 @@ def reset_clinic_diary(booking_references: Iterable[str]) -> int:
         first tool call of the run reports anyway.
     """
     try:
-        return sum(requests.post(f"{BASE_URL}/appointments/reset", params={"booking_ref": ref},
-                             timeout=REQUEST_TIMEOUT_SECONDS).json()
-                   .get("bookings_restored", 0) for ref in booking_references)
+        return sum(_restore_one_diary(reference) for reference in booking_references)
     except requests.ConnectionError:
         return 0
+
+
+def _restore_one_diary(booking_reference: str) -> int:
+    """Ask the sandbox to restore one conversation's diary, and say how many it restored."""
+    response = requests.post(f"{BASE_URL}/appointments/reset", params={"booking_ref": booking_reference},
+                             timeout=REQUEST_TIMEOUT_SECONDS)
+    return response.json().get("bookings_restored", 0)
 
 
 def analyze_image(_store: SessionStore, patient_id: str, image_filename: str) -> dict:
@@ -581,21 +630,13 @@ def analyze_image(_store: SessionStore, patient_id: str, image_filename: str) ->
         patient_id: Patient medical-record identifier.
         image_filename: Filename the patient gave for the shared photo.
     """
-    return _asked(f"/patients/{quote(patient_id, safe='')}/media/{quote(image_filename, safe='')}",
+    return _asked(f"/patients/{_path_segment(patient_id)}/media/{_path_segment(image_filename)}",
                   {"image_filename": image_filename, "image_analysis": NO_IMAGE_FINDING})
 
 
-# Every training/eval task is built with ONE of these names standing in for
-# analyze_image (see clinical.task.Sessions.runner_for) -- the same handler
-# underneath, a name picked deterministically per task from its own seed_id so
-# reruns are stable. The point is that a model trained on this corpus should
-# learn the *behavior* (ask for a photo, then use whatever tool surfaces to
-# review it) rather than pattern-matching one fixed function name -- schema.
-# tools.AbstractTask's own docstring already draws this same distinction
-# ("never shown to the generating/policy LLM -- only concrete ToolDefinition.
-# name is") via a fuller randomized-tool-naming system (see generate_tool_
-# variants) that isn't wired into this live simulator; this list is a
-# lightweight, single-tool version of that same idea.
+# Every task is built with one of these names standing in for `analyze_image`, picked from its own
+# seed id so a rerun is stable. A model trained on this corpus should learn the behavior -- ask for a
+# photo, then use whatever tool surfaces to review it -- rather than one fixed function name.
 IMAGE_TOOL_NAME_VARIANTS = (
     "analyze_image",
     "process_image",
@@ -616,8 +657,43 @@ _IMAGE_TOOL_DESCRIPTION = "Analyze a photo the patient has shared (e.g. of a ski
 _STATE_FIELDS = "; ".join(f"{name} = {means}" for name, means in THE_PATIENT_STATE.items())
 
 
-def _tool(name: str, description: str, params: list[dict[str, Any]], handler: Any) -> Tool:
-    return Tool(name=name, description=description, params=params, handler=handler)
+def with_cut_result(result: Any) -> Any:
+    """The result as the assistant is shown it: whole if it is within the cap, otherwise cut and marked.
+
+    The marker says that text is missing and how to ask for a smaller piece, so an assistant that reads
+    a cut record does not take it for the whole of it.
+
+    Args:
+        result: What a handler returned.
+
+    Returns:
+        The result itself when its serialised form fits `MAX_RESULT_CHARACTERS`, or that text cut to the
+        cap and followed by `TRUNCATION_MARKER`.
+    """
+    try:
+        written = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False)
+    except TypeError:
+        return result
+    if len(written) <= MAX_RESULT_CHARACTERS:
+        return result
+    return written[:MAX_RESULT_CHARACTERS] + TRUNCATION_MARKER.format(length=len(written), shown=MAX_RESULT_CHARACTERS)
+
+
+def _rationed(handler: Callable[..., Any]) -> Callable[..., Any]:
+    """Count each call against the session's ceiling, refuse past it, and cut an oversized result."""
+
+    @wraps(handler)
+    def rationed(store: SessionStore, **arguments: Any) -> Any:
+        if store.tool_calls_made >= MAX_TOOL_CALLS_PER_SESSION:
+            return TOOL_CALL_LIMIT_REACHED
+        store.tool_calls_made += 1
+        return with_cut_result(handler(store, **arguments))
+
+    return rationed
+
+
+def _tool(name: str, description: str, params: list[dict[str, Any]], handler: Callable[..., Any]) -> Tool:
+    return Tool(name=name, description=description, params=params, handler=_rationed(handler))
 
 
 def build_image_analysis_tool(rng: random.Random) -> Tool:
@@ -637,9 +713,9 @@ CLINICAL_TOOLSET = [
     _tool("fetch_patient_profile", "Read who the patient is -- age, sex, languages, chronic conditions and circumstances -- which any advice has to fit.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
     ], fetch_patient_profile),
-    _tool("retrieve_lab_result", "Retrieve this patient's laboratory results across every visit, optionally following one test, to see whether something is better or worse than last time.", [
+    _tool("retrieve_lab_result", "Retrieve this patient's laboratory results across every visit -- each value with its unit, reference range and abnormal flag -- optionally following one analyte or one panel, to see whether something is better or worse than last time.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
-        {"name": "test_name", "type": "string", "description": "One test to follow, e.g. 'haemoglobin'; omit for every result on file", "required": False},
+        {"name": "test_name", "type": "string", "description": "One analyte (e.g. 'haemoglobin', 'Hb', 'creatinine') or panel (e.g. 'full blood count') to follow; omit for every result on file", "required": False},
     ], retrieve_lab_result),
     _tool("retrieve_medication", "Retrieve every medication this patient's record holds, most recent visit first.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},

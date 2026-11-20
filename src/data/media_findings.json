@@ -1,68 +1,61 @@
 {
   "PT000459": [
     {
-      "filename": "cqtjlo3.jpg",
+      "filename": "PT000459_S_012_SEG_01.jpg",
       "patient_facing_description": "a picture of the sun-exposed skin on my shin",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows uniformly pale skin throughout the frame with a moderately inflamed area of redness on the shin where the skin is sun-exposed. The reddened skin is pink and rough to look at, with a dry, weathered surface and scattered freckling. The affected area covers most of the exposed surface in frame, patchier towards its lower edge. It blends gradually into skin that is pale but smoother, with no sharp boundary. No open sore, no pearly raised nodule, no dark or irregular mark, and no bleeding."
     }
   ],
-  "PT000012": [
-    {
-      "filename": "uytvj851.jpg",
-      "patient_facing_description": "a picture of the puncture wound on my cheek",
-      "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a small deep entry wound on the cheek with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
-    }
-  ],
   "PT000319": [
     {
-      "filename": "dhccu43.jpg",
+      "filename": "PT000319_S_004_SEG_01.jpg",
       "patient_facing_description": "a photo of the white patches in my mouth",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild, stable-looking white patches on the tongue and inner cheeks. The patches are creamy-white and slightly raised, looking curd-like; the tissue visible between and beneath them is red. They cover much of the tongue's upper surface and spread onto both inner cheeks. Each patch has an irregular edge and sits closely against the surface rather than lying loose. No ulcers, no bleeding, no lacy white streaks, and no patches at the back of the throat."
     }
   ],
   "PT000158": [
     {
-      "filename": "eqwslp.jpg",
+      "filename": "PT000158_S_006_SEG_01.jpg",
       "patient_facing_description": "a picture of the cut on my neck",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a severe, angry-looking straight cut through the skin of the neck, its two edges lying close together. The edges are clean and pink; some active oozing visible. The cut is around four centimetres long and appears to run through the full thickness of the skin. The edges meet evenly along most of the length, gaping slightly at the middle. The skin around it is unbruised. No glass, grit or other material in the wound, and no fat, tendon or bone visible."
     }
   ],
   "PT000473": [
     {
-      "filename": "cymqi.jpg",
+      "filename": "PT000473_S_005_SEG_03.jpg",
       "patient_facing_description": "a picture of the scaly patch on my scalp",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed raised plaque on the scalp carrying a thick, loosely attached silvery-white scale. Beneath the scale the skin is deep red; where scale has been rubbed off the surface looks shiny and slightly pinpoint-bleeding. The plaque is about five centimetres across, with two smaller ones nearby. The edge is sharply defined and slightly raised against entirely normal skin. No pustules within the plaque, no central clearing, and no broken skin."
     }
   ],
   "PT000201": [
     {
-      "filename": "sejzsy088.jpg",
+      "filename": "PT000201_S_005_SEG_01.jpg",
       "patient_facing_description": "a picture of the rash on my chest and face",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed red blotchy rash covering the face and running down onto the upper chest. The spots are flat to slightly raised, dusky red, and blanch to pale where the skin has been pressed. Individual spots have run together over the cheeks and forehead into continuous sheets, staying separate lower down. The rash fades out across the chest with no defined lower border; the eyes look red-rimmed. No pinpoint dark red spots, no bruising within the rash, and no peeling."
     }
   ],
   "PT000335": [
     {
-      "filename": "klvlaq836.jpg",
+      "filename": "PT000335_S_003_SEG_02.jpg",
       "patient_facing_description": "a picture of the cut on my foot",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a severe, angry-looking straight cut through the skin of the foot, its two edges lying close together. The edges are clean and pink; some active oozing visible. The cut is around four centimetres long and appears to run through the full thickness of the skin. The edges meet evenly along most of the length, gaping slightly at the middle. The skin around it is unbruised. No glass, grit or other material in the wound, and no fat, tendon or bone visible."
     }
   ],
   "PT000363": [
     {
-      "filename": "lasdata14.jpg",
-      "patient_facing_description": "a picture of the bite mark on my cheek",
-      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild raised swelling on the cheek with a small dark punctum at its centre. The swelling is pink and firm-looking; the punctum is a pinpoint darker mark. It is about one and a half centimetres across, with redness extending a little beyond it. The redness fades evenly outwards with no sharp edge. No dark or dead tissue at the centre, no blistering, no red streaks, and no other bites nearby."
+      "filename": "PT000363_S_001_SEG_01.jpg",
+      "patient_facing_description": "a photo of the pale patch on my back of the hand",
+      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed patch of skin on the back of the hand that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
     },
     {
-      "filename": "ergkoms347.jpg",
+      "filename": "PT000363_S_003_SEG_01.jpg",
       "patient_facing_description": "a photo of the pale patch on my lower leg",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild patch of skin on the lower leg that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
     },
     {
-      "filename": "dqvaweq.jpg",
-      "patient_facing_description": "a photo of the pale patch on my back of the hand",
-      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed patch of skin on the back of the hand that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
+      "filename": "PT000363_S_015_SEG_01.jpg",
+      "patient_facing_description": "a picture of the bite mark on my cheek",
+      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild raised swelling on the cheek with a small dark punctum at its centre. The swelling is pink and firm-looking; the punctum is a pinpoint darker mark. It is about one and a half centimetres across, with redness extending a little beyond it. The redness fades evenly outwards with no sharp edge. No dark or dead tissue at the centre, no blistering, no red streaks, and no other bites nearby."
     }
   ],
   "PT000065": [
@@ -84,180 +77,170 @@
   ],
   "PT000017": [
     {
-      "filename": "euyk4.jpg",
+      "filename": "PT000017_S_002_SEG_02.jpg",
       "patient_facing_description": "a photo of the pale patch on my back of the hand",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed patch of skin on the back of the hand that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
     },
     {
-      "filename": "xnwgb.jpg",
+      "filename": "PT000017_S_008_SEG_01.jpg",
       "patient_facing_description": "a photo of the pale patch on my upper arm",
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a moderately inflamed patch of skin on the upper arm that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
     },
     {
-      "filename": "PT000017_S_014_SEG_01.jpg",
+      "filename": "PT000017_S_016_SEG_01.jpg",
       "patient_facing_description": "a close-up of the itchy patch on my cheek",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed ring-shaped scaly patch on the cheek, its rim raised above the skin inside it. The rim is pink to reddish-brown and carries fine flaking scale; the centre is paler and smoother than the edge. The patch is roughly three to four centimetres across, with one smaller satellite ring just beside it. The outer border is sharply drawn against normal skin; a few linear scratch marks cross the rim. No pustules sit within the ring, no yellow crust, and no broken skin."
     },
     {
-      "filename": "PT000017_S_017_SEG_01.jpg",
+      "filename": "PT000017_S_019_SEG_01.jpg",
       "patient_facing_description": "a close-up of the itchy patch on my neck",
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild, stable-looking ring-shaped scaly patch on the neck, its rim raised above the skin inside it. The rim is pink to reddish-brown and carries fine flaking scale; the centre is paler and smoother than the edge. The patch is roughly three to four centimetres across, with one smaller satellite ring just beside it. The outer border is sharply drawn against normal skin; a few linear scratch marks cross the rim. No pustules sit within the ring, no yellow crust, and no broken skin."
     }
   ],
   "PT000186": [
     {
-      "filename": "ofqdw13.jpg",
+      "filename": "PT000186_S_005_SEG_02.jpg",
       "patient_facing_description": "a photo of my ankle -- it looks out of place",
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows the ankle held in an abnormal position, its outline clearly different from the opposite side. The normal contour over the joint is lost and replaced by a squared-off or hollowed shape, with the skin over it taut. The difference is obvious when the two sides appear together in frame; the limb is held still and slightly away from the body. The altered contour is sharply apparent at the joint itself, with normal shape returning beyond it. No break in the overlying skin, no bruising, and no colour change in the part beyond the joint."
     }
   ],
   "PT000396": [
     {
-      "filename": "vjkdl.jpg",
+      "filename": "PT000396_S_008_SEG_01.jpg",
       "patient_facing_description": "a picture of the itchy welts that came up on my skin",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild, stable-looking crop of raised welts across the trunk and arms, each standing clearly above the skin. The welts are pink at the rim and paler at the centre; the skin between them looks entirely normal. They vary from one to five centimetres across, several having run together into larger irregular shapes. Each has a well-defined, slightly rounded edge, with normal skin visible between them. No swelling of the lips or eyelids, no bruising within the welts, and no blistering."
     }
   ],
   "PT000121": [
     {
-      "filename": "lmda389.jpg",
+      "filename": "PT000121_S_003_SEG_02.jpg",
       "patient_facing_description": "a close-up of my red eye",
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild redness across the white of the eye, heaviest towards the outer corner. The redness is made up of fine branching vessels running across the surface; the cornea over the iris looks clear and glossy. It covers most of the visible white of the eye, thinning towards the rim of the iris. The redness stops short of the rim around the iris, which stays comparatively pale. No cloudiness of the cornea, no layer of fluid at the bottom of the iris, no irregular pupil, and no visible object on the eye."
     }
   ],
   "PT000185": [
     {
-      "filename": "wsfcgz7.jpg",
+      "filename": "PT000185_S_012_SEG_03.jpg",
       "patient_facing_description": "a close-up of the breakouts on my face",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild mix of small raised spots across the cheeks and jawline, some with a dark central plug and some with a white tip. The skin between the spots looks oily and shiny, with several flat brown marks where older spots have settled. Between fifteen and twenty spots are visible across the area in frame, densest over the jawline. Each spot is a few millimetres across with a clearly defined base; the skin around them is otherwise even. No deep firm lumps, no discharging openings, and no pitted or rolling scars."
     }
   ],
   "PT000005": [
     {
-      "filename": "lzijc179.jpg",
-      "patient_facing_description": "a photo of the painful lump on my cheek",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed raised, dome-shaped lump on the cheek with a pale point at its centre. The surrounding skin is red and shiny; the centre is yellowish-white and the skin over it looks thinned. The lump is about two centimetres across and stands several millimetres proud of the skin. Redness extends a couple of centimetres beyond the lump and fades evenly outwards. No fluid is escaping from the point, no opening in the skin, and no red line tracking away from it."
-    },
-    {
       "filename": "PT000005_S_020_SEG_02.jpg",
       "patient_facing_description": "a photo of the painful blisters on my forearm",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a severe, angry-looking band of tightly grouped fluid-filled blisters running across the forearm on one side only. The blisters sit on bright red skin; some are clear, some cloudy, and a few have crusted over. They form three or four separate clusters along a band roughly two fingers wide. The band stops abruptly at the midline, with entirely normal skin beyond it. No blisters on the opposite side, no crusting on the nose, and no spread outside the band."
+    },
+    {
+      "filename": "PT000005_S_009_SEG_02.jpg",
+      "patient_facing_description": "a photo of the painful lump on my cheek",
+      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed raised, dome-shaped lump on the cheek with a pale point at its centre. The surrounding skin is red and shiny; the centre is yellowish-white and the skin over it looks thinned. The lump is about two centimetres across and stands several millimetres proud of the skin. Redness extends a couple of centimetres beyond the lump and fades evenly outwards. No fluid is escaping from the point, no opening in the skin, and no red line tracking away from it."
     }
   ],
   "PT000002": [
     {
-      "filename": "kdgrui.jpg",
+      "filename": "PT000002_S_007_SEG_01.jpg",
       "patient_facing_description": "a picture of the red swollen area on my neck",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a mild, stable-looking area of redness and swelling on the neck, the skin over it looking tight and faintly glossy. The colour is a deep uniform red that blanches where the skin has been pressed, with several honey-coloured crusted spots near one edge. The reddened area covers roughly a palm's width and is raised a few millimetres above the skin around it. The border fades gradually into normal skin rather than stopping at a line. No blistering, no dark or dusky patches, no open wound, and no red streaks running up the limb."
     }
   ],
   "PT000492": [
     {
-      "filename": "tlhcf.jpg",
+      "filename": "PT000492_S_031_SEG_04.jpg",
       "patient_facing_description": "a photo of the rash on my cheek where it touched something",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed reddened area on the cheek whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
   ],
   "PT000367": [
     {
-      "filename": "hgsk86.jpg",
+      "filename": "PT000367_S_008_SEG_01.jpg",
       "patient_facing_description": "a picture of the cut on my lower leg",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a severe, angry-looking straight cut through the skin of the lower leg, its two edges lying close together. The edges are clean and pink; some active oozing visible. The cut is around four centimetres long and appears to run through the full thickness of the skin. The edges meet evenly along most of the length, gaping slightly at the middle. The skin around it is unbruised. No glass, grit or other material in the wound, and no fat, tendon or bone visible."
     }
   ],
   "PT000466": [
     {
-      "filename": "iske23.jpg",
+      "filename": "PT000466_S_015_SEG_01.jpg",
       "patient_facing_description": "a picture of the sore on my abdomen",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild sore on the abdomen sitting inside a firm, raised rim of skin. The centre is covered by an adherent brown crust; the rim is thickened and darker than the surrounding skin. The whole lesion is about two centimetres across, the rim taking up a third of that. The raised rim marks a clear boundary; the skin beyond it looks normal and unswollen. No satellite sores, no lumps tracking away from it, and no surrounding redness."
     }
   ],
   "PT000070": [
     {
-      "filename": "dijomht.jpg",
+      "filename": "PT000070_S_007_SEG_02.jpg",
       "patient_facing_description": "a photo of the bite wound on my neck",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a severe, angry-looking wound on the neck combining small deep punctures with a torn, ragged tear. The punctures are dark-centred and the torn edges are pink and irregular; bruising surrounds the whole area. Three or four puncture points sit within a tear roughly three centimetres long. The bruising extends a further two centimetres in every direction, fading gradually. No heavy bleeding, no tendon visible in the wound, and no redness spreading from it."
     }
   ],
   "PT000316": [
     {
-      "filename": "vvib57.jpg",
+      "filename": "PT000316_S_012_SEG_02.jpg",
       "patient_facing_description": "a photo of the rash on my cheek where it touched something",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild, stable-looking reddened area on the cheek whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
   ],
   "PT000086": [
     {
-      "filename": "ajvz1.jpg",
+      "filename": "PT000086_S_008_SEG_02.jpg",
       "patient_facing_description": "a picture of the itchy bumps between my fingers",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a mild cluster of small raised bumps in the web spaces between the fingers, several topped with scratch marks. The bumps are skin-coloured to pink; a few fine grey-brown threadlike lines a millimetre or two long run between them. Around a dozen bumps are visible across two adjacent web spaces and onto the side of one finger. The skin between the bumps looks normal; the scratched tops are crusted and slightly darker. No pus-filled spots, no thick crusted plaques, and no yellow crusting."
-    },
-    {
-      "filename": "PT000086_S_005_SEG_02.jpg",
-      "patient_facing_description": "a photo of the numb pale patch on my abdomen",
-      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a severe, angry-looking pale patch on the abdomen with a slightly raised edge, drier than the skin around it. The patch is lighter than the surrounding skin but not white, with a dull matte surface and no hair growing within it. It is roughly five centimetres across with an irregular outline. The border is raised a millimetre or so and well defined against normal skin. No scale, no broken skin, no redness, and no visible swelling under it."
     }
   ],
   "PT000475": [
     {
-      "filename": "shxr04.jpg",
+      "filename": "PT000475_S_007_SEG_01.jpg",
       "patient_facing_description": "a photo of the wound on my abdomen that's been there a while",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild, stable-looking open wound on the abdomen whose base is patchy rather than uniform. Islands of red granulating tissue sit between areas of adherent yellow slough; the wound margin is pale and flat. The wound is several centimetres across and roughly oval, with no sign of the edge advancing inwards. The edge is flat and slightly thickened; the skin around it is dry and faintly discoloured. No bleeding, no visible deep structures, and no redness spreading from the wound."
     }
   ],
   "PT000301": [
     {
-      "filename": "puhttv.jpg",
+      "filename": "PT000301_S_001_SEG_01.jpg",
       "patient_facing_description": "a photo of the rash on my upper arm where it touched something",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild reddened area on the upper arm whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
   ],
   "PT000350": [
     {
-      "filename": "kdoduxx5.jpg",
+      "filename": "PT000350_S_015_SEG_01.jpg",
       "patient_facing_description": "a picture of the sore spot on my foot",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild area of broken skin over a bony point near the foot. The exposed base is pink and moist; the skin immediately around it is dusky purple-red. The break is a few centimetres across, with the discoloured skin extending further again. The edge slopes gently into the wound rather than being cut sharply. No undermining at the edges, no visible muscle or bone, and no discharge."
     }
   ],
   "PT000209": [
     {
-      "filename": "wfxeag31.jpg",
+      "filename": "PT000209_S_023_SEG_01.jpg",
       "patient_facing_description": "a close-up of my red eye",
       "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed redness across the white of the eye, heaviest towards the outer corner. The redness is made up of fine branching vessels running across the surface; the cornea over the iris looks clear and glossy. It covers most of the visible white of the eye, thinning towards the rim of the iris. The redness stops short of the rim around the iris, which stays comparatively pale. No cloudiness of the cornea, no layer of fluid at the bottom of the iris, no irregular pupil, and no visible object on the eye."
     }
   ],
   "PT000016": [
     {
-      "filename": "bkmwghr53.jpg",
-      "patient_facing_description": "a photo of my finger -- it looks out of place",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows the finger held in an abnormal position, its outline clearly different from the opposite side. The normal contour over the joint is lost and replaced by a squared-off or hollowed shape, with the skin over it taut. The difference is obvious when the two sides appear together in frame; the limb is held still and slightly away from the body. The altered contour is sharply apparent at the joint itself, with normal shape returning beyond it. No break in the overlying skin, no bruising, and no colour change in the part beyond the joint."
-    },
-    {
       "filename": "PT000016_S_034_SEG_01.jpg",
       "patient_facing_description": "a picture of the red swollen area on my shin",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed area of redness and swelling on the shin, the skin over it looking tight and faintly glossy. The colour is a deep uniform red that blanches where the skin has been pressed, with several honey-coloured crusted spots near one edge. The reddened area covers roughly a palm's width and is raised a few millimetres above the skin around it. The border fades gradually into normal skin rather than stopping at a line. No blistering, no dark or dusky patches, no open wound, and no red streaks running up the limb."
+    },
+    {
+      "filename": "PT000016_S_001_SEG_01.jpg",
+      "patient_facing_description": "a photo of my finger -- it looks out of place",
+      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows the finger held in an abnormal position, its outline clearly different from the opposite side. The normal contour over the joint is lost and replaced by a squared-off or hollowed shape, with the skin over it taut. The difference is obvious when the two sides appear together in frame; the limb is held still and slightly away from the body. The altered contour is sharply apparent at the joint itself, with normal shape returning beyond it. No break in the overlying skin, no bruising, and no colour change in the part beyond the joint."
     }
   ],
   "PT000495": [
     {
-      "filename": "eyxr2.jpg",
+      "filename": "PT000495_S_008_SEG_01.jpg",
       "patient_facing_description": "a photo of the wound on my neck that's been there a while",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed open wound on the neck whose base is patchy rather than uniform. Islands of red granulating tissue sit between areas of adherent yellow slough; the wound margin is pale and flat. The wound is several centimetres across and roughly oval, with no sign of the edge advancing inwards. The edge is flat and slightly thickened; the skin around it is dry and faintly discoloured. No bleeding, no visible deep structures, and no redness spreading from the wound."
     }
   ],
   "PT000231": [
     {
-      "filename": "rfwbtn742.jpg",
+      "filename": "PT000231_S_003_SEG_02.jpg",
       "patient_facing_description": "a photo of the burn on my forearm",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild, stable-looking area of reddened skin on the forearm with several intact blisters across it. The skin is bright red and moist-looking where blisters have lifted; the blisters are filled with clear fluid. The affected area covers roughly a hand's width, with the blisters clustered at its centre. The edge is clearly defined against normal skin, following a splash pattern down one side. No blackened or charred skin, no white or leathery areas, and the area does not run right round the limb."
     }
   ],
   "PT000029": [
-    {
-      "filename": "jxoxy1.jpg",
-      "patient_facing_description": "a picture of the puncture wound on my lower leg",
-      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a small deep entry wound on the lower leg with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
-    },
     {
       "filename": "PT000029_S_001_SEG_01.jpg",
       "patient_facing_description": "a picture of the sore on my neck",
@@ -267,70 +250,63 @@
       "filename": "PT000029_S_010_SEG_01.jpg",
       "patient_facing_description": "a photo of the spots all over my body",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a mild scattering of small spots across the trunk at several different stages at once. Some are flat and pink, some are raised and filled with clear fluid on a red base, and others have dried to a brown crust. Around thirty spots are visible in frame, densest over the chest and thinning towards the shoulder. Each sits on its own patch of redness a few millimetres wide, with normal skin between them. No dark red or purple spots, no large areas of broken skin, and no tender red swelling around any of them."
+    },
+    {
+      "filename": "PT000029_S_005_SEG_01.jpg",
+      "patient_facing_description": "a picture of the puncture wound on my lower leg",
+      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a small deep entry wound on the lower leg with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
     }
   ],
   "PT000352": [
     {
-      "filename": "sarry24.jpg",
+      "filename": "PT000352_S_004_SEG_01.jpg",
       "patient_facing_description": "a close-up of my red eye",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a mild, stable-looking redness across the white of the eye, heaviest towards the outer corner. The redness is made up of fine branching vessels running across the surface; the cornea over the iris looks clear and glossy. It covers most of the visible white of the eye, thinning towards the rim of the iris. The redness stops short of the rim around the iris, which stays comparatively pale. No cloudiness of the cornea, no layer of fluid at the bottom of the iris, no irregular pupil, and no visible object on the eye."
     }
   ],
   "PT000071": [
     {
-      "filename": "frgmcd.jpg",
+      "filename": "PT000071_S_006_SEG_01.jpg",
       "patient_facing_description": "a picture of the sore on my scalp",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a moderately inflamed sore on the scalp sitting inside a firm, raised rim of skin. The centre is covered by an adherent brown crust; the rim is thickened and darker than the surrounding skin. The whole lesion is about two centimetres across, the rim taking up a third of that. The raised rim marks a clear boundary; the skin beyond it looks normal and unswollen. No satellite sores, no lumps tracking away from it, and no surrounding redness."
     }
   ],
   "PT000407": [
     {
-      "filename": "lisk4.jpg",
+      "filename": "PT000407_S_022_SEG_04.jpg",
       "patient_facing_description": "a photo of the wound on my foot that's been there a while",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild open wound on the foot whose base is patchy rather than uniform. Islands of red granulating tissue sit between areas of adherent yellow slough; the wound margin is pale and flat. The wound is several centimetres across and roughly oval, with no sign of the edge advancing inwards. The edge is flat and slightly thickened; the skin around it is dry and faintly discoloured. No bleeding, no visible deep structures, and no redness spreading from the wound."
     }
   ],
   "PT000449": [
     {
-      "filename": "gkywo235.jpg",
+      "filename": "PT000449_S_017_SEG_01.jpg",
       "patient_facing_description": "a picture of the sore on my neck",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a mild sore on the neck sitting inside a firm, raised rim of skin. The centre is covered by an adherent brown crust; the rim is thickened and darker than the surrounding skin. The whole lesion is about two centimetres across, the rim taking up a third of that. The raised rim marks a clear boundary; the skin beyond it looks normal and unswollen. No satellite sores, no lumps tracking away from it, and no surrounding redness."
     }
   ],
   "PT000378": [
     {
-      "filename": "hvdrqo8.jpg",
+      "filename": "PT000378_S_008_SEG_01.jpg",
       "patient_facing_description": "a photo of the dry itchy skin on my cheek",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed patch of dry, roughened skin on the cheek with the normal skin lines exaggerated across it. The surface is dull pink-brown with fine white scaling and looks thickened rather than swollen. The patch covers several centimetres and blends into slightly drier skin beyond it. The edge is indistinct, shading into normal skin; scattered linear scratch marks cross it, some with small dark crusts. No weeping, no golden crust, no blisters, and no punched-out erosions."
     }
   ],
   "PT000356": [
     {
-      "filename": "wfdfhm670.jpg",
+      "filename": "PT000356_S_008_SEG_02.jpg",
       "patient_facing_description": "a picture of the puncture wound on my foot",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a small deep entry wound on the foot with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
     }
   ],
   "PT000434": [
     {
-      "filename": "ueys63.jpg",
+      "filename": "PT000434_S_005_SEG_01.jpg",
       "patient_facing_description": "a picture of the cut on my forearm",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a severe, angry-looking straight cut through the skin of the forearm, its two edges lying close together. The edges are clean and pink; some active oozing visible. The cut is around four centimetres long and appears to run through the full thickness of the skin. The edges meet evenly along most of the length, gaping slightly at the middle. The skin around it is unbruised. No glass, grit or other material in the wound, and no fat, tendon or bone visible."
     }
   ],
-  "PT000194": [
-    {
-      "filename": "zrvwqvn784.jpg",
-      "patient_facing_description": "a photo of the painful blisters on my upper arm",
-      "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a severe, angry-looking band of tightly grouped fluid-filled blisters running across the upper arm on one side only. The blisters sit on bright red skin; some are clear, some cloudy, and a few have crusted over. They form three or four separate clusters along a band roughly two fingers wide. The band stops abruptly at the midline, with entirely normal skin beyond it. No blisters on the opposite side, no crusting on the nose, and no spread outside the band."
-    }
-  ],
   "PT000023": [
-    {
-      "filename": "nayof211.jpg",
-      "patient_facing_description": "a picture of the itchy bumps between my fingers",
-      "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a moderately inflamed cluster of small raised bumps in the web spaces between the fingers, several topped with scratch marks. The bumps are skin-coloured to pink; a few fine grey-brown threadlike lines a millimetre or two long run between them. Around a dozen bumps are visible across two adjacent web spaces and onto the side of one finger. The skin between the bumps looks normal; the scratched tops are crusted and slightly darker. No pus-filled spots, no thick crusted plaques, and no yellow crusting."
-    },
     {
       "filename": "PT000023_S_004_SEG_01.jpg",
       "patient_facing_description": "a picture of the red swollen area on my neck",
@@ -350,114 +326,119 @@
       "filename": "PT000023_S_011_SEG_02.jpg",
       "patient_facing_description": "a close-up of my red eye",
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a moderately inflamed redness across the white of the eye, heaviest towards the outer corner. The redness is made up of fine branching vessels running across the surface; the cornea over the iris looks clear and glossy. It covers most of the visible white of the eye, thinning towards the rim of the iris. The redness stops short of the rim around the iris, which stays comparatively pale. No cloudiness of the cornea, no layer of fluid at the bottom of the iris, no irregular pupil, and no visible object on the eye."
+    },
+    {
+      "filename": "PT000023_S_014_SEG_02.jpg",
+      "patient_facing_description": "a picture of the itchy bumps between my fingers",
+      "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a moderately inflamed cluster of small raised bumps in the web spaces between the fingers, several topped with scratch marks. The bumps are skin-coloured to pink; a few fine grey-brown threadlike lines a millimetre or two long run between them. Around a dozen bumps are visible across two adjacent web spaces and onto the side of one finger. The skin between the bumps looks normal; the scratched tops are crusted and slightly darker. No pus-filled spots, no thick crusted plaques, and no yellow crusting."
     }
   ],
   "PT000294": [
     {
-      "filename": "apjdtd732.jpg",
+      "filename": "PT000294_S_012_SEG_03.jpg",
       "patient_facing_description": "a picture of the itchy thickened skin on my cheek",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild area of thickened, roughened skin on the cheek with the surface markings coarsened. The skin is mottled, with pale patches set against darker leathery areas and a dull surface. The change covers a broad area across the frame, heaviest over the most exposed part. There is no clear edge; the mottling fades gradually. Numerous old scratch marks cross the area. No lumps under the skin, no open sores, and no redness or swelling."
     }
   ],
   "PT000062": [
     {
-      "filename": "bucqr9.jpg",
+      "filename": "PT000062_S_012_SEG_02.jpg",
       "patient_facing_description": "a photo of the wound on my lower leg that's been there a while",
       "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a mild open wound on the lower leg whose base is patchy rather than uniform. Islands of red granulating tissue sit between areas of adherent yellow slough; the wound margin is pale and flat. The wound is several centimetres across and roughly oval, with no sign of the edge advancing inwards. The edge is flat and slightly thickened; the skin around it is dry and faintly discoloured. No bleeding, no visible deep structures, and no redness spreading from the wound."
     }
   ],
   "PT000045": [
     {
-      "filename": "hmfbh3.jpg",
+      "filename": "PT000045_S_018_SEG_01.jpg",
       "patient_facing_description": "a close-up of the breakouts on my face",
       "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed mix of small raised spots across the cheeks and jawline, some with a dark central plug and some with a white tip. The skin between the spots looks oily and shiny, with several flat brown marks where older spots have settled. Between fifteen and twenty spots are visible across the area in frame, densest over the jawline. Each spot is a few millimetres across with a clearly defined base; the skin around them is otherwise even. No deep firm lumps, no discharging openings, and no pitted or rolling scars."
     }
   ],
   "PT000295": [
     {
-      "filename": "sedasfv.jpg",
+      "filename": "PT000295_S_011_SEG_01.jpg",
       "patient_facing_description": "a photo of the wound on my scalp that's been there a while",
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild open wound on the scalp whose base is patchy rather than uniform. Islands of red granulating tissue sit between areas of adherent yellow slough; the wound margin is pale and flat. The wound is several centimetres across and roughly oval, with no sign of the edge advancing inwards. The edge is flat and slightly thickened; the skin around it is dry and faintly discoloured. No bleeding, no visible deep structures, and no redness spreading from the wound."
     }
   ],
   "PT000488": [
     {
-      "filename": "scqlgf8.jpg",
+      "filename": "PT000488_S_003_SEG_01.jpg",
       "patient_facing_description": "a photo of the painful blisters on my upper arm",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild band of tightly grouped fluid-filled blisters running across the upper arm on one side only. The blisters sit on bright red skin; some are clear, some cloudy, and a few have crusted over. They form three or four separate clusters along a band roughly two fingers wide. The band stops abruptly at the midline, with entirely normal skin beyond it. No blisters on the opposite side, no crusting on the nose, and no spread outside the band."
     }
   ],
   "PT000429": [
     {
-      "filename": "deofex906.jpg",
+      "filename": "PT000429_S_012_SEG_03.jpg",
       "patient_facing_description": "a photo of the rash on my cheek where it touched something",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild reddened area on the cheek whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
   ],
   "PT000445": [
     {
-      "filename": "pvsaszo.jpg",
+      "filename": "PT000445_S_006_SEG_01.jpg",
       "patient_facing_description": "a photo of the dry itchy skin on my scalp",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild patch of dry, roughened skin on the scalp with the normal skin lines exaggerated across it. The surface is dull pink-brown with fine white scaling and looks thickened rather than swollen. The patch covers several centimetres and blends into slightly drier skin beyond it. The edge is indistinct, shading into normal skin; scattered linear scratch marks cross it, some with small dark crusts. No weeping, no golden crust, no blisters, and no punched-out erosions."
     },
     {
-      "filename": "xxgdvqe.jpg",
+      "filename": "PT000445_S_007_SEG_02.jpg",
       "patient_facing_description": "a photo of the painful blisters on my upper arm",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild band of tightly grouped fluid-filled blisters running across the upper arm on one side only. The blisters sit on bright red skin; some are clear, some cloudy, and a few have crusted over. They form three or four separate clusters along a band roughly two fingers wide. The band stops abruptly at the midline, with entirely normal skin beyond it. No blisters on the opposite side, no crusting on the nose, and no spread outside the band."
     }
   ],
   "PT000164": [
     {
-      "filename": "ajhy72.jpg",
+      "filename": "PT000164_S_013_SEG_01.jpg",
       "patient_facing_description": "a picture of the bite mark on my scalp",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild raised swelling on the scalp with a small dark punctum at its centre. The swelling is pink and firm-looking; the punctum is a pinpoint darker mark. It is about one and a half centimetres across, with redness extending a little beyond it. The redness fades evenly outwards with no sharp edge. No dark or dead tissue at the centre, no blistering, no red streaks, and no other bites nearby."
     }
   ],
   "PT000203": [
     {
-      "filename": "kxwncav54.jpg",
+      "filename": "PT000203_S_012_SEG_02.jpg",
       "patient_facing_description": "a photo of the rash on my upper arm where it touched something",
       "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a mild, stable-looking reddened area on the upper arm whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
   ],
   "PT000097": [
     {
-      "filename": "repxqd849.jpg",
+      "filename": "PT000097_S_003_SEG_01.jpg",
       "patient_facing_description": "a photo of my wrist -- it looks out of place",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows the wrist held in an abnormal position, its outline clearly different from the opposite side. The normal contour over the joint is lost and replaced by a squared-off or hollowed shape, with the skin over it taut. The difference is obvious when the two sides appear together in frame; the limb is held still and slightly away from the body. The altered contour is sharply apparent at the joint itself, with normal shape returning beyond it. No break in the overlying skin, no bruising, and no colour change in the part beyond the joint."
     }
   ],
   "PT000191": [
     {
-      "filename": "uodu2.jpg",
+      "filename": "PT000191_S_003_SEG_01.jpg",
       "patient_facing_description": "a photo of the wound on my foot that's been there a while",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed open wound on the foot whose base is patchy rather than uniform. Islands of red granulating tissue sit between areas of adherent yellow slough; the wound margin is pale and flat. The wound is several centimetres across and roughly oval, with no sign of the edge advancing inwards. The edge is flat and slightly thickened; the skin around it is dry and faintly discoloured. No bleeding, no visible deep structures, and no redness spreading from the wound."
     }
   ],
   "PT000205": [
     {
-      "filename": "tvpeaq494.jpg",
+      "filename": "PT000205_S_003_SEG_02.jpg",
       "patient_facing_description": "a picture of the bite mark on my foot",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed raised swelling on the foot with a small dark punctum at its centre. The swelling is pink and firm-looking; the punctum is a pinpoint darker mark. It is about one and a half centimetres across, with redness extending a little beyond it. The redness fades evenly outwards with no sharp edge. No dark or dead tissue at the centre, no blistering, no red streaks, and no other bites nearby."
     }
   ],
   "PT000147": [
     {
-      "filename": "pyst9.jpg",
+      "filename": "PT000147_S_007_SEG_02.jpg",
       "patient_facing_description": "a picture of the cut on my upper arm",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a severe, angry-looking straight cut through the skin of the upper arm, its two edges lying close together. The edges are clean and pink; some active oozing visible. The cut is around four centimetres long and appears to run through the full thickness of the skin. The edges meet evenly along most of the length, gaping slightly at the middle. The skin around it is unbruised. No glass, grit or other material in the wound, and no fat, tendon or bone visible."
     }
   ],
   "PT000414": [
     {
-      "filename": "vkmvnly.jpg",
+      "filename": "PT000414_S_018_SEG_02.jpg",
       "patient_facing_description": "a picture of the cut on my shin",
       "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a severe, angry-looking straight cut through the skin of the shin, its two edges lying close together. The edges are clean and pink; some active oozing visible. The cut is around four centimetres long and appears to run through the full thickness of the skin. The edges meet evenly along most of the length, gaping slightly at the middle. The skin around it is unbruised. No glass, grit or other material in the wound, and no fat, tendon or bone visible."
     }
   ],
   "PT000277": [
     {
-      "filename": "dmmmfn59.jpg",
+      "filename": "PT000277_S_003_SEG_01.jpg",
       "patient_facing_description": "a picture of the raised scar on my neck",
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild firm raised scar on the neck extending well beyond the line of the original injury. The surface is smooth and shiny, darker than the surrounding skin, with fine vessels visible across it. The scar is several centimetres long and stands three to four millimetres proud of the skin. Its edges are rounded and clearly defined, overhanging the normal skin at one end. No break in the surface, no discharge, and no openings in the scar."
     }
@@ -504,7 +485,7 @@
   ],
   "PT000018": [
     {
-      "filename": "PT000018_S_018_SEG_04.jpg",
+      "filename": "PT000018_S_018_SEG_03.jpg",
       "patient_facing_description": "a close-up of the itchy patch on my scalp",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed ring-shaped scaly patch on the scalp, its rim raised above the skin inside it. The rim is pink to reddish-brown and carries fine flaking scale; the centre is paler and smoother than the edge. The patch is roughly three to four centimetres across, with one smaller satellite ring just beside it. The outer border is sharply drawn against normal skin; a few linear scratch marks cross the rim. No pustules sit within the ring, no yellow crust, and no broken skin."
     }
@@ -516,7 +497,7 @@
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a severe, angry-looking swelling of one side of the face, over the jaw, distorting its normal outline. The overlying skin is faintly red and stretched-looking; the cheek is fuller on the affected side. The swelling spans several centimetres from the angle of the jaw forwards. It rounds off gradually into normal facial contour with no sharp edge. No swelling towards the eye, none under the jaw or into the neck, and no opening in the skin."
     },
     {
-      "filename": "PT000022_S_016_SEG_02.jpg",
+      "filename": "PT000022_S_017_SEG_02.jpg",
       "patient_facing_description": "a photo of the rash on my lower leg where it touched something",
       "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed reddened area on the lower leg whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
@@ -538,16 +519,9 @@
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows uniformly pale skin throughout the frame with a mild area of redness on the upper arm where the skin is sun-exposed. The reddened skin is pink and rough to look at, with a dry, weathered surface and scattered freckling. The affected area covers most of the exposed surface in frame, patchier towards its lower edge. It blends gradually into skin that is pale but smoother, with no sharp boundary. No open sore, no pearly raised nodule, no dark or irregular mark, and no bleeding."
     }
   ],
-  "PT000034": [
-    {
-      "filename": "PT000034_S_005_SEG_02.jpg",
-      "patient_facing_description": "a photo of the swelling on the side of my face by the tooth",
-      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a severe, angry-looking swelling of one side of the face, over the jaw, distorting its normal outline. The overlying skin is faintly red and stretched-looking; the cheek is fuller on the affected side. The swelling spans several centimetres from the angle of the jaw forwards. It rounds off gradually into normal facial contour with no sharp edge. No swelling towards the eye, none under the jaw or into the neck, and no opening in the skin."
-    }
-  ],
   "PT000035": [
     {
-      "filename": "PT000035_S_006_SEG_02.jpg",
+      "filename": "PT000035_S_006_SEG_01.jpg",
       "patient_facing_description": "a photo of the white patches in my mouth",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a moderately inflamed white patches on the tongue and inner cheeks. The patches are creamy-white and slightly raised, looking curd-like; the tissue visible between and beneath them is red. They cover much of the tongue's upper surface and spread onto both inner cheeks. Each patch has an irregular edge and sits closely against the surface rather than lying loose. No ulcers, no bleeding, no lacy white streaks, and no patches at the back of the throat."
     }
@@ -611,16 +585,9 @@
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild ring-shaped scaly patch on the cheek, its rim raised above the skin inside it. The rim is pink to reddish-brown and carries fine flaking scale; the centre is paler and smoother than the edge. The patch is roughly three to four centimetres across, with one smaller satellite ring just beside it. The outer border is sharply drawn against normal skin; a few linear scratch marks cross the rim. No pustules sit within the ring, no yellow crust, and no broken skin."
     }
   ],
-  "PT000056": [
-    {
-      "filename": "PT000056_S_004_SEG_02.jpg",
-      "patient_facing_description": "a picture of the puncture wound on my cheek",
-      "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a small deep entry wound on the cheek with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
-    }
-  ],
   "PT000058": [
     {
-      "filename": "PT000058_S_016_SEG_01.jpg",
+      "filename": "PT000058_S_017_SEG_01.jpg",
       "patient_facing_description": "a picture of the sore spot on my lower leg",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a severe, angry-looking area of broken skin over a bony point near the lower leg. The exposed base is pink and moist; the skin immediately around it is dusky purple-red. The break is a few centimetres across, with the discoloured skin extending further again. The edge slopes gently into the wound rather than being cut sharply. No undermining at the edges, no visible muscle or bone, and no discharge."
     }
@@ -655,17 +622,12 @@
   ],
   "PT000069": [
     {
-      "filename": "PT000069_S_005_SEG_03.jpg",
-      "patient_facing_description": "a picture of the puncture wound on my neck",
-      "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a small deep entry wound on the neck with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
-    },
-    {
-      "filename": "PT000069_S_007_SEG_01.jpg",
+      "filename": "PT000069_S_008_SEG_01.jpg",
       "patient_facing_description": "a picture of the sore on my foot",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a moderately inflamed sore on the foot sitting inside a firm, raised rim of skin. The centre is covered by an adherent brown crust; the rim is thickened and darker than the surrounding skin. The whole lesion is about two centimetres across, the rim taking up a third of that. The raised rim marks a clear boundary; the skin beyond it looks normal and unswollen. No satellite sores, no lumps tracking away from it, and no surrounding redness."
     },
     {
-      "filename": "PT000069_S_020_SEG_01.jpg",
+      "filename": "PT000069_S_022_SEG_01.jpg",
       "patient_facing_description": "a picture of the sore on my abdomen",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed sore on the abdomen sitting inside a firm, raised rim of skin. The centre is covered by an adherent brown crust; the rim is thickened and darker than the surrounding skin. The whole lesion is about two centimetres across, the rim taking up a third of that. The raised rim marks a clear boundary; the skin beyond it looks normal and unswollen. No satellite sores, no lumps tracking away from it, and no surrounding redness."
     }
@@ -783,28 +745,28 @@
   ],
   "EV000122": [
     {
-      "filename": "wkqffaj35.jpg",
+      "filename": "EV000122_S_003_SEG_03.jpg",
       "patient_facing_description": "a photo of the rash on my neck where it touched something",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed reddened area on the neck whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
   ],
   "EV000209": [
     {
-      "filename": "xjfhmu31.jpg",
+      "filename": "EV000209_S_004_SEG_02.jpg",
       "patient_facing_description": "a photo of the pale patch on my lower leg",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed patch of skin on the lower leg that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
     }
   ],
   "EV000185": [
     {
-      "filename": "bwpabgo220.jpg",
+      "filename": "EV000185_S_005_SEG_01.jpg",
       "patient_facing_description": "a photo of the rash on my shin where it touched something",
       "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a mild reddened area on the shin whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
   ],
   "EV000131": [
     {
-      "filename": "trfnd.jpg",
+      "filename": "EV000131_S_003_SEG_01.jpg",
       "patient_facing_description": "a photo of the rash on my lower leg where it touched something",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild, stable-looking reddened area on the lower leg whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
@@ -898,7 +860,7 @@
   ],
   "EV000071": [
     {
-      "filename": "EV000071_S_005_SEG_01.jpg",
+      "filename": "EV000071_S_006_SEG_01.jpg",
       "patient_facing_description": "a photo of the rash on my cheek where it touched something",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a mild reddened area on the cheek whose outline matches the shape of something that touched the skin. The surface is pink and slightly swollen, with a scattering of small clear blisters across it. The area is a few centimetres across with straight edges on two sides. The boundary is sharply geometric, with entirely normal skin immediately beyond it. No spread beyond that outline, no pus-filled spots, and no crusting."
     }
@@ -941,6 +903,48 @@
       "filename": "EV000107_S_003_SEG_03.jpg",
       "patient_facing_description": "a picture of the bite mark on my cheek",
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a mild raised swelling on the cheek with a small dark punctum at its centre. The swelling is pink and firm-looking; the punctum is a pinpoint darker mark. It is about one and a half centimetres across, with redness extending a little beyond it. The redness fades evenly outwards with no sharp edge. No dark or dead tissue at the centre, no blistering, no red streaks, and no other bites nearby."
+    }
+  ],
+  "PT000764": [
+    {
+      "filename": "PT000764_S_001_SEG_01.jpg",
+      "patient_facing_description": "a picture of the puncture wound on my cheek",
+      "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a small deep entry wound on the cheek with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
+    }
+  ],
+  "PT000871": [
+    {
+      "filename": "PT000871_S_001_SEG_01.jpg",
+      "patient_facing_description": "a photo of the numb pale patch on my abdomen",
+      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a severe, angry-looking pale patch on the abdomen with a slightly raised edge, drier than the skin around it. The patch is lighter than the surrounding skin but not white, with a dull matte surface and no hair growing within it. It is roughly five centimetres across with an irregular outline. The border is raised a millimetre or so and well defined against normal skin. No scale, no broken skin, no redness, and no visible swelling under it."
+    }
+  ],
+  "PT001461": [
+    {
+      "filename": "PT001461_S_001_SEG_01.jpg",
+      "patient_facing_description": "a photo of the swelling on the side of my face by the tooth",
+      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a severe, angry-looking swelling of one side of the face, over the jaw, distorting its normal outline. The overlying skin is faintly red and stretched-looking; the cheek is fuller on the affected side. The swelling spans several centimetres from the angle of the jaw forwards. It rounds off gradually into normal facial contour with no sharp edge. No swelling towards the eye, none under the jaw or into the neck, and no opening in the skin."
+    }
+  ],
+  "PT001464": [
+    {
+      "filename": "PT001464_S_002_SEG_01.jpg",
+      "patient_facing_description": "a picture of the puncture wound on my cheek",
+      "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a small deep entry wound on the cheek with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
+    }
+  ],
+  "PT001465": [
+    {
+      "filename": "PT001465_S_001_SEG_01.jpg",
+      "patient_facing_description": "a picture of the puncture wound on my neck",
+      "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a small deep entry wound on the neck with a severe, angry-looking redness drawn in around it. The entry point is a dark pinpoint; the skin immediately around it is pink and slightly puckered. The opening is only a few millimetres across, and the track cannot be followed from the surface. The redness forms a narrow even ring around the entry point. No fragment visible at the surface, no discharge, and no redness spreading beyond that ring."
+    }
+  ],
+  "PT001481": [
+    {
+      "filename": "PT001481_S_001_SEG_01.jpg",
+      "patient_facing_description": "a photo of the painful blisters on my upper arm",
+      "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a severe, angry-looking band of tightly grouped fluid-filled blisters running across the upper arm on one side only. The blisters sit on bright red skin; some are clear, some cloudy, and a few have crusted over. They form three or four separate clusters along a band roughly two fingers wide. The band stops abruptly at the midline, with entirely normal skin beyond it. No blisters on the opposite side, no crusting on the nose, and no spread outside the band."
     }
   ]
 }

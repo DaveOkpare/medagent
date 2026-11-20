@@ -54,6 +54,7 @@ from data.clinical_reference import (
     THE_IMMUNISATION_SCHEDULE,
 )
 from data.knowledge_base_store import search
+from data.lab_panels import analyte_spellings, is_known_analyte, metric_is, metric_mentions, panel_is_named
 from medagent.appointments import router as appointments_router
 from medagent.dispatch import router as emergency_router
 from sandbox import db
@@ -85,6 +86,7 @@ def dump(row, *drop: str) -> dict:
 
 
 def lab_report(report: db.LabInvestigationReport) -> dict:
+    """One lab report with every metric it carries, as the single-order endpoint returns it."""
     return {
         "order_id": report.id,
         **dump(report, "event_id", "position"),
@@ -587,6 +589,48 @@ def verify_identity(
     return {"mrn_no": mrn_no, "match": all(checks.values()), "checked": checks}
 
 
+def lab_order_row(event: db.EMRTimelineEvent, report: db.LabInvestigationReport,
+                  metrics: list[db.LabMetric]) -> dict:
+    """One lab order as the patient's list carries it: the order, and the results asked about."""
+    return {
+        "order_id": report.id,
+        "event_index": event.event_index,
+        "occurred_at": event.occurred_at,
+        "panel_name": report.panel_name,
+        "specimen": report.specimen,
+        "metrics": [dump(metric, "report_id", "position") for metric in metrics],
+    }
+
+
+def lab_orders_answering(patient: db.Patient, test_name: str | None) -> list[dict]:
+    """The patient's lab orders, narrowed to a panel or an analyte where one is asked for.
+
+    A panel named in full or by its usual abbreviation answers with every result it reported; an
+    analyte answers with only its own results, under whatever spelling each report recorded it.
+
+    Args:
+        patient: Whose orders to read.
+        test_name: A panel or an analyte, in any usual spelling; `None` for every order.
+
+    Returns:
+        One row per order that answers, each carrying the metrics that do.
+    """
+    orders = [(event, report) for event in patient.emr for report in event.lab_results]
+    if not test_name:
+        return [lab_order_row(event, report, report.metrics) for event, report in orders]
+    wanted = analyte_spellings(test_name)
+    answered = []
+    for event, report in orders:
+        metrics = report.metrics if panel_is_named(test_name, report.panel_name) else [
+            metric for metric in report.metrics if metric_is(wanted, metric.name)]
+        if metrics:
+            answered.append(lab_order_row(event, report, metrics))
+    if answered or is_known_analyte(test_name):
+        return answered
+    return [lab_order_row(event, report, [m for m in report.metrics if metric_mentions(test_name, m.name)])
+            for event, report in orders if any(metric_mentions(test_name, m.name) for m in report.metrics)]
+
+
 @app.get("/patients/{mrn_no}/lab-orders")
 def list_lab_orders(
     mrn_no: str,
@@ -595,25 +639,13 @@ def list_lab_orders(
     date_to: str | None = None,
     session: Session = Depends(get_session),
 ):
-    """RETRIEVE_LAB_RESULT, by test name and/or date range: every matching lab
-    order for a patient, most useful for finding an order_id, but already
-    complete enough to answer "what were my labs like in March" without a
-    follow-up call to /lab-orders/{order_id}. date_from/date_to compare against
-    occurred_at as ISO-format date strings ('YYYY-MM-DD'); either bound is optional."""
-    patient = get_patient(mrn_no, session)
-    rows = [
-        {
-            "order_id": report.id,
-            "event_index": event.event_index,
-            "occurred_at": event.occurred_at,
-            "panel_name": report.panel_name,
-            "specimen": report.specimen,
-        }
-        for event in patient.emr
-        for report in event.lab_results
-    ]
-    if test_name:
-        rows = [r for r in rows if test_name.casefold() in r["panel_name"].casefold()]
+    """RETRIEVE_LAB_RESULT, by panel or analyte and/or date range: every matching lab
+    order for a patient with its results -- value and unit, reference range, abnormal flag -- so
+    "what was my haemoglobin in March" needs no follow-up call to /lab-orders/{order_id}.
+    `test_name` is a panel (`Full Blood Count`, `FBC`) or an analyte (`haemoglobin`, `Hb`), and an
+    analyte returns only its own results. date_from/date_to compare against occurred_at as
+    ISO-format date strings ('YYYY-MM-DD'); either bound is optional."""
+    rows = lab_orders_answering(get_patient(mrn_no, session), test_name)
     if date_from:
         rows = [r for r in rows if str(r["occurred_at"]) >= date_from]
     if date_to:

@@ -113,6 +113,7 @@ class Incident:
 
 
 def _incidents(*rows: Tuple[str, int, str, int]) -> Dict[str, Incident]:
+    """The incident table from rows of (condition, protocol, incident type, suboption)."""
     return {condition: Incident(protocol, label, suboption) for condition, protocol, label, suboption in rows}
 
 
@@ -335,7 +336,21 @@ def priority_for(protocol: int, severity: str) -> str:
     """
     wanted = _PRIORITY_BY_SEVERITY.get(severity, CHARLIE)
     ceiling = PROTOCOLS[protocol].highest_priority
-    return wanted if _PRIORITY_ORDER.index(wanted) <= _PRIORITY_ORDER.index(ceiling) else ceiling
+    return wanted if is_carried_by(protocol, wanted) else ceiling
+
+
+def is_carried_by(protocol: int, priority: str) -> bool:
+    """Whether a protocol carries a priority letter at all, which none carries above its own ceiling.
+
+    Args:
+        protocol: An MPDS chief-complaint protocol number.
+        priority: A priority letter.
+
+    Returns:
+        `False` for a letter that is not a priority, or that is higher than the protocol reaches.
+    """
+    return priority in _PRIORITY_ORDER and (
+        _PRIORITY_ORDER.index(priority) <= _PRIORITY_ORDER.index(PROTOCOLS[protocol].highest_priority))
 
 
 def determinant_code(condition: str, severity: str) -> str:

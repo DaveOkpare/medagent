@@ -225,7 +225,7 @@ THE_THEMES = read(DATA_DIR / "theme_based_rubrics.json")
 
 @pytest.mark.parametrize("side", list(Side))
 def test_the_generic_rubric_loads_with_no_theme(side):
-    assert len(criteria_for(side, [])) == {Side.AI_AGENT: 240, Side.USER_AGENT: 84}[side]
+    assert len(criteria_for(side, [])) == {Side.AI_AGENT: 242, Side.USER_AGENT: 84}[side]
 
 
 @pytest.mark.parametrize("theme", sorted(THE_THEMES))

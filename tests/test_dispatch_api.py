@@ -6,8 +6,10 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from data.mpds_protocols import INCIDENT_BY_CONDITION, PROTOCOLS, determinant_code
 from medagent.dispatch import router
 
+PRIORITY_LETTERS = "ABCDE"
 COMPLETE_REQUEST = {
     "location": {
         "address": "No. 14 Market Road, Aba",
@@ -98,6 +100,46 @@ def test_a_number_the_control_room_cannot_ring_is_refused(client, phone_number):
 @pytest.mark.parametrize("mpds_code", ["31D1", "31-Z-1", "99-D-1", "0-D-1", "", "Syncope", "31-D"])
 def test_a_determinant_code_that_does_not_resolve_is_refused(client, mpds_code):
     assert client.post("/emergency/dispatch", json=_with(mpds_code=mpds_code)).status_code == 422
+
+
+@pytest.mark.parametrize("mpds_code", ["1-E-1", "5-E-2", "10-E-1", "31-E-1", "6-F-1", "31-O-1", "31-a-1", "31-Z-1"])
+def test_a_priority_the_protocol_does_not_carry_is_refused(client, mpds_code):
+    assert client.post("/emergency/dispatch", json=_with(mpds_code=mpds_code)).status_code == 422
+
+
+@pytest.mark.parametrize("mpds_code", ["1-A-0", "31-D-00", "-D-1", "31-D-", "31--1", "-1-D-1", "031-D-1", "1-D-100"])
+def test_a_suboption_that_is_not_one_is_refused(client, mpds_code):
+    assert client.post("/emergency/dispatch", json=_with(mpds_code=mpds_code)).status_code == 422
+
+
+@pytest.mark.parametrize("mpds_code, field_clue", [
+    ("99-D-1", "protocol 99"), ("1-E-1", "highest is D"), ("31-O-1", "priority O"), ("1-A-0", "suboption 0"),
+])
+def test_a_refusal_names_the_field_and_what_is_wrong_with_it(client, mpds_code, field_clue):
+    detail = client.post("/emergency/dispatch", json=_with(mpds_code=mpds_code)).json()["detail"]
+    assert detail[0]["loc"][-1] == "mpds_code" and field_clue in detail[0]["msg"]
+
+
+@pytest.mark.parametrize("protocol", sorted(PROTOCOLS))
+def test_every_protocols_own_highest_priority_is_accepted_and_the_next_is_not(client, protocol):
+    highest = PROTOCOLS[protocol].highest_priority
+    assert client.post("/emergency/dispatch", json=_with(mpds_code=f"{protocol}-{highest}-1")).status_code == 200
+    above = PRIORITY_LETTERS[PRIORITY_LETTERS.index(highest) + 1:][:1]
+    if above:
+        assert client.post("/emergency/dispatch", json=_with(mpds_code=f"{protocol}-{above}-1")).status_code == 422
+
+
+@pytest.mark.parametrize("severity", ["Life Threatening", "Severe", "Moderate", "Mild", "Stable", "N/A"])
+def test_every_code_the_generator_writes_is_accepted(client, severity):
+    refused = [condition for condition in [*INCIDENT_BY_CONDITION, "A condition with no incident"]
+               if client.post("/emergency/dispatch",
+                              json=_with(mpds_code=determinant_code(condition, severity))).status_code != 200]
+    assert refused == []
+
+
+def test_a_code_is_dispatched_in_its_canonical_form(client):
+    body = client.post("/emergency/dispatch", json=_with(mpds_code=" 9-E-01 ")).json()
+    assert body["dispatch_reference"] == client.post("/emergency/dispatch", json=_with(mpds_code="9-E-1")).json()["dispatch_reference"]
 
 
 @pytest.mark.parametrize("coordinates", [{"lat": 95.0, "lng": 7.0}, {"lat": 5.0, "lng": 200.0}])

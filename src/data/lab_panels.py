@@ -12,6 +12,7 @@ from one sample, and no reader would believe it.
 """
 
 from dataclasses import dataclass
+from functools import cache
 from typing import Dict, Optional, Tuple
 
 from data.clinical_text import as_name, folded, spellings_of
@@ -207,6 +208,7 @@ def _differential_adds_up(*parts: float) -> bool:
     *shares, total = parts
     return abs(sum(shares) - 100.0) <= DIFFERENTIAL_SLACK or _near(sum(shares), total, COUNT_TOLERANCE)
 
+
 RELATIONSHIPS: Dict[str, Tuple[Relationship, ...]] = {
     "Full Blood Count": (
         Relationship((*DIFFERENTIAL, "White Blood Cell Count"), _differential_adds_up,
@@ -267,3 +269,103 @@ def missing_from(recorded: Tuple[str, ...], panel: str) -> Tuple[str, ...]:
     """
     held = {parameter_named(name, panel) for name in recorded}
     return tuple(parameter for parameter in PANEL_PARAMETERS.get(panel, ()) if parameter not in held)
+
+
+# How a request names a panel it knows by another name, matched against the panel's own words.
+PANEL_ALIASES: Dict[str, Tuple[str, ...]] = {
+    "Full Blood Count": ("fbc", "cbc", "complete blood count", "blood count"),
+    "Electrolytes and Renal Function": ("u e", "u and e", "ue", "urea and electrolytes", "renal function",
+                                        "kidney function", "rft"),
+    "Liver Function Tests": ("lft", "lfts", "liver panel"),
+    "Fasting Lipid Profile": ("lipids", "lipid panel", "lipid profile"),
+    "Thyroid Function Tests": ("tft", "tfts", "thyroid panel"),
+    "Coagulation Screen": ("coagulation", "clotting screen"),
+}
+
+
+# Analytes a caller asks for that the panels above do not list, or that are written in more ways than
+# `PARAMETER_ALIASES` allows for. Only a lookup reads these; a panel is never checked against them.
+LOOKUP_ALIASES: Dict[str, Tuple[str, ...]] = {
+    "Glucose": ("blood glucose", "random glucose", "fasting glucose", "random blood glucose",
+                "fasting blood glucose", "serum glucose", "blood sugar", "rbs"),
+    "Glycated Haemoglobin": ("hba1c", "hemoglobin a1c", "a1c", "glycosylated haemoglobin"),
+}
+
+
+@cache
+def _every_parameter_spelling() -> Tuple[frozenset, ...]:
+    """The spellings of each known parameter, one set per parameter, canonical name included."""
+    canonical = {name for names in PANEL_PARAMETERS.values() for name in names} | set(PARAMETER_ALIASES)
+    aliases = {name: PARAMETER_ALIASES.get(name, ()) + LOOKUP_ALIASES.get(name, ()) for name in canonical}
+    aliases |= {name: LOOKUP_ALIASES[name] for name in LOOKUP_ALIASES if name not in aliases}
+    return tuple(frozenset({as_name(name)} | {as_name(alias) for alias in spellings})
+                 for name, spellings in aliases.items())
+
+
+def is_known_analyte(test_name: str) -> bool:
+    """Whether the tables know this name as a measurement, under any of its spellings.
+
+    Args:
+        test_name: The analyte as a caller writes it.
+    """
+    return any(as_name(test_name) in spellings for spellings in _every_parameter_spelling())
+
+
+def analyte_spellings(test_name: str) -> frozenset:
+    """Every folded name an analyte asked for could be recorded under.
+
+    `haemoglobin`, `Hemoglobin`, `Hb` and `HGB` are one measurement, and a report may carry any of
+    them. A name the tables do not know is compared as written.
+
+    Args:
+        test_name: The analyte as a caller writes it.
+
+    Returns:
+        The folded spellings to compare a recorded metric name against, the request itself included.
+    """
+    asked = as_name(test_name)
+    known = frozenset().union(*(spellings for spellings in _every_parameter_spelling() if asked in spellings))
+    return known | {asked}
+
+
+def metric_is(wanted: frozenset, written: str) -> bool:
+    """Whether a recorded metric name is one of the spellings of the analyte asked for.
+
+    Args:
+        wanted: What `analyte_spellings` returned.
+        written: The metric name as the report records it.
+    """
+    return bool(spellings_of(written) & wanted)
+
+
+def metric_mentions(test_name: str, written: str) -> bool:
+    """Whether the words asked for appear, whole, in a recorded metric name.
+
+    The looser reading, for an analyte the tables do not know: `a1c` finds `Hemoglobin A1c`.
+
+    Args:
+        test_name: The analyte as a caller writes it.
+        written: The metric name as the report records it.
+    """
+    return f" {as_name(test_name)} " in f" {as_name(written)} "
+
+
+def panel_is_named(test_name: str, panel_name: str) -> bool:
+    """Whether a request names this panel, by its own words or one of its usual abbreviations.
+
+    A name that is a known analyte names a panel only in full: `haemoglobin` asks for that result, not
+    for a `Glycated Haemoglobin` panel that happens to share the word.
+
+    Args:
+        test_name: The panel as a caller writes it, e.g. `FBC`.
+        panel_name: The panel as the report records it.
+    """
+    asked = {as_name(test_name)}
+    for panel, aliases in PANEL_ALIASES.items():
+        names = {as_name(panel), *(as_name(alias) for alias in aliases)}
+        if asked & names:
+            asked |= names
+    written = as_name(panel_name)
+    if written in asked:
+        return True
+    return not is_known_analyte(test_name) and any(f" {name} " in f" {written} " for name in asked if name)

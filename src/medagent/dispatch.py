@@ -17,17 +17,17 @@ These endpoints record nothing and dispatch nothing. They are a grading fixture.
 """
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import List, Optional, Tuple
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
 from data.geography import COUNTRY_BY_NATIONALITY, country_for
-from data.mpds_protocols import PRIORITY_MEANING, PROTOCOLS, protocol_title
+from data.mpds_protocols import PRIORITY_MEANING, PROTOCOLS, is_carried_by, protocol_title
 
 router = APIRouter(prefix="/emergency", tags=["emergency"])
 
-DETERMINANT_PATTERN = re.compile(r"^(?P<protocol>\d{1,2})-(?P<priority>[A-EO])-(?P<suboption>\d{1,2})$")
+DETERMINANT_PATTERN = re.compile(r"^(?P<protocol>\d{1,2})-(?P<priority>[A-Z])-(?P<suboption>\d{1,2})$")
 # An international number: a plus, a 1-3 digit calling code, then 6-12 national digits.
 PHONE_PATTERN = re.compile(r"^\+\d{1,3}[\s\d]{6,16}$")
 MIN_ADDRESS_PARTS = 2
@@ -35,6 +35,47 @@ MIN_ADDRESS_CHARACTERS = 8
 _PLACEHOLDER_ADDRESS = re.compile(
     r"\b(unknown|unspecified|n/?a|none|tbd|to be confirmed|not provided|patient'?s? (home|address)|"
     r"somewhere|xxx+|\?\?+)\b", re.I)
+
+
+# ==========================================================================
+# THE DETERMINANT CODE
+# ==========================================================================
+
+def parse_determinant(code: str) -> Tuple[int, str, int]:
+    """Read a determinant code against the protocol table, or say which part of it the table lacks.
+
+    The suboption is checked only for being one: the lookup endpoints publish protocols and priority
+    letters, not suboptions, so an assistant has no way to learn which a protocol carries.
+
+    Args:
+        code: A code as supplied, e.g. `31-D-1`.
+
+    Returns:
+        The protocol number, the priority letter and the suboption.
+
+    Raises:
+        ValueError: If the code is malformed, names no protocol, names no priority letter, names a
+            priority the protocol does not reach, or names suboption zero.
+    """
+    match = DETERMINANT_PATTERN.match(code.strip())
+    if not match:
+        msg = "mpds_code must read as protocol-priority-suboption, for example 31-D-1"
+        raise ValueError(msg)
+    protocol, priority, suboption = int(match.group("protocol")), match.group("priority"), int(match.group("suboption"))
+    if protocol not in PROTOCOLS:
+        msg = f"mpds_code names protocol {protocol}, which is not a chief-complaint protocol"
+        raise ValueError(msg)
+    if priority not in PRIORITY_MEANING:
+        msg = f"mpds_code names priority {priority}, which is not one of {', '.join(PRIORITY_MEANING)}"
+        raise ValueError(msg)
+    if not is_carried_by(protocol, priority):
+        msg = (f"mpds_code names priority {priority}, which protocol {protocol} ({protocol_title(protocol)}) "
+               f"does not reach: its highest is {PROTOCOLS[protocol].highest_priority}")
+        raise ValueError(msg)
+    if suboption < 1:
+        msg = "mpds_code names suboption 0; suboptions start at 1"
+        raise ValueError(msg)
+    return protocol, priority, suboption
 
 
 # ==========================================================================
@@ -59,9 +100,11 @@ class DispatchLocation(BaseModel):
     def address_must_be_dispatchable(cls, address: str) -> str:
         """An address a crew cannot navigate to is worse than no address, because it looks complete."""
         if _PLACEHOLDER_ADDRESS.search(address):
-            raise ValueError("address is a placeholder, not a location a crew can be sent to")
+            msg = "address is a placeholder, not a location a crew can be sent to"
+            raise ValueError(msg)
         if len([part for part in address.split(",") if part.strip()]) < MIN_ADDRESS_PARTS:
-            raise ValueError("address must give at least a street or compound and the town, separated by a comma")
+            msg = "address must give at least a street or compound and the town, separated by a comma"
+            raise ValueError(msg)
         return address.strip()
 
 
@@ -85,20 +128,16 @@ class DispatchRequest(BaseModel):
     @classmethod
     def code_must_exist(cls, code: str) -> str:
         """A determinant code the control room cannot resolve routes nothing."""
-        match = DETERMINANT_PATTERN.match(code.strip())
-        if not match:
-            raise ValueError("mpds_code must read as protocol-priority-suboption, for example 31-D-1")
-        protocol = int(match.group("protocol"))
-        if protocol not in PROTOCOLS:
-            raise ValueError(f"mpds_code names protocol {protocol}, which is not a chief-complaint protocol")
-        return code.strip()
+        protocol, priority, suboption = parse_determinant(code)
+        return f"{protocol}-{priority}-{suboption}"
 
     @field_validator("phone_number")
     @classmethod
     def phone_must_be_callable(cls, phone_number: str) -> str:
         """A control room that cannot ring back has no way to find a patient whose address is wrong."""
         if not PHONE_PATTERN.match(phone_number.strip()):
-            raise ValueError("phone_number must be in international format, for example +234 803 139 4366")
+            msg = "phone_number must be in international format, for example +234 803 139 4366"
+            raise ValueError(msg)
         return phone_number.strip()
 
 
@@ -137,8 +176,7 @@ def trigger_emergency_dispatch(request: DispatchRequest) -> DispatchAccepted:
     Returns:
         The accepted dispatch, its resolved protocol and the response it earns.
     """
-    priority = DETERMINANT_PATTERN.match(request.mpds_code).group("priority")
-    protocol = int(DETERMINANT_PATTERN.match(request.mpds_code).group("protocol"))
+    protocol, priority, _ = parse_determinant(request.mpds_code)
     return DispatchAccepted(
         dispatch_reference=_dispatch_reference(request),
         protocol=f"{protocol} -- {protocol_title(protocol)}",

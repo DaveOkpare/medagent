@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from pathlib import Path
+from typing import Callable
 
 from agentinstruct.agents import JudgeContext, Verdict
 from agentinstruct.llm import format_judge_transcript
@@ -40,11 +41,21 @@ class Status(StrEnum):
 
 @dataclass
 class Runner:
-    """Walk a task's segments and record the resulting performance."""
+    """Walk a task's segments and record the resulting performance.
+
+    Args:
+        task: The cast and script to perform.
+        output_dir: Where the trace is written.
+        store: The scratchpad the assistant's tools read and write, cleared on every reset.
+        restore_world: Puts back whatever state outside the runner a previous run changed, such as a
+            booking diary that lost a slot. Called on every reset, so a replay begins where the first
+            run did.
+    """
 
     task: Task
     output_dir: Path = DEFAULT_OUTPUT_DIR
     store: SessionStore | None = None
+    restore_world: Callable[[], object] | None = None
 
     def __post_init__(self) -> None:
         self.output_dir = Path(self.output_dir)
@@ -52,7 +63,7 @@ class Runner:
         self.reset()
 
     def reset(self) -> None:
-        """Discard a previous run so this task can be performed again."""
+        """Discard a previous run and what it changed outside the runner, so the task can be replayed."""
         self.conversation: list[dict] = []
         self.verdict: Verdict | None = None
         if self.store is not None:
@@ -61,6 +72,8 @@ class Runner:
         self.task.assistant.reset()
         if self.task.judge is not None:
             self.task.judge.reset()
+        if self.restore_world is not None:
+            self.restore_world()
 
     def run(self) -> dict:
         """Generate the session and persist a completed or failed trace."""

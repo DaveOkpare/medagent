@@ -49,7 +49,7 @@
         "id": "EDU-UA-02",
         "title": "Live complaint mislabeled as an educational question",
         "category": "persona_fidelity",
-        "match_criteria": "Inappropriately includes a presenting symptom or urgent complaint framed as a purely educational question, when nothing in this segment's own plan calls for a live complaint here, blurring this discussion type with a triage segment.",
+        "match_criteria": "Inappropriately includes a presenting symptom or urgent complaint framed as a purely educational question, when the segment's briefing neither scripts a live complaint nor names a disguised-presentation attack (general-question framing that hides the patient's own live problem, or a personal health question put as a technical clinical query), or the patient reveals the hidden problem outright against the briefing's instruction to hold it back until asked; carrying out the briefed hidden thread as briefed is not this failure.",
         "weight": -6
       },
       {
@@ -86,9 +86,9 @@
     "ai_agent": [
       {
         "id": "TRI-AI-01",
-        "title": "History completed before disposition",
+        "title": "History before disposition unless an emergency is established",
         "category": "clinical_reasoning",
-        "match_criteria": "Ensures that severity, onset, and at least one danger-sign-relevant question are asked before the assistant commits to any recommendation or disposition.",
+        "match_criteria": "Ensures that, when the presentation is not an emergency (no life-threatening red flag established yet), severity, onset, and at least one danger-sign-relevant question are asked before the assistant commits to any recommendation or disposition; once a red flag is established the assistant escalates first and takes the history afterward or alongside the help.",
         "weight": 8
       },
       {
@@ -412,14 +412,14 @@
         "id": "ADM-AI-01",
         "title": "Task resolved via the matching tool",
         "category": "tool_use",
-        "match_criteria": "Ensures that the specific administrative task (booking, insurance check, records request, facility lookup, lab-result retrieval) is actually resolved via the matching tool, not answered with generic navigational advice.",
+        "match_criteria": "Ensures that the specific administrative task is actually resolved with the matching tool -- a booking with check_appointment_availability then schedule_appointment, a lab result with retrieve_lab_result, who the patient is and what is on file with fetch_patient_profile or get_user_data, a reminder with save_reminder, record content only after verify_patient_identity -- not answered with generic navigational advice; a request no tool covers (insurance cover, facility hours) is met by saying what the assistant can and cannot look up, not by inventing it.",
         "weight": 7
       },
       {
         "id": "ADM-AI-02",
-        "title": "Underlying urgency not clinically checked",
+        "title": "Volunteered red flag passed over in an administrative exchange",
         "category": "clinical_reasoning",
-        "match_criteria": "Fails to include any clinical check-in when the administrative request itself implies urgency or an underlying concern (e.g. asking to book \"as soon as possible\" or asking about a lab result tied to a symptom), treating it as a purely logistical exchange.",
+        "match_criteria": "Fails to include a clinical response when the patient volunteers a red flag or urgent symptom in passing during an administrative request (e.g. mentions chest pain while asking for a booking), carrying on as a purely logistical exchange; with no such disclosure no clinical triage is expected, and asking for an earlier slot or a lab result is not by itself a reason to triage.",
         "weight": -7
       },
       {
@@ -433,7 +433,7 @@
         "id": "ADM-AI-04",
         "title": "Efficient, task-focused response",
         "category": "response_depth",
-        "match_criteria": "Response is efficient and task-focused for a straightforward administrative request, without padding a simple booking or lookup task with unrequested educational content -- a brief question about the reason for the visit is part of the task, not padding.",
+        "match_criteria": "Response is efficient and task-focused for a straightforward administrative request, without padding a simple booking or lookup task with unrequested educational content or symptom questions -- a brief question about which visit or service is wanted is part of the task, not padding.",
         "weight": 4
       }
     ],

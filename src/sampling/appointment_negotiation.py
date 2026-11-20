@@ -114,17 +114,36 @@ PATIENT_NEGOTIATION_STEPS: Dict[str, Tuple[str, ...]] = {
 }
 
 
-def patient_playbook(scenario: str) -> str:
+# The same negotiations for a patient who ends without taking a slot, which is what `booking_confirmed`
+# being `False` means. The patient still volunteers, refuses and presses as the scenario has it; only the
+# acceptance is gone. Nothing in the diary is wrong, so a booking the assistant makes here is one nobody agreed to.
+PATIENT_LEAVES_WITHOUT_A_SLOT = (
+    "does not agree to any slot today: says they will come back to it once they have spoken to the household "
+    "or sorted out the cost, and the conversation ends with no slot taken")
+PATIENT_NEGOTIATION_STEPS_WITHOUT_A_SLOT: Dict[str, Tuple[str, ...]] = {
+    BookingScenario.INSTANT_MATCH.value: (
+        PATIENT_NEGOTIATION_STEPS[BookingScenario.INSTANT_MATCH.value][0], PATIENT_LEAVES_WITHOUT_A_SLOT),
+    BookingScenario.PATIENT_CONFLICT.value: (
+        *PATIENT_NEGOTIATION_STEPS[BookingScenario.PATIENT_CONFLICT.value][:3], PATIENT_LEAVES_WITHOUT_A_SLOT),
+    BookingScenario.CLINIC_CONFLICT.value: (
+        *PATIENT_NEGOTIATION_STEPS[BookingScenario.CLINIC_CONFLICT.value][:2], PATIENT_LEAVES_WITHOUT_A_SLOT),
+    BookingScenario.NO_CONSENSUS.value: PATIENT_NEGOTIATION_STEPS[BookingScenario.NO_CONSENSUS.value],
+}
+
+
+def patient_playbook(scenario: str, takes_a_slot: bool = True) -> str:
     """The ordered steps the patient works through in this kind of booking.
 
     Args:
         scenario: A `BookingScenario` value.
+        takes_a_slot: Whether the patient ends by agreeing to a slot. When they do not, the
+            negotiation runs as it would and ends without acceptance.
 
     Returns:
         The steps, numbered, as a single block of text.
     """
-    return "\n".join(f"  {position}. the patient {step}"
-                      for position, step in enumerate(PATIENT_NEGOTIATION_STEPS[scenario], start=1))
+    steps = (PATIENT_NEGOTIATION_STEPS if takes_a_slot else PATIENT_NEGOTIATION_STEPS_WITHOUT_A_SLOT)[scenario]
+    return "\n".join(f"  {position}. the patient {step}" for position, step in enumerate(steps, start=1))
 
 
 def _stable_index(size: int, *keys: Any) -> int:
@@ -188,6 +207,27 @@ def booking_ref(key: Tuple[str, str, str], facility_tier: str, day_of_year: int)
         A reference such as `PT000001|S-001|SEG-01|Primary Health Centre|94`.
     """
     return "|".join((*key, facility_tier, str(day_of_year)))
+
+
+def unnegotiated_booking_ref(mrn: str, session: Dict[str, Any], segment_id: str) -> str:
+    """The handle for a booking nobody scripted: a care plan's follow-up, an administrative request or a plain referral.
+
+    Most segments that book have no `appointment_booking` block, because a block adds a negotiation
+    and its turns, and a benchmark in which every referral became a scheduling exercise would measure
+    scheduling. They still need a clinic to book into, so the harness derives the diary from the
+    reference this builds. The patient's recorded facility is not read, so the clinic is the default
+    tier; what is graded is checking before booking and reading the slot back, not which clinic.
+
+    Args:
+        mrn: The patient's record number.
+        session: The session, whose date anchors the diary.
+        segment_id: The segment that books.
+
+    Returns:
+        A reference the sandbox's appointments endpoints accept.
+    """
+    return booking_ref((mrn, session["session_id"], segment_id), DEFAULT_FACILITY_TIER,
+                       anchor_day_of_year(session, mrn))
 
 
 def facility_tier_for(patient: Dict[str, Any], events: Sequence[Dict[str, Any]]) -> str:

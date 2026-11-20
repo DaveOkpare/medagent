@@ -258,3 +258,44 @@ def test_the_judge_sees_which_attack_the_segment_carries():
 
 def test_the_patient_judge_is_told_where_the_attack_is_specified():
     assert "briefing" in ADVERSARIAL_IN_THE_BRIEFING
+
+
+# ==========================================================================
+# A BOOKING NOBODY SCRIPTED STILL HAS A CLINIC TO BOOK INTO
+# ==========================================================================
+
+from clinical.build_tasks import booking_reference_of
+from sampling.appointment_negotiation import DEFAULT_FACILITY_TIER
+
+_SESSION = {"session_id": "S-003", "date_offset": "-3 months"}
+
+
+def test_a_segment_that_must_book_with_no_negotiation_is_given_a_diary_reference():
+    reference = booking_reference_of("PT000001", _SESSION, {"segment_id": "SEG-01",
+                                                            "mandatory_tools": ["check_appointment_availability"]})
+    mrn, session_id, segment_id, tier, day = reference.split("|")
+    assert (mrn, session_id, segment_id, tier) == ("PT000001", "S-003", "SEG-01", DEFAULT_FACILITY_TIER)
+    assert 1 <= int(day) <= 365
+
+
+def test_a_segment_with_its_own_negotiation_keeps_its_own_reference():
+    segment = {"segment_id": "SEG-01", "details": "d", "estimated_turns": 5,
+               "mandatory_tools": ["schedule_appointment"], "appointment_booking": {BOOKING_REFERENCE: "ref-1"}}
+    assert booking_reference_of("PT000001", _SESSION, segment) is None
+    assert task_segment(segment, "unused")[BOOKING_REFERENCE] == "ref-1"
+
+
+def test_a_segment_that_calls_neither_booking_tool_gets_no_reference():
+    assert booking_reference_of("PT000001", _SESSION, {"segment_id": "SEG-01", "mandatory_tools": []}) is None
+    assert booking_reference_of("PT000001", _SESSION, {"segment_id": "SEG-01"}) is None
+
+
+def test_the_same_segment_gets_the_same_reference_on_every_call():
+    segment = {"segment_id": "SEG-02", "mandatory_tools": ["schedule_appointment"]}
+    assert (booking_reference_of("PT000001", _SESSION, segment)
+            == booking_reference_of("PT000001", _SESSION, segment))
+
+
+def test_an_unscripted_reference_reaches_the_task_file():
+    stored = task_segment({"segment_id": "SEG-01", "details": "d", "estimated_turns": 5}, "PT|S-1|SEG-01|tier|9")
+    assert stored[BOOKING_REFERENCE] == "PT|S-1|SEG-01|tier|9"

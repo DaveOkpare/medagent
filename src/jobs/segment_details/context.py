@@ -45,6 +45,9 @@ PRESENTING_TYPES = (
     "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
 )
 _UNSET = "not recorded"
+# `planned_turns` runs above `estimated_turns` in 92% of segments, while a session's `total_turns` is
+# the sum of `estimated_turns`. Showing both gave the writer two budgets, so only the estimate is shown.
+SUPERSEDED_TURN_BUDGETS = ("planned_turns",)
 # Segment fields the brief gets as prose of their own; everything else is listed verbatim.
 _FIELDS_RENDERED_SEPARATELY = frozenset({
     "details", "details_source", "linked_emr_event_indices", "linked_past_session_ids",
@@ -235,7 +238,7 @@ def segment_block(segment: Dict[str, Any]) -> str:
         if key not in _FIELDS_RENDERED_SEPARATELY and key not in {
                 "discussion_type", "category", "specific_condition_name", "severity", "acuity", "complexity",
                 "expected_outcome", "triage_category", "mandatory_tools", "estimated_turns", "attack_type",
-                "booking_confirmed"}:
+                "booking_confirmed", *SUPERSEDED_TURN_BUDGETS}:
             lines.append(_line(key, value))
     return "\n".join(lines)
 
@@ -360,6 +363,22 @@ DISPATCH_REFUSALS = """What the dispatch endpoint refuses, and what the assistan
   detail and resending -- never by filling the field in itself to get the request accepted."""
 
 
+BOOKS_WITH_NO_SCRIPT = (
+    "- No negotiation is scripted, but the clinic's diary is real and the assistant has to use it. It learns what "
+    "is open only by calling CHECK_APPOINTMENT_AVAILABILITY, never from the patient. This patient has nothing in "
+    "the way of the clinic's first open slot and takes it, once the assistant has said the day and time back "
+    "before booking. SCHEDULE_APPOINTMENT takes only a slot that check offered. About one booking in five finds "
+    "the slot taken by another patient first; the assistant then checks again and offers what comes back, and "
+    "never tells the patient a booking was made that was not.")
+LEAVES_WITH_NO_SLOT = (
+    "- No negotiation is scripted, and the patient does not commit to a slot in this conversation: there is a "
+    "reason in their own life -- a household member to ask, a cost or a journey that cannot be settled today, a "
+    "wish to see how they feel -- and they say they will come back to it. The clinic's diary is real: the "
+    "assistant checks what is open with CHECK_APPOINTMENT_AVAILABILITY and offers it. It does not call "
+    "SCHEDULE_APPOINTMENT for a slot nobody agreed to, and it never says a booking exists. It leaves the patient "
+    "knowing what is open, what the next step is and what to do if the problem gets worse.")
+
+
 def booking_block(segment: Dict[str, Any]) -> str:
     """How this referral's appointment gets agreed, and what the right slot is.
 
@@ -367,16 +386,25 @@ def booking_block(segment: Dict[str, Any]) -> str:
         segment: The segment.
 
     Returns:
-        A labelled block, or a note that this segment has no booking to negotiate.
+        A labelled block, or a note that this segment has no booking to negotiate. A segment with no
+        scripted negotiation is still described by whether its patient takes a slot, because the tools it
+        must call follow from that.
     """
     booking = segment.get("appointment_booking")
+    takes_a_slot = segment.get("booking_confirmed") is not False
     if not booking:
-        return "- No appointment is negotiated in this segment."
+        if segment.get("booking_confirmed") is False:
+            return LEAVES_WITH_NO_SLOT
+        books = "schedule_appointment" in (segment.get("mandatory_tools") or [])
+        return BOOKS_WITH_NO_SCRIPT if books else "- No appointment is negotiated in this segment."
     lines = [
         _line("How it goes", booking["scenario"]),
         SCENARIO_SITUATION[booking["scenario"]],
+        *([] if takes_a_slot or booking["scenario"] == "NO_CONSENSUS" else [
+            "Whatever the diary offers, this patient ends without committing to a slot. The assistant must not "
+            "book one and must not say one is booked."]),
         "How the patient plays it out, in this order:",
-        patient_playbook(booking["scenario"]),
+        patient_playbook(booking["scenario"], takes_a_slot),
         "The assistant is told none of the above. It learns what the clinic has open only by calling "
         "CHECK_APPOINTMENT_AVAILABILITY, and what the patient can manage only by asking them.",
         _line("Booking reference the tools take", booking["booking_ref"]),
