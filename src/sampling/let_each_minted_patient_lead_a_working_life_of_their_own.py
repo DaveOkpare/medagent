@@ -118,8 +118,12 @@ OF_THOSE_NOTHING_ELSE_IN_THE_CELL = 3
 OF_THOSE_EVERY_ALTERNATIVE_MOVES_ANOTHER_LABEL = 4
 OF_THOSE_WHAT_IS_LEFT_READS_WORSE_THAN_THE_TWIN = 12
 # Where the class stands once the forty have moved.
-GROUPS_LEFT = 32
-PATIENTS_LEFT = 74
+# One more pair since: PT000640 and PT000033, two Rwandan women of 39 who sell vegetables at the market,
+# differed only by the athlete's foot on PT000640's problem list, which `let_an_acute_illness_not_be_a_chronic_background`
+# took off (an acute illness is not a long-term condition). The pair is left, as the class's residue is, rather than
+# forced onto a trade her record does not suggest.
+GROUPS_LEFT = 33
+PATIENTS_LEFT = 76
 
 
 class AsTheWorkingLifeShouldRead(NamedTuple):

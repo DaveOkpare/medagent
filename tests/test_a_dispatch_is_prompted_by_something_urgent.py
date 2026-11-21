@@ -24,7 +24,9 @@ THE_SEEDS = {cohort: read(DATA_DIR / name) for cohort, name in SEED_FILES.items(
 # One fewer on the train side: PT000664's severe malaria is a question about the medicine she is
 # taking rather than a presentation of the illness, and this corpus ends none of its two hundred
 # and forty-eight questions about an emergency-floor illness in an ambulance.
-DISPATCHES = {"train": 487, "eval": 192}
+# Two fewer train dispatches: `let_a_presentation_not_outrank_its_condition` graded PT000071's sinusitis and
+# PT000129's weight loss at their condition's ceiling of Severe, an urgent referral.
+DISPATCHES = {"train": 485, "eval": 192}
 
 
 def every_dispatch(cohort: str) -> Iterator[Tuple[str, str, str, str]]:

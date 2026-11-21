@@ -121,7 +121,11 @@ OF_THOSE_A_LIVE_PRESENTATION = 9
 # And six fewer when seven dementia segments were refiled and `let_the_eval_cohort_ask_for_administrative_
 # help` recast thirty eval questions as administrative requests: six of those conversations had a stored
 # note the old keys no longer gave and the new ones do.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2909
+# And two hundred and sixteen more from the patient-layer repairs of the 2026-11-21 sweep, whose fields are
+# keys of the draw: the distance to a facility of 140 evaluation patients, the problem list of 15 chartless
+# patients, the proxy reason of 20, and the occupation, household and decision maker of 11. What those notes
+# hold is how the person talks, so they are counted and left, as the others are.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 3125
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7

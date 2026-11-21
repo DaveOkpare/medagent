@@ -15,7 +15,7 @@ from clinical_rules import INCAPACITATING_PRESENTATIONS
 from data.corpus_files import read
 from data.mpds_protocols import determinant_code, incident_for, patient_status_for
 from jobs.common.date_offsets import parse_date_offset_days_ago
-from sampling.let_somebody_present_who_can_speak import A_STAND_IN_IS_NAMED_UNDER
+from sampling.let_somebody_present_who_can_speak import A_STAND_IN_IS_NAMED_UNDER, dispatched_as_unconscious
 from sampling.let_the_dispatch_name_the_illness_the_bed_recorded import (
     AS_THE_LEAD_SHOULD_READ,
     AS_THE_TOPIC_SHOULD_READ,
@@ -308,10 +308,9 @@ def test_the_reported_patient_status_is_the_one_the_new_illness_earns():
 def test_no_re_topicked_dispatch_keeps_a_stand_in_its_illness_does_not_call_for():
     """A relative at the keyboard is what a presentation nobody could type through earns.
 
-    The segment's own condition name is what decides it, under either of the two keys the corpus
-    names a stand-in under. The payload is no argument for one: eighty-six of these report a
-    patient who is not conscious and seventy-five of those are narrated first-hand, because the
-    payload answers the dispatch protocol rather than saying who is on the phone.
+    The segment's own condition name decides it, except where the dispatch request itself reports a
+    patient who is not conscious: a stand-in is named there (`test_segment_speaker`), because a control
+    room is told that the person it is describing cannot be the one typing.
     """
     for _, seeds in the_cohorts():
         for row in AS_THE_TOPIC_SHOULD_READ:
@@ -319,6 +318,8 @@ def test_no_re_topicked_dispatch_keeps_a_stand_in_its_illness_does_not_call_for(
                 continue
             session = the_session_of(row.mrn, seeds[row.mrn], row.session)
             segment = the_segment_of(row.mrn, session, row.segment)
+            if dispatched_as_unconscious(segment):
+                continue
             for key in A_STAND_IN_IS_NAMED_UNDER:
                 assert key not in segment, f"{row.mrn} {row.session}/{row.segment} {key}"
 

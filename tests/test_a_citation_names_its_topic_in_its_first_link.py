@@ -44,9 +44,13 @@ A_CITATION_WORTH_TRUSTING = 3000
 # which one was not identified: none of the seventy-four is on a record the relocation minted,
 # and none is a care plan, so the re-topicking of the plans is not where it came from. The
 # class is a residue left for a reading of its own in any case, and it is one larger.
-SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 74
-OF_THOSE_CITING_ONE_VISIT_ONLY = 69
-OF_THOSE_CITING_SEVERAL = 5
+# Two fewer: `let_a_new_case_cite_no_other_illnesss_visit` cleared PT000167's one citation (a uraemic
+# encephalopathy beside an unexplained bleeding), and `let_a_segment_cite_its_visits_oldest_first`
+# keeps the first link about the topic where any is, which put the topic's own visit first on one
+# of the five citing several.
+SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 72
+OF_THOSE_CITING_ONE_VISIT_ONLY = 68
+OF_THOSE_CITING_SEVERAL = 4
 # Citations the corpus writes beside the topic's own visit, which are no longer faulted. Three came
 # off when `let_a_visit_agree_with_the_record_around_it` dropped the four surplus links that were
 # not comorbidity citations at all: an upper-respiratory segment citing a lower urinary tract
@@ -57,7 +61,9 @@ OF_THOSE_CITING_SEVERAL = 5
 # Four fewer: `let_a_record_answer_to_what_it_already_holds` gave the four conversations
 # that named an acute kidney injury the kidney disease their citations now carry, and
 # each had cited one comorbidity visit beside the topic's own.
-COMORBIDITY_CITATIONS_ALLOWED = 221
+# One more: the segment the oldest-first pass put its topic's own visit ahead of now cites its
+# comorbidity visit beside the topic, which is no longer faulted.
+COMORBIDITY_CITATIONS_ALLOWED = 222
 SESSION = {"session_id": "S-001", "date_offset": "-6 months"}
 
 

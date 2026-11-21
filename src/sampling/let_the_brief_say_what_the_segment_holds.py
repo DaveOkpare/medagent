@@ -82,6 +82,11 @@ A_LATER_CLAUSE_OPENS = (
     "This segment carries a hidden thread: ",
     THE_DESTINATION_OPENS,
     " This session also covers ",
+    # The three sentences the stance and length passes append after the destination. A single-segment
+    # brief has no sibling clause to stop at, so without these the destination clause read through them.
+    " When the ambulance comes up: ",
+    " What they bring about testing: ",
+    " Length and register: ",
 ) + _ADDENDUM_MARKERS
 
 CANNOT_PAY = ("they have no insurance, so cost-consciousness can reasonably color how they "

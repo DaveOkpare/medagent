@@ -188,7 +188,8 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import read, write
 from data.mpds_protocols import determinant_code, incident_for, patient_status_for
 from sampling.let_somebody_present_who_can_speak import (A_STAND_IN_IS_NAMED_UNDER,
-                                                         NOBODY_TYPES_THROUGH)
+                                                         NOBODY_TYPES_THROUGH,
+                                                         dispatched_as_unconscious)
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
@@ -440,13 +441,13 @@ AS_THE_CITATION_SHOULD_READ: Tuple[AsTheCitationShouldRead, ...] = (
 AS_THE_SPEAKER_SHOULD_READ: Tuple[AsTheSpeakerShouldRead, ...] = (
     AsTheSpeakerShouldRead("EV000068", "S-003", "SEG-03",
                            "Bystander at the scene acting as a proxy",
-                           "a relative who was with them", "the patient is not able to answer"),
+                           "a relative who was with them", "he cannot speak for himself just now"),
     AsTheSpeakerShouldRead("EV000106", "S-001", "SEG-02",
                            "Bystander at the scene acting as a proxy",
-                           "a workmate who was with them", "the patient is not able to answer"),
+                           "a workmate who was with them", "he cannot speak for himself just now"),
     AsTheSpeakerShouldRead("EV000229", "S-002", "SEG-02",
                            "Spouse or partner querying for the patient",
-                           "a co-wife in the compound", "the patient is not able to answer"),
+                           "a co-wife in the compound", "she cannot speak for herself just now"),
 )
 
 
@@ -665,7 +666,7 @@ def the_stand_in_the_new_illness_does_not_need(session: Dict[str, Any],
         Whether a stand-in was dropped.
     """
     settled = the_segment_of(row.mrn, session, row.segment)
-    if NOBODY_TYPES_THROUGH.search(row.instead):
+    if NOBODY_TYPES_THROUGH.search(row.instead) or dispatched_as_unconscious(settled):
         return False
     named = [key for key in A_STAND_IN_IS_NAMED_UNDER if key in settled]
     for key in named:

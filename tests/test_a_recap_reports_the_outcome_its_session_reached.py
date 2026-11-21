@@ -29,7 +29,9 @@ AN_UNDERSTATEMENT_WORTH_KEEPING = 8
 # How many sessions reach a dispatch. Every one of their recaps reports it, which is the rule
 # `NEVER_PASSED_OVER` holds the pass to. One fewer since PT000664's drug-side-effect query stopped
 # being read as a presentation of her severe malaria.
-SESSIONS_REACHING_A_DISPATCH = 679
+# Two fewer: the sessions of PT000071 and PT000129, whose dispatch was demoted to an urgent referral by
+# `let_a_presentation_not_outrank_its_condition`.
+SESSIONS_REACHING_A_DISPATCH = 677
 
 
 def the_sessions_of(cohort):

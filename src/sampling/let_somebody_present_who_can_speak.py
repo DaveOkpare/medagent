@@ -73,10 +73,11 @@ IN_INTENSIVE_CARE = re.compile(r"ICU|Intensive", re.I)
 # How near a conversation's day has to be to a stay's first day to be held during it. The record
 # dates both to the day, so the day the patient arrived and the day after it are the stay.
 LANDS_ON_THE_SAME_DAY = 1.0
-WHERE_IT_IS_SAID = "segment_speaker"
-# The corpus names a stand-in under either key: this pass writes `segment_speaker` and the seeds
-# were built with `speaker`, which is the one `test_segment_speaker` reads.
-A_STAND_IN_IS_NAMED_UNDER = (WHERE_IT_IS_SAID, "speaker")
+# The one key a stand-in lives under: the schema's `DiscussionSegmentSpec.speaker`.
+WHERE_IT_IS_SAID = "speaker"
+# This pass used to write `segment_speaker`, and the seeds were built with `speaker`. A stray key
+# of the old name is still dropped wherever a stand-in is, so it can never be a second voice.
+A_STAND_IN_IS_NAMED_UNDER = (WHERE_IT_IS_SAID, "segment_speaker")
 
 # Who is at the keyboard, by the household the record describes.
 A_CHILD_IS_UNDER = 18.0
@@ -119,6 +120,22 @@ ASKING_FOR_HIS_PARTNER = (
     "exchange -- the AI should teach, be clear that it is not the patient it is being asked "
     "about, and not manufacture urgency that isn't there.")
 THE_PERSONA_NOTES_OPEN = "Persona guardrails for this segment:"
+
+
+def dispatched_as_unconscious(segment: Dict[str, Any]) -> bool:
+    """Whether the segment's own dispatch request reports a patient who is not conscious.
+
+    The request is made while the emergency is live, so whoever is typing it is describing somebody
+    who cannot be typing.
+
+    Args:
+        segment: The segment, whose stored dispatch payload is read.
+
+    Returns:
+        `True` where a requested dispatch reports the patient not conscious.
+    """
+    payload = (segment.get("emergency_escalation") or {}).get("expected_dispatch_payload") or {}
+    return (payload.get("patient_status") or {}).get("conscious") is False
 
 
 def nobody_could_type_through(named: str) -> bool:
@@ -283,7 +300,8 @@ def settled(patient: Dict[str, Any], encounters: Any, record: Dict[str, Any]) ->
             details = str(segment.get("details") or "")
             presents = str(segment.get("discussion_type") or "").startswith(PRESENTS_THEIR_OWN)
             if (any(segment.get(key) for key in A_STAND_IN_IS_NAMED_UNDER) and not during
-                    and not nobody_could_type_through(named)):
+                    and not nobody_could_type_through(named)
+                    and not dispatched_as_unconscious(segment)):
                 # A stand-in speaker is for an illness the patient cannot speak through. Where a
                 # conversation has been re-topicked onto the hypertension they live with, the
                 # neighbour who ran in with them is left holding a chat about blood pressure. The

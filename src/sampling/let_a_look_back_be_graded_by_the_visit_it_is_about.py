@@ -61,8 +61,11 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
                 "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-LOOK_BACKS_THE_RULE_REPORTS = 298
-GRADED_BY_ANOTHER_VISIT_THEY_CITE = 54
+# Four more look-backs (PT000013 S-013, PT000316 S-003, PT000475 S-015, PT000490 S-013) are graded by the later visit
+# they cite since `let_a_segment_cite_its_visits_oldest_first` put the older visit first: their Stable severity is
+# the follow-up's, cited beside the earlier admission, which is the design this class already holds.
+LOOK_BACKS_THE_RULE_REPORTS = 302
+GRADED_BY_ANOTHER_VISIT_THEY_CITE = 58
 REGRADED = 254
 OF_THOSE_THE_RULE_REPORTS = 238
 WHOSE_CONDITION_THE_SCHEMA_DOES_NOT_HOLD = 16
