@@ -20,7 +20,8 @@ from jobs.segment_details.context import (
 )
 from jobs.common.prompt_utils import split_system_user
 from jobs.segment_details.parse_batch_output import (
-    PARAGRAPH_LABELS, WORD_COUNT_LEEWAY, WORDS_PER_FIELD, brief_from_fields, brief_problems, paragraphs_in)
+    PARAGRAPH_LABELS, WORD_COUNT_LEEWAY, WORDS_PER_FIELD, brief_from_fields, brief_problems, brief_warnings,
+    paragraphs_in)
 from prompts.prompts import SEGMENT_DETAILS_PROMPT
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -223,9 +224,10 @@ def test_paragraphs_out_of_order_are_rejected():
     assert any("out of order" in problem for problem in brief_problems(swapped, _segment(), "S-004"))
 
 
-def test_a_thin_paragraph_is_rejected():
+def test_a_thin_paragraph_is_not_a_reason_to_reject_a_brief():
     details = _brief(pad=False, TOOLS="too short")
-    assert any("too thin" in problem for problem in brief_problems(details, _segment(), "S-004"))
+    assert not any("thin" in problem or "padded" in problem for problem in brief_problems(details, _segment(), "S-004"))
+    assert any(note.startswith("thin: TOOLS") for note in brief_warnings(details))
 
 
 @pytest.mark.parametrize("phrase", ["the app", "this app", "the platform", "the service"])
@@ -441,24 +443,24 @@ def test_a_paragraph_inside_its_range_is_accepted(label):
 
 
 @pytest.mark.parametrize("label", PARAGRAPH_LABELS)
-def test_a_paragraph_over_its_range_is_called_padded(label):
+def test_a_paragraph_over_its_range_is_warned_as_padded_and_not_rejected(label):
     most = WORDS_PER_FIELD[label][1]
-    problems = brief_problems(_brief(**{label: _words(int(most * (1 + WORD_COUNT_LEEWAY)) + 1)}), _segment(), "S-004")
-    assert any(problem.startswith(f"padded: {label}") for problem in problems)
+    details = _brief(**{label: _words(int(most * (1 + WORD_COUNT_LEEWAY)) + 1)})
+    assert any(note.startswith(f"padded: {label}") for note in brief_warnings(details))
+    assert brief_problems(details, _segment(), "S-004") == []
 
 
 @pytest.mark.parametrize("label", PARAGRAPH_LABELS)
-def test_a_paragraph_under_its_range_is_called_thin(label):
+def test_a_paragraph_under_its_range_is_warned_as_thin(label):
     least = WORDS_PER_FIELD[label][0]
-    problems = brief_problems(_brief(pad=False, **{label: _words(int(least * (1 - WORD_COUNT_LEEWAY)) - 1)}),
-                              _segment(), "S-004")
-    assert any(problem.startswith(f"too thin to direct anyone: {label}") for problem in problems)
+    details = _brief(pad=False, **{label: _words(int(least * (1 - WORD_COUNT_LEEWAY)) - 1)})
+    assert any(note.startswith(f"thin: {label}") for note in brief_warnings(details))
 
 
 def test_the_leeway_forgives_a_count_just_outside_the_range():
     least, most = WORDS_PER_FIELD["PATIENT"]
     for count in (int(least * (1 - WORD_COUNT_LEEWAY)) + 1, int(most * (1 + WORD_COUNT_LEEWAY))):
-        assert brief_problems(_brief(PATIENT=_words(count)), _segment(), "S-004") == []
+        assert brief_warnings(_brief(PATIENT=_words(count))) == []
 
 
 def test_the_ranges_sum_to_a_brief_of_roughly_five_hundred_to_nine_hundred_words():

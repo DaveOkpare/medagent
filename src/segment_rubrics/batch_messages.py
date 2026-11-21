@@ -8,7 +8,7 @@ written out and priced with no key and no network.
 """
 
 import json
-from typing import Any, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
 from briefs.batch_messages import A_BATCH_CACHE, price_requests
 from clinical.patient_state import THE_PATIENT_STATE
@@ -84,7 +84,7 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
     """One segment's user half, from the segment and what surrounds it (`record`, `patient`, `plan_items`, `photos`)."""
     return user_template.format(
         segment_facts=context.segment_facts(segment),
-        counts=counts_sentence(segment),
+        counts=counts_sentence(),
         brief_fields=context.brief_fields(segment["details"]),
         encounter_summary=context.encounter_summary(segment, who["plan_items"]),
         photo=media_block(segment, who["photos"]),
@@ -95,11 +95,16 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
         theme_library=context.theme_library(segment["discussion_type"], themes))
 
 
-def every_request(skipped: Optional[List[int]] = None) -> Iterator[Dict[str, Any]]:
+def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[str, str]] = None,
+                  model: str = MODEL) -> Iterator[Dict[str, Any]]:
     """One batch request per segment with a rewritten brief, across both cohorts.
 
     Args:
         skipped: A one-item list the count of segments without a rewritten brief is added to.
+        staged: Rewritten briefs by segment address, for writing rubrics before the briefs are applied to
+            the corpus; only the segments named here get a request, and each is written from its staged brief.
+            `None` reads the briefs the corpus holds.
+        model: The model that writes the rubrics.
 
     Yields:
         Each request: a `custom_id` and the `params` of a non-streaming message.
@@ -116,24 +121,32 @@ def every_request(skipped: Optional[List[int]] = None) -> Iterator[Dict[str, Any
             plan_items = {item["event_index"]: item for item in patient.get("expected_event_timeline") or []}
             for session in record["sessions"]:
                 for segment in session["segments"]:
-                    if not has_a_rewritten_brief(segment):
+                    written = _with_its_brief(segment, as_a_details_id(mrn, session["session_id"], segment["segment_id"]),
+                                              staged)
+                    if written is None:
                         if skipped is not None:
                             skipped[0] += 1
                         continue
+                    who = {"record": record, "patient": patient, "plan_items": plan_items,
+                           "photos": media.get(mrn, []), "session_id": session["session_id"]}
                     yield {"custom_id": custom_id(cohort, mrn, session["session_id"], segment["segment_id"]),
-                           "params": {"model": MODEL, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
+                           "params": {"model": model, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
                                       "output_config": {"effort": AN_EFFORT, "format": AS_RUBRICS_ARE_RETURNED},
                                       "messages": [{"role": "user", "content": _user_message(
-                                          user_template, segment,
-                                          {"record": record, "patient": patient, "plan_items": plan_items,
-                                           "photos": media.get(mrn, []), "session_id": session["session_id"]},
-                                          themes)}]}}
+                                          user_template, written, who, themes)}]}}
 
 
-def what_a_run_would_cost(requests: List[Dict[str, Any]]) -> Dict[str, float]:
-    """What one run of the rubric requests would cost, near enough to decide on."""
+def _with_its_brief(segment: Dict[str, Any], address: str, staged: Optional[Mapping[str, str]]) -> Optional[Dict[str, Any]]:
+    """The segment carrying the brief a rubric is written from, or `None` when it has none yet."""
+    if staged is None:
+        return segment if has_a_rewritten_brief(segment) else None
+    return {**segment, "details": staged[address]} if address in staged else None
+
+
+def what_a_run_would_cost(requests: List[Dict[str, Any]], model: str = MODEL) -> Dict[str, float]:
+    """What one run of the rubric requests would cost on a model, near enough to decide on."""
     system_characters = sum(len(block["text"]) for block in the_system_prompt())
-    return price_requests(requests, system_characters, EXPECTED_OUTPUT_TOKENS_A_RUBRIC, MAX_OUTPUT_TOKENS)
+    return price_requests(requests, system_characters, EXPECTED_OUTPUT_TOKENS_A_RUBRIC, MAX_OUTPUT_TOKENS, model)
 
 
 def address_of(identifier: str) -> str:

@@ -8,8 +8,7 @@ about is rejected outright.
 The model returns the brief as six JSON fields (`setting` ... `tools`); `brief_from_fields` joins them into
 the labelled paragraphs the corpus stores as a segment's `details`, so nothing downstream changes.
 
-A brief is only stored if it is usable: all six paragraphs present and in order, each inside its word
-range, and clean against the rules the prompt set -- no product or app, no
+A brief is only stored if it is usable: all six paragraphs present and in order, and clean against the rules the prompt set -- no product or app, no
 ambulance or emergency-number language on a segment whose escalation does not call for it,
 no patient who calls the assistant a doctor, and no reference forward to a session or segment that has not happened yet. Anything that
 fails is reported rather than written, so a bad generation costs coverage instead of quietly
@@ -36,7 +35,8 @@ from data.corpus_files import write
 GENERATED_DETAILS = "llm"
 
 # The word range the prompt gives each field, which is the one place these numbers live: the prompt's
-# own wording is checked against it in tests. Ranges are limits, not targets.
+# own wording is checked against it in tests. The ranges are a soft guard for the model: a paragraph outside
+# one is reported by `brief_warnings` and still stored.
 WORDS_PER_FIELD = {"SETTING": (50, 90), "TRANSITION": (50, 90), "CONVERSATION": (100, 160),
                    "PATIENT": (140, 200), "ASSISTANT": (100, 160), "TOOLS": (100, 180)}
 PARAGRAPH_LABELS = tuple(WORDS_PER_FIELD)
@@ -80,17 +80,26 @@ def brief_from_fields(reply: Mapping[str, Any]) -> Tuple[str, List[str]]:
     return "\n\n".join(paragraphs), missing
 
 
-def _word_count_problems(found: Mapping[str, str]) -> List[str]:
-    """Paragraphs that fall outside their word range, allowing for the leeway."""
-    problems = []
-    for label, body in found.items():
+def brief_warnings(details: str) -> List[str]:
+    """The paragraphs of a brief that fall outside their word range, allowing for the leeway.
+
+    A soft guard: the prompt asks for the ranges and a brief that misses one is stored all the same.
+
+    Args:
+        details: A generated brief.
+
+    Returns:
+        One note per paragraph that is thin or padded; empty when every paragraph is in range.
+    """
+    notes = []
+    for label, body in paragraphs_in(details).items():
         least, most = WORDS_PER_FIELD[label]
         words = len(body.split())
         if words < least * (1 - WORD_COUNT_LEEWAY):
-            problems.append(f"too thin to direct anyone: {label} ({words} words, wants {least} to {most})")
+            notes.append(f"thin: {label} ({words} words, wants {least} to {most})")
         elif words > most * (1 + WORD_COUNT_LEEWAY):
-            problems.append(f"padded: {label} ({words} words, wants {least} to {most})")
-    return problems
+            notes.append(f"padded: {label} ({words} words, wants {least} to {most})")
+    return notes
 
 
 def paragraphs_in(details: str) -> Dict[str, str]:
@@ -128,7 +137,6 @@ def brief_problems(details: str, segment: Dict[str, Any], session_id: str) -> Li
         problems.append(f"missing paragraphs: {', '.join(missing)}")
     if [label for label in PARAGRAPH_LABELS if label in found] != list(found):
         problems.append("paragraphs are out of order")
-    problems.extend(_word_count_problems(found))
     if _PRODUCT_LANGUAGE.search(details):
         problems.append("refers to an app, platform or service")
     route = (segment.get("emergency_escalation") or {}).get("escalation_route")

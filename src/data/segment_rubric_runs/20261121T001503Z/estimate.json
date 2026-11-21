@@ -1,0 +1,9 @@
+{
+ "requests": 10,
+ "batches": 1,
+ "input_megatokens": 0.048,
+ "output_megatokens_expected": 0.07,
+ "output_megatokens_at_the_ceiling": 0.16,
+ "dollars_expected": 0.02,
+ "dollars_at_the_ceiling": 0.04
+}

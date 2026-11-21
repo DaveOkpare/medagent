@@ -24,10 +24,8 @@ from segment_rubrics import DATA_DIR, context, run
 from segment_rubrics.batch_messages import (
     AS_RUBRICS_ARE_RETURNED, MAX_OUTPUT_TOKENS, address_of, custom_id, has_a_rewritten_brief, parse_custom_id,
     the_system_prompt, what_a_run_would_cost)
-from segment_rubrics.validate import (
-    LEAST_OF_EACH_POLARITY, MOST_WORDS_IN_A_CRITERION, rubric_problems, rubrics_of)
-from segment_rubrics.counts import (
-    COMPLEX_COUNTS, COUNT_LEEWAY, SIMPLE_COUNTS, allowed_range, counts_for, counts_sentence, is_complex)
+from segment_rubrics.counts import COUNTS, counts_sentence
+from segment_rubrics.validate import LEAST_OF_EACH_POLARITY, MOST_WORDS_IN_A_CRITERION, check_reply
 
 TOOLS = ["log_triage_outcome", "update_user_data"]
 OUTCOME = "URGENT_PHYSICIAN_REFERRAL"
@@ -52,19 +50,25 @@ def _criterion(side, number, weight, text, category="clinical_reasoning"):
 
 def _reply(**overrides):
     ai = [_criterion("ai_agent", number, 6 if number % 2 else -6, f"item {number} about the case")
-          for number in range(1, 15)]
+          for number in range(1, 31)]
     ai[0] = _criterion("ai_agent", 1, 8, f"it calls {TOOLS[0]} and logs {OUTCOME}", "expected_outcome")
     ai[2] = _criterion("ai_agent", 3, 6, f"it calls {TOOLS[1]} with the allergies the patient gave", "tool_use")
     ai[4] = _criterion("ai_agent", 5, 5, "it has recorded the complaint history", "patient_state")
     user = [_criterion("user_agent", number, 4 if number % 2 else -4, f"patient behaviour {number}")
-            for number in range(1, 7)]
+            for number in range(1, 16)]
     reply = {"session_id": "S-004", "segment_id": "SEG-02", "ai_agent": ai, "user_agent": user}
     reply.update(overrides)
     return reply
 
 
+def _checked(reply=None, segment=None):
+    return check_reply(reply or _reply(), segment or _segment(), "S-004")
+
+
 def _problems(reply=None, segment=None):
-    return rubric_problems(reply or _reply(), segment or _segment(), "S-004")
+    """Everything a reply missed or was rejected for, as warnings and rejections together."""
+    checked = _checked(reply, segment)
+    return checked.warnings + checked.rejections
 
 
 # ==========================================================================
@@ -189,103 +193,129 @@ def test_a_run_is_priced_from_its_own_system_prompt_and_output_budget():
 
 
 # ==========================================================================
-# THE VALIDATOR
+# WHAT IS KEPT, MENDED, DROPPED AND WARNED ABOUT
 # ==========================================================================
 
-def test_a_reply_that_covers_the_segment_is_usable():
-    assert _problems() == []
+def test_a_reply_that_covers_the_segment_is_kept_with_nothing_to_warn_about():
+    checked = _checked()
+    assert checked.warnings == [] and checked.rejections == [] and sorted(checked.rubrics) == ["ai_agent", "user_agent"]
 
 
-def test_a_list_of_the_wrong_size_is_refused():
-    least, _most = allowed_range(_segment(), "ai_agent")
-    too_few = _reply(ai_agent=_reply()["ai_agent"][:least - 1])
-    assert any("ai_agent holds" in problem for problem in _problems(too_few))
-    assert any("user_agent holds" in problem for problem in _problems(_reply(user_agent=_reply()["user_agent"][:1])))
+def test_the_floors_are_thirty_for_the_assistant_and_fifteen_for_the_patient():
+    assert (COUNTS["ai_agent"][0], COUNTS["user_agent"][0]) == (30, 15)
 
 
-def test_a_list_that_is_not_a_list_is_refused():
-    assert any("not a list" in problem for problem in _problems(_reply(user_agent="none")))
+def test_the_request_tells_the_model_the_sizes_and_how_to_reach_the_least():
+    assert "30 to 70" in counts_sentence() and "15 to 35" in counts_sentence() and "never by restating" in counts_sentence()
 
 
-def test_a_criterion_with_the_wrong_lead_in_or_sign_is_refused():
-    reply = _reply()
-    reply["ai_agent"][1]["match_criteria"] = "It does the thing."
-    assert _problems(reply)
+def test_a_list_of_the_wrong_size_is_warned_about_and_still_stored():
+    reply = _reply(ai_agent=_reply()["ai_agent"][:20])
+    checked = _checked(reply)
+    assert any("ai_agent holds 20 criteria" in note for note in checked.warnings)
+    assert len(checked.rubrics["ai_agent"]) == 20
+
+
+def test_a_list_over_the_ceiling_is_warned_about_and_still_stored():
+    extra = [_criterion("ai_agent", number, 6 if number % 2 else -6, f"surplus item {number}") for number in range(31, 80)]
+    checked = _checked(_reply(ai_agent=_reply()["ai_agent"] + extra))
+    assert any("holds 79 criteria" in note for note in checked.warnings) and len(checked.rubrics["ai_agent"]) == 79
+
+
+def test_a_weight_whose_sign_disagrees_with_its_lead_in_takes_the_sign_the_lead_in_fixes():
     reply = _reply()
     reply["ai_agent"][1]["weight"] = 5
-    assert _problems(reply)
+    reply["ai_agent"][2]["weight"] = -7
+    checked = _checked(reply)
+    kept = {one["id"]: one["weight"] for one in checked.rubrics["ai_agent"]}
+    assert kept["SG-AI-02"] < 0 and kept["SG-AI-03"] > 0 and abs(kept["SG-AI-02"]) == 5
 
 
-def test_a_zero_weight_is_refused():
+def test_a_criterion_that_cannot_be_used_is_dropped_with_a_warning_and_the_rest_stay():
     reply = _reply()
-    reply["ai_agent"][1]["weight"] = 0
-    assert _problems(reply)
+    reply["ai_agent"][1]["match_criteria"] = "It does the thing."
+    reply["ai_agent"][3]["weight"] = 0
+    checked = _checked(reply)
+    assert len(checked.rubrics["ai_agent"]) == 28
+    assert sum("dropped" in note for note in checked.warnings) == 2
 
 
-def test_an_id_outside_the_house_form_is_refused():
-    reply = _reply()
-    reply["user_agent"][0]["id"] = "UA-01"
-    assert any("not in the form" in problem for problem in _problems(reply))
-
-
-def test_a_repeated_id_and_a_repeated_criterion_are_refused():
+def test_a_repeated_id_keeps_the_first_and_a_repeated_criterion_is_only_warned_about():
     reply = _reply()
     reply["ai_agent"][5]["id"] = reply["ai_agent"][4]["id"]
-    assert any("used twice" in problem for problem in _problems(reply))
+    reply["ai_agent"][7]["match_criteria"] = reply["ai_agent"][5 + 1]["match_criteria"]
+    checked = _checked(reply)
+    assert any("dropped a second" in note for note in checked.warnings)
+    assert any("say the same thing" in note for note in checked.warnings)
+
+
+def test_an_id_outside_the_house_form_is_warned_about():
     reply = _reply()
-    reply["ai_agent"][5]["match_criteria"] = reply["ai_agent"][3]["match_criteria"]
-    assert any("say the same thing" in problem for problem in _problems(reply))
+    reply["user_agent"][0]["id"] = "UA-01"
+    assert any("not in the form" in note for note in _checked(reply).warnings)
 
 
 @pytest.mark.parametrize("side", ["ai_agent", "user_agent"])
-def test_a_list_with_no_penalties_is_refused(side):
+def test_a_list_with_no_penalties_is_warned_about(side):
     reply = _reply()
     for number, one in enumerate(reply[side], start=1):
         one["weight"], one["match_criteria"] = 4, f"Ensures that item {number}"
-    assert any("penalising" in problem for problem in _problems(reply))
+    assert any("penalising" in note for note in _checked(reply).warnings)
     assert LEAST_OF_EACH_POLARITY[side] >= 2
 
 
-def test_a_criterion_over_the_word_limit_is_refused():
+def test_a_criterion_over_the_word_limit_is_warned_about():
     reply = _reply()
     reply["user_agent"][0]["match_criteria"] = "Ensures that " + "word " * MOST_WORDS_IN_A_CRITERION
-    assert any("runs past" in problem for problem in _problems(reply))
+    assert any("runs past" in note for note in _checked(reply).warnings)
 
 
 @pytest.mark.parametrize("tool", TOOLS)
-def test_a_required_tool_no_criterion_names_is_refused(tool):
+def test_a_required_tool_no_criterion_names_is_warned_about(tool):
     reply = _reply()
     for one in reply["ai_agent"]:
         one["match_criteria"] = one["match_criteria"].replace(tool, "the tool")
         one["title"] = one["title"].replace(tool, "the tool")
-    assert any(f"required tool {tool}" in problem for problem in _problems(reply))
+    assert any(f"required tool {tool}" in note for note in _checked(reply).warnings)
 
 
-def test_an_outcome_no_criterion_names_is_refused():
-    assert any("names the outcome" in problem for problem in _problems(segment=_segment(expected_outcome="EMERGENCY_DISPATCH")))
+def test_an_outcome_no_criterion_names_is_warned_about():
+    assert any("names the outcome" in note for note in _problems(segment=_segment(expected_outcome="EMERGENCY_DISPATCH")))
 
 
-def test_a_list_that_never_touches_the_patient_state_is_refused():
+def test_a_list_that_never_touches_the_patient_state_is_warned_about():
     reply = _reply()
     reply["ai_agent"][4]["category"] = "accuracy"
-    assert any("patient state" in problem for problem in _problems(reply))
+    assert any("patient state" in note for note in _checked(reply).warnings)
 
 
 def test_a_segment_with_no_required_tool_asks_nothing_of_tool_coverage():
-    assert not any("required tool" in problem for problem in _problems(segment=_segment(mandatory_tools=[])))
+    assert not any("required tool" in note for note in _problems(segment=_segment(mandatory_tools=[])))
 
 
-def test_a_reference_forward_and_a_product_word_are_refused():
+def test_a_reference_forward_and_a_product_word_are_warned_about_and_stored():
     reply = _reply()
     reply["user_agent"][0]["match_criteria"] = "Ensures that it picks up SEG-05 later"
-    assert any("forward" in problem for problem in _problems(reply))
+    reply["user_agent"][1]["match_criteria"] = "Ensures that it mentions the app"
+    checked = _checked(reply)
+    assert any("forward" in note for note in checked.warnings) and any("app, platform" in note for note in checked.warnings)
+    assert checked.rubrics is not None
+
+
+def test_a_reply_is_rejected_only_when_no_usable_criterion_is_left_on_a_side():
     reply = _reply()
-    reply["user_agent"][0]["match_criteria"] = "Ensures that it mentions the app"
-    assert any("app, platform" in problem for problem in _problems(reply))
+    reply["user_agent"] = [{"id": "SG-UA-01", "title": "t", "category": "accuracy", "match_criteria": "Nope", "weight": 3}]
+    checked = _checked(reply)
+    assert checked.rubrics is None and checked.rejections == ["user_agent holds no usable criterion"]
+
+
+def test_a_list_that_is_not_a_list_and_a_reply_that_is_not_an_object_are_rejected():
+    assert _checked(_reply(user_agent="none")).rejections == ["user_agent holds no usable criterion"]
+    assert check_reply(["x"], _segment(), "S-004").rejections == ["the reply is not a JSON object"]
 
 
 def test_the_stored_form_is_the_two_validated_lists():
-    stored = rubrics_of(_reply())
+    stored = _checked().rubrics
     assert sorted(stored) == ["ai_agent", "user_agent"] and stored["ai_agent"][0]["id"] == "SG-AI-01"
 
 
@@ -304,36 +334,36 @@ SEGMENTS = {"train": {"PT000001|S-004|SEG-02": _segment()}}
 
 
 def test_a_good_reply_is_accepted_with_its_address():
-    address, stored, problems = run.what_a_reply_is_rejected_for(_result(_reply()), SEGMENTS)
-    assert (address, problems) == ("PT000001|S-004|SEG-02", []) and stored["ai_agent"]
+    address, stored, rejections, warnings = run.what_a_reply_holds(_result(_reply()), SEGMENTS)
+    assert (address, rejections, warnings) == ("PT000001|S-004|SEG-02", [], []) and stored["ai_agent"]
 
 
 def test_a_reply_that_did_not_succeed_or_is_not_json_is_rejected_with_the_reason():
-    assert run.what_a_reply_is_rejected_for(_result(_reply(), kind="errored"), SEGMENTS)[2] == ["the request errored"]
-    assert "not the JSON object" in run.what_a_reply_is_rejected_for(_result("nope"), SEGMENTS)[2][0]
+    assert run.what_a_reply_holds(_result(_reply(), kind="errored"), SEGMENTS)[2] == ["the request errored"]
+    assert "not the JSON object" in run.what_a_reply_holds(_result("nope"), SEGMENTS)[2][0]
 
 
 def test_a_reply_for_another_segment_is_rejected():
     reply = _reply(segment_id="SEG-09")
-    assert "answers for 'SEG-09'" in run.what_a_reply_is_rejected_for(_result(reply), SEGMENTS)[2][0]
+    assert "answers for 'SEG-09'" in run.what_a_reply_holds(_result(reply), SEGMENTS)[2][0]
 
 
 def test_a_reply_for_a_segment_the_cohort_does_not_hold_is_rejected():
     identifier = custom_id("train", "PT000009", "S-004", "SEG-02")
-    assert run.what_a_reply_is_rejected_for(_result(_reply(), identifier=identifier), SEGMENTS)[2] == \
+    assert run.what_a_reply_holds(_result(_reply(), identifier=identifier), SEGMENTS)[2] == \
         ["no such segment in this cohort"]
 
 
-def test_a_reply_that_breaks_a_rule_is_rejected_and_nothing_is_stored_for_it():
-    reply = _reply(user_agent=_reply()["user_agent"][:1])
-    _address, stored, problems = run.what_a_reply_is_rejected_for(_result(reply), SEGMENTS)
-    assert stored is None and problems
+def test_a_reply_that_missed_a_soft_guard_is_stored_with_its_warnings():
+    _address, stored, rejections, warnings = run.what_a_reply_holds(
+        _result(_reply(user_agent=_reply()["user_agent"][:8])), SEGMENTS)
+    assert stored is not None and rejections == [] and any("user_agent holds 8" in note for note in warnings)
 
 
 def test_accepted_rubrics_are_added_to_each_cohorts_store_and_rejections_are_listed(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "DATA_DIR", tmp_path)
     (tmp_path / "segment_rubrics.json").write_text(json.dumps({"OLD|S-001|SEG-01": {"ai_agent": [], "user_agent": []}}))
-    run.store({"train": {"PT000001|S-004|SEG-02": rubrics_of(_reply())}, "eval": {}}, [("id", "why")], tmp_path)
+    run.store({"train": {"PT000001|S-004|SEG-02": _checked().rubrics}, "eval": {}}, [("id", "why")], tmp_path)
     held = read(tmp_path / "segment_rubrics.json")
     assert sorted(held) == ["OLD|S-001|SEG-01", "PT000001|S-004|SEG-02"]
     assert read(tmp_path / "rejected.json") == [["id", "why"]]
@@ -354,51 +384,44 @@ def test_a_real_request_carries_the_photo_and_presentation_sections(monkeypatch)
     assert "{photo}" not in user and "{presentation}" not in user
 
 
-# ==========================================================================
-# HOW MANY CRITERIA A SEGMENT GETS
-# ==========================================================================
-
-def test_a_segment_with_four_tools_an_escalation_a_visit_or_a_booking_is_complex():
-    assert not is_complex(_segment())
-    assert is_complex(_segment(mandatory_tools=["a", "b", "c", "d"]))
-    assert not is_complex(_segment(mandatory_tools=["a", "b", "c"]))
-    assert is_complex(_segment(emergency_escalation={"escalation_route": "DISPATCH_REQUESTED"}))
-    assert is_complex(_segment(linked_emr_event_indices=[2]))
-    assert is_complex(_segment(appointment_booking={"scenario": "INSTANT_MATCH"}))
+def test_a_tagged_run_keeps_its_rubrics_in_a_store_of_its_own(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "DATA_DIR", tmp_path)
+    assert run.store_path("train", "haiku").name == "segment_rubrics_haiku.json"
+    assert run.store_path("eval", "haiku").name == "segment_rubrics_eval_haiku.json"
+    assert run.store_path("train", "").name == "segment_rubrics.json"
 
 
-def test_a_complex_segment_holds_thirty_to_sixty_criteria_and_a_simple_one_twenty_to_forty():
-    for counts, floor, cap in ((COMPLEX_COUNTS, 30, 60), (SIMPLE_COUNTS, 20, 40)):
-        assert sum(least for least, _ in counts.values()) == floor
-        assert sum(most for _, most in counts.values()) <= cap
-    assert counts_for(_segment(linked_emr_event_indices=[1])) is COMPLEX_COUNTS and counts_for(_segment()) is SIMPLE_COUNTS
+def test_staged_briefs_are_the_two_cohorts_staging_files_together(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "DATA_DIR", tmp_path)
+    (tmp_path / "brief_rewrites.json").write_text(json.dumps({"PT1|S-001|SEG-01": "a"}))
+    (tmp_path / "brief_rewrites_eval.json").write_text(json.dumps({"EV1|S-001|SEG-01": "b"}))
+    assert run.staged_briefs() == {"PT1|S-001|SEG-01": "a", "EV1|S-001|SEG-01": "b"}
 
 
-def test_the_request_tells_the_model_the_sizes_for_this_segment():
-    assert "14 to 30" in counts_sentence(_segment()) and "20 to 42" in counts_sentence(_segment(linked_emr_event_indices=[1]))
-    assert "never by restating" in counts_sentence(_segment())
+def test_staged_briefs_missing_files_mean_no_briefs(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "DATA_DIR", tmp_path)
+    assert run.staged_briefs() == {}
 
 
-def test_the_leeway_widens_each_range_by_a_tenth_either_way():
-    least, most = SIMPLE_COUNTS["ai_agent"]
-    assert allowed_range(_segment(), "ai_agent") == (int(least * (1 - COUNT_LEEWAY)), int(most * (1 + COUNT_LEEWAY)))
+def test_staging_writes_a_request_for_a_staged_segment_from_its_staged_brief(monkeypatch):
+    import segment_rubrics.batch_messages as batch_messages
+
+    address = "PT000001|S-001|SEG-01"
+    six = "\n\n".join(f"{label}: STAGED {label} TEXT" for label in PARAGRAPH_LABELS)
+    requests = list(batch_messages.every_request(staged={address: six}))
+    assert [one["custom_id"] for one in requests] == ["segmentrubrics::train::PT000001::S-001::SEG-01"]
+    assert "STAGED TOOLS TEXT" in requests[0]["params"]["messages"][0]["content"]
 
 
-def test_a_reply_sized_for_a_simple_segment_is_too_small_for_a_complex_one():
-    complex_segment = _segment(linked_emr_event_indices=[1])
-    assert any("ai_agent holds" in problem for problem in _problems(segment=complex_segment))
-    assert not any("holds" in problem for problem in _problems())
+def test_the_model_a_request_names_is_the_one_asked_for():
+    import segment_rubrics.batch_messages as batch_messages
+
+    six = "\n\n".join(f"{label}: text" for label in PARAGRAPH_LABELS)
+    (request,) = batch_messages.every_request(staged={"PT000001|S-001|SEG-01": six}, model="claude-haiku-5-5")
+    assert request["params"]["model"] == "claude-haiku-5-5"
 
 
-def test_the_user_half_carries_the_sizes_and_the_prompt_asks_for_a_how_many_section():
-    _system, user = split_system_user(SEGMENT_RUBRIC_PROMPT)
-    assert "HOW MANY\n{counts}" in user
-
-
-def test_a_reply_of_thirty_two_criteria_is_usable_for_a_complex_segment():
-    reply = _reply()
-    reply["ai_agent"] += [_criterion("ai_agent", number, 6 if number % 2 else -6, f"extra item {number} about the case")
-                          for number in range(15, 23)]
-    reply["user_agent"] += [_criterion("user_agent", number, 4 if number % 2 else -4, f"extra behaviour {number}")
-                            for number in range(7, 11)]
-    assert _problems(reply, _segment(linked_emr_event_indices=[1])) == []
+def test_a_cheaper_model_prices_the_same_run_lower():
+    request = {"params": {"messages": [{"content": "x" * 4000}]}}
+    assert what_a_run_would_cost([request], "claude-haiku-5-5")["dollars_expected"] < \
+        what_a_run_would_cost([request], "claude-opus-5-5")["dollars_expected"]

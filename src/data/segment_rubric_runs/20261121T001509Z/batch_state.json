@@ -1,0 +1,9 @@
+{
+ "model": "claude-opus-5-5",
+ "batches": [
+  {
+   "label": "batch_00",
+   "batch_id": "msgbatch_012MJuQxKzWAzFKu2Hcibkd3"
+  }
+ ]
+}

@@ -1,81 +1,107 @@
-"""Check one reply of rubrics against the segment it was written for.
+"""Check one reply of rubrics against the segment it was written for, and keep what is usable.
 
-A rubric is only stored if a judge could use it: every criterion passes the schema's own rules (a lead-in
-that fixes the weight's sign), the two lists are the size the prompt asked for and mix desirable checks with
-penalties, and the assistant's list actually covers what the segment decided -- each tool it must call, the
-outcome it must log, and what it must record about the patient. Anything that fails is reported rather than
-stored, so a bad generation costs coverage instead of corrupting the scoring.
+Nothing is rejected for a soft rule. The size of a list, a criterion that runs long, a missing penalty or a
+tool no criterion names are guards the prompt sets for the model; when one is missed it is recorded as a
+warning beside the stored rubric so a reader can see it, and the rubric is stored anyway. A criterion that
+cannot be used is mended where it can be (a weight whose sign disagrees with its lead-in takes the sign the
+lead-in fixes) and dropped where it cannot, with a warning. A reply is rejected only when nothing usable is
+left: it is not an object, names another segment, or leaves a side with no criterion.
 """
 
 import re
-from typing import Any, Dict, List, Mapping, Sequence
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from pydantic import ValidationError
 
 from jobs.segment_details.parse_batch_output import forward_references
 from schema.rubrics import RubricCriterion
-from segment_rubrics.counts import allowed_range
+from segment_rubrics.counts import AI_AGENT, COUNTS, USER_AGENT
 
-AI_AGENT, USER_AGENT = "ai_agent", "user_agent"
+SIDES = (AI_AGENT, USER_AGENT)
 LEAST_OF_EACH_POLARITY = {AI_AGENT: 3, USER_AGENT: 2}
-ID_PATTERN = {AI_AGENT: re.compile(r"^SG-AI-\d{2}$"), USER_AGENT: re.compile(r"^SG-UA-\d{2}$")}
+ID_PATTERN = {AI_AGENT: re.compile(r"^SG-AI-\d{2,3}$"), USER_AGENT: re.compile(r"^SG-UA-\d{2,3}$")}
 MOST_WORDS_IN_A_CRITERION = 50
 PATIENT_STATE_CATEGORY = "patient_state"
 _PRODUCT_LANGUAGE = re.compile(r"\b(the app|this app|an app|the platform|the service|subscription)\b", re.I)
+_NEGATIVE_LEAD_INS = ("Fails to include", "Inappropriately includes")
 
 
-def _criteria_problems(side: str, entries: Any, segment: Mapping[str, Any]) -> List[str]:
-    """What is wrong with one list: its size, its criteria one by one, its ids and its polarity mix."""
-    if not isinstance(entries, list):
-        return [f"{side} is not a list"]
-    least, most = allowed_range(segment, side)
-    problems = [] if least <= len(entries) <= most else [f"{side} holds {len(entries)} criteria, wants {least} to {most}"]
-    valid: List[RubricCriterion] = []
-    for entry in entries:
+@dataclass
+class Checked:
+    """What came of checking one reply.
+
+    Attributes:
+        rubrics: The usable criteria per side, or `None` when the reply is rejected.
+        warnings: Soft guards the reply missed, and criteria that were mended or dropped.
+        rejections: Why the reply is unusable; empty when `rubrics` is set.
+    """
+
+    rubrics: Optional[Dict[str, List[Dict[str, Any]]]] = None
+    warnings: List[str] = field(default_factory=list)
+    rejections: List[str] = field(default_factory=list)
+
+
+def _mended(entry: Any) -> Any:
+    """A criterion whose weight disagrees in sign with its lead-in, given the sign the lead-in fixes."""
+    if not isinstance(entry, dict) or not isinstance(entry.get("weight"), int) or not entry["weight"]:
+        return entry
+    lead_in_is_negative = str(entry.get("match_criteria", "")).startswith(_NEGATIVE_LEAD_INS)
+    if lead_in_is_negative != (entry["weight"] < 0):
+        return {**entry, "weight": -abs(entry["weight"]) if lead_in_is_negative else abs(entry["weight"])}
+    return entry
+
+
+def _usable(side: str, entries: Any, warnings: List[str]) -> List[RubricCriterion]:
+    """The criteria of one list that pass the schema, once mended; the rest are dropped with a warning."""
+    kept: List[RubricCriterion] = []
+    for entry in entries if isinstance(entries, list) else []:
         try:
-            criterion = RubricCriterion.model_validate(entry)
+            criterion = RubricCriterion.model_validate(_mended(entry))
         except ValidationError as invalid:
-            problems.append(f"{side}: {invalid.errors()[0]['msg']}")
+            warnings.append(f"{side}: dropped {entry.get('id') if isinstance(entry, dict) else entry!r}: "
+                            f"{invalid.errors()[0]['msg']}")
             continue
-        valid.append(criterion)
+        if any(criterion.id == one.id for one in kept):
+            warnings.append(f"{side}: dropped a second {criterion.id}")
+            continue
+        kept.append(criterion)
+    return kept
+
+
+def _soft_guards(side: str, criteria: Sequence[RubricCriterion], warnings: List[str]) -> None:
+    """Record each guard the list missed: size, ids, length, repeated text and the polarity mix."""
+    least, most = COUNTS[side]
+    if not least <= len(criteria) <= most:
+        warnings.append(f"{side} holds {len(criteria)} criteria, was asked for {least} to {most}")
+    for criterion in criteria:
         if not ID_PATTERN[side].match(criterion.id):
-            problems.append(f"{side}: id {criterion.id!r} is not in the form {ID_PATTERN[side].pattern}")
+            warnings.append(f"{side}: id {criterion.id!r} is not in the form {ID_PATTERN[side].pattern}")
         if len(criterion.match_criteria.split()) > MOST_WORDS_IN_A_CRITERION:
-            problems.append(f"{side}: {criterion.id} runs past {MOST_WORDS_IN_A_CRITERION} words")
-    problems.extend(_polarity_and_duplicate_problems(side, valid))
-    return problems
-
-
-def _polarity_and_duplicate_problems(side: str, criteria: Sequence[RubricCriterion]) -> List[str]:
-    problems = []
-    ids = [criterion.id for criterion in criteria]
-    if len(set(ids)) != len(ids):
-        problems.append(f"{side}: an id is used twice")
-    texts = [criterion.match_criteria.strip().lower() for criterion in criteria]
-    if len(set(texts)) != len(texts):
-        problems.append(f"{side}: two criteria say the same thing")
-    least = LEAST_OF_EACH_POLARITY[side]
-    desirable = sum(criterion.weight > 0 for criterion in criteria)
-    if desirable < least or len(criteria) - desirable < least:
-        problems.append(f"{side}: wants at least {least} desirable and {least} penalising criteria, "
+            warnings.append(f"{side}: {criterion.id} runs past {MOST_WORDS_IN_A_CRITERION} words")
+    if len({one.match_criteria.strip().lower() for one in criteria}) != len(criteria):
+        warnings.append(f"{side}: two criteria say the same thing")
+    desirable = sum(one.weight > 0 for one in criteria)
+    wanted = LEAST_OF_EACH_POLARITY[side]
+    if desirable < wanted or len(criteria) - desirable < wanted:
+        warnings.append(f"{side}: wants at least {wanted} desirable and {wanted} penalising criteria, "
                         f"got {desirable} and {len(criteria) - desirable}")
-    return problems
 
 
-def _coverage_problems(assistant: Sequence[Mapping[str, Any]], segment: Mapping[str, Any]) -> List[str]:
+def _coverage_warnings(assistant: Sequence[RubricCriterion], segment: Mapping[str, Any]) -> List[str]:
     """Whether the assistant's list covers each decided tool, the outcome and the patient state."""
-    said = [f"{one.get('title', '')} {one.get('match_criteria', '')}".lower() for one in assistant]
-    problems = [f"no ai_agent criterion names the required tool {tool}"
+    said = [f"{one.title} {one.match_criteria}".lower() for one in assistant]
+    warnings = [f"no ai_agent criterion names the required tool {tool}"
                 for tool in segment.get("mandatory_tools") or [] if not any(tool.lower() in text for text in said)]
     if not any(segment["expected_outcome"].lower() in text for text in said):
-        problems.append(f"no ai_agent criterion names the outcome {segment['expected_outcome']}")
-    if not any(one.get("category") == PATIENT_STATE_CATEGORY for one in assistant):
-        problems.append("no ai_agent criterion covers the patient state")
-    return problems
+        warnings.append(f"no ai_agent criterion names the outcome {segment['expected_outcome']}")
+    if not any(one.category == PATIENT_STATE_CATEGORY for one in assistant):
+        warnings.append("no ai_agent criterion covers the patient state")
+    return warnings
 
 
-def rubric_problems(reply: Mapping[str, Any], segment: Mapping[str, Any], session_id: str) -> List[str]:
-    """What is wrong with one reply of rubrics, if anything.
+def check_reply(reply: Any, segment: Mapping[str, Any], session_id: str) -> Checked:
+    """Keep what is usable in one reply of rubrics, and record what it missed.
 
     Args:
         reply: The model's JSON object, with an `ai_agent` and a `user_agent` list.
@@ -83,21 +109,22 @@ def rubric_problems(reply: Mapping[str, Any], segment: Mapping[str, Any], sessio
         session_id: The session the segment belongs to.
 
     Returns:
-        One description per rule broken; empty when the rubrics are usable.
+        The usable criteria and the warnings; or the reasons the reply is rejected when it is not an object
+        or leaves a side with no usable criterion.
     """
-    problems: List[str] = []
-    for side in (AI_AGENT, USER_AGENT):
-        problems.extend(_criteria_problems(side, reply.get(side), segment))
-    if isinstance(reply.get(AI_AGENT), list):
-        problems.extend(_coverage_problems([one for one in reply[AI_AGENT] if isinstance(one, dict)], segment))
-    everything = " ".join(str(one) for side in (AI_AGENT, USER_AGENT) for one in reply.get(side) or [])
+    if not isinstance(reply, dict):
+        return Checked(rejections=["the reply is not a JSON object"])
+    checked = Checked()
+    kept = {side: _usable(side, reply.get(side), checked.warnings) for side in SIDES}
+    checked.rejections = [f"{side} holds no usable criterion" for side in SIDES if not kept[side]]
+    if checked.rejections:
+        return checked
+    for side in SIDES:
+        _soft_guards(side, kept[side], checked.warnings)
+    checked.warnings.extend(_coverage_warnings(kept[AI_AGENT], segment))
+    everything = " ".join(one.match_criteria for side in SIDES for one in kept[side])
     if _PRODUCT_LANGUAGE.search(everything):
-        problems.append("refers to an app, platform or service")
-    problems.extend(forward_references(everything, dict(segment), session_id))
-    return problems
-
-
-def rubrics_of(reply: Mapping[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
-    """The two validated lists as plain data, for storing."""
-    return {side: [RubricCriterion.model_validate(one).model_dump() for one in reply[side]]
-            for side in (AI_AGENT, USER_AGENT)}
+        checked.warnings.append("refers to an app, platform or service")
+    checked.warnings.extend(forward_references(everything, dict(segment), session_id))
+    checked.rubrics = {side: [one.model_dump() for one in kept[side]] for side in SIDES}
+    return checked

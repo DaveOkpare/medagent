@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from briefs import DATA_DIR
 from data.corpus_files import read
+from briefs.spend import BATCH_DISCOUNT, RATES
 from briefs.quoted_recap import (AS_THE_QUOTE_IS_HANDED_OVER, AS_THE_RULE_IS_GIVEN,
                                  the_quote_a_rewrite_owes)
 from data.segment_details import as_a_details_id, every_brief_of
@@ -57,10 +58,6 @@ AS_A_BRIEF_IS_RETURNED: Dict[str, Any] = {
                "properties": {name: {"type": "string"} for name in ("session_id", "segment_id", *_BRIEF_FIELDS)},
                "required": ["session_id", "segment_id", *_BRIEF_FIELDS],
                "additionalProperties": False}}
-# Batch requests are billed at half the standard rate. Claude Opus 5.5 is $4 and $20 per million
-# tokens, so a batch pays $2 and $10.
-DOLLARS_PER_MILLION_INPUT_TOKENS = 2.0
-DOLLARS_PER_MILLION_OUTPUT_TOKENS = 10.0
 # Characters to a token, near enough for an estimate printed before anything is spent.
 CHARACTERS_TO_A_TOKEN = 4
 A_MILLION = 1_000_000
@@ -209,7 +206,7 @@ def what_a_run_would_cost(requests: List[Dict[str, Any]]) -> Dict[str, float]:
 
 
 def price_requests(requests: List[Dict[str, Any]], system_characters: int, expected_output_tokens: int,
-                   max_output_tokens: int) -> Dict[str, float]:
+                   max_output_tokens: int, model: str = MODEL) -> Dict[str, float]:
     """What a run of batch requests would cost, near enough to decide on.
 
     The system prompt is counted once per batch rather than once per request, because every
@@ -220,6 +217,7 @@ def price_requests(requests: List[Dict[str, Any]], system_characters: int, expec
         system_characters: The length of the cached system prompt.
         expected_output_tokens: What one reply is expected to cost in output, thinking included.
         max_output_tokens: The output ceiling of one request.
+        model: The model whose rates price the run.
 
     Returns:
         The estimate, in requests, batches, millions of tokens each way, and dollars both as
@@ -229,7 +227,8 @@ def price_requests(requests: List[Dict[str, Any]], system_characters: int, expec
     how_many_batches = len(as_requests_are_batched(requests))
     input_megatokens = (prompt_characters + system_characters * how_many_batches) / (
         CHARACTERS_TO_A_TOKEN * A_MILLION)
-    dollars_in = input_megatokens * DOLLARS_PER_MILLION_INPUT_TOKENS
+    input_rate, output_rate, _read_share = RATES[model]
+    dollars_in = input_megatokens * input_rate * BATCH_DISCOUNT
     expected_out = len(requests) * expected_output_tokens / A_MILLION
     ceiling_out = len(requests) * max_output_tokens / A_MILLION
     # Three places, not two: a smoke run of a handful of requests is thousandths of a megatoken,
@@ -240,6 +239,6 @@ def price_requests(requests: List[Dict[str, Any]], system_characters: int, expec
             "output_megatokens_expected": round(expected_out, 3),
             "output_megatokens_at_the_ceiling": round(ceiling_out, 3),
             "dollars_expected": round(
-                dollars_in + expected_out * DOLLARS_PER_MILLION_OUTPUT_TOKENS, 2),
+                dollars_in + expected_out * output_rate * BATCH_DISCOUNT, 2),
             "dollars_at_the_ceiling": round(
-                dollars_in + ceiling_out * DOLLARS_PER_MILLION_OUTPUT_TOKENS, 2)}
+                dollars_in + ceiling_out * output_rate * BATCH_DISCOUNT, 2)}

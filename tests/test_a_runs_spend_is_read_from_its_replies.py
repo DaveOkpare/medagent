@@ -70,3 +70,15 @@ def test_the_dollars_a_reply_divide_the_total_by_the_replies():
     spend.add(_usage(output=1_000_000))
     spend.add(_usage(output=1_000_000))
     assert spend.as_dict()["dollars_a_reply"] == 10.0
+
+
+def test_a_cheaper_model_prices_the_same_tokens_lower():
+    opus, haiku = Spend(model="claude-opus-5-5"), Spend(model="claude-haiku-5-5")
+    for spend in (opus, haiku):
+        spend.add(_usage(uncached=1_000_000, read=1_000_000, output=1_000_000))
+    assert haiku.dollars < opus.dollars / 10
+    assert haiku.dollars == pytest.approx(0.05 + 0.05 * 0.1 + 0.25)
+
+
+def test_a_models_spend_names_the_model_in_its_summary():
+    assert Spend(model="claude-haiku-5-5").as_dict()["model"] == "claude-haiku-5-5"

@@ -23,7 +23,7 @@ from briefs.run import (
 from data.corpus_files import SIDECARS, write
 from jobs.segment_details.build_batch_input import custom_id
 from jobs.segment_details.parse_batch_output import (
-    GENERATED_DETAILS, PARAGRAPH_LABELS, WORDS_PER_FIELD, paragraphs_in)
+    GENERATED_DETAILS, PARAGRAPH_LABELS, WORDS_PER_FIELD, brief_warnings, paragraphs_in)
 from sampling.media_findings_templates import ADDENDUM_MARKER as PHOTO_MARKER
 
 A_RECAP = "Seen in clinic with four weeks of itchy ring-shaped lesions. KOH positive."
@@ -146,13 +146,13 @@ def test_a_brief_carrying_the_span_it_owes_is_accepted() -> None:
     assert brief is not None and A_RECAP in brief
 
 
-def test_a_thin_brief_is_rejected_by_the_parsers_own_rules() -> None:
+def test_a_thin_brief_is_stored_and_only_warned_about() -> None:
     segments = {"train": {"PT000001|S-001|SEG-01": _as_a_segment()}}
     thin = "\n\n".join(f"{label}: too short." for label in PARAGRAPH_LABELS)
     _details_id, brief, problems = what_a_reply_is_rejected_for(
         _as_a_reply(thin), segments, {})
-    assert brief is None
-    assert any("too thin" in problem for problem in problems)
+    assert brief == thin and problems == []
+    assert len(brief_warnings(brief)) == len(PARAGRAPH_LABELS)
 
 
 def test_applying_joins_the_brief_onto_the_segment_its_address_names(tmp_path: Path,

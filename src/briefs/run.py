@@ -42,7 +42,8 @@ from briefs.quoted_recap import what_the_quote_is_missing
 from data.corpus_files import read, write
 from data.segment_details import as_a_details_id, the_segments_by_address
 from jobs.segment_details.build_batch_input import parse_custom_id
-from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, brief_from_fields, brief_problems
+from jobs.segment_details.parse_batch_output import (
+    GENERATED_DETAILS, brief_from_fields, brief_problems, brief_warnings)
 from sampling.segment_addenda import details_with_addenda
 
 RUNS_DIR = DATA_DIR / "brief_runs"
@@ -193,9 +194,10 @@ def report_spend(run_dir: Path) -> None:
     from briefs.spend import Spend, spend_of
 
     client = batches.connect()
-    total = Spend()
-    for entry in read(run_dir / "batch_state.json")["batches"]:
-        counted = spend_of(batches.every_result(client, entry["batch_id"]))
+    state = read(run_dir / "batch_state.json")
+    total = Spend(model=state["model"])
+    for entry in state["batches"]:
+        counted = spend_of(batches.every_result(client, entry["batch_id"]), state["model"])
         total.replies += counted.replies
         total.input_tokens += counted.input_tokens
         total.cache_read_tokens += counted.cache_read_tokens
@@ -244,6 +246,7 @@ def collect(run_dir: Path, wait: bool) -> None:
     segments = the_segments_read()
     accepted: Dict[str, Dict[str, str]] = {cohort: {} for cohort in COHORT_FILES}
     rejected: List[Tuple[str, str]] = []
+    warned: Dict[str, List[str]] = {}
     for entry in state["batches"]:
         batch = an_ended_batch(client, entry, wait)
         if batch is None:
@@ -254,7 +257,11 @@ def collect(run_dir: Path, wait: bool) -> None:
                 rejected.append((result.custom_id, "; ".join(problems)))
                 continue
             accepted[parse_custom_id(result.custom_id)[0]][details_id] = brief
+            if brief_warnings(brief):
+                warned[details_id] = brief_warnings(brief)
         print(f"[{entry['label']}] ended: {batch.request_counts.succeeded} succeeded")
+    (run_dir / "warnings.json").write_text(json.dumps(warned, indent=1), encoding="utf-8")
+    print(f"{len(warned)} stored brief(s) missed a word range -- see {run_dir / 'warnings.json'}")
     _store(accepted, rejected, run_dir)
 
 
