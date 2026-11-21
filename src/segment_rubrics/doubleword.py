@@ -30,6 +30,7 @@ from openai import OpenAI
 from briefs.batches import as_the_api_names_it, as_this_repo_names_it
 from briefs.run import the_segments_read
 from data.corpus_files import read, write
+from jobs.common.io_utils import read_jsonl, write_jsonl
 from jobs.common.openai_batch_client import TERMINAL_STATUSES
 from segment_rubrics import DATA_DIR, SRC_DIR
 from segment_rubrics.batch_messages import (
@@ -200,7 +201,7 @@ def collect(run_dir: Path, wait: bool) -> None:
         print(f"still {batch.status}; collect again later")
         return
     lines = _lines_of(client, batch.output_file_id) + _lines_of(client, batch.error_file_id)
-    (run_dir / "output.jsonl").write_text("".join(json.dumps(line) + "\n" for line in lines), encoding="utf-8")
+    write_jsonl(run_dir / "output.jsonl", lines)
     segments = the_segments_read()
     accepted: Dict[str, Dict[str, Dict[str, Any]]] = {cohort: {} for cohort in STORE_FILES}
     rejected: List[Tuple[str, str]] = []
@@ -248,14 +249,13 @@ def _lines_of(client: OpenAI, file_id: Optional[str]) -> List[Dict[str, Any]]:
     """The JSON lines of one output or error file; none when the batch made no such file."""
     if not file_id:
         return []
-    text = client.files.content(file_id).text
-    return [json.loads(line) for line in text.splitlines() if line.strip()]
+    return [json.loads(line) for line in client.files.content(file_id).text.splitlines() if line.strip()]
 
 
 def report_spend(run_dir: Path) -> None:
     """Print and save what a finished run cost, from its saved output lines."""
     state = read(run_dir / "batch_state.json")
-    lines = [json.loads(line) for line in (run_dir / "output.jsonl").read_text(encoding="utf-8").splitlines()]
+    lines = list(read_jsonl(run_dir / "output.jsonl"))
     usages = [(line.get("response") or {}).get("body", {}).get("usage") for line in lines]
     spend = dollars_of([usage for usage in usages if usage], state["model"])
     (run_dir / "spend.json").write_text(json.dumps(spend, indent=1), encoding="utf-8")
