@@ -1,0 +1,32 @@
+{
+ "PT000001|S-003|SEG-01": [
+  "the reply names the segment 'PT000001-session-03-seg-01', not 'SEG-01'"
+ ],
+ "PT000001|S-005|SEG-01": [
+  "the reply names the segment 'SEG_01', not 'SEG-01'"
+ ],
+ "PT000001|S-001|SEG-01": [
+  "the reply names the segment 'seg-01-influenza-urgent-referral', not 'SEG-01'"
+ ],
+ "PT000001|S-004|SEG-01": [
+  "the reply names the segment 'lepto-emergent-night-escalation', not 'SEG-01'"
+ ],
+ "PT000002|S-003|SEG-01": [
+  "the reply names the segment 'home-glucometer-hba1c-care-plan', not 'SEG-01'"
+ ],
+ "PT000001|S-001|SEG-02": [
+  "the reply names the segment 'seg-nutrition-general-question-hidden-son', not 'SEG-02'"
+ ],
+ "PT000006|S-011|SEG-01": [
+  "the reply names the segment 'chantal-bizimana-session-11-routine-booking', not 'SEG-01'"
+ ],
+ "PT000016|S-032|SEG-01": [
+  "the reply names the segment 'PT000016-S32-SEG1', not 'SEG-01'"
+ ],
+ "EV000001|S-001|SEG-01": [
+  "the reply names the segment 'seg-aud-relapse-visit4', not 'SEG-01'"
+ ],
+ "PT000001|S-002|SEG-01": [
+  "the reply names the segment 'PT000001-S2-rubella-encounter5', not 'SEG-01'"
+ ]
+}

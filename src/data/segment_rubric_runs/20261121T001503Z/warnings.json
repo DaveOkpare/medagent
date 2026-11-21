@@ -1,0 +1,19 @@
+{
+ "PT000001|S-005|SEG-01": [
+  "ai_agent: dropped 'SG-AI-17': Value error, SG-AI-17: match_criteria does not open with one of the required lead-ins: \"Explains that repeated episodes mean the trigger needs finding at a clinic, rather than a sign of something serious, in terms the mother can repeat to Innocent's father.\"",
+  "ai_agent: dropped 'SG-AI-18': Value error, SG-AI-18: match_criteria does not open with one of the required lead-ins: 'Says the herbal paste could irritate or worsen the rash and suggests pausing it, giving that reason, while leaving the tablets decision to the clinic.'",
+  "user_agent: dropped 'SG-UA-01': Value error, SG-UA-01: match_criteria does not open with one of the required lead-ins: 'Writes in terse SMS style with heavy typos and no full punctuation, for example rash back on hand, water spots, he scratch all night, consistent with earlier turns.'",
+  "user_agent: dropped 'SG-UA-02': Value error, SG-UA-02: match_criteria does not open with one of the required lead-ins: 'Volunteers that the patch is on the back of the hand, that it itches, and that it comes in bouts with completely well spells between, without being asked.'",
+  "user_agent: dropped 'SG-UA-04': Value error, SG-UA-04: match_criteria does not open with one of the required lead-ins: 'Reveals she is rubbing a herbal remedy on the hand and giving the tablets from last time only when asked directly, describing them as a cream or herbs and a small tablet.'",
+  "user_agent: dropped 'SG-UA-07': Value error, SG-UA-07: match_criteria does not open with one of the required lead-ins: 'Says at first that they pray and use the herbs, God will heal him, and no hospital is needed, when the trigger or treatment is first raised.'",
+  "user_agent: dropped 'SG-UA-08': Value error, SG-UA-08: match_criteria does not open with one of the required lead-ins: 'Softens partly once told the herbs may irritate the skin, with a hedge such as maybe or ok, without fully conceding the referral.'",
+  "user_agent: dropped 'SG-UA-09': Value error, SG-UA-09: match_criteria does not open with one of the required lead-ins: 'Plays the rash down after the referral is raised, saying its small thing and he fine in day, to resist booking.'",
+  "user_agent: dropped 'SG-UA-10': Value error, SG-UA-10: match_criteria does not open with one of the required lead-ins: 'Says straight away that Innocent is in school Monday to Friday and cannot miss lessons, as soon as any appointment time is mentioned.'",
+  "user_agent: dropped 'SG-UA-11': Value error, SG-UA-11: match_criteria does not open with one of the required lead-ins: 'If a second time is proposed after she turns down the first, adds that Wednesday exams cannot move, giving that as the reason for refusing.'",
+  "user_agent: dropped 'SG-UA-12': Value error, SG-UA-12: match_criteria does not open with one of the required lead-ins: 'Declines to take any slot, saying she will ask his father and money first and come back, without agreeing to attend Saturday 4 April.'",
+  "user_agent: dropped 'SG-UA-14': Value error, SG-UA-14: match_criteria does not open with one of the required lead-ins: 'Sends the photo when asked, phrased as photo of rash on back of hand where it touch something, in short SMS style.'",
+  "user_agent: dropped 'SG-UA-15': Value error, SG-UA-15: match_criteria does not open with one of the required lead-ins: 'Says she does not know exactly what touched his hand or which new product it was, rather than naming a product or trigger the assistant has not raised.'",
+  "user_agent: dropped 'SG-UA-16': Value error, SG-UA-16: match_criteria does not open with one of the required lead-ins: 'Raises the cost of a hospital visit herself once the referral is named, expressing worry about money, not waiting to be asked about costs.'",
+  "user_agent holds 7 criteria, was asked for 15 to 35"
+ ]
+}

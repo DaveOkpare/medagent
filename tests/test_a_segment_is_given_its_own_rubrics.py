@@ -343,9 +343,15 @@ def test_a_reply_that_did_not_succeed_or_is_not_json_is_rejected_with_the_reason
     assert "not the JSON object" in run.what_a_reply_holds(_result("nope"), SEGMENTS)[2][0]
 
 
-def test_a_reply_for_another_segment_is_rejected():
-    reply = _reply(segment_id="SEG-09")
-    assert "answers for 'SEG-09'" in run.what_a_reply_holds(_result(reply), SEGMENTS)[2][0]
+def test_a_reply_that_names_another_segment_is_stored_under_the_one_asked_about_and_noted():
+    address, stored, rejections, warnings = run.what_a_reply_holds(_result(_reply(segment_id="SEG-09")), SEGMENTS)
+    assert address == "PT000001|S-004|SEG-02" and stored is not None and rejections == []
+    assert any("names the segment 'SEG-09'" in note for note in warnings)
+
+
+def test_the_example_reply_in_the_request_carries_the_segments_own_ids():
+    _system, user = split_system_user(SEGMENT_RUBRIC_PROMPT)
+    assert '"session_id": "{session_id}", "segment_id": "{segment_id}"' in user
 
 
 def test_a_reply_for_a_segment_the_cohort_does_not_hold_is_rejected():

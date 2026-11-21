@@ -58,12 +58,11 @@ def staged_briefs() -> Dict[str, str]:
     return held
 
 
-def the_rubrics_returned(result: Any, segment_id: str) -> Tuple[Optional[Dict[str, Any]], str]:
+def the_rubrics_returned(result: Any) -> Tuple[Optional[Dict[str, Any]], str]:
     """The rubrics one reply holds, and why it holds none.
 
     Args:
         result: One batch result.
-        segment_id: The segment the request asked about.
 
     Returns:
         The reply's JSON object and an empty reason, or `None` and the reason there is none.
@@ -75,8 +74,6 @@ def the_rubrics_returned(result: Any, segment_id: str) -> Tuple[Optional[Dict[st
         answered = json.loads(written)
     except json.JSONDecodeError:
         return None, "the reply is not the JSON object it was constrained to"
-    if answered.get("segment_id") != segment_id:
-        return None, f"the reply answers for {answered.get('segment_id')!r}, not {segment_id!r}"
     return answered, ""
 
 
@@ -97,10 +94,13 @@ def what_a_reply_holds(result: Any, segments: Dict[str, Dict[str, Any]]
     segment = segments.get(cohort, {}).get(address)
     if segment is None:
         return address, None, ["no such segment in this cohort"], []
-    reply, why = the_rubrics_returned(result, segment_id)
+    reply, why = the_rubrics_returned(result)
     if reply is None:
         return address, None, [why], []
     checked = check_reply(reply, segment, session_id)
+    if isinstance(reply, dict) and reply.get("segment_id") != segment_id:
+        # The custom_id names the segment, so a reply that names another is stored under the right one and noted.
+        checked.warnings.append(f"the reply names the segment {reply.get('segment_id')!r}, not {segment_id!r}")
     return address, checked.rubrics, checked.rejections, checked.warnings
 
 

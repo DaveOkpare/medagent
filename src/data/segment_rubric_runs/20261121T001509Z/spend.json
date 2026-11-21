@@ -1,0 +1,14 @@
+{
+ "model": "claude-opus-5-5",
+ "replies": 10,
+ "input_tokens": 39394,
+ "cache_read_tokens": 248319,
+ "cache_write_tokens": {
+  "ephemeral_5m": 0,
+  "ephemeral_1h": 27591
+ },
+ "output_tokens": 92673,
+ "cache_read_share_of_cacheable": 0.9,
+ "dollars": 1.1407,
+ "dollars_a_reply": 0.1141
+}

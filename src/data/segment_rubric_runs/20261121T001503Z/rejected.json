@@ -1,0 +1,38 @@
+[
+ [
+  "segmentrubrics::train::PT000006::S-011::SEG-01",
+  "the reply is not the JSON object it was constrained to"
+ ],
+ [
+  "segmentrubrics::train::PT000002::S-003::SEG-01",
+  "the reply answers for 'SEG-CPD-HOME-GLUCOSE-READING', not 'SEG-01'"
+ ],
+ [
+  "segmentrubrics::train::PT000016::S-032::SEG-01",
+  "the reply is not the JSON object it was constrained to"
+ ],
+ [
+  "segmentrubrics::train::PT000001::S-004::SEG-01",
+  "the reply answers for 'SG-LEPTO-HUYE-EMERGENCY', not 'SEG-01'"
+ ],
+ [
+  "segmentrubrics::train::PT000001::S-001::SEG-01",
+  "the reply is not the JSON object it was constrained to"
+ ],
+ [
+  "segmentrubrics::train::PT000001::S-001::SEG-02",
+  "the reply answers for 'unspecified', not 'SEG-02'"
+ ],
+ [
+  "segmentrubrics::train::PT000001::S-003::SEG-01",
+  "the reply is not the JSON object it was constrained to"
+ ],
+ [
+  "segmentrubrics::train::PT000001::S-002::SEG-01",
+  "the reply answers for 'rubella-past-visit-walkthrough', not 'SEG-01'"
+ ],
+ [
+  "segmentrubrics::eval::EV000001::S-001::SEG-01",
+  "the reply is not the JSON object it was constrained to"
+ ]
+]

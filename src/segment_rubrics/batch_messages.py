@@ -24,10 +24,10 @@ from segment_rubrics.counts import counts_sentence
 
 MODEL = "claude-opus-5-5"
 AN_EFFORT = "medium"
-# Sixty criteria of some forty words come to about 4,000 tokens, and the pilot's briefs spent about as much
-# again on thinking; the ceiling leaves room for both.
-MAX_OUTPUT_TOKENS = 16000
-EXPECTED_OUTPUT_TOKENS_A_RUBRIC = 7000
+# The pilot's rubrics ran to 6,400-10,800 output tokens on Opus and 11,100-16,000+ on Haiku, which writes longer
+# and was cut off at 16,000 in four of ten; the ceiling leaves Haiku room, and costs nothing unless it is used.
+MAX_OUTPUT_TOKENS = 32000
+EXPECTED_OUTPUT_TOKENS_A_RUBRIC = 10000
 CUSTOM_ID_PREFIX = "segmentrubrics"
 CUSTOM_ID_PARTS = 5
 _CRITERION: Dict[str, Any] = {
@@ -83,6 +83,7 @@ def has_a_rewritten_brief(segment: Dict[str, Any]) -> bool:
 def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, Any], themes: Dict[str, Any]) -> str:
     """One segment's user half, from the segment and what surrounds it (`record`, `patient`, `plan_items`, `photos`)."""
     return user_template.format(
+        session_id=who["session_id"], segment_id=segment["segment_id"],
         segment_facts=context.segment_facts(segment),
         counts=counts_sentence(),
         brief_fields=context.brief_fields(segment["details"]),

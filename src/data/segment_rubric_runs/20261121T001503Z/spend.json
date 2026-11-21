@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "replies": 10,
+ "input_tokens": 39394,
+ "cache_read_tokens": 248319,
+ "cache_write_tokens": {
+  "ephemeral_5m": 0,
+  "ephemeral_1h": 27591
+ },
+ "output_tokens": 149083,
+ "cache_read_share_of_cacheable": 0.9,
+ "dollars": 0.0432,
+ "dollars_a_reply": 0.0043
+}

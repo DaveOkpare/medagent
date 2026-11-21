@@ -1,0 +1,9 @@
+{
+ "model": "claude-haiku-5-5",
+ "batches": [
+  {
+   "label": "batch_00",
+   "batch_id": "msgbatch_012YqujDWaDeei57jQteUZaK"
+  }
+ ]
+}
