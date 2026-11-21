@@ -181,7 +181,7 @@ def test_the_reply_is_constrained_to_two_ids_and_two_lists_of_whole_criteria():
     schema = AS_RUBRICS_ARE_RETURNED["schema"]
     assert sorted(schema["required"]) == ["ai_agent", "segment_id", "session_id", "user_agent"]
     item = schema["properties"]["ai_agent"]["items"]
-    assert sorted(item["required"]) == ["category", "id", "match_criteria", "title", "weight"]
+    assert sorted(item["required"]) == ["category", "id", "match_criteria", "title", "weight", "when"]
     assert schema["additionalProperties"] is False and item["additionalProperties"] is False
 
 

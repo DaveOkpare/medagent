@@ -8,7 +8,7 @@ written out and priced with no key and no network.
 """
 
 import json
-from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
 
 from briefs.batch_messages import A_BATCH_CACHE, price_requests
 from clinical.patient_state import THE_PATIENT_STATE
@@ -16,11 +16,11 @@ from data.corpus_files import DATA_DIR, read
 from data.segment_details import as_a_details_id
 from jobs.common.prompt_utils import split_system_user
 from jobs.segment_details.build_batch_input import COHORTS
-from jobs.segment_details.context import Occasion, media_block, presentation_axes, visit_age_days
+from jobs.segment_details.context import media_block, occasion_of, presentation_axes
 from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, PARAGRAPH_LABELS, paragraphs_in
 from prompts.segment_rubric_prompt import SEGMENT_RUBRIC_PROMPT
 from segment_rubrics import context
-from segment_rubrics.counts import counts_sentence
+from segment_rubrics.counts import Phase, counts_sentence, pass_sentence
 
 MODEL = "claude-opus-5-5"
 AN_EFFORT = "medium"
@@ -30,11 +30,13 @@ MAX_OUTPUT_TOKENS = 32000
 EXPECTED_OUTPUT_TOKENS_A_RUBRIC = 10000
 CUSTOM_ID_PREFIX = "segmentrubrics"
 CUSTOM_ID_PARTS = 5
+# A stage's request carries the stage's name as a sixth part.
+CUSTOM_ID_PARTS_WITH_A_STAGE = 6
 _CRITERION: Dict[str, Any] = {
     "type": "object",
-    "properties": {name: {"type": "string"} for name in ("id", "title", "category", "match_criteria")}
+    "properties": {name: {"type": "string"} for name in ("id", "title", "category", "match_criteria", "when")}
                   | {"weight": {"type": "integer"}},
-    "required": ["id", "title", "category", "match_criteria", "weight"],
+    "required": ["id", "title", "category", "match_criteria", "weight", "when"],
     "additionalProperties": False}
 AS_RUBRICS_ARE_RETURNED: Dict[str, Any] = {
     "type": "json_schema",
@@ -46,9 +48,9 @@ AS_RUBRICS_ARE_RETURNED: Dict[str, Any] = {
                "additionalProperties": False}}
 
 
-def custom_id(cohort: str, mrn: str, session_id: str, segment_id: str) -> str:
-    """The id that names exactly which segment an answer belongs to."""
-    return f"{CUSTOM_ID_PREFIX}::{cohort}::{mrn}::{session_id}::{segment_id}"
+def custom_id(cohort: str, mrn: str, session_id: str, segment_id: str, stage: str = "") -> str:
+    """The id that names exactly which segment, and which stage of it, an answer belongs to."""
+    return f"{CUSTOM_ID_PREFIX}::{cohort}::{mrn}::{session_id}::{segment_id}" + (f"::{stage}" if stage else "")
 
 
 def parse_custom_id(value: str) -> Tuple[str, str, str, str]:
@@ -58,10 +60,16 @@ def parse_custom_id(value: str) -> Tuple[str, str, str, str]:
         ValueError: If the id is not one this stage wrote.
     """
     parts = value.split("::")
-    if len(parts) != CUSTOM_ID_PARTS or parts[0] != CUSTOM_ID_PREFIX:
+    if len(parts) not in (CUSTOM_ID_PARTS, CUSTOM_ID_PARTS_WITH_A_STAGE) or parts[0] != CUSTOM_ID_PREFIX:
         msg = f"Not a segment-rubrics custom_id: {value!r}"
         raise ValueError(msg)
     return parts[1], parts[2], parts[3], parts[4]
+
+
+def stage_of(identifier: str) -> str:
+    """The stage a custom id names, or an empty string for a request that covers the whole segment."""
+    parts = identifier.split("::")
+    return parts[5] if len(parts) == CUSTOM_ID_PARTS_WITH_A_STAGE else ""
 
 
 FULL_LIBRARY, SAMPLED_LIBRARY = "full", "sample"
@@ -96,16 +104,17 @@ def has_a_rewritten_brief(segment: Dict[str, Any]) -> bool:
             and set(paragraphs_in(segment.get("details") or "")) == set(PARAGRAPH_LABELS))
 
 
-def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, Any], themes: Dict[str, Any]) -> str:
+def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, Any], themes: Dict[str, Any],
+                  phase: Optional[Phase] = None) -> str:
     """One segment's user half, from the segment and what surrounds it (`record`, `patient`, `plan_items`, `photos`)."""
     return user_template.format(
         session_id=who["session_id"], segment_id=segment["segment_id"],
         segment_facts=context.segment_facts(segment),
-        counts=counts_sentence(),
+        counts=pass_sentence(phase, segment["estimated_turns"]) if phase else counts_sentence(),
         brief_fields=context.brief_fields(segment["details"]),
         encounter_summary=context.encounter_summary(segment, who["plan_items"]),
         photo=media_block(segment, who["photos"]),
-        presentation=presentation_axes(segment, who["patient"], Occasion(who["session_id"], who["visit_age_days"])),
+        presentation=presentation_axes(segment, who["patient"], who["occasion"]),
         guidance=context.guidance(segment),
         escalation_and_booking=context.escalation_and_booking(segment),
         carried_forward=context.carried_forward(segment, who["record"]),
@@ -113,7 +122,8 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
 
 
 def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[str, str]] = None,
-                  model: str = MODEL, library: str = FULL_LIBRARY) -> Iterator[Dict[str, Any]]:
+                  model: str = MODEL, library: str = FULL_LIBRARY,
+                  phases: Sequence[Optional[Phase]] = (None,)) -> Iterator[Dict[str, Any]]:
     """One batch request per segment with a rewritten brief, across both cohorts.
 
     Args:
@@ -123,6 +133,7 @@ def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[
             `None` reads the briefs the corpus holds.
         model: The model that writes the rubrics.
         library: `full` or `sample`, as `the_system_prompt` takes it.
+        phases: The stages to write a request for; the default `(None,)` is one request for the whole segment.
 
     Yields:
         Each request: a `custom_id` and the `params` of a non-streaming message.
@@ -147,12 +158,14 @@ def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[
                         continue
                     who = {"record": record, "patient": patient, "plan_items": plan_items,
                            "photos": media.get(mrn, []), "session_id": session["session_id"],
-                           "visit_age_days": visit_age_days(segment, session["date_offset"], plan_items)}
-                    yield {"custom_id": custom_id(cohort, mrn, session["session_id"], segment["segment_id"]),
-                           "params": {"model": model, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
-                                      "output_config": {"effort": AN_EFFORT, "format": AS_RUBRICS_ARE_RETURNED},
-                                      "messages": [{"role": "user", "content": _user_message(
-                                          user_template, written, who, themes)}]}}
+                           "occasion": occasion_of(segment, session, plan_items)}
+                    for phase in phases:
+                        yield {"custom_id": custom_id(cohort, mrn, session["session_id"], segment["segment_id"],
+                                                      phase.name if phase else ""),
+                               "params": {"model": model, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
+                                          "output_config": {"effort": AN_EFFORT, "format": AS_RUBRICS_ARE_RETURNED},
+                                          "messages": [{"role": "user", "content": _user_message(
+                                              user_template, written, who, themes, phase)}]}}
 
 
 def _with_its_brief(segment: Dict[str, Any], address: str, staged: Optional[Mapping[str, str]]) -> Optional[Dict[str, Any]]:

@@ -29,7 +29,7 @@ import sys
 from datetime import datetime, timezone
 from itertools import islice
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Mapping
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -40,6 +40,7 @@ from data.corpus_files import read, write
 from segment_rubrics import DATA_DIR
 from segment_rubrics.batch_messages import (
     MODEL, address_of, every_request, parse_custom_id, request_json, what_a_run_would_cost)
+from segment_rubrics.counts import COUNTS
 from segment_rubrics.validate import check_reply
 
 RUNS_DIR = DATA_DIR / "segment_rubric_runs"
@@ -93,7 +94,8 @@ def what_a_reply_holds(result: Any, segments: Dict[str, Dict[str, Any]]
     return what_a_reply_says(result.custom_id, reply, why, segments)
 
 
-def what_a_reply_says(identifier: str, reply: Optional[Dict[str, Any]], why: str, segments: Dict[str, Dict[str, Any]]
+def what_a_reply_says(identifier: str, reply: Optional[Dict[str, Any]], why: str, segments: Dict[str, Dict[str, Any]],
+                      counts: Mapping[str, Tuple[int, int]] = COUNTS, whole_segment: bool = True
                       ) -> Tuple[str, Optional[Dict[str, Any]], List[str], List[str]]:
     """A reply's JSON object checked against the segment its `custom_id` names, from whichever provider wrote it.
 
@@ -102,6 +104,8 @@ def what_a_reply_says(identifier: str, reply: Optional[Dict[str, Any]], why: str
         reply: The JSON object the model returned, or `None` when there is none.
         why: The reason there is none.
         segments: What `briefs.run.the_segments_read` returned.
+        counts: The (least, most) each side's list was asked for.
+        whole_segment: Whether the reply is the segment's whole rubric, or one stage of it.
 
     Returns:
         The address, the usable rubrics (`None` when the reply is rejected), the reasons it is rejected, and the
@@ -114,7 +118,7 @@ def what_a_reply_says(identifier: str, reply: Optional[Dict[str, Any]], why: str
         return address, None, ["no such segment in this cohort"], []
     if reply is None:
         return address, None, [why], []
-    checked = check_reply(reply, segment, session_id)
+    checked = check_reply(reply, segment, session_id, counts, whole_segment)
     if isinstance(reply, dict) and reply.get("segment_id") != segment_id:
         # The custom_id names the segment, so a reply that names another is stored under the right one and noted.
         checked.warnings.append(f"the reply names the segment {reply.get('segment_id')!r}, not {segment_id!r}")

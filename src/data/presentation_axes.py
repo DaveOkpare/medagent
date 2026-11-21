@@ -20,8 +20,9 @@ gives the same conversation back rather than a fresh roll of the dice.
 
 import hashlib
 import re
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Dict, Optional, Sequence, Tuple
+from typing import Any, Dict, Optional, Sequence, Tuple, Callable
 
 
 def stable_choice(options: Sequence[str], axis: str, *keys: str) -> str:
@@ -513,50 +514,98 @@ def prompted_today(patient: Dict[str, Any], *keys: str) -> str:
     return stable_choice(prompts_open_to(patient), "prompt, drawn again", *keys)
 
 
-# Why somebody opens a conversation about a visit that is months or years old. A visit asked about within
-# weeks needs no reason; one from long ago does, and the reason is something that happened to them since.
-WHAT_REOPENS_AN_OLD_VISIT: Tuple[str, ...] = (
-    "a new clinic or health worker has asked for their history and they do not remember what was found",
-    "they were clearing the house and found the old clinic book or receipt",
-    "the same trouble has come back and they want to know whether it is the same thing",
-    "a relative has just been diagnosed with the same illness",
-    "a pharmacist or another health worker said something about it that did not match what they remember",
-    "a referral or follow-up appointment is coming up and they want to understand the background",
-    "the medicine from that visit is long finished and they are wondering whether it was meant to be longer",
-    "a test elsewhere gave a result that seems to disagree with what they were told then",
-    "someone close to them is about to start the same treatment and asked what it was like",
-    "they are planning something, such as a pregnancy or a long journey, and want to know whether that old illness matters",
+@dataclass(frozen=True)
+class VisitFacts:
+    """What the old visit and its segment hold, which a reason for asking about it must not contradict.
+
+    Attributes:
+        medication: The visit ordered a medicine.
+        finite_course: The medicine was a course that ends, not a long-term one.
+        lab: The visit recorded a test result.
+        admission: The visit was an admission or an emergency attendance.
+        follow_up: The visit planned a referral, a follow-up or a review.
+        acts_on_something: The segment ends in an action, so a new problem can be raised in it; an information-only
+            segment cannot hold one.
+        communicable_or_familial: The condition is one a relative can also have.
+        palliative: The segment is about end-of-life care.
+    """
+
+    medication: bool = False
+    finite_course: bool = False
+    lab: bool = False
+    admission: bool = False
+    follow_up: bool = False
+    acts_on_something: bool = False
+    communicable_or_familial: bool = False
+    palliative: bool = False
+
+
+# Why somebody opens a conversation about a visit that is months or years old. A visit asked about within weeks
+# needs no reason; one from long ago does, and the reason is something that happened to them since. Each reason
+# lists the facts it needs, so it is never offered for a segment whose visit or outcome it would contradict.
+_REASONS: Tuple[Tuple[str, Callable[[VisitFacts], bool]], ...] = (
+    ("a new clinic or health worker has asked for their history and they do not remember what was found", lambda f: True),
+    ("they were clearing the house and found the old clinic book or receipt", lambda f: True),
+    ("they have forgotten part of what the doctor planned and want to check they have it right", lambda f: True),
+    ("a pharmacist or another health worker said something about it that did not match what they remember", lambda f: True),
+    ("they want the particular details of that visit, such as the dates, the findings and what was done",
+     lambda f: True),
+    ("the same trouble has come back and they want to know whether it is the same thing",
+     lambda f: f.acts_on_something and not f.palliative),
+    ("a relative has just been diagnosed with the same illness", lambda f: f.communicable_or_familial),
+    ("a referral or follow-up appointment is coming up and they want to understand the background",
+     lambda f: f.follow_up),
+    ("the medicine from that visit is long finished and they are wondering whether it was meant to be longer",
+     lambda f: f.medication and f.finite_course),
+    ("someone close to them is about to start the same treatment and asked what it was like",
+     lambda f: f.medication),
+    ("a test elsewhere gave a result that seems to disagree with what they were told then", lambda f: f.lab),
+    ("they want to understand what happened during that admission, now that they are well enough to ask",
+     lambda f: f.admission),
+    ("they are planning something, such as a long journey, and want to know whether that old illness matters",
+     lambda f: not f.palliative),
 )
 _NEEDS_INSURANCE = ("an insurer, an employer or a school has asked for a form that names the diagnosis",)
 _NEEDS_WORKING_AGE = ("a new job or a work medical wants the diagnosis on paper",)
 _NEEDS_CHILDBEARING_AGE = ("they are expecting a baby and want to know whether that old illness matters now",)
+WHAT_REOPENS_AN_OLD_VISIT: Tuple[str, ...] = tuple(text for text, _fits in _REASONS)
 _SCHOOL_AGE_LIMIT = 19
 _WORKING_AGE = (18, 65)
 _CHILDBEARING_AGE = (15, 45)
+# How many reasons that fit are offered, so the brief's writer can take the one that sits best with the rest.
+REASONS_OFFERED = 2
 
 
-def what_reopens_an_old_visit(patient: Dict[str, Any], *keys: str) -> str:
-    """Why this patient is asking, now, about a visit that is long past.
+def what_reopens_an_old_visit(patient: Dict[str, Any], facts: VisitFacts, *keys: str) -> str:
+    """Why this patient is asking, now, about a visit that is long past, among the reasons that fit.
 
-    The pool is widened by what the patient's own life allows: a form for an insured patient, a new job for a
-    working-age one, a pregnancy for a woman who could be pregnant.
+    The pool is narrowed to what the visit and the segment hold (no medicine to have run out, no new problem in
+    a segment that only explains) and widened by what the patient's own life allows: a form for an insured patient,
+    a new job for a working-age one, a pregnancy for a woman who could be pregnant.
 
     Args:
         patient: One `PatientBiodata` record.
+        facts: What the visit and its segment hold.
         keys: Identifies the segment.
 
     Returns:
-        One sentence fragment, completing "what has brought it back up now is that ...".
+        Up to `REASONS_OFFERED` sentence fragments joined by "; or ", each completing "what has brought it back up
+        now is that ...".
     """
     age = float(patient.get("age", 0))
-    options = list(WHAT_REOPENS_AN_OLD_VISIT)
+    options = [text for text, fits in _REASONS if fits(facts)]
     if patient.get("has_insurance") or age <= _SCHOOL_AGE_LIMIT:
         options += _NEEDS_INSURANCE
-    if _WORKING_AGE[0] <= age <= _WORKING_AGE[1]:
+    if _WORKING_AGE[0] <= age <= _WORKING_AGE[1] and not facts.palliative:
         options += _NEEDS_WORKING_AGE
-    if patient.get("sex") == "F" and _CHILDBEARING_AGE[0] <= age <= _CHILDBEARING_AGE[1]:
+    if patient.get("sex") == "F" and _CHILDBEARING_AGE[0] <= age <= _CHILDBEARING_AGE[1] and not facts.palliative:
         options += _NEEDS_CHILDBEARING_AGE
-    return stable_choice(tuple(options), "what reopens an old visit", *keys)
+    chosen: list = []
+    for number in range(REASONS_OFFERED):
+        left = [one for one in options if one not in chosen]
+        if left:
+            chosen.append(stable_choice(tuple(left), f"what reopens an old visit {number}", *keys))
+    return "; or ".join(chosen)
 
 
 _TRIED_BY_TRADITIONAL_USE: Dict[str, Tuple[str, ...]] = {

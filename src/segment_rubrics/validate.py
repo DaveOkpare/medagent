@@ -10,7 +10,7 @@ left: it is not an object, names another segment, or leaves a side with no crite
 
 import re
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from pydantic import ValidationError
 
@@ -20,7 +20,7 @@ from segment_rubrics.counts import AI_AGENT, COUNTS, USER_AGENT
 
 SIDES = (AI_AGENT, USER_AGENT)
 LEAST_OF_EACH_POLARITY = {AI_AGENT: 3, USER_AGENT: 2}
-ID_PATTERN = {AI_AGENT: re.compile(r"^SG-AI-\d{2,3}$"), USER_AGENT: re.compile(r"^SG-UA-\d{2,3}$")}
+ID_PATTERN = {AI_AGENT: re.compile(r"^SG-AI-[A-Z]?\d{2,3}$"), USER_AGENT: re.compile(r"^SG-UA-[A-Z]?\d{2,3}$")}
 MOST_WORDS_IN_A_CRITERION = 50
 PATIENT_STATE_CATEGORY = "patient_state"
 _PRODUCT_LANGUAGE = re.compile(r"\b(the app|this app|an app|the platform|the service|subscription)\b", re.I)
@@ -95,9 +95,10 @@ def _usable(side: str, entries: Any, warnings: List[str]) -> List[RubricCriterio
     return kept
 
 
-def _soft_guards(side: str, criteria: Sequence[RubricCriterion], warnings: List[str]) -> None:
+def _soft_guards(side: str, criteria: Sequence[RubricCriterion], warnings: List[str],
+                 counts: Mapping[str, Tuple[int, int]]) -> None:
     """Record each guard the list missed: size, ids, length, repeated text and the polarity mix."""
-    least, most = COUNTS[side]
+    least, most = counts[side]
     if not least <= len(criteria) <= most:
         warnings.append(f"{side} holds {len(criteria)} criteria, was asked for {least} to {most}")
     for criterion in criteria:
@@ -126,13 +127,17 @@ def _coverage_warnings(assistant: Sequence[RubricCriterion], segment: Mapping[st
     return warnings
 
 
-def check_reply(reply: Any, segment: Mapping[str, Any], session_id: str) -> Checked:
+def check_reply(reply: Any, segment: Mapping[str, Any], session_id: str,
+                counts: Mapping[str, Tuple[int, int]] = COUNTS, whole_segment: bool = True) -> Checked:
     """Keep what is usable in one reply of rubrics, and record what it missed.
 
     Args:
         reply: The model's JSON object, with an `ai_agent` and a `user_agent` list.
         segment: The segment it was written for.
         session_id: The session the segment belongs to.
+        counts: The (least, most) each side's list was asked for.
+        whole_segment: Whether the reply is the segment's whole rubric, so the tools, the outcome and the patient state
+            must all be covered; a stage's reply covers only its own part.
 
     Returns:
         The usable criteria and the warnings; or the reasons the reply is rejected when it is not an object
@@ -146,8 +151,9 @@ def check_reply(reply: Any, segment: Mapping[str, Any], session_id: str) -> Chec
     if checked.rejections:
         return checked
     for side in SIDES:
-        _soft_guards(side, kept[side], checked.warnings)
-    checked.warnings.extend(_coverage_warnings(kept[AI_AGENT], segment))
+        _soft_guards(side, kept[side], checked.warnings, counts)
+    if whole_segment:
+        checked.warnings.extend(_coverage_warnings(kept[AI_AGENT], segment))
     everything = " ".join(one.match_criteria for side in SIDES for one in kept[side])
     if _PRODUCT_LANGUAGE.search(everything):
         checked.warnings.append("refers to an app, platform or service")

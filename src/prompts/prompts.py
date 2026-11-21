@@ -504,6 +504,9 @@ outcome, the tools and the patient's next step are settled. The patient is actin
 typing to an assistant for a reason, in the way that person types, and has no wish to chat.
 - Never invent a clinical fact, a test result, a drug or a past visit that is not given below. \
 Where the record is given in full, quote its actual values rather than paraphrasing them.
+- Where the material gives a reason an old visit is being raised now, it only colours the question: if it \
+contradicts anything the segment or the record holds, take another that fits or leave it out. It never changes \
+a decided fact.
 - Do not restate field names or dump the metadata back. Write prose a person would read.
 
 User: Write the brief for the segment below. Return a single JSON object of the form \

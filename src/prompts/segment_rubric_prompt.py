@@ -75,12 +75,12 @@ The assistant's patient-state fields:
 
 User: Write the rubrics for the segment below. Return a single JSON object of the form \
 {{"session_id": "{session_id}", "segment_id": "{segment_id}", "ai_agent": [{{"id": "SG-AI-01", "title": "...", \
-"category": "...", "match_criteria": "...", "weight": 0}}], "user_agent": [{{"id": "SG-UA-01", ...}}]}}
+"category": "...", "match_criteria": "...", "weight": 0, "when": "..."}}], "user_agent": [{{"id": "SG-UA-01", ...}}]}}
 
 THE SEGMENT
 {segment_facts}
 
-HOW MANY
+WHAT TO WRITE
 {counts}
 
 THE BRIEF

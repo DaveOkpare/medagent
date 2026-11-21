@@ -16,8 +16,9 @@ conversation happens, nobody knows what gets discussed next.
 """
 
 import json
+import re
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 # How many guidance passages a brief is written against.
 GUIDANCE_PASSAGES = 4
@@ -30,6 +31,7 @@ from data.knowledge_base_store import search
 from schema.tools import _TASK_SPECS, AbstractTask
 from data.presentation_axes import (
     COST_OF_IT,
+    VisitFacts,
     what_reopens_an_old_visit,
     how_they_ask,
     prompted_today,
@@ -436,14 +438,17 @@ class Occasion:
     Attributes:
         session_id: The session the segment belongs to.
         visit_age_days: How old the oldest visit the segment is grounded in was on the day of the chat, or `None`.
+        visit: That visit's timeline entry, which a reason for asking about it must not contradict.
     """
 
     session_id: str
     visit_age_days: Optional[int] = None
+    visit: Optional[Dict[str, Any]] = None
 
 
-def visit_age_days(segment: Dict[str, Any], session_date_offset: str, plan_items: Dict[int, Dict[str, Any]]) -> Optional[int]:
-    """How old the oldest visit a segment is grounded in was on the day of the chat.
+def oldest_visit(segment: Dict[str, Any], session_date_offset: str,
+                 plan_items: Dict[int, Dict[str, Any]]) -> Optional[Tuple[int, Dict[str, Any]]]:
+    """The oldest visit a segment is grounded in, and how old it was on the day of the chat.
 
     Args:
         segment: The segment.
@@ -451,15 +456,46 @@ def visit_age_days(segment: Dict[str, Any], session_date_offset: str, plan_items
         plan_items: The patient's timeline entries by event index.
 
     Returns:
-        The age in days, or `None` when the segment links no visit or a date cannot be read.
+        The age in days and the visit's timeline entry, or `None` when the segment links no visit or a date
+        cannot be read.
     """
     session_days_ago = parse_date_offset_days_ago(session_date_offset)
-    ages = []
+    found = []
     for index in segment.get("linked_emr_event_indices") or []:
-        event_days_ago = parse_date_offset_days_ago((plan_items.get(index) or {}).get("planned_date_offset", ""))
+        item = plan_items.get(index) or {}
+        event_days_ago = parse_date_offset_days_ago(item.get("planned_date_offset", ""))
         if session_days_ago is not None and event_days_ago is not None:
-            ages.append(event_days_ago - session_days_ago)
-    return max(ages) if ages else None
+            found.append((event_days_ago - session_days_ago, item))
+    return max(found, key=lambda one: one[0]) if found else None
+
+
+def occasion_of(segment: Dict[str, Any], session: Dict[str, Any], plan_items: Dict[int, Dict[str, Any]]) -> Occasion:
+    """The occasion a segment's conversation happens on, with the oldest visit it stands on."""
+    found = oldest_visit(segment, session["date_offset"], plan_items)
+    return Occasion(session["session_id"], found[0] if found else None, found[1] if found else None)
+
+
+_INFORMATION_ONLY = ("INFORMATION_PROVIDED_NO_ACTION", "EMR_DETAIL_CLARIFIED")
+_ADMITTED_SETTINGS = ("Inpatient", "ICU", "Emergency")
+_FOLLOW_UP_WORDS = re.compile(r"refer|follow[- ]?up|review|appointment|return to", re.I)
+_FAMILIAL_CATEGORIES = ("Communicable", "Epidemic", "Chronic Disease", "Maternal")
+_PALLIATIVE_CATEGORY = "Palliative"
+
+
+def visit_facts(segment: Dict[str, Any], visit: Optional[Dict[str, Any]]) -> VisitFacts:
+    """What an old visit and its segment hold, read from the timeline entry and the segment's decided fields."""
+    item = visit or {}
+    highlights = item.get("key_highlights") or {}
+    text = f"{item.get('encounter_summary', '')} {' '.join(highlights.get('note_highlights') or [])}"
+    return VisitFacts(
+        medication=bool(highlights.get("medication_highlights")),
+        finite_course=not str(item.get("acuity", "")).startswith("Chronic - Stable"),
+        lab=bool(highlights.get("lab_highlights")),
+        admission=any(word in str(item.get("care_setting", "")) for word in _ADMITTED_SETTINGS),
+        follow_up=bool(_FOLLOW_UP_WORDS.search(text)),
+        acts_on_something=segment.get("expected_outcome") not in _INFORMATION_ONLY,
+        communicable_or_familial=any(word in str(segment.get("category", "")) for word in _FAMILIAL_CATEGORIES),
+        palliative=_PALLIATIVE_CATEGORY in str(segment.get("category", "")))
 
 
 def how_old_a_visit_reads(days: int) -> str:
@@ -495,7 +531,8 @@ def presentation_axes(segment: Dict[str, Any], patient: Dict[str, Any], occasion
         axes.append(f"- Whose voice is behind it: {whose_voice(patient, *keys)}")
     if segment["discussion_type"] not in PRESENTING_TYPES and (occasion.visit_age_days or 0) > OLD_VISIT_DAYS:
         axes.append(f"- The visit was about {how_old_a_visit_reads(occasion.visit_age_days)} before this chat, "
-                    f"which needs a reason. What has brought it back up now: {what_reopens_an_old_visit(patient, *keys)}")
+                    f"which needs a reason, one that agrees with everything above and changes none of it. What has "
+                    f"brought it back up now: {what_reopens_an_old_visit(patient, visit_facts(segment, occasion.visit), *keys)}")
     else:
         axes.append(f"- Why they raised it today: {prompted_today(patient, *keys)}")
     return "\n".join(axes)
