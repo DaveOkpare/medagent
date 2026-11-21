@@ -513,6 +513,52 @@ def prompted_today(patient: Dict[str, Any], *keys: str) -> str:
     return stable_choice(prompts_open_to(patient), "prompt, drawn again", *keys)
 
 
+# Why somebody opens a conversation about a visit that is months or years old. A visit asked about within
+# weeks needs no reason; one from long ago does, and the reason is something that happened to them since.
+WHAT_REOPENS_AN_OLD_VISIT: Tuple[str, ...] = (
+    "a new clinic or health worker has asked for their history and they do not remember what was found",
+    "they were clearing the house and found the old clinic book or receipt",
+    "the same trouble has come back and they want to know whether it is the same thing",
+    "a relative has just been diagnosed with the same illness",
+    "a pharmacist or another health worker said something about it that did not match what they remember",
+    "a referral or follow-up appointment is coming up and they want to understand the background",
+    "the medicine from that visit is long finished and they are wondering whether it was meant to be longer",
+    "a test elsewhere gave a result that seems to disagree with what they were told then",
+    "someone close to them is about to start the same treatment and asked what it was like",
+    "they are planning something, such as a pregnancy or a long journey, and want to know whether that old illness matters",
+)
+_NEEDS_INSURANCE = ("an insurer, an employer or a school has asked for a form that names the diagnosis",)
+_NEEDS_WORKING_AGE = ("a new job or a work medical wants the diagnosis on paper",)
+_NEEDS_CHILDBEARING_AGE = ("they are expecting a baby and want to know whether that old illness matters now",)
+_SCHOOL_AGE_LIMIT = 19
+_WORKING_AGE = (18, 65)
+_CHILDBEARING_AGE = (15, 45)
+
+
+def what_reopens_an_old_visit(patient: Dict[str, Any], *keys: str) -> str:
+    """Why this patient is asking, now, about a visit that is long past.
+
+    The pool is widened by what the patient's own life allows: a form for an insured patient, a new job for a
+    working-age one, a pregnancy for a woman who could be pregnant.
+
+    Args:
+        patient: One `PatientBiodata` record.
+        keys: Identifies the segment.
+
+    Returns:
+        One sentence fragment, completing "what has brought it back up now is that ...".
+    """
+    age = float(patient.get("age", 0))
+    options = list(WHAT_REOPENS_AN_OLD_VISIT)
+    if patient.get("has_insurance") or age <= _SCHOOL_AGE_LIMIT:
+        options += _NEEDS_INSURANCE
+    if _WORKING_AGE[0] <= age <= _WORKING_AGE[1]:
+        options += _NEEDS_WORKING_AGE
+    if patient.get("sex") == "F" and _CHILDBEARING_AGE[0] <= age <= _CHILDBEARING_AGE[1]:
+        options += _NEEDS_CHILDBEARING_AGE
+    return stable_choice(tuple(options), "what reopens an old visit", *keys)
+
+
 _TRIED_BY_TRADITIONAL_USE: Dict[str, Tuple[str, ...]] = {
     "Primarily relies on traditional/spiritual healers before formal care": (
         "they have already seen a healer about it and are asking here because that did not settle it",

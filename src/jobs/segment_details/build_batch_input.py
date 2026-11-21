@@ -31,6 +31,7 @@ from jobs.segment_details.context import (
     escalation_block,
     guidance_block,
     media_block,
+    Occasion,
     patient_block,
     patient_state_block,
     preceding_segment_block,
@@ -38,6 +39,7 @@ from jobs.segment_details.context import (
     segment_block,
     session_block,
     tools_block,
+    visit_age_days,
 )
 from prompts.prompts import SEGMENT_DETAILS_PROMPT
 
@@ -127,7 +129,8 @@ def segment_prompts(cohort: str, patients_file: str, emr_file: str, seeds_file: 
                     escalation_block=escalation_block(segment),
                     booking_block=booking_block(segment),
                     media_block=media_block(segment, photos),
-                    presentation_axes=presentation_axes(segment, patient, session["session_id"]),
+                    presentation_axes=presentation_axes(segment, patient, Occasion(
+                        session["session_id"], visit_age_days(segment, session["date_offset"], plan_items))),
                 )
                 yield identifier, prompt
 

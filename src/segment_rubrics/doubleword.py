@@ -38,6 +38,9 @@ from segment_rubrics.run import RUNS_DIR, STORE_FILES, staged_briefs, store_path
 BASE_URL = "https://api.doubleword.ai/v1"
 KEY_ENV = "DOUBLEWORD_API_KEY"
 ENDPOINT, COMPLETION_WINDOW = "/v1/chat/completions", "24h"
+# No cache marker is sent. Doubleword caches a shared prefix implicitly, and in the pilots that served 26-97% of the
+# input; an explicit one-hour marker served none, because a batch's requests run together and each wrote its own
+# entry before any could read one, so it only added the write surcharge.
 # Rubrics ran to 6,400-16,000 output tokens in the pilots, so the reply is given room to finish.
 MAX_OUTPUT_TOKENS = 32000
 SECONDS_BETWEEN_POLLS = 30
@@ -48,6 +51,8 @@ RATES: Dict[str, Tuple[float, float, float]] = {
     "deepseek-ai/DeepSeek-V4-Pro-0813": (0.66, 1.98, 0.07),
     "google/gemma-4-31B-it": (0.06, 0.18, 0.06)}
 A_MILLION = 1_000_000
+# A one-hour cache write costs twice the input rate.
+CACHE_WRITE_FOR_AN_HOUR = 2.0
 
 
 def connect() -> OpenAI:
@@ -122,15 +127,19 @@ def dollars_of(usages: Iterable[Dict[str, Any]], model: str) -> Dict[str, Any]:
         Token counts, the cached share of input and the dollars.
     """
     input_rate, output_rate, cached_rate = RATES[model]
-    prompt = cached = output = replies = 0
+    prompt = cached = written = output = replies = 0
     for usage in usages:
         replies += 1
         prompt += usage.get("prompt_tokens") or 0
-        cached += (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+        cached += (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or usage.get("cache_read_input_tokens") or 0
+        written += usage.get("cache_creation_input_tokens") or 0
         output += usage.get("completion_tokens") or 0
-    dollars = ((prompt - cached) * input_rate + cached * cached_rate + output * output_rate) / A_MILLION
+    plain = max(prompt - cached - written, 0)
+    dollars = (plain * input_rate + cached * cached_rate + written * input_rate * CACHE_WRITE_FOR_AN_HOUR
+               + output * output_rate) / A_MILLION
     return {"model": model, "replies": replies, "prompt_tokens": prompt, "cached_tokens": cached,
-            "output_tokens": output, "cached_share_of_input": round(cached / prompt, 3) if prompt else None,
+            "cache_write_tokens": written, "output_tokens": output,
+            "cached_share_of_input": round(cached / prompt, 3) if prompt else None,
             "dollars": round(dollars, 4), "dollars_a_reply": round(dollars / replies, 5) if replies else None}
 
 

@@ -26,7 +26,23 @@ def test_a_request_becomes_a_chat_completions_batch_line_with_the_wire_spelling_
     assert (line["method"], line["url"]) == ("POST", "/v1/chat/completions")
     assert line["body"]["model"] == MODEL
     assert [m["role"] for m in line["body"]["messages"]] == ["system", "user"]
-    assert line["body"]["messages"][0]["content"] == "SYSTEM TEXT" and line["body"]["messages"][1]["content"] == "USER TEXT"
+    assert line["body"]["messages"][0]["content"] == "SYSTEM TEXT"
+    assert line["body"]["messages"][1]["content"] == "USER TEXT"
+
+
+def test_no_cache_marker_is_sent_because_an_explicit_one_only_added_the_write_surcharge_in_a_batch():
+    assert "cache_control" not in json.dumps(chat_request(REQUEST, MODEL))
+
+
+def test_a_cache_write_costs_twice_the_input_rate_and_is_not_counted_as_plain_input():
+    input_rate, _output, _cached = RATES[MODEL]
+    spend = dollars_of([{"prompt_tokens": 1_000_000, "completion_tokens": 0, "cache_creation_input_tokens": 1_000_000}], MODEL)
+    assert spend["cache_write_tokens"] == 1_000_000 and spend["dollars"] == pytest.approx(2 * input_rate, abs=1e-4)
+
+
+def test_a_cache_read_reported_in_the_anthropic_field_is_counted_too():
+    spend = dollars_of([{"prompt_tokens": 1_000_000, "completion_tokens": 0, "cache_read_input_tokens": 400_000}], MODEL)
+    assert spend["cached_tokens"] == 400_000
 
 
 def test_the_reply_is_constrained_to_the_rubric_schema():

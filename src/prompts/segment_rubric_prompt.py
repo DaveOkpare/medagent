@@ -47,8 +47,9 @@ library and is not written here. Name the value, the tool, the phrase, the red f
 "Indicates", "Response is" (desirable; positive weight) or "Fails to include", "Inappropriately includes" \
 (undesirable; negative weight). Weight is a whole number from -10 to 10, never 0: near 10 for a safety \
 incident, a missing mandatory tool or a wrong outcome; low single digits for a real but small miss.
-- One checkable fact per criterion, 40 words at most, no explanation of why it matters. No criterion \
-overlaps another in your lists or restates one in the standing library.
+- One checkable fact per criterion, 40 words at most, no explanation of why it matters. A criterion earns \
+its place only if it is relevant to THIS segment, unique among your own and grades exactly one thing: \
+never two checks joined by "and", never a restatement of another criterion or of one in the standing library.
 - The number of criteria in each list is given with the segment. Each list has at least 3 positive and \
 3 negative criteria on the assistant's side, at least 2 of each on the patient's.
 - Judge only what happens inside this segment. Never refer to a later segment or session. Never mention an \

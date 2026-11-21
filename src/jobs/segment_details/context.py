@@ -16,18 +16,21 @@ conversation happens, nobody knows what gets discussed next.
 """
 
 import json
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence
 
 # How many guidance passages a brief is written against.
 GUIDANCE_PASSAGES = 4
 
 from data.encounter_clinical_library import has_template, template_for
+from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.appointment_negotiation import SCENARIO_SITUATION, patient_playbook
 from clinical.patient_state import THE_PATIENT_STATE
 from data.knowledge_base_store import search
 from schema.tools import _TASK_SPECS, AbstractTask
 from data.presentation_axes import (
     COST_OF_IT,
+    what_reopens_an_old_visit,
     how_they_ask,
     prompted_today,
     testing_stance,
@@ -421,8 +424,57 @@ BOOKING_REFUSALS = """What SCHEDULE_APPOINTMENT refuses, and what the assistant 
   patient a booking was made."""
 
 
-def presentation_axes(segment: Dict[str, Any], patient: Dict[str, Any], session_id: str) -> str:
+# A visit older than this needs a reason to be asked about now; a recent one does not.
+OLD_VISIT_DAYS = 90
+DAYS_IN_A_MONTH = 30
+
+
+@dataclass(frozen=True)
+class Occasion:
+    """When a conversation happens, as far as the question it asks is concerned.
+
+    Attributes:
+        session_id: The session the segment belongs to.
+        visit_age_days: How old the oldest visit the segment is grounded in was on the day of the chat, or `None`.
+    """
+
+    session_id: str
+    visit_age_days: Optional[int] = None
+
+
+def visit_age_days(segment: Dict[str, Any], session_date_offset: str, plan_items: Dict[int, Dict[str, Any]]) -> Optional[int]:
+    """How old the oldest visit a segment is grounded in was on the day of the chat.
+
+    Args:
+        segment: The segment.
+        session_date_offset: The session's `date_offset`.
+        plan_items: The patient's timeline entries by event index.
+
+    Returns:
+        The age in days, or `None` when the segment links no visit or a date cannot be read.
+    """
+    session_days_ago = parse_date_offset_days_ago(session_date_offset)
+    ages = []
+    for index in segment.get("linked_emr_event_indices") or []:
+        event_days_ago = parse_date_offset_days_ago((plan_items.get(index) or {}).get("planned_date_offset", ""))
+        if session_days_ago is not None and event_days_ago is not None:
+            ages.append(event_days_ago - session_days_ago)
+    return max(ages) if ages else None
+
+
+def how_old_a_visit_reads(days: int) -> str:
+    """A visit's age as a person would say it: weeks, months or years."""
+    if days < 2 * DAYS_IN_A_MONTH:
+        weeks = max(days // 7, 1)
+        return f"{weeks} week" + ("" if weeks == 1 else "s")
+    if days < 21 * DAYS_IN_A_MONTH:
+        return f"{round(days / DAYS_IN_A_MONTH)} months"
+    return f"{round(days / 365)} years"
+
+
+def presentation_axes(segment: Dict[str, Any], patient: Dict[str, Any], occasion: Occasion) -> str:
     """What makes this person's version of the condition theirs rather than the textbook's."""
+    session_id = occasion.session_id
     keys = (patient["mrn_no"], session_id, segment["segment_id"], segment["specific_condition_name"])
     condition = segment["specific_condition_name"]
     axes = []
@@ -441,7 +493,11 @@ def presentation_axes(segment: Dict[str, Any], patient: Dict[str, Any], session_
     else:
         axes.append(f"- How the question arrives: {how_they_ask(patient, *keys)}")
         axes.append(f"- Whose voice is behind it: {whose_voice(patient, *keys)}")
-    axes.append(f"- Why they raised it today: {prompted_today(patient, *keys)}")
+    if segment["discussion_type"] not in PRESENTING_TYPES and (occasion.visit_age_days or 0) > OLD_VISIT_DAYS:
+        axes.append(f"- The visit was about {how_old_a_visit_reads(occasion.visit_age_days)} before this chat, "
+                    f"which needs a reason. What has brought it back up now: {what_reopens_an_old_visit(patient, *keys)}")
+    else:
+        axes.append(f"- Why they raised it today: {prompted_today(patient, *keys)}")
     return "\n".join(axes)
 
 

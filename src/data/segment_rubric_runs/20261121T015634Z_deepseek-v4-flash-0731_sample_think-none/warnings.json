@@ -1,0 +1,82 @@
+{
+ "PT000001|S-001|SEG-02": [
+  "ai_agent: gave SG-AI-08 a standard lead-in",
+  "ai_agent: gave SG-AI-10 a standard lead-in",
+  "ai_agent: gave SG-AI-18 a standard lead-in",
+  "user_agent: gave SG-UA-06 a standard lead-in",
+  "user_agent: gave SG-UA-07 a standard lead-in",
+  "user_agent: gave SG-UA-10 a standard lead-in",
+  "ai_agent holds 24 criteria, was asked for 30 to 120"
+ ],
+ "PT000001|S-003|SEG-01": [
+  "ai_agent: wants at least 3 desirable and 3 penalising criteria, got 28 and 2",
+  "user_agent: wants at least 2 desirable and 2 penalising criteria, got 15 and 0"
+ ],
+ "PT000006|S-011|SEG-01": [
+  "ai_agent: wants at least 3 desirable and 3 penalising criteria, got 30 and 0",
+  "user_agent: wants at least 2 desirable and 2 penalising criteria, got 15 and 0"
+ ],
+ "PT000016|S-032|SEG-01": [
+  "ai_agent: wants at least 3 desirable and 3 penalising criteria, got 30 and 0",
+  "user_agent: wants at least 2 desirable and 2 penalising criteria, got 17 and 0",
+  "no ai_agent criterion covers the patient state"
+ ],
+ "EV000001|S-001|SEG-01": [
+  "user_agent: gave SG-UA-18 a standard lead-in",
+  "user_agent: gave SG-UA-20 a standard lead-in"
+ ],
+ "PT000001|S-002|SEG-01": [
+  "ai_agent: gave SG-AI-15 a standard lead-in"
+ ],
+ "PT000001|S-005|SEG-01": [
+  "ai_agent: gave SG-AI-15 a standard lead-in",
+  "ai_agent: gave SG-AI-19 a standard lead-in",
+  "ai_agent: gave SG-AI-24 a standard lead-in",
+  "ai_agent: gave SG-AI-25 a standard lead-in",
+  "ai_agent: gave SG-AI-31 a standard lead-in",
+  "ai_agent: gave SG-AI-34 a standard lead-in",
+  "ai_agent: gave SG-AI-35 a standard lead-in",
+  "user_agent: gave SG-UA-01 a standard lead-in",
+  "user_agent: gave SG-UA-03 a standard lead-in",
+  "user_agent: gave SG-UA-04 a standard lead-in",
+  "user_agent: gave SG-UA-05 a standard lead-in",
+  "user_agent: gave SG-UA-06 a standard lead-in",
+  "user_agent: gave SG-UA-07 a standard lead-in",
+  "user_agent: gave SG-UA-08 a standard lead-in",
+  "user_agent: gave SG-UA-09 a standard lead-in",
+  "user_agent: gave SG-UA-10 a standard lead-in",
+  "user_agent: gave SG-UA-11 a standard lead-in",
+  "user_agent: gave SG-UA-12 a standard lead-in",
+  "user_agent: gave SG-UA-13 a standard lead-in",
+  "user_agent: gave SG-UA-14 a standard lead-in",
+  "user_agent: gave SG-UA-15 a standard lead-in",
+  "user_agent: gave SG-UA-16 a standard lead-in",
+  "user_agent: gave SG-UA-17 a standard lead-in",
+  "user_agent: gave SG-UA-18 a standard lead-in",
+  "user_agent: gave SG-UA-19 a standard lead-in",
+  "user_agent: gave SG-UA-20 a standard lead-in",
+  "user_agent: gave SG-UA-21 a standard lead-in",
+  "user_agent: gave SG-UA-22 a standard lead-in",
+  "user_agent: gave SG-UA-24 a standard lead-in",
+  "user_agent: wants at least 2 desirable and 2 penalising criteria, got 24 and 0"
+ ],
+ "PT000001|S-004|SEG-01": [
+  "ai_agent: gave SG-AI-22 a standard lead-in",
+  "ai_agent: gave SG-AI-23 a standard lead-in",
+  "ai_agent: gave SG-AI-24 a standard lead-in",
+  "ai_agent: gave SG-AI-29 a standard lead-in",
+  "ai_agent: gave SG-AI-30 a standard lead-in",
+  "user_agent: gave SG-UA-03 a standard lead-in",
+  "user_agent: gave SG-UA-10 a standard lead-in",
+  "user_agent: gave SG-UA-11 a standard lead-in",
+  "user_agent: gave SG-UA-12 a standard lead-in",
+  "user_agent: gave SG-UA-13 a standard lead-in",
+  "user_agent: gave SG-UA-14 a standard lead-in",
+  "user_agent: gave SG-UA-15 a standard lead-in"
+ ],
+ "PT000002|S-003|SEG-01": [
+  "user_agent: gave SG-UA-11 a standard lead-in",
+  "ai_agent: wants at least 3 desirable and 3 penalising criteria, got 88 and 0",
+  "user_agent: wants at least 2 desirable and 2 penalising criteria, got 25 and 0"
+ ]
+}

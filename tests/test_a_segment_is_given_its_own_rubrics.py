@@ -206,7 +206,14 @@ def test_the_floors_are_thirty_for_the_assistant_and_fifteen_for_the_patient():
 
 
 def test_the_request_tells_the_model_the_sizes_and_how_to_reach_the_least():
-    assert "30 to 70" in counts_sentence() and "15 to 35" in counts_sentence() and "never by restating" in counts_sentence()
+    sentence = counts_sentence()
+    assert "30 to 120" in sentence and "15 to 35" in sentence and "never by restating" in sentence
+    assert "relevant to this segment, unique among your own, and grade exactly one thing" in sentence
+
+
+def test_the_system_half_says_a_criterion_grades_one_thing_and_is_unique_and_relevant():
+    (block,) = the_system_prompt()
+    assert "relevant to THIS segment, unique among your own and grades exactly one thing" in block["text"]
 
 
 def test_a_list_of_the_wrong_size_is_warned_about_and_still_stored():
@@ -217,9 +224,9 @@ def test_a_list_of_the_wrong_size_is_warned_about_and_still_stored():
 
 
 def test_a_list_over_the_ceiling_is_warned_about_and_still_stored():
-    extra = [_criterion("ai_agent", number, 6 if number % 2 else -6, f"surplus item {number}") for number in range(31, 80)]
+    extra = [_criterion("ai_agent", number, 6 if number % 2 else -6, f"surplus item {number}") for number in range(31, 125)]
     checked = _checked(_reply(ai_agent=_reply()["ai_agent"] + extra))
-    assert any("holds 79 criteria" in note for note in checked.warnings) and len(checked.rubrics["ai_agent"]) == 79
+    assert any("holds 124 criteria" in note for note in checked.warnings) and len(checked.rubrics["ai_agent"]) == 124
 
 
 def test_a_weight_whose_sign_disagrees_with_its_lead_in_takes_the_sign_the_lead_in_fixes():

@@ -16,7 +16,7 @@ from data.corpus_files import DATA_DIR, read
 from data.segment_details import as_a_details_id
 from jobs.common.prompt_utils import split_system_user
 from jobs.segment_details.build_batch_input import COHORTS
-from jobs.segment_details.context import media_block, presentation_axes
+from jobs.segment_details.context import Occasion, media_block, presentation_axes, visit_age_days
 from jobs.segment_details.parse_batch_output import GENERATED_DETAILS, PARAGRAPH_LABELS, paragraphs_in
 from prompts.segment_rubric_prompt import SEGMENT_RUBRIC_PROMPT
 from segment_rubrics import context
@@ -105,7 +105,7 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
         brief_fields=context.brief_fields(segment["details"]),
         encounter_summary=context.encounter_summary(segment, who["plan_items"]),
         photo=media_block(segment, who["photos"]),
-        presentation=presentation_axes(segment, who["patient"], who["session_id"]),
+        presentation=presentation_axes(segment, who["patient"], Occasion(who["session_id"], who["visit_age_days"])),
         guidance=context.guidance(segment),
         escalation_and_booking=context.escalation_and_booking(segment),
         carried_forward=context.carried_forward(segment, who["record"]),
@@ -146,7 +146,8 @@ def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[
                             skipped[0] += 1
                         continue
                     who = {"record": record, "patient": patient, "plan_items": plan_items,
-                           "photos": media.get(mrn, []), "session_id": session["session_id"]}
+                           "photos": media.get(mrn, []), "session_id": session["session_id"],
+                           "visit_age_days": visit_age_days(segment, session["date_offset"], plan_items)}
                     yield {"custom_id": custom_id(cohort, mrn, session["session_id"], segment["segment_id"]),
                            "params": {"model": model, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
                                       "output_config": {"effort": AN_EFFORT, "format": AS_RUBRICS_ARE_RETURNED},
