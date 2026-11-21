@@ -64,12 +64,28 @@ def parse_custom_id(value: str) -> Tuple[str, str, str, str]:
     return parts[1], parts[2], parts[3], parts[4]
 
 
-def the_system_prompt() -> List[Dict[str, Any]]:
-    """The rubric prompt's system half with the standing library filled in, as one cached block."""
+FULL_LIBRARY, SAMPLED_LIBRARY = "full", "sample"
+# How many standing criteria a sampled library keeps from each category.
+SAMPLED_PER_CATEGORY = 2
+
+
+def the_system_prompt(library: str = FULL_LIBRARY) -> List[Dict[str, Any]]:
+    """The rubric prompt's system half with the standing library filled in, as one cached block.
+
+    Args:
+        library: `full` gives every standing criterion; `sample` gives the weightiest few of each category,
+            which shows the structure at a fraction of the length.
+    """
     system, _user = split_system_user(SEGMENT_RUBRIC_PROMPT)
+    assistant, patient = (read(DATA_DIR / name) for name in
+                          ("general_rubrics_ai_agent.json", "general_rubrics_user_agent.json"))
+    if library == SAMPLED_LIBRARY:
+        assistant, patient = (context.sampled_library(ones, SAMPLED_PER_CATEGORY) for ones in (assistant, patient))
     text = system.format(
-        assistant_library=context.library_lines(read(DATA_DIR / "general_rubrics_ai_agent.json")),
-        patient_library=context.library_lines(read(DATA_DIR / "general_rubrics_user_agent.json")),
+        library_scope="This is every criterion of the library." if library == FULL_LIBRARY
+        else "This is a sample of the library, a few from each category; the rest are not shown.",
+        assistant_library=context.library_lines(assistant),
+        patient_library=context.library_lines(patient),
         patient_state_fields="\n".join(f"- {name}: {means}" for name, means in THE_PATIENT_STATE.items()))
     return [{"type": "text", "text": text, "cache_control": A_BATCH_CACHE}]
 
@@ -97,7 +113,7 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
 
 
 def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[str, str]] = None,
-                  model: str = MODEL) -> Iterator[Dict[str, Any]]:
+                  model: str = MODEL, library: str = FULL_LIBRARY) -> Iterator[Dict[str, Any]]:
     """One batch request per segment with a rewritten brief, across both cohorts.
 
     Args:
@@ -106,12 +122,13 @@ def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[
             the corpus; only the segments named here get a request, and each is written from its staged brief.
             `None` reads the briefs the corpus holds.
         model: The model that writes the rubrics.
+        library: `full` or `sample`, as `the_system_prompt` takes it.
 
     Yields:
         Each request: a `custom_id` and the `params` of a non-streaming message.
     """
     _system, user_template = split_system_user(SEGMENT_RUBRIC_PROMPT)
-    system, themes = the_system_prompt(), read(DATA_DIR / "theme_based_rubrics.json")
+    system, themes = the_system_prompt(library), read(DATA_DIR / "theme_based_rubrics.json")
     media = read(DATA_DIR / "media_findings.json")
     for cohort, patients_file, _emr_file, seeds_file in COHORTS:
         patients = {patient["mrn_no"]: patient for patient in read(DATA_DIR / patients_file)}

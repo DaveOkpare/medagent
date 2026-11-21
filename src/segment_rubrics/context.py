@@ -29,6 +29,24 @@ def criterion_line(criterion: Mapping[str, Any]) -> str:
     return f"{criterion['id']} ({criterion['weight']:+d}) {criterion['match_criteria']}"
 
 
+def sampled_library(criteria: Iterable[Mapping[str, Any]], per_category: int) -> List[Mapping[str, Any]]:
+    """A few of the standing criteria from every category, the weightiest first, to show the house structure.
+
+    Args:
+        criteria: A standing rubric file's criteria.
+        per_category: How many to keep from each category.
+
+    Returns:
+        The `per_category` highest-weight (by magnitude) criteria of each category, in the file's order.
+    """
+    by_category: Dict[str, List[Mapping[str, Any]]] = {}
+    for criterion in criteria:
+        by_category.setdefault(criterion["category"], []).append(criterion)
+    kept = {id(one) for ones in by_category.values()
+            for one in sorted(ones, key=lambda one: -abs(one["weight"]))[:per_category]}
+    return [one for ones in by_category.values() for one in ones if id(one) in kept]
+
+
 def library_lines(criteria: Iterable[Mapping[str, Any]]) -> str:
     """A list of standing criteria, one per line."""
     return "\n".join(criterion_line(criterion) for criterion in criteria)

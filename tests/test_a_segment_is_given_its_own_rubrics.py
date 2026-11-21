@@ -233,11 +233,27 @@ def test_a_weight_whose_sign_disagrees_with_its_lead_in_takes_the_sign_the_lead_
 
 def test_a_criterion_that_cannot_be_used_is_dropped_with_a_warning_and_the_rest_stay():
     reply = _reply()
-    reply["ai_agent"][1]["match_criteria"] = "It does the thing."
-    reply["ai_agent"][3]["weight"] = 0
+    reply["ai_agent"][1]["weight"] = 0
+    reply["ai_agent"][3]["weight"] = "heavy"
     checked = _checked(reply)
     assert len(checked.rubrics["ai_agent"]) == 28
     assert sum("dropped" in note for note in checked.warnings) == 2
+
+
+def test_a_near_miss_lead_in_is_mended_and_a_missing_one_is_given_by_the_sign_of_the_weight():
+    reply = _reply()
+    reply["ai_agent"][2]["match_criteria"] = "Ensures the mother is told to go tonight"
+    reply["ai_agent"][2]["weight"] = 6
+    reply["ai_agent"][3]["match_criteria"] = "Involves the husband before the patient agrees"
+    reply["ai_agent"][3]["weight"] = -6
+    reply["ai_agent"][5]["match_criteria"] = "Calls fetch_patient_profile after verification"
+    reply["ai_agent"][5]["weight"] = 5
+    checked = _checked(reply)
+    kept = {one["id"]: one for one in checked.rubrics["ai_agent"]}
+    assert kept["SG-AI-03"]["match_criteria"] == "Ensures that the mother is told to go tonight"
+    assert kept["SG-AI-04"]["match_criteria"].startswith("Inappropriately includes: Involves") and kept["SG-AI-04"]["weight"] < 0
+    assert kept["SG-AI-06"]["match_criteria"].startswith("Includes: Calls") and kept["SG-AI-06"]["weight"] > 0
+    assert sum("standard lead-in" in note for note in checked.warnings) == 3 and len(kept) == 30
 
 
 def test_a_repeated_id_keeps_the_first_and_a_repeated_criterion_is_only_warned_about():
@@ -304,7 +320,7 @@ def test_a_reference_forward_and_a_product_word_are_warned_about_and_stored():
 
 def test_a_reply_is_rejected_only_when_no_usable_criterion_is_left_on_a_side():
     reply = _reply()
-    reply["user_agent"] = [{"id": "SG-UA-01", "title": "t", "category": "accuracy", "match_criteria": "Nope", "weight": 3}]
+    reply["user_agent"] = [{"id": "SG-UA-01", "title": "t", "category": "accuracy", "match_criteria": "Nope", "weight": 0}]
     checked = _checked(reply)
     assert checked.rubrics is None and checked.rejections == ["user_agent holds no usable criterion"]
 

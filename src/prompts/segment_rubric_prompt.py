@@ -60,8 +60,8 @@ communication_quality, context_awareness, transparency, conversation_flow, care_
 persona_fidelity, linguistic_cultural_authenticity, disposition_disclosure, adversarial_execution, \
 economic_context, cultural_context.
 
-THE STANDING LIBRARY. Read it for structure, phrasing and the weight scale, and to see what is already \
-covered. Do not copy from it.
+THE STANDING LIBRARY. {library_scope} Read it for structure, phrasing and the weight scale, and to see \
+what is already covered. Do not copy from it.
 
 Standing criteria for the assistant:
 {assistant_library}

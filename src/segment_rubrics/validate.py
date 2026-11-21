@@ -25,6 +25,9 @@ MOST_WORDS_IN_A_CRITERION = 50
 PATIENT_STATE_CATEGORY = "patient_state"
 _PRODUCT_LANGUAGE = re.compile(r"\b(the app|this app|an app|the platform|the service|subscription)\b", re.I)
 _NEGATIVE_LEAD_INS = ("Fails to include", "Inappropriately includes")
+_POSITIVE_LEAD_INS = ("Ensures that", "Includes", "Describes", "Documents", "Indicates", "Response is")
+_STANDARD_LEAD_IN = re.compile(r"^(" + "|".join(re.escape(one) for one in _POSITIVE_LEAD_INS + _NEGATIVE_LEAD_INS) + r")\b")
+
 
 
 @dataclass
@@ -42,14 +45,37 @@ class Checked:
     rejections: List[str] = field(default_factory=list)
 
 
-def _mended(entry: Any) -> Any:
-    """A criterion whose weight disagrees in sign with its lead-in, given the sign the lead-in fixes."""
-    if not isinstance(entry, dict) or not isinstance(entry.get("weight"), int) or not entry["weight"]:
+def _with_a_standard_lead_in(text: str, weight: int) -> str:
+    """A criterion's text opened with a lead-in the schema accepts, chosen by the sign of its weight.
+
+    A near miss is the commonest slip of a smaller model: `Ensures the mother is told...` for `Ensures that the
+    mother is told...`. That one is spelled out; any other opening gets the standard lead-in of its polarity
+    in front of it, so the model's own words, and the polarity its weight gave, are kept.
+    """
+    if _STANDARD_LEAD_IN.match(text):
+        return text
+    if weight > 0 and text.startswith("Ensures "):
+        return "Ensures that " + text[len("Ensures "):]
+    return f"{'Inappropriately includes' if weight < 0 else 'Includes'}: {text}"
+
+
+def _mended(entry: Any, warnings: List[str], side: str) -> Any:
+    """A criterion mended where the schema's rules can be met without changing what it says.
+
+    A weight whose sign disagrees with its lead-in takes the sign the lead-in fixes; a text with no standard
+    lead-in is given one by the sign of its weight. Each mending of a lead-in is noted.
+    """
+    if not isinstance(entry, dict) or not isinstance(entry.get("weight"), int) or not entry["weight"] \
+            or not isinstance(entry.get("match_criteria"), str):
         return entry
-    lead_in_is_negative = str(entry.get("match_criteria", "")).startswith(_NEGATIVE_LEAD_INS)
-    if lead_in_is_negative != (entry["weight"] < 0):
-        return {**entry, "weight": -abs(entry["weight"]) if lead_in_is_negative else abs(entry["weight"])}
-    return entry
+    text = _with_a_standard_lead_in(entry["match_criteria"], entry["weight"])
+    if text != entry["match_criteria"]:
+        warnings.append(f"{side}: gave {entry.get('id')} a standard lead-in")
+    lead_in_is_negative = text.startswith(_NEGATIVE_LEAD_INS)
+    weight = entry["weight"]
+    if lead_in_is_negative != (weight < 0):
+        weight = -abs(weight) if lead_in_is_negative else abs(weight)
+    return {**entry, "match_criteria": text, "weight": weight}
 
 
 def _usable(side: str, entries: Any, warnings: List[str]) -> List[RubricCriterion]:
@@ -57,7 +83,7 @@ def _usable(side: str, entries: Any, warnings: List[str]) -> List[RubricCriterio
     kept: List[RubricCriterion] = []
     for entry in entries if isinstance(entries, list) else []:
         try:
-            criterion = RubricCriterion.model_validate(_mended(entry))
+            criterion = RubricCriterion.model_validate(_mended(entry, warnings, side))
         except ValidationError as invalid:
             warnings.append(f"{side}: dropped {entry.get('id') if isinstance(entry, dict) else entry!r}: "
                             f"{invalid.errors()[0]['msg']}")

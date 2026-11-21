@@ -89,12 +89,29 @@ def what_a_reply_holds(result: Any, segments: Dict[str, Dict[str, Any]]
         The address, the usable rubrics (`None` when the reply is rejected), the reasons it is rejected, and the
         warnings about what it missed.
     """
-    cohort, _mrn, session_id, segment_id = parse_custom_id(result.custom_id)
-    address = address_of(result.custom_id)
+    reply, why = the_rubrics_returned(result)
+    return what_a_reply_says(result.custom_id, reply, why, segments)
+
+
+def what_a_reply_says(identifier: str, reply: Optional[Dict[str, Any]], why: str, segments: Dict[str, Dict[str, Any]]
+                      ) -> Tuple[str, Optional[Dict[str, Any]], List[str], List[str]]:
+    """A reply's JSON object checked against the segment its `custom_id` names, from whichever provider wrote it.
+
+    Args:
+        identifier: The reply's `custom_id`.
+        reply: The JSON object the model returned, or `None` when there is none.
+        why: The reason there is none.
+        segments: What `briefs.run.the_segments_read` returned.
+
+    Returns:
+        The address, the usable rubrics (`None` when the reply is rejected), the reasons it is rejected, and the
+        warnings about what it missed.
+    """
+    cohort, _mrn, session_id, segment_id = parse_custom_id(identifier)
+    address = address_of(identifier)
     segment = segments.get(cohort, {}).get(address)
     if segment is None:
         return address, None, ["no such segment in this cohort"], []
-    reply, why = the_rubrics_returned(result)
     if reply is None:
         return address, None, [why], []
     checked = check_reply(reply, segment, session_id)

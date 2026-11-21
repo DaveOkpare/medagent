@@ -1,0 +1,18 @@
+[
+ [
+  "segmentrubrics::train::PT000016::S-032::SEG-01",
+  "the reply is not JSON (finish_reason length)"
+ ],
+ [
+  "segmentrubrics::train::PT000002::S-003::SEG-01",
+  "the reply is not JSON (finish_reason length)"
+ ],
+ [
+  "segmentrubrics::train::PT000001::S-001::SEG-01",
+  "the reply is not JSON (finish_reason length)"
+ ],
+ [
+  "segmentrubrics::train::PT000001::S-001::SEG-02",
+  "the reply is not JSON (finish_reason length)"
+ ]
+]

@@ -1,0 +1,6 @@
+{
+ "provider": "doubleword",
+ "model": "google/gemma-4-31B-it",
+ "library": "full",
+ "batch_id": "c447ce02-f2e9-4076-a681-3010b21d02a8"
+}

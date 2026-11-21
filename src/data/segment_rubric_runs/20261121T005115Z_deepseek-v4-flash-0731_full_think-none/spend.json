@@ -1,0 +1,10 @@
+{
+ "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+ "replies": 10,
+ "prompt_tokens": 198442,
+ "cached_tokens": 56064,
+ "output_tokens": 65937,
+ "cached_share_of_input": 0.283,
+ "dollars": 0.0136,
+ "dollars_a_reply": 0.00136
+}
