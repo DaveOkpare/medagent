@@ -4,7 +4,7 @@
 import pytest
 
 from data.corpus_files import read
-from data.knowledge_base_store import KNOWLEDGE_BASE, NOT_GUIDANCE, search
+from data.knowledge_base_store import KNOWLEDGE_BASE, NOT_GUIDANCE, _fold, _words, search, split_off_category
 from jobs.knowledge_base.page_text import is_a_bot_check, prose_of, sections_of
 from jobs.knowledge_base.pdf_text import is_a_pdf, prose_of_pdf, sections_of_pdf
 from jobs.knowledge_base.run import _slug, document_record, page_record, topics_by_url
@@ -298,3 +298,105 @@ def test_every_topic_the_corpus_needs_has_a_document():
     unserved = [one["topic"] for one in listed
                 if not any(url in stored for url in one.get("url") or [])]
     assert unserved == []
+
+
+# ---- a spelling, a possessive or a category must not decide which illness is found ---------------
+
+A_NUTRITION = "Nutrition, Lifestyle & Wellness"
+A_CHRONIC = "Chronic Disease & Non-Communicable Disease (NCD) Management"
+
+
+def _titles(query: str, limit: int = 4) -> list:
+    return [str(one["title"]) for one in search(query, limit=limit)]
+
+
+@pytest.mark.parametrize("american, british", [("anemia", "anaemia"), ("diarrhea", "diarrhoea"),
+                                               ("hemorrhage", "haemorrhage"), ("edema", "oedema"),
+                                               ("tumor", "tumour"), ("immunization", "immunisation")])
+def test_a_british_spelling_folds_to_the_american(american, british):
+    assert _fold(british) == _fold(american)
+
+
+def test_a_plural_folds_to_its_singular():
+    assert _fold("infections") == _fold("infection")
+
+
+def test_a_word_that_is_its_own_plural_shape_is_left_alone():
+    assert _fold("tuberculosis") == "tuberculosis"
+
+
+def test_a_possessive_and_a_hyphen_split_into_the_words_they_join():
+    assert _words("Parkinson's iron-deficiency") == ["parkinson", "iron", "deficiency"]
+
+
+def test_an_accent_is_dropped():
+    assert _words("Guillain-Barré") == _words("Guillain-Barre")
+
+
+def test_a_category_is_split_off_the_condition():
+    assert split_off_category(f"Hypertension {A_CHRONIC}") == ("Hypertension", A_CHRONIC)
+
+
+def test_a_query_that_is_only_a_category_is_not_split():
+    assert split_off_category(A_CHRONIC) == (A_CHRONIC, "")
+
+
+def test_a_query_with_no_category_is_left_whole():
+    assert split_off_category("cholera treatment") == ("cholera treatment", "")
+
+
+def test_us_spelling_finds_the_uk_titled_page():
+    assert _titles(f"Dyslipidemia {A_CHRONIC}")[0] == "Dyslipidaemia"
+
+
+def test_a_possessive_condition_finds_its_page():
+    assert _titles("Parkinson's disease Geriatric & Elderly Care")[0] == "Parkinson disease"
+
+
+def test_a_diarrhea_query_finds_the_diarrhoeal_page():
+    assert _titles("Acute watery diarrhea Gastrointestinal & Digestive Health")[0] == "Diarrhoeal disease"
+
+
+def test_the_condition_outweighs_the_category_words():
+    """The words of the category sit in the title of a hundred pages; "hypertension" does not."""
+    assert _titles(f"Hypertension {A_CHRONIC}")[0] == "Hypertension"
+
+
+def test_a_condition_no_page_covers_finds_nothing_rather_than_another_illness():
+    assert search(f"Pellagra (Niacin deficiency) {A_NUTRITION}") == []
+
+
+def test_an_organ_alone_does_not_stand_for_an_illness():
+    """"Upper respiratory tract infections" shares "tract" with a urinary tract infection."""
+    assert not any("Respiratory" in title for title in _titles("Urinary Tract Infection"))
+
+
+def test_a_bracketed_abbreviation_does_not_name_the_condition():
+    """SAM is also a supplement; a passage mentioning only that is not about malnutrition."""
+    assert not any("Osteoarthritis" in title for title in _titles("Severe Acute Malnutrition (SAM)"))
+
+
+def test_a_table_caption_is_not_guidance():
+    assert NOT_GUIDANCE.match("Table 15Studies excluded") and NOT_GUIDANCE.match("Figure 7")
+
+
+def test_a_heading_that_merely_starts_with_the_letters_is_guidance():
+    assert not NOT_GUIDANCE.match("Tablets and capsules")
+
+
+def test_a_page_fetched_for_exactly_the_condition_comes_first():
+    found = search("Hypertension", limit=1)
+    assert found and found[0]["title"] == "Hypertension"
+
+
+def test_a_tool_call_with_a_category_still_narrows_to_it():
+    cat = "Child & Pediatric Health (incl. IMCI Danger Signs)"
+    assert all(cat in one["categories"] for one in search("diarrhoea", category=cat, limit=3))
+
+
+def test_an_empty_question_finds_nothing():
+    assert search("") == [] and search("   ") == []
+
+
+def test_a_question_of_only_common_words_finds_nothing():
+    assert search("the and of") == []

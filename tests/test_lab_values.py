@@ -85,3 +85,8 @@ def test_two_different_exponents_are_not_compared():
 
 def test_a_titre_is_never_compared():
     assert outside_range("1:320", "1:80") is None
+
+
+def test_a_multiplication_sign_is_read_as_the_same_scale_as_an_x():
+    assert outside_range("14\u202f\u00d710\u2079/L", "4.0-11.0 x10\u2079/L") is True
+    assert outside_range("8.0 \u00d710^9/L", "4.0-11.0 x10^9/L") is False

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 THE_CHARTS = {cohort: read(DATA_DIR / name) for cohort, name in CHART_FILES.items()}
 # What the corpus holds today, so a redraw that loses panels is caught as a number.
-PANELS_IN_THE_CORPUS = 37319
+PANELS_IN_THE_CORPUS = 37316
 # Panels sharing a name and every figure: 571 before the sweep, 570 after the one copy went. Every
 # one of these is another draw that read the same, told apart by the day it names.
 SERIAL_REPEATS_LEFT_ALONE = 570

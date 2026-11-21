@@ -58,3 +58,12 @@ def test_a_denial_that_affirms_something_later_is_left_to_the_record() -> None:
 def test_a_reference_that_names_the_abnormal_result_is_not_read() -> None:
     """A range saying "Positive" is the fault, and `AS_THE_RANGE_SHOULD_READ` corrects it."""
     assert the_answer_found_something("Negative", "Positive") is None
+
+
+def test_a_positive_answer_with_its_measurement_in_brackets_is_abnormal() -> None:
+    assert the_answer_found_something("Positive (45 IU/mL)", "Negative") is True
+    assert the_answer_found_something("Positive (3+)", "Negative") is True
+
+
+def test_a_bracketed_figure_after_a_negative_answer_is_left_alone() -> None:
+    assert the_answer_found_something("Negative (0 IU/mL)", "Negative") is None

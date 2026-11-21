@@ -27,8 +27,9 @@ UPPER_LIMITS = ("<", "<=", "≤")
 A_RATIO = re.compile(r":")
 # An exponent is only a problem when the two sides carry different ones: `2.5 x10^5` is larger than
 # `2,000` and does not read that way, but `5.8 x10^12/L` against `4.5-5.5 x10^12/L` is two numbers on
-# the same scale and compares exactly as it looks.
-AN_EXPONENT = re.compile(r"x\s*10\s*\^?\s*([0-9\u2070-\u2079]+)", re.I)
+# the same scale and compares exactly as it looks. The multiplication sign is read as an `x`: a white
+# count of `14 ×10⁹/L` against `4.0-11.0 x10⁹/L` has one scale and was read as having two.
+AN_EXPONENT = re.compile(r"[x\u00d7]\s*10\s*\^?\s*([0-9\u2070-\u2079]+)", re.I)
 SUPERSCRIPTS = str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079",
                              "0123456789")
 

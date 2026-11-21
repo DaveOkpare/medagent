@@ -190,6 +190,7 @@ INCIDENT_BY_CONDITION: Dict[str, Incident] = _incidents(
     ("Hypoglycemic Coma", 13, "Diabetic Problem / Unconscious with Low Sugar", 3),
     # 14 -- Drowning
     ("Drowning / Near-Drowning", 14, "Drowning", 1),
+    ("Non-fatal near-drowning", 14, "Drowning / Rescued Near-Drowning", 2),
     # 17 -- Falls
     ("Fall-related injury", 17, "Fall", 1),
     # 18 -- Headache
@@ -284,11 +285,13 @@ INCIDENT_BY_CONDITION: Dict[str, Incident] = _incidents(
     ("Suspected bacterial meningitis (pediatric danger signs)", 26, "Sick Person / Child with Fever and Neck Stiffness", 26),
     ("Encephalitis", 26, "Sick Person / Fever with Confusion", 27),
     ("Tuberculosis, pulmonary", 26, "Sick Person / Chronic Cough with Weight Loss", 28),
+    ("Pulmonary Tuberculosis", 26, "Sick Person / Chronic Cough with Weight Loss", 28),
     ("Tuberculosis, extrapulmonary", 26, "Sick Person / Chronic Illness with Weight Loss", 29),
     ("HIV/AIDS (on Antiretroviral Therapy)", 26, "Sick Person / Known HIV, Unwell", 30),
     ("HIV/AIDS on antiretroviral therapy", 26, "Sick Person / Known HIV, Unwell", 30),
     ("Hyperthyroidism", 26, "Sick Person / Palpitations and Agitation", 31),
     ("Systemic Lupus Erythematosus", 26, "Sick Person / Known Autoimmune Disease, Unwell", 32),
+    ("Late-onset systemic lupus erythematosus", 26, "Sick Person / Known Autoimmune Disease, Unwell", 32),
     ("Chronic Liver Disease / Cirrhosis", 26, "Sick Person / Liver Disease", 33),
     ("Chronic Liver Disease", 26, "Sick Person / Liver Disease", 33),
     ("Liver cirrhosis / chronic liver disease", 26, "Sick Person / Liver Disease", 33),
@@ -305,6 +308,8 @@ INCIDENT_BY_CONDITION: Dict[str, Incident] = _incidents(
     ("Noma (cancrum oris)", 26, "Sick Person / Rapidly Spreading Facial Infection", 42),
     ("Guillain-Barre syndrome", 26, "Sick Person / Ascending Weakness", 43),
     ("Suspected poliomyelitis (acute flaccid paralysis case)", 26, "Sick Person / Sudden Limb Paralysis", 44),
+    ("Rapid, unintentional weight loss triage", 26, "Sick Person / Rapid Unexplained Weight Loss", 45),
+    ("Sinusitis", 26, "Sick Person / Fever with Facial Pain and Swelling", 46),
 )
 
 

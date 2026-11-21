@@ -23,7 +23,6 @@ EncounterPlan and EMRTimelineEvent are 1:1 on (patient_id, event_index).
 Build the database, from src/:  uv run python -m sandbox.db
 """
 
-import calendar
 import pathlib
 import re
 from collections.abc import Iterator
@@ -36,6 +35,7 @@ from sqlmodel import Field, Relationship, Session, SQLModel, create_engine, sele
 
 from data import emr_store, media_findings_store, past_session_summaries_store, patients_store
 from data.corpus_files import DATA_DIR, read
+from jobs.common.date_offsets import parse_date_offset_days_ago
 from schema.base import (
     AcuityLevel,
     ComorbidityBurden,
@@ -124,29 +124,30 @@ class NoteBody(str, Enum):
 # datetime.now() so reloading the same JSON is reproducible.
 ANCHOR = datetime(2025, 12, 31)
 
-_OFFSET_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s+(year|month|week|day)s?\s*$", re.IGNORECASE)
-
-
-def _shift_months(moment: datetime, months: int) -> datetime:
-    """Month arithmetic clamped to the last valid day (Mar 31 -> Feb 28)."""
-    year, month = divmod(moment.year * 12 + (moment.month - 1) + months, 12)
-    month += 1
-    return moment.replace(year=year, month=month, day=min(moment.day, calendar.monthrange(year, month)[1]))
-
 
 def resolve_date_offset(offset: str, anchor: datetime = ANCHOR) -> datetime:
-    """'-14 months' -> the datetime 14 months before `anchor`. Raises if unparseable."""
-    match = _OFFSET_RE.match(offset)
-    if match is None:
-        raise ValueError(f"unparseable date offset: {offset!r}")
-    amount, unit = float(match.group(1)), match.group(2).lower()
-    if unit == "year":
-        return _shift_months(anchor, round(amount * 12))
-    if unit == "month":
-        return _shift_months(anchor, round(amount))
-    if unit == "week":
-        return anchor + timedelta(weeks=amount)
-    return anchor + timedelta(days=amount)
+    """Resolve an offset such as '-14 months' to the datetime that far from `anchor`.
+
+    The length of a month and a year is the corpus's own (`jobs.common.date_offsets`, 30 and 365
+    days), the convention every pass and viewer that sorts or moves a visit's date already uses.
+    Calendar months date "-4 months" 120 to 123 days back, which can put a visit before one written
+    '-121 days' against the order the record was written in.
+
+    Args:
+        offset: An amount and a unit; a leading minus counts back from `anchor`, otherwise forward.
+        anchor: The moment the offset counts from.
+
+    Returns:
+        The datetime `anchor` shifted by the offset.
+
+    Raises:
+        ValueError: If the offset is not an amount and a unit.
+    """
+    days = parse_date_offset_days_ago(offset)
+    if days is None:
+        msg = f"unparseable date offset: {offset!r}"
+        raise ValueError(msg)
+    return anchor - timedelta(days=days) if offset.strip().startswith("-") else anchor + timedelta(days=days)
 
 
 # --------------------------------------------------------------------------

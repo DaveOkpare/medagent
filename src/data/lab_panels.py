@@ -287,9 +287,24 @@ PANEL_ALIASES: Dict[str, Tuple[str, ...]] = {
 # `PARAMETER_ALIASES` allows for. Only a lookup reads these; a panel is never checked against them.
 LOOKUP_ALIASES: Dict[str, Tuple[str, ...]] = {
     "Glucose": ("blood glucose", "random glucose", "fasting glucose", "random blood glucose",
-                "fasting blood glucose", "serum glucose", "blood sugar", "rbs"),
+                "fasting blood glucose", "serum glucose", "blood sugar", "rbs", "fbs", "fasting plasma glucose",
+                "capillary glucose", "capillary blood glucose", "plasma glucose"),
     "Glycated Haemoglobin": ("hba1c", "hemoglobin a1c", "a1c", "glycosylated haemoglobin"),
+    "White Blood Cell Count": ("wcc", "total wcc", "wbc count", "white blood cell"),
+    "Creatinine": ("creat",),
+    "C-Reactive Protein": ("crp", "c reactive protein"),
+    "Erythrocyte Sedimentation Rate": ("esr", "sed rate", "sedimentation rate"),
+    "CD4 Count": ("cd4", "cd4 t cell count", "cd4 t lymphocyte count", "cd4 lymphocyte count",
+                  "cd4 t cells", "cd4 t lymphocytes", "cd4 cell count", "cd4 lymphocytes", "cd4 cells"),
 }
+# What a result can be said to be measured on without being another measurement: the sample, the
+# state of the patient, the unit, the visit's own tag. `Fasting Plasma Glucose` and `Glucose 06:00`
+# are a glucose; `Direct Bilirubin` is not the bilirubin and `Urine Albumin-Creatinine Ratio` is not
+# a creatinine, which is why the sample that decides the analyte (urine, CSF) is not in this list.
+QUALIFYING_WORDS = frozenset({
+    "fasting", "random", "capillary", "plasma", "serum", "blood", "venous", "arterial", "whole",
+    "point", "of", "care", "poc", "initial", "repeat", "baseline", "level", "levels", "mg", "dl",
+    "mmol", "umol", "l", "g", "iu", "serial", "am", "pm", "at"})
 
 
 @cache
@@ -328,14 +343,34 @@ def analyte_spellings(test_name: str) -> frozenset:
     return known | {asked}
 
 
+def _differs_only_by_qualifiers(wanted: str, written: str) -> bool:
+    """Whether a recorded name is the analyte asked for with a sample, a state or a time added.
+
+    Args:
+        wanted: A folded spelling of the analyte.
+        written: A folded spelling of the recorded metric name.
+
+    Returns:
+        `True` if every word of `wanted` is in `written` and the rest are qualifying words or digits.
+    """
+    asked, recorded = set(wanted.split()), set(written.split())
+    return bool(asked) and asked <= recorded and all(
+        word in QUALIFYING_WORDS or word.isdigit() for word in recorded - asked)
+
+
 def metric_is(wanted: frozenset, written: str) -> bool:
     """Whether a recorded metric name is one of the spellings of the analyte asked for.
+
+    A name that carries only a qualifier beyond a spelling counts too: `Glucose, fasting`,
+    `Fasting Plasma Glucose`, `Capillary Glucose` and `Glucose 06:00` are glucoses.
 
     Args:
         wanted: What `analyte_spellings` returned.
         written: The metric name as the report records it.
     """
-    return bool(spellings_of(written) & wanted)
+    spelled = spellings_of(written)
+    return bool(spelled & wanted) or any(
+        _differs_only_by_qualifiers(spelling, name) for spelling in wanted for name in spelled)
 
 
 def metric_mentions(test_name: str, written: str) -> bool:

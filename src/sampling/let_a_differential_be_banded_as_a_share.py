@@ -21,6 +21,11 @@ metrics are not shares and are not banded here; `let_a_blood_count_be_drawn_once
 the duplicates they are, which is why that pass runs before this one and why this one asks the
 differential to sum to a hundred before touching its band.
 
+A second wrong band joined the first on 2026-11-21: 180 results in 36 differentials of 14 visits print `0-100 %`,
+the whole span a share can take, beside shares that sum to a hundred, so five of them that were abnormal
+read normal; and ten shares of EV000145's sixth visit print the absolute-count band spelled with a
+non-breaking hyphen, which the first pattern did not read. Both are banded as the others are (190 results).
+
 Usage:
     python src/sampling/let_a_differential_be_banded_as_a_share.py [--dry-run]
 """
@@ -45,8 +50,11 @@ COHORT_FILES: Dict[str, str] = {"main": "emr.json", "eval": "emr_eval.json"}
 AS_A_SHARE_IS_BANDED: Dict[str, str] = {"Neutrophils": "40-70 %", "Lymphocytes": "20-40 %",
                                         "Monocytes": "2-8 %", "Eosinophils": "1-4 %",
                                         "Basophils": "0-1 %"}
-# An absolute-count band, which is written to a decimal place where a share's band is not.
-AS_A_COUNT_IS_BANDED = re.compile(r"^\s*\d+\.\d+\s*[-–]\s*\d+\.\d+\s*%\s*$")
+# An absolute-count band, which is written to a decimal place where a share's band is not. The dash
+# is any of the corpus's dashes, which includes the non-breaking hyphen EV000145's bands are spelled with.
+AS_A_COUNT_IS_BANDED = re.compile(r"^\s*\d+\.\d+\s*[-\u2010-\u2014]\s*\d+\.\d+\s*%\s*$")
+# The whole of a share's possible span, which bands nothing: 180 results in 36 differentials read it.
+AS_THE_WHOLE_SPAN = re.compile(r"^\s*0\s*[-\u2010-\u2014]\s*100\s*%\s*$")
 A_SHARE_OF_THE_TOTAL = 100.0
 # The five lines sum to the whole, give or take the rounding each one carries.
 WHAT_ROUNDING_ALLOWS = 1.0
@@ -74,6 +82,18 @@ def the_figure_in(written: str) -> float:
     return float(found.group(1)) if found else 0.0
 
 
+def it_is_banded_wrongly(reference: str) -> bool:
+    """Whether a share is printed against a band that is not a share's: a count's, or the whole span.
+
+    Args:
+        reference: The reference range as the panel wrote it.
+
+    Returns:
+        `True` for an absolute-count band or for `0-100 %`.
+    """
+    return bool(AS_A_COUNT_IS_BANDED.match(reference) or AS_THE_WHOLE_SPAN.match(reference))
+
+
 def the_shares_of(panel: Dict[str, Any]) -> Tuple[Dict[str, Any], ...]:
     """Every metric of one panel that writes a cell line's share against a count's band.
 
@@ -94,7 +114,7 @@ def the_shares_of(panel: Dict[str, Any]) -> Tuple[Dict[str, Any], ...]:
     if abs(whole - A_SHARE_OF_THE_TOTAL) > WHAT_ROUNDING_ALLOWS:
         return ()
     return tuple(metric for metric in differential
-                 if AS_A_COUNT_IS_BANDED.match(str(metric.get("reference_range") or "")))
+                 if it_is_banded_wrongly(str(metric.get("reference_range") or "")))
 
 
 def the_band_settled(metric: Dict[str, Any]) -> int:

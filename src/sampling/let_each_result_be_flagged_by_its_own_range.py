@@ -194,6 +194,10 @@ def _the_term_a_range_names(reference: Any) -> str:
     return re.sub(r"\s*[(<].*$", "", against).strip()
 
 
+# `Positive (45 IU/mL)` and `Positive (3+)` are a positive answer with its measurement after it.
+A_MEASUREMENT_IN_BRACKETS = re.compile(r"\s*\([^)]*\d[^)]*\)\s*$")
+
+
 def _an_organism_grew(said: str) -> bool:
     """Whether a report names an organism it found, rather than one it ruled out.
 
@@ -235,6 +239,9 @@ def the_answer_found_something(observed: Any, reference: Any) -> Optional[bool]:
         else -- a figure, a result still pending, a trace, a count of cells.
     """
     said = re.sub(r"\s+", " ", str(observed or "")).strip().lower()
+    opening = A_MEASUREMENT_IN_BRACKETS.sub("", said)
+    if opening in IT_MEANS_SOMETHING_WAS_FOUND:
+        said = opening
     against = _the_term_a_range_names(reference)
     if against not in IT_MEANS_NOTHING_WAS_FOUND or A_SPAN_OF_FIGURES.search(said):
         return None

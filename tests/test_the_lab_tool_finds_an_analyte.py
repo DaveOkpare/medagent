@@ -175,3 +175,58 @@ def test_a_glycated_haemoglobin_is_asked_for_by_its_own_names():
 def test_haemoglobin_is_not_a_glycated_haemoglobin():
     patient = _patient(_order(1, "HbA1c", _metric("HbA1c", "8.4 %", "4.0-5.6 %", True)))
     assert api.lab_orders_answering(patient, "haemoglobin") == []
+
+
+# ---- an analyte recorded with a sample, a state, a unit or a time added ----------------------------
+
+
+def _found_in(recorded: str, asked: str) -> bool:
+    patient = _patient(_order(1, "Panel", _metric(recorded, "5.1", "3.9-5.5")))
+    return bool(api.lab_orders_answering(patient, asked))
+
+
+@pytest.mark.parametrize("recorded", ["Glucose, fasting", "Fasting Plasma Glucose", "Capillary Glucose",
+                                      "Glucose 06:00", "Glucose (fasting)", "Capillary blood glucose at 18:00",
+                                      "Glucose (random)", "Fasting glucose"])
+@pytest.mark.parametrize("asked", ["glucose", "blood glucose", "blood sugar"])
+def test_every_blood_glucose_the_record_names_is_found_by_its_plain_name(recorded, asked):
+    assert _found_in(recorded, asked)
+
+
+def test_a_urine_glucose_is_not_a_blood_glucose():
+    assert not _found_in("Urine Glucose", "blood glucose")
+
+
+@pytest.mark.parametrize("asked", ["WCC", "wbc", "white cell count"])
+def test_a_white_cell_count_is_found_by_its_three_common_names(asked):
+    assert _found_in("White Blood Cell Count", asked)
+
+
+def test_creat_is_a_creatinine():
+    assert _found_in("Serum Creatinine", "Creat") and _found_in("Creatinine", "Creat")
+
+
+@pytest.mark.parametrize("recorded", ["C-Reactive Protein", "C‑Reactive Protein (CRP)", "CRP"])
+def test_a_crp_is_found_by_its_abbreviation(recorded):
+    assert _found_in(recorded, "crp")
+
+
+@pytest.mark.parametrize("recorded", ["CD4 Count", "CD4+ T-lymphocyte count", "CD4 Lymphocyte Count"])
+def test_a_cd4_count_is_found_by_either_name(recorded):
+    assert _found_in(recorded, "cd4") and _found_in(recorded, "cd4 count")
+
+
+@pytest.mark.parametrize(("recorded", "asked"), [
+    ("Direct Bilirubin", "bilirubin"), ("Urine Albumin-Creatinine Ratio", "creatinine"),
+    ("Urine Protein-Creatinine Ratio", "creatinine"), ("Glucose tolerance 2 hour", "glucose"),
+    ("Faecal haemoglobin", "haemoglobin")])
+def test_a_different_measurement_that_shares_a_word_is_not_the_analyte(recorded, asked):
+    assert not _found_in(recorded, asked)
+
+
+def test_a_name_with_only_a_clock_time_besides_the_analyte_is_the_analyte():
+    assert metric_is(analyte_spellings("glucose"), "Glucose 14:00")
+
+
+def test_a_name_that_is_only_qualifiers_is_not_an_analyte():
+    assert not metric_is(analyte_spellings("glucose"), "Fasting 06:00")

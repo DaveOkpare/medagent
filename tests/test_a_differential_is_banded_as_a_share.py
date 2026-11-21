@@ -14,6 +14,7 @@ from sampling.let_a_differential_be_banded_as_a_share import (
     METRICS_BANDED_AS_A_COUNT,
     OF_THOSE_WRITING_A_SHARE,
     PANELS_WHOSE_FIGURES_ARE_COUNTS,
+    it_is_banded_wrongly,
     the_band_settled,
     the_figure_in,
     the_shares_of,
@@ -117,3 +118,35 @@ def test_a_result_opening_with_no_number_reads_as_nothing():
 def test_a_panel_with_no_differential_is_not_a_panel_of_shares():
     assert the_shares_of({"metrics": []}) == ()
     assert the_shares_of({}) == ()
+
+
+def test_the_whole_span_is_a_wrong_band_for_a_share():
+    assert it_is_banded_wrongly("0-100 %")
+    assert it_is_banded_wrongly("0\u2011100 %")
+
+
+def test_a_count_band_spelled_with_a_non_breaking_hyphen_is_a_wrong_band():
+    assert it_is_banded_wrongly("2.0\u20117.5 %")
+
+
+def test_a_real_share_band_is_not_a_wrong_band():
+    assert not it_is_banded_wrongly("40-70 %")
+    assert not it_is_banded_wrongly("0-1 %")
+
+
+def test_a_differential_over_the_whole_span_is_banded_and_flagged():
+    shares = {"Neutrophils": "80 %", "Lymphocytes": "12 %", "Monocytes": "5 %",
+              "Eosinophils": "2 %", "Basophils": "1 %"}
+    panel = {"metrics": [{"name": name, "observed_value": value, "reference_range": "0-100 %",
+                          "is_abnormal": False} for name, value in shares.items()]}
+    for metric in the_shares_of(panel):
+        the_band_settled(metric)
+    flags = {metric["name"]: metric["is_abnormal"] for metric in panel["metrics"]}
+    assert flags == {"Neutrophils": True, "Lymphocytes": True, "Monocytes": False,
+                     "Eosinophils": False, "Basophils": False}
+
+
+def test_no_stored_share_is_banded_over_the_whole_span():
+    left = [metric for _, panel in _panels() for metric in panel.get("metrics") or ()
+            if str(metric.get("reference_range")).strip() == "0-100 %"]
+    assert left == []

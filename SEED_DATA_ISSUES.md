@@ -352,7 +352,57 @@ The first attempt mandated the check before every booking and left the declined 
 | The app ships three mock sessions and no importer (no real transcript exists to import yet) | eval-app |
 | `uv.lock` lists `together`, lacks `anthropic`; `reportlab` is declared nowhere; two README layout entries name missing files | project health |
 
+## Sweep of 2026-11-21
+
+Two read-only reviewers swept the EMR and the labs; every finding was re-measured here, printed, and hand-checked
+before a pass was written (counts are train + eval). Each fix is an idempotent per-record pass in `src/sampling/`
+run through `correct_each_record` (both cohorts and the evaluation pilot's copies), with a test that pins the class
+at zero on the stored corpus. The reviewers' counts held for most classes; three were refuted or narrowed by the
+record's own design, and one pass was applied, found to contradict `let_a_result_be_recorded_when_it_is_known`, and
+reverted from the committed lab sidecars.
+
+### Fixed
+
+| Finding (before) | Pass and what changed (after) |
+|---|---|
+| E1. Plan prose dose or schedule != the order (143 flagged, 47 real in 47 visits) | `let_a_plan_state_the_dose_its_order_holds`: plan to the order where the weight, kidney or series supports the order (gentamicin 480 to 300, vancomycin 1.2 g to 300 mg, AL 4 tablets to 3, levetiracetam 200 to 500, cotrimoxazole at eGFR 24 to 480, glargine 10 to 22, doxycycline to the adult 300, paracetamol 500 BD to 1000 TDS prn); order to the plan where the body asks for it (omeprazole 40 to 10 in a 12 kg child, mannitol 78 to 62.5 g, saline 500 to 650 mL, diazepam 7 to 9, ceftriaxone 2 g daily to 1 g q12h, paracetamol 500 to 1000); the 22-visit cefixime template (plan 100 mg BD x5d, order 200 mg OD x7d) to 200 mg twice daily for five days on both sides. 0 left |
+| E2. Chronic dose drifts down between visits <=60 days apart with nothing said (190 pairs, 65 silent falls) | `let_a_chronic_dose_hold_between_visits`: 65 orders carry the earlier dose on, 77 plan and timeline passages with them (lisinopril 20 to 10 in nine days, atorvastatin 80 to 20 "as previously prescribed", amlodipine 10 to 5 in a day). Silent rises are titration series and are left; insulin, quetiapine, aspirin (a loading dose), folic acid, eye drops, epoetin, calcium and six visits whose plan another pass wrote sentence by sentence are excluded. 0 left |
+| E3. Garbled figures in prose (6 visits) | `let_a_garbled_figure_be_restated_from_its_record`: metronidazole 9718 mg to the order's 150, levetiracetam "35 mg once daily" to 500 mg BD, four impossible pressures in an 11-year-old's nephrotic stay, BP 63/60, 130/120 and "HR 85-45" written between their neighbours. 0 left |
+| E4. Age word wrong (4 visits) | `let_a_note_use_the_age_word_its_patient_is`: "young man" at 51 and 74, "child of this age" at 33.8, and PT000779's toddler narrative for a 76.7-year-old (brought by "her mother", normal "for a toddler"). 0 left |
+| E5. Notes in French (3 visits) | `let_a_note_be_written_in_english`: 12 fields translated by hand, every value kept; PT000020's "glargine 10 unités" at its order's 18. 0 left |
+| E6. Diabetes review plans that continue a dose and titrate to it ("increase to 1000 BD if tolerated (already at target dose)") | `let_a_titration_not_contradict_the_dose_it_continues`: 37 visits (28 metformin template, 7 "increase ... (already prescribed)", 2 by hand). The 80-visit label (Chronic - Stable, severity Stable) is left, see below |
+| E7. `_plan_item` inside 150 visits (37 + 113); CKD stage against ICD code (10); two dihydropyridines in one hour (2) | `let_no_visit_carry_a_stray_plan_item` (nothing reads it); `let_a_kidney_diagnosis_carry_the_code_of_its_stage` (N18.6 on "without dialysis" to N18.5 or N18.4, 3a/3b to N18.3); `let_a_second_calcium_channel_blocker_be_a_different_drug` (nifedipine rescue to IV hydralazine in PT000117's 29th and PT000330's 22nd, order, plan, summary, highlight). 0 left |
+| L1. Urine white cells `N-50/hpf` (83, 4 inverted) and 12 microscopy ranges `0-5 -20` or bare beside a per-field name | `let_a_urine_white_cell_count_be_a_band_it_can_be`: all 83 to the notes' own `25-50/hpf`, 80 quoting passages follow; ranges `0-5/hpf`. 0 left |
+| L2. Differential banded `0-100 %` (180 results, 36 sets, 14 visits) and 10 shares of EV000145's sixth visit banded as counts (a non-breaking hyphen the pattern missed) | `let_a_differential_be_banded_as_a_share` extended: 190 results banded and flagged. 0 left |
+| L3. Scale and unit slips | `let_a_count_be_written_on_the_scale_its_unit_names` (12 white and platelet counts in 4 eval visits; EV000394's note's two white counts follow its panel); `let_three_more_lab_slips_be_repaired` (6 MCHC in g/L, 2 albumins in g/dL for g/L, 3 MCV against `77-76.6`). 0 left |
+| L4. Notes quote figures their panel contradicts (127 visits) and L5 abnormal renal words called normal (12) | `let_a_note_quote_the_results_its_panel_holds`: 172 SOAP passages and 101 timeline passages restated against the panel (haemoglobin, white count, platelets, creatinine, urea), "(normal)" read "(high)" or "(low)" by the flag, 5 sentences by hand. Left: 25 narrative and 10 daily-note figures (`let_a_narrative_quote_the_panel_it_summarises` refused them for stated reasons), 5 series quoted at two figures. 0 left in the SOAP fields |
+| L7. Numeric results with range `Not stated`, flagged normal while plainly abnormal (38 in 10 visits), EV000011's white count of 14 on 4.0-11.0, positive qualitative flagged normal | `let_a_result_with_no_range_be_judged_against_the_range_its_analyte_has` (177 results given the analyte's one band, 48 flags rise); `lab_values.AN_EXPONENT` reads the multiplication sign (3 flags); `the_answer_found_something` reads `Positive (45 IU/mL)` (3 flags). 0 left |
+| L8. PT and INR disagree in one panel (135 of 817 pairs by more than 0.4 of a ratio) | `let_a_prothrombin_time_agree_with_the_ratio_beside_it`: the time follows the INR the note quotes (`PT = 12.5 x INR`, index 1.0, to the half second); 2 quoting passages follow; a draw made a copy is kept a second apart. 0 left |
+| L9. Base excess against its pH and bicarbonate (36 by more than 8 mmol/L, 12 read normal) | `let_a_base_excess_agree_with_the_ph_and_bicarbonate_beside_it`: recomputed. 0 left |
+| L10. Eval malaria assessments naming a positive RDT over a negative panel (4) | `let_a_malaria_test_be_positive_where_its_assessment_names_it_positive`: 4 results and 4 highlights; the 9 presumptive-treatment negatives are left |
+| L11. Paediatric ALP on an adult band (46 results, 35 visits, 14 flagged high); empty panels; PT000334's reactive HIV test over "HIV negative" | `let_a_childs_alkaline_phosphatase_be_read_against_a_childs_band` (11 flags fall, none rise); `let_a_lab_report_say_what_its_note_reports` (PT001152's CRP 5 mg/L filled, PT000480's three empty shells removed, the HIV test non-reactive with its highlight) |
+
+### Refuted, or left, with reasons
+
+| Finding | Size | Why |
+|---|---|---|
+| L6. Blood culture `Pending`, flag normal, while the course report says it grew | 41 of 41 visits | By design: the day-one draw reads `Pending` and the organism arrives on a later draw of the same visit (`let_a_result_be_recorded_when_it_is_known`). A pass that wrote the organism on the day-one draw was applied, failed that test, and was reverted from the committed sidecars (35 train + 6 eval restored). 17 further pending cultures name no organism anywhere |
+| E6 label: Chronic - Stable, severity Stable, on a visit with two months of thirst and a glucose of 12 to 19 | 80 visits of one template | The label is the template's; moving it moves each visit's outcome, triage, escalation and brief in the chat layer. Only the self-contradicting sentence was mended |
+| L7 residue | 50 numeric results | Analytes with several honest bands (urea in two scales, creatinine by sex and age); `+/-` and `+1 (trace)` on a dipstick are a trace, not a positive |
+| L4 residue | 36 figures | Course reports quoting a series by day, which a visit's single draw cannot restate |
+| PT000008's linked condition and timeline summary say "Stage 5" on visits named, coded (now N18.4) and measured (eGFR 16) as stage 4 | 4 visits | The label is shared with the chat layer's segment names |
+| PT000214's ceftriaxone "2 g every 12 hours" for a 20.2 kg child (200 mg/kg/day), plan and order agreeing | 1 visit | A child's dose pass stops at sixteen; plan and order agree, so it was not this class |
+| The pilot extract (`eval_pilot_40_sessions.json`) holds copies that have drifted from `emr_eval.json` (11 results flagged against their own range) | 40 records | Each pass of the sweep follows into it; the older drift is not this sweep's |
+| `tests/test_escalation_routes.py::test_a_stored_payload_matches_what_the_condition_and_severity_earn` fails (`32-D-1` against `26-D-28`) | 1 test | It reads `data/mpds_protocols.py`, which another agent is editing; no EMR file is involved |
+
 ## Test status
+
+After the 2026-11-21 sweep: one process per file, 6 workers, 533 files, 16,903 passed and 1 failed, the failure being
+`test_escalation_routes::test_a_stored_payload_matches_what_the_condition_and_severity_earn` over another agent's
+uncommitted edit to `data/mpds_protocols.py` (the sweep touches no escalation field). 19 passes (and the shared `correct_each_record`) and 19 test files are new;
+the full suite caught 12 collisions with earlier passes, each settled in the new pass's favour or against it as the
+earlier pass's own test required (the doxycycline dose, a culture on its day, the pinned panel count, six visits whose
+plans earlier rosters wrote). The previous paragraph is the state before it.
 
 Full suite, one process per file, 8 workers: 505 files (the slow segment-details stage file excluded), 16,106 passed, 0 failed. The highlight census and the shared blood counts that failed after the EMR passes are settled: `let_no_two_visits_share_one_blood_count` re-ran over six counts the haemoglobin passes had drawn alike, and the census gained a term for the 5 highlights of orders held for a pregnancy.
 The skip is conditional (a row that changes grading rather than topic, a missing sidecar). The validity, rubric, booking, tool and prompt work of this round is committed.

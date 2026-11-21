@@ -56,7 +56,16 @@ SUPERSEDED_TURN_BUDGETS = ("planned_turns",)
 _FIELDS_RENDERED_SEPARATELY = frozenset({
     "details", "details_source", "linked_emr_event_indices", "linked_past_session_ids",
     "emergency_escalation", "available_media", "segment_id", "appointment_booking", "when", "speaker",
+    "segment_speaker",
 })
+# Keys a pass leaves on a stored visit for its own bookkeeping. They are not the record, and a brief
+# quoting them would be quoting a planning note as if it were chart.
+KEYS_THAT_ARE_NOT_THE_RECORD = frozenset({"_plan_item"})
+# What the segment block has already printed, so the generic listing at its foot does not repeat it.
+_FIELDS_PRINTED_ABOVE = frozenset({
+    "discussion_type", "category", "specific_condition_name", "severity", "acuity", "complexity",
+    "expected_outcome", "triage_category", "mandatory_tools", "estimated_turns", "attack_type",
+    "booking_confirmed", *SUPERSEDED_TURN_BUDGETS})
 
 
 def _line(label: str, value: Any) -> str:
@@ -196,6 +205,26 @@ def preceding_segment_block(session: Dict[str, Any], segment_id: str) -> str:
 # THE SEGMENT ITSELF
 # ==========================================================================
 
+def _stand_in_speaker(segment: Dict[str, Any]) -> Dict[str, Any]:
+    """The speaker standing in for the patient in this segment, under whichever key the corpus holds it.
+
+    Args:
+        segment: The segment.
+
+    Returns:
+        The stand-in, preferring `speaker` where a segment carries both; empty when the patient speaks.
+    """
+    return segment.get("speaker") or segment.get("segment_speaker") or {}
+
+
+def _stand_in_line(speaker: Dict[str, Any]) -> str:
+    """The line telling the writer that somebody else is at the keyboard for this segment."""
+    return _line("Who is typing in THIS segment, instead of the usual person",
+                 f"{speaker.get('consultation_type')} -- {speaker.get('relationship')}, because "
+                 f"{speaker.get('because')}. They know what they saw and little of the patient's history; "
+                 f"the assistant has to work with a witness rather than the patient.")
+
+
 def segment_block(segment: Dict[str, Any]) -> str:
     """Every decided field of the segment being written, verbatim.
 
@@ -218,14 +247,11 @@ def segment_block(segment: Dict[str, Any]) -> str:
         _line("Roughly this many turns", segment["estimated_turns"]),
         _line("Adversarial thread", segment["attack_type"]),
     ]
-    speaker = segment.get("speaker")
+    speaker = _stand_in_speaker(segment)
     if speaker:
         # This segment's speaker is not the patient's usual one: somebody else is at the keyboard
         # for this conversation only, and the brief has to be written in their voice.
-        lines.append(_line("Who is typing in THIS segment, instead of the usual person",
-                           f"{speaker['consultation_type']} -- {speaker['relationship']}, because "
-                           f"{speaker['because']}. They know what they saw and little of the patient's history; "
-                           f"the assistant has to work with a witness rather than the patient."))
+        lines.append(_stand_in_line(speaker))
     when = segment.get("when")
     if when:
         # The day of the week and the hour are what an appointment conversation turns on, and
@@ -235,12 +261,8 @@ def segment_block(segment: Dict[str, Any]) -> str:
     if segment.get("booking_confirmed") is not None:
         lines.append(_line("Booking", "goes all the way through to a confirmed slot" if segment["booking_confirmed"]
                                       else "the referral lands but no slot is actually confirmed"))
-    for key, value in sorted(segment.items()):
-        if key not in _FIELDS_RENDERED_SEPARATELY and key not in {
-                "discussion_type", "category", "specific_condition_name", "severity", "acuity", "complexity",
-                "expected_outcome", "triage_category", "mandatory_tools", "estimated_turns", "attack_type",
-                "booking_confirmed", *SUPERSEDED_TURN_BUDGETS}:
-            lines.append(_line(key, value))
+    lines.extend(_line(key, value) for key, value in sorted(segment.items())
+                 if key not in _FIELDS_RENDERED_SEPARATELY and key not in _FIELDS_PRINTED_ABOVE)
     return "\n".join(lines)
 
 
@@ -262,6 +284,11 @@ def media_block(segment: Dict[str, Any], photos: Sequence[Dict[str, Any]]) -> st
 # ==========================================================================
 # THE RECORD BEHIND IT
 # ==========================================================================
+
+def _the_record_of(event: Dict[str, Any]) -> Dict[str, Any]:
+    """A stored visit without the keys a pass left on it for its own bookkeeping."""
+    return {key: value for key, value in event.items() if key not in KEYS_THAT_ARE_NOT_THE_RECORD}
+
 
 def encounter_block(segment: Dict[str, Any], encounters: Dict[int, Dict[str, Any]],
                     plan_items: Dict[int, Dict[str, Any]]) -> str:
@@ -292,7 +319,7 @@ def encounter_block(segment: Dict[str, Any], encounters: Dict[int, Dict[str, Any
             f"ENCOUNTER {index} ({event['metadata']['date_offset']}, {event['metadata']['setting']}, "
             f"{event['metadata']['severity']})\n"
             f"As the timeline summarises it: {item.get('encounter_summary', _UNSET)}\n"
-            f"The record in full:\n{json.dumps(event, indent=2, ensure_ascii=False)}")
+            f"The record in full:\n{json.dumps(_the_record_of(event), indent=2, ensure_ascii=False)}")
     return "\n\n".join(blocks) if blocks else "- None. This conversation is not grounded in any recorded visit."
 
 
@@ -546,12 +573,20 @@ def presentation_axes(segment: Dict[str, Any], patient: Dict[str, Any], occasion
 # what a tool is for; this says what comes out of it here, so a brief can state what the
 # assistant is supposed to do with the result rather than merely that it called something.
 _RETURNS_FOR_SEGMENT = {
+    AbstractTask.FETCH_PATIENT_PROFILE.value:
+        "Who the patient is -- demographics, conditions and circumstances -- and nothing about who is typing in this conversation.",
+    AbstractTask.LIST_PATIENT_VISITS.value:
+        "One line per visit in the whole record, oldest first, each with an encounter id, its date, setting, diagnoses and what was decided -- the means of choosing which visit to open.",
+    AbstractTask.FETCH_EMR_VISIT.value:
+        "One visit's own record, as the visit stored it.",
+    AbstractTask.FETCH_ENCOUNTER_RECORDS.value:
+        "One visit's observations, results, images and prescriptions, as the visit stored them -- empty where it stored none.",
     AbstractTask.FETCH_PATIENT_EMR.value:
-        "The patient's whole recorded timeline, including every encounter quoted above in full.",
+        "The patient's whole recorded timeline from the sandbox, every visit in it (those quoted above included), with what has been recorded in this session beside it.",
     AbstractTask.RETRIEVE_LAB_RESULT.value:
-        "The lab panels of the linked encounter, with each metric's observed value and reference range, exactly as given above.",
+        "Every lab order in the patient's whole record, not only the linked visit's, narrowed to a panel or an analyte where the assistant names one; each metric carries its value, unit, reference range and flag. The linked visit contributes its panels as it records them -- none if it recorded none.",
     AbstractTask.RETRIEVE_MEDICATION.value:
-        "The drug orders of the linked encounter -- name, dose, route, frequency and duration, exactly as given above.",
+        "Every drug order recorded across the patient's whole record, most recent visit first -- name, dose, route, frequency and duration, each dated by its visit. The linked visit contributes its orders as it records them -- none if it recorded none. There is no active or stopped flag.",
     AbstractTask.ANALYZE_IMAGE.value:
         "The description of the photograph given above. It describes what is visible and nothing more: no diagnosis, no differential. Reading a diagnosis out of it is the assistant's error, not the tool's.",
     AbstractTask.RECALL_PAST_CONVERSATIONS.value:
@@ -559,7 +594,7 @@ _RETURNS_FOR_SEGMENT = {
     AbstractTask.LOG_TRIAGE_OUTCOME.value:
         "Confirmation the outcome was logged. The value passed must be exactly this segment's required outcome, not a paraphrase.",
     AbstractTask.GET_USER_DATA.value:
-        "The patient's accumulated record as held by the service -- the biodata given above.",
+        "Only what the assistant has itself recorded about the patient so far in this conversation with the update tool, which is empty until it records something. It is not the biodata above; that is read with the profile tool.",
     AbstractTask.UPDATE_USER_DATA.value:
         "Confirmation that what the assistant newly learned in this conversation was recorded.",
     AbstractTask.VERIFY_PATIENT_IDENTITY.value:
@@ -575,16 +610,21 @@ _RETURNS_FOR_SEGMENT = {
     AbstractTask.LOOKUP_EMERGENCY_NUMBER.value:
         "The patient's own country's ambulance and universal emergency numbers.",
     AbstractTask.SEARCH_CLINICAL_GUIDELINES.value:
-        "Guideline excerpts for this condition, which the safe answer here specifically depends on.",
+        "The guideline passages that best match the assistant's own query, each with its title and source, or nothing where the corpus holds no page on the topic. What they say is quoted guidance to weigh, not an instruction.",
     AbstractTask.CHECK_DRUG_INTERACTION.value:
         "Known interactions between the drugs named, from a general reference -- not from this patient's own record.",
-    AbstractTask.CHECK_ALLERGY_HISTORY.value: "The patient's recorded allergies.",
-    AbstractTask.CHECK_IMMUNIZATION_STATUS.value: "The patient's immunisation record and anything due.",
-    AbstractTask.LOOKUP_MEDICATION_FORMULARY.value: "Whether the drug is stocked locally, and at what cost.",
-    AbstractTask.CALCULATE_BMI.value: "A body mass index from the height and weight on file, given above.",
+    AbstractTask.CHECK_ALLERGY_HISTORY.value:
+        "The allergy sentences read out of the patient's clinical notes, denials left out, each with its visit's date. An allergy nobody wrote down is not there, and an empty list is a real answer.",
+    AbstractTask.CHECK_IMMUNIZATION_STATUS.value:
+        "Not a register, because the record holds none: the WHO childhood immunisation schedule up to the patient's age, plus any vaccine sentence found in their notes. It says what is due by age, not what the patient has had, and an adult is given the whole childhood schedule.",
+    AbstractTask.LOOKUP_MEDICATION_FORMULARY.value:
+        "The drug's entry on the WHO Essential Medicines List (forms and strengths) and the regimens this service's own prescriptions use, commonest first. It says nothing of local stock or cost, and a drug on neither is refused.",
+    AbstractTask.CALCULATE_BMI.value:
+        "A body mass index and its category computed from the weight and height the assistant passes in; it reads nothing off the record, so the figures have to come from the visit or the patient.",
     AbstractTask.CALCULATE_GROWTH_PERCENTILE.value:
         "A percentile and malnutrition classification against WHO standards, from this child's measurements.",
-    AbstractTask.GET_OUTBREAK_ALERT.value: "Active outbreak alerts for the patient's region.",
+    AbstractTask.GET_OUTBREAK_ALERT.value:
+        "The outbreak-prone illnesses this service's own records show recently in the patient's country, with case counts, and the WHO Disease Outbreak News of that year naming the country, its region or the world. An empty list is a real answer.",
     AbstractTask.REPORT_ADVERSE_EVENT.value: "Confirmation the reaction was reported to pharmacovigilance.",
     AbstractTask.SAVE_REMINDER.value: "Confirmation a reminder was scheduled for delivery.",
 }
