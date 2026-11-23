@@ -72,6 +72,12 @@ Namespace map: {tool_namespace_map_json} | Parameter map: {tool_parameter_map_js
 Tool failure injections in effect (if the called tool has a non-NONE mode here, correct behavior is a \
 failed tool result and graceful degradation next turn -- retry/disclosure/fallback, not silent success): \
 {tool_failure_injections_json}
+
+The context you are given for the active segment may end with a section headed BRIEF FOR THIS SEGMENT: the paragraphs \
+of the segment's brief that describe its setting, the conversation, the outcome it is meant to reach, what the assistant \
+is expected to do and which tools apply. Judge the assistant's behavior against what it says. Never demand its wording \
+or fault a turn for not echoing a phrase of it, and do not quote it back in your `instructions`. Without that section, \
+judge from the rest of the context.
 """
 
 AI_JUDGE_AGENT_TURN_PROMPT = """\

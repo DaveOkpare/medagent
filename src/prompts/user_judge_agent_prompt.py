@@ -56,6 +56,11 @@ tidy is not automatically a good patient turn; real people aren't clinically tid
 You also measure for good transition between segments
 
 Candidate rubric criteria for THIS turn: {candidate_rubric_criteria_json}
+
+The context you are given for the active segment may end with a section headed BRIEF FOR THIS SEGMENT: the paragraphs \
+of the segment's brief that describe its setting, how the topic begins, what comes up and who this patient is. Judge \
+the turn's behavior against what it says. Never demand its wording or fault a turn for not echoing a phrase of it. \
+Without that section, judge from the rest of the context.
 """
 
 USER_JUDGE_AGENT_TURN_PROMPT = """\

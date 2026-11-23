@@ -113,9 +113,13 @@ it into `days_ago` (the corpus's 30-day months and 365-day years) on the `Task`,
 `SessionStore`, and every tool that reads a patient's record sends it as the `X-Session-Days-Ago` header (with
 `X-Session-Id` for `recall_past_conversations`). The sandbox (`sandbox/api.py`, `sandbox/session_clock.py`) then
 leaves out every visit, result, prescription, observation, note, outbreak case, WHO news item and past session
-dated after that day. A visit dated on the chat's own day is visible: the conversation follows the visit of that
-day (1,000 segments link one). The corpus cannot order two events of one day, so a same-day visit the session
-does not concern is shown too; a past session of the same day is visible when its id is lower.
+dated after that day. A visit dated on the chat's own day is visible only if the conversation follows it (1,000
+segments link one). The corpus cannot order a day's visits, but the chart can, so the task also carries
+`max_linked_visit` (the highest event index among the visits the session links, 0 for none), the tools send it
+as `X-Session-Max-Linked-Visit`, and of the visits dated the chat's day the sandbox shows those up to it and
+hides the rest, with their labs, prescriptions, observations and notes. A session that links no visit sees none
+of its own day's visits. A past session of the same day is visible when its id is lower. Outbreak cases are
+other patients' and count only the days before the chat.
 An encounter, lab order or visit index that exists but is later gets the same "not found" an absent one gets.
 A task file with no `date_offset`, or a call with no header, is not cut. The appointment diary and
 `lookup_medication_formulary` (a prescribing pattern across all patients, not anyone's record) are not cut.
@@ -129,6 +133,31 @@ patients have an S-001 dated after their S-002. A session never reads a later on
 state never reaches another patient, and `Runner.reset()` (or running a session again) restores the state as it
 stood before that session and forgets the entries of later sessions, which have to be run again. Each field
 still replaces what it held; forgetting a field is an explicit empty write.
+
+### A photo arrives as a chat attachment
+
+A segment that offers the patient a photo (`available_media`, 120 of 14,222 segments in the main cohort and 24
+of 2,450 in the eval cohort, each also mandating the image tool) carries it in the task file as the harness's
+filename and the patient's own words for it. The patient is told only how the photo looks and to write
+`[photo]` where it attaches it; its brief never names the file. The `Runner` finds the tag, uploads the file
+(`POST /attachments`: session, patient, filename) and shows the assistant `[Photo attached: att_7f3a2c91]`
+in its place: an id derived from session, patient and file (so a replay is shown the same id) and nothing
+else. The assistant opens it with its image tool, `attachment_id`, which the sandbox answers only in the session
+that uploaded it and for that patient (`GET /patients/{mrn}/attachments/{id}/analysis`, `X-Session-Id`);
+any other id is `NO_IMAGE_FINDING`, "no such attachment". Uploads live in the sandbox's memory, so a sandbox
+restarted mid-session forgets them. A patient who never sends the tag leaves the mandated image tool uncalled,
+which `clinical.outcome` reports as a missing tool. The judges read the transcript with the marker the
+assistant saw, not the tag.
+
+### Each judge rules with its own part of the brief
+
+The patient agent reads the patient's paragraphs of the segment's brief and never its rubrics. Each judge gets
+its own view as well, under `BRIEF FOR THIS SEGMENT` in the segment context it is handed beside the decided
+facts: the patient judge the setting, transition, conversation and patient paragraphs, the assistant judge the
+setting, conversation, outcome, assistant and tools paragraphs (`jobs/segment_details/views.py`). The trace
+judge reads the transcript alone. A brief with no labelled paragraphs (an old template brief) gives an empty
+view, and the judges then have the decided facts alone. Both judge prompts say to judge behavior against the
+brief and never to demand its wording.
 
 ### Where the reference answers come from
 

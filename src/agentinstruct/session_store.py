@@ -73,6 +73,9 @@ class SessionStore:
     # forward it, and the sandbox then answers only from records dated up to that day; the ledger orders
     # a patient's sessions by it. Configuration, not scratch: a reset leaves it alone.
     days_ago: float | None = None
+    # The highest event index among the visits this session is about, or 0. Of the visits dated the
+    # session's own day, the sandbox shows those up to it, since the corpus cannot order a day's visits.
+    max_linked_visit: int = 0
     # Whose state this is and which session of theirs is running, for the ledger that carries the state
     # from one session to the next. Without all three the state is this session's alone.
     ledger: StateLedger | None = None

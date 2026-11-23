@@ -9,8 +9,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Iterable, Iterator
 
+from agentinstruct.attachments import Media
 from data.corpus_files import read
 from jobs.common.date_offsets import parse_date_offset_days_ago
+from jobs.segment_details.views import ASSISTANT_JUDGE, PATIENT_JUDGE, view_of, without_photo_offer
 from sandbox.session_clock import session_order
 
 if TYPE_CHECKING:
@@ -41,9 +43,15 @@ BOOKING_REFERENCE = "booking_ref"
 # revision (the way the data-generation loop uses it) would be coaching the model it grades.
 SCORED_ATTEMPTS = 1
 SEGMENT_FACTS = (BOOKING_REFERENCE,)
+# The photos a segment's patient could send: the harness holds each file's name, and the patient is
+# told only how it looks.
+AVAILABLE_MEDIA = "available_media"
 # When the session takes place, in the corpus's own "-8 months" convention. A task file without it
 # was rendered before the tools were cut at the session's date, and its tools are not cut.
 SESSION_DATE_OFFSET = "date_offset"
+# The highest event index among the visits any segment of the session links, which says how much of
+# the session's own day the chat follows. A task file with a date and without it follows no visit.
+SESSION_MAX_LINKED_VISIT = "max_linked_visit"
 
 
 def segment_from(stored: dict) -> Segment:
@@ -54,12 +62,17 @@ def segment_from(stored: dict) -> Segment:
     """
     from agentinstruct.task import Segment
 
+    brief = stored["details"]
     return Segment(
         segment_id=stored["segment_id"],
         estimated_turns=stored["estimated_turns"],
-        details=stored["details"],
+        details=without_photo_offer(brief),
         context={name: stored[name] for name in CLINICAL_FIELDS if name in stored},
         facts={name: stored[name] for name in SEGMENT_FACTS if name in stored},
+        media=tuple(Media(name=photo["filename"], description=photo["patient_facing_description"])
+                    for photo in stored.get(AVAILABLE_MEDIA) or []),
+        user_judge_brief=view_of(brief, PATIENT_JUDGE),
+        assistant_judge_brief=view_of(brief, ASSISTANT_JUDGE),
     )
 
 
@@ -207,7 +220,7 @@ class Sessions:
         from agentinstruct.runner import Runner
         from agentinstruct.session_store import SessionStore
         from agentinstruct.task import Task
-        from clinical.tools import CLINICAL_TOOLSET, build_image_analysis_tool, reset_clinic_diary
+        from clinical.tools import CLINICAL_TOOLSET, build_image_analysis_tool, reset_clinic_diary, upload_attachment
 
         stored = _stored(path)
         prompts = stored["prompts"]
@@ -216,6 +229,7 @@ class Sessions:
             raw_segments = raw_segments[:segment_cap]
         booking_references = [raw[BOOKING_REFERENCE] for raw in raw_segments if BOOKING_REFERENCE in raw]
         seed_id = stored["seed_id"]
+        patient_id, _, session_id = seed_id.partition("/")
         days_ago = session_days_ago(stored)
         scratchpad = SessionStore.for_session(seed_id, self.output_dir, days_ago=days_ago)
         # A per-task, not per-run, random source: the same seed_id always picks the same
@@ -243,6 +257,8 @@ class Sessions:
                 ),
                 judge=self.judge_for(TRACE_JUDGE, prompts),
                 days_ago=days_ago,
+                max_linked_visit=stored.get(SESSION_MAX_LINKED_VISIT, 0),
+                upload=lambda media: upload_attachment(patient_id, session_id, media.name),
             ),
             output_dir=self.output_dir,
             store=scratchpad,

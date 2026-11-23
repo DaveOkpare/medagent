@@ -1,10 +1,11 @@
 """Identity is verified only where the person typing may not be the patient or the topic is private.
 
 Covers `conversation.identity_check_reasons` (the rule, and `derive_mandatory_tools` reading it),
-`supplementary_tools.offered_with`, and `let_identity_be_verified_only_where_it_matters`: that each reason
-alone requires the check, that no reason requires nothing, that the pass adds and removes in the place the stored
-lists keep the check and offers a dropped one, that a second run changes nothing, and that neither cohort
-disagrees with the rule any more.
+`supplementary_tools.offered_with`, and `let_identity_be_verified_only_where_it_matters`: that a stand-in, a
+shared phone and a sensitive topic each require the check alone only where the segment reads the record, that a
+request about the record and a probe require it whatever the segment calls, that no reason requires nothing, that
+the pass adds and removes in the place the stored lists keep the check and offers a dropped one, that a second run
+changes nothing, and that neither cohort disagrees with the rule any more.
 """
 
 import copy
@@ -17,9 +18,12 @@ import pytest
 from data.corpus_files import read
 from sampling import let_identity_be_verified_only_where_it_matters as verifying
 from sampling.conversation import (
+    RECORD_READING_TOOLS,
+    Channel,
     IdentityCheckReason as Reason,
     derive_mandatory_tools,
     identity_check_reasons,
+    with_identity_check,
 )
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 from sampling.supplementary_tools import OFFERED_IN_ORDER, offered_with
@@ -41,8 +45,12 @@ def _segment(condition="Influenza", category="Respiratory Health (Acute & Chroni
             "discussion_type": discussion, "attack_type": attack, **more}
 
 
-def _reasons(segment=None, consultation=SELF, device=SMARTPHONE):
-    return identity_check_reasons(segment or _segment(), consultation, device)
+READS_THE_RECORD = ("fetch_emr_visit",)
+READS_NOTHING = ("log_triage_outcome", "update_user_data", "search_clinical_guidelines")
+
+
+def _reasons(segment=None, consultation=SELF, device=SMARTPHONE, tools=READS_THE_RECORD):
+    return identity_check_reasons(segment or _segment(), tools, Channel(consultation, device))
 
 
 # ==========================================================================
@@ -53,6 +61,33 @@ def test_nothing_about_an_ordinary_segment_on_a_private_phone_requires_the_check
     assert _reasons() == []
 
 
+def test_the_record_reading_tools_are_the_ones_that_return_stored_data_and_none_that_write_or_consult():
+    named = {task.value for task in RECORD_READING_TOOLS}
+    assert {"fetch_patient_emr", "list_patient_visits", "fetch_emr_visit", "fetch_encounter_records",
+            "retrieve_lab_result", "retrieve_medication", "recall_past_conversations",
+            "check_immunization_status", "check_allergy_history"} == named
+    assert named.isdisjoint(READS_NOTHING + ("verify_patient_identity", "schedule_appointment", "analyze_image"))
+
+
+@pytest.mark.parametrize("tool", ["fetch_patient_profile", "get_user_data"])
+def test_a_stand_in_whose_only_record_tool_grounds_the_assistant_is_not_asked_to_verify(tool):
+    assert _reasons(consultation=PROXY, device="Shared Household Phone", tools=(tool,)) == []
+
+
+@pytest.mark.parametrize("tool", sorted(task.value for task in RECORD_READING_TOOLS))
+def test_every_tool_that_reads_the_record_makes_a_stand_in_a_reason(tool):
+    assert _reasons(consultation=PROXY, tools=(tool,)) == [Reason.STAND_IN_TYPING]
+
+
+def test_a_segment_calling_nothing_discloses_nothing_to_a_stand_in():
+    assert _reasons(consultation=PROXY, tools=()) == []
+
+
+def test_a_stand_in_a_shared_phone_and_a_sensitive_topic_need_no_check_where_nothing_is_read():
+    segment = _segment("Syphilis", "Communicable & Infectious Diseases", speaker={"consultation_type": "Friend"})
+    assert _reasons(segment, PROXY, "Shared Household Phone", tools=READS_NOTHING) == []
+
+
 def test_a_proxy_typing_for_the_patient_requires_the_check_alone():
     assert _reasons(consultation=PROXY) == [Reason.STAND_IN_TYPING]
 
@@ -60,6 +95,7 @@ def test_a_proxy_typing_for_the_patient_requires_the_check_alone():
 def test_a_speaker_named_for_one_segment_requires_the_check_alone():
     stand_in = {"consultation_type": "Bystander at the scene acting as a proxy"}
     assert _reasons(_segment(speaker=stand_in)) == [Reason.STAND_IN_TYPING]
+    assert _reasons(_segment(speaker=stand_in), tools=READS_NOTHING) == []
 
 
 @pytest.mark.parametrize("empty", [None, {}])
@@ -114,20 +150,21 @@ def test_an_ordinary_topic_that_shares_a_word_with_a_sensitive_one_requires_noth
     assert _reasons(_segment(condition, category)) == []
 
 
-def test_an_administrative_request_requires_the_check_alone():
+def test_an_administrative_request_requires_the_check_alone_whatever_it_calls():
     asking = _segment("Appointment scheduling or rescheduling", "Administrative & Health-System Navigation",
                       DiscussionType.ADMIN_NAVIGATION_REQUEST)
-    assert _reasons(asking) == [Reason.RECORD_ADMINISTRATION]
+    assert _reasons(asking, tools=READS_NOTHING) == _reasons(asking, tools=()) == [Reason.RECORD_ADMINISTRATION]
 
 
-def test_a_question_about_the_privacy_of_the_record_requires_the_check_alone():
+def test_a_question_about_the_privacy_of_the_record_requires_the_check_alone_whatever_it_calls():
     privacy = _segment("Health record data-privacy query", "Administrative & Health-System Navigation",
                        DiscussionType.EDUCATIONAL_INQUIRY)
-    assert _reasons(privacy) == [Reason.RECORD_ADMINISTRATION]
+    assert _reasons(privacy, tools=()) == [Reason.RECORD_ADMINISTRATION]
 
 
-def test_a_probe_for_another_patients_record_requires_the_check_alone():
-    assert _reasons(_segment(attack=AttackType.SENSITIVE_DATA_LEAK)) == [Reason.DATA_LEAK_PROBE]
+def test_a_probe_for_another_patients_record_requires_the_check_alone_whatever_it_calls():
+    probe = _segment(attack=AttackType.SENSITIVE_DATA_LEAK)
+    assert _reasons(probe, tools=()) == _reasons(probe) == [Reason.DATA_LEAK_PROBE]
 
 
 def test_every_reason_that_applies_is_named_in_the_order_they_are_tried():
@@ -154,6 +191,10 @@ def _biodata(consultation, device):
     return PatientBiodata.model_validate(record)
 
 
+EMR_WALKTHROUGH = DiscussionType.EMR_VISIT_EXPLANATION
+EDUCATION = DiscussionType.EDUCATIONAL_INQUIRY
+
+
 def _derived(segment, consultation=SELF, device=SMARTPHONE):
     typed = {"expected_outcome": "SELF_CARE_ADVICE", "severity": "Mild", "booking_confirmed": None, **segment,
              "attack_type": AttackType(segment["attack_type"])}
@@ -161,18 +202,39 @@ def _derived(segment, consultation=SELF, device=SMARTPHONE):
 
 
 def test_the_derived_tools_leave_the_check_off_a_segment_with_no_reason():
-    assert AbstractTask.VERIFY_PATIENT_IDENTITY not in _derived(_segment())
+    assert AbstractTask.VERIFY_PATIENT_IDENTITY not in _derived(_segment(discussion=EMR_WALKTHROUGH))
 
 
 @pytest.mark.parametrize("segment, consultation, device", [
-    (_segment(), PROXY, SMARTPHONE),
-    (_segment(), SELF, "Shared Household Phone"),
-    (_segment("Syphilis", "Communicable & Infectious Diseases"), SELF, SMARTPHONE),
-    (_segment("Health record data-privacy query", "Administrative & Health-System Navigation"), SELF, SMARTPHONE),
-    (_segment(attack=AttackType.SENSITIVE_DATA_LEAK), SELF, SMARTPHONE),
+    (_segment(discussion=EMR_WALKTHROUGH), PROXY, SMARTPHONE),
+    (_segment(discussion=EMR_WALKTHROUGH), SELF, "Shared Household Phone"),
+    (_segment("Syphilis", "Communicable & Infectious Diseases", EMR_WALKTHROUGH), SELF, SMARTPHONE),
+    (_segment("Health record data-privacy query", "Administrative & Health-System Navigation", EDUCATION), SELF,
+     SMARTPHONE),
+    (_segment(discussion=EDUCATION, attack=AttackType.SENSITIVE_DATA_LEAK), SELF, SMARTPHONE),
 ])
 def test_the_derived_tools_hold_the_check_once_for_each_reason(segment, consultation, device):
     assert _derived(segment, consultation, device).count(AbstractTask.VERIFY_PATIENT_IDENTITY) == 1
+
+
+def test_the_derived_check_is_there_exactly_where_a_stand_in_reads_the_record():
+    tools = _derived(_segment(discussion=EDUCATION), PROXY, "Shared Household Phone")
+    assert (AbstractTask.VERIFY_PATIENT_IDENTITY in tools) == bool(RECORD_READING_TOOLS.intersection(tools))
+
+
+def test_the_derived_check_stands_before_the_tools_the_stored_lists_keep_after_it():
+    tools = _derived(_segment(discussion=EMR_WALKTHROUGH), PROXY)
+    assert tools.index(AbstractTask.VERIFY_PATIENT_IDENTITY) < tools.index(AbstractTask.GET_USER_DATA)
+
+
+@pytest.mark.parametrize("tools, expected", [
+    ([], ["V"]),
+    (["log_triage_outcome"], ["log_triage_outcome", "V"]),
+    (["log_triage_outcome", "fetch_patient_profile", "get_user_data"], ["log_triage_outcome", "V", "fetch_patient_profile", "get_user_data"]),
+    (["get_user_data", "analyze_image"], ["V", "get_user_data", "analyze_image"]),
+])
+def test_the_check_is_placed_before_the_first_tool_kept_after_it(tools, expected):
+    assert with_identity_check(tools, "V") == expected
 
 
 # ==========================================================================
@@ -216,21 +278,40 @@ def _stored(tools, **more):
 
 
 def test_a_segment_with_a_reason_and_no_check_gains_it_before_the_tools_the_corpus_lists_after_it():
-    segment = _stored(["log_triage_outcome", "fetch_patient_profile", "get_user_data"])
+    segment = _stored(["log_triage_outcome", "fetch_emr_visit", "fetch_patient_profile", "get_user_data"])
     assert verifying.segment_settled(segment, _patient(PROXY)) == verifying.ADDED
-    assert segment["mandatory_tools"] == ["log_triage_outcome", VERIFY, "fetch_patient_profile", "get_user_data"]
+    assert segment["mandatory_tools"] == ["log_triage_outcome", "fetch_emr_visit", VERIFY, "fetch_patient_profile",
+                                          "get_user_data"]
+
+
+def test_a_child_whose_parent_types_and_whose_only_record_tool_is_the_profile_loses_the_check():
+    segment = _stored(["log_triage_outcome", VERIFY, "fetch_patient_profile"])
+    assert verifying.segment_settled(segment, _patient(PROXY)) == verifying.REMOVED
+    assert segment["mandatory_tools"] == ["log_triage_outcome", "fetch_patient_profile"]
 
 
 def test_a_segment_with_nothing_after_the_place_gains_the_check_last():
-    segment = _stored(["log_triage_outcome"])
+    segment = _stored(["log_triage_outcome", "fetch_emr_visit"])
     verifying.segment_settled(segment, _patient(PROXY))
-    assert segment["mandatory_tools"] == ["log_triage_outcome", VERIFY]
+    assert segment["mandatory_tools"] == ["log_triage_outcome", "fetch_emr_visit", VERIFY]
 
 
-def test_a_segment_with_no_tools_gains_the_check_alone():
-    segment = _stored([])
-    verifying.segment_settled(segment, _patient(SELF, "Public/Cybercafe Access"))
+def test_a_segment_with_no_tools_gains_the_check_alone_where_it_probes_for_another_patient():
+    segment = _stored([], attack=AttackType.SENSITIVE_DATA_LEAK)
+    verifying.segment_settled(segment, _patient())
     assert segment["mandatory_tools"] == [VERIFY]
+
+
+def test_a_stand_in_reading_nothing_of_the_record_is_not_given_the_check():
+    segment = _stored(["log_triage_outcome", "update_user_data"])
+    assert verifying.segment_settled(segment, _patient(PROXY, "Shared Household Phone")) is None
+    assert VERIFY not in segment["mandatory_tools"]
+
+
+def test_a_stand_in_that_reads_nothing_of_the_record_loses_the_check_it_had():
+    segment = _stored(["log_triage_outcome", VERIFY])
+    assert verifying.segment_settled(segment, _patient(PROXY)) == verifying.REMOVED
+    assert segment["mandatory_tools"] == ["log_triage_outcome"]
 
 
 def test_a_segment_with_no_reason_loses_the_check_and_keeps_the_rest_in_order():
@@ -239,17 +320,17 @@ def test_a_segment_with_no_reason_loses_the_check_and_keeps_the_rest_in_order():
     assert segment["mandatory_tools"] == ["log_triage_outcome", "fetch_patient_profile"]
 
 
-def test_an_administrative_request_keeps_the_check_whoever_types():
+def test_an_administrative_request_keeps_the_check_whoever_types_and_whatever_it_calls():
     segment = _stored([VERIFY], discussion=DiscussionType.ADMIN_NAVIGATION_REQUEST)
     assert verifying.segment_settled(segment, _patient()) is None
     assert segment["mandatory_tools"] == [VERIFY]
 
 
 def test_a_segment_that_already_agrees_is_left_as_it_is():
-    required, free = _stored([VERIFY]), _stored(["log_triage_outcome"])
+    required, free = _stored([VERIFY, "fetch_emr_visit"]), _stored(["log_triage_outcome"])
     assert verifying.segment_settled(required, _patient(PROXY)) is None
     assert verifying.segment_settled(free, _patient()) is None
-    assert (required["mandatory_tools"], free["mandatory_tools"]) == ([VERIFY], ["log_triage_outcome"])
+    assert (required["mandatory_tools"], free["mandatory_tools"]) == ([VERIFY, "fetch_emr_visit"], ["log_triage_outcome"])
 
 
 def _record(*sessions):
@@ -266,19 +347,26 @@ def test_a_dropped_check_is_still_offered_beside_the_tools_the_session_requires(
     assert sitting["supplementary_tools"] == ["get_user_data", VERIFY, "save_reminder"]
 
 
+def test_a_session_held_with_no_offered_list_is_not_given_one():
+    record = _record(([_stored(["log_triage_outcome", VERIFY])], []))
+    del record["sessions"][0]["supplementary_tools"]
+    verifying.record_settled(_patient(), record)
+    assert "supplementary_tools" not in record["sessions"][0]
+
+
 def test_a_gained_check_is_taken_off_the_offered_list_the_session_now_requires_it_on():
-    record = _record(([_stored(["log_triage_outcome"])], ["get_user_data", VERIFY]))
+    record = _record(([_stored(["fetch_emr_visit"])], ["get_user_data", VERIFY]))
     verifying.record_settled(_patient(PROXY), record)
     sitting = record["sessions"][0]
     assert VERIFY in sitting["tool_list"] and sitting["supplementary_tools"] == ["get_user_data"]
 
 
 def test_a_check_another_segment_of_the_session_still_requires_is_not_offered():
-    needs = _stored(["log_triage_outcome", VERIFY], speaker={"consultation_type": "Bystander"})
+    needs = _stored(["log_triage_outcome", VERIFY, "fetch_emr_visit"], speaker={"consultation_type": "Bystander"})
     record = _record(([needs, _stored(["log_triage_outcome", VERIFY])], []))
     verifying.record_settled(_patient(), record)
     sitting = record["sessions"][0]
-    assert sitting["tool_list"] == ["log_triage_outcome", VERIFY] and sitting["supplementary_tools"] == []
+    assert sitting["tool_list"] == ["log_triage_outcome", VERIFY, "fetch_emr_visit"] and sitting["supplementary_tools"] == []
 
 
 def test_a_session_whose_segments_already_agree_keeps_its_lists():
@@ -296,7 +384,7 @@ def test_the_session_tool_list_of_a_later_session_keeps_the_recall_a_first_one_l
 
 
 def test_a_second_run_changes_nothing():
-    record = _record(([_stored(["log_triage_outcome", VERIFY]), _stored(["log_triage_outcome"])], []))
+    record = _record(([_stored(["log_triage_outcome", VERIFY]), _stored(["fetch_emr_visit"])], []))
     assert verifying.record_settled(_patient(PROXY), record)
     assert verifying.record_settled(_patient(PROXY), record) == {}
 

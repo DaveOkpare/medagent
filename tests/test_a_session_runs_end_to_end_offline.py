@@ -282,6 +282,13 @@ def test_the_task_carries_the_date_of_its_session(session_run):
     assert session_run.stored["date_offset"] == session_run.seeds[MRN]["sessions"][0]["date_offset"]
 
 
+def test_the_task_carries_the_highest_visit_its_session_links(session_run):
+    """The seed links no visit, so no visit of its own day is shown to it."""
+    assert session_run.stored["max_linked_visit"] == 0
+    sent = session_run.spy.calls_to(f"/patients/{MRN}/lab-orders")
+    assert sent and all(call["headers"]["X-Session-Max-Linked-Visit"] == "0" for call in sent)
+
+
 def test_the_lab_read_was_cut_at_the_session_s_own_date(session_run):
     """The tools send the session's days-ago, so the sandbox shows no record from after the chat."""
     days = parse_date_offset_days_ago(session_run.stored["date_offset"])

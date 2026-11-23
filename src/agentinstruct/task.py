@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Callable
+
+from agentinstruct.agents import NOT_APPLICABLE
+from agentinstruct.attachments import Media
+
+BRIEF_HEADING = "BRIEF FOR THIS SEGMENT (rule on the behavior it describes, never on its wording):"
 
 if TYPE_CHECKING:
     from agentinstruct.agents import Agent, JudgeAgent
@@ -20,6 +25,11 @@ class Segment:
         context: Domain-owned facts rendered for judges while this segment runs.
         facts: Domain-owned facts the tools resolve while this segment runs, which no participant is
             shown: what the harness knows and the assistant cannot, such as a booking reference.
+        media: Files the scripted participant could send while this segment runs. It is told how they
+            look and how to send them, never their names.
+        user_judge_brief: The paragraphs of the segment's brief the scripted participant's judge rules
+            with; empty for a brief with none.
+        assistant_judge_brief: The same for the responding participant's judge.
     """
 
     segment_id: str
@@ -27,11 +37,28 @@ class Segment:
     details: str
     context: dict[str, str] = field(default_factory=dict)
     facts: dict[str, str] = field(default_factory=dict)
+    media: tuple[Media, ...] = ()
+    user_judge_brief: str = ""
+    assistant_judge_brief: str = ""
 
     @property
     def summary(self) -> str:
         """Render domain-owned judge context without interpreting it."""
         return " | ".join(f"{name.replace('_', ' ')}: {value}" for name, value in self.context.items())
+
+    def context_for(self, brief: str) -> str:
+        """The context one judge rules with: the decided facts, then its own paragraphs of the brief.
+
+        Args:
+            brief: The judge's own view of the brief, such as `user_judge_brief`.
+
+        Returns:
+            The facts and the headed brief, whichever exist, or `N/A` where neither does.
+        """
+        parts = [self.summary] if self.summary else []
+        if brief:
+            parts.append(f"{BRIEF_HEADING}\n{brief}")
+        return "\n\n".join(parts) or NOT_APPLICABLE
 
 
 @dataclass(frozen=True)
@@ -46,9 +73,13 @@ class Task:
         judge: Optional judge for the completed session.
         days_ago: How many days before the dataset's "now" the session takes place, which the tools
             forward so that no record dated after the session is shown; `None` for no cut.
+        max_linked_visit: The highest event index among the visits the session is about, or 0 for none:
+            of the visits dated the session's own day, those up to it are shown and the rest are not.
+        upload: Hands one of a segment's `media` to the service the responder's tools read and returns
+            its attachment id. Required where any segment has media.
 
     Raises:
-        ValueError: If no segments are supplied.
+        ValueError: If no segments are supplied, or a segment has media and there is no way to upload it.
     """
 
     seed_id: str
@@ -57,10 +88,15 @@ class Task:
     assistant: Agent
     judge: JudgeAgent | None = None
     days_ago: float | None = None
+    max_linked_visit: int = 0
+    upload: Callable[[Media], str] | None = None
 
     def __post_init__(self) -> None:
         if not self.segments:
             msg = f"{self.seed_id}: task describes no segments"
+            raise ValueError(msg)
+        if self.upload is None and any(segment.media for segment in self.segments):
+            msg = f"{self.seed_id}: a segment has media to send and the task cannot upload it"
             raise ValueError(msg)
 
     @property

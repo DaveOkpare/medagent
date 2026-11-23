@@ -212,9 +212,9 @@ def test_a_dot_segment_reaches_the_model_as_an_error_it_can_read():
     assert answer.startswith("Error executing tool 'fetch_patient_profile': ValueError")
 
 
-def test_an_image_filename_cannot_leave_its_segment(sent_urls):
-    tools.analyze_image(None, patient_id="PT1", image_filename="../../emr")
-    assert sent_urls[0] == "http://sandbox/patients/PT1/media/..%2F..%2Femr"
+def test_an_attachment_id_cannot_leave_its_segment(sent_urls):
+    tools.analyze_image(SessionStore(session_id="S-1"), patient_id="PT1", attachment_id="../../emr")
+    assert sent_urls[0] == "http://sandbox/patients/PT1/attachments/..%2F..%2Femr/analysis"
 
 
 def test_an_order_id_and_an_encounter_id_cannot_leave_their_segments(sent_urls):

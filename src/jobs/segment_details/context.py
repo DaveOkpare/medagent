@@ -588,7 +588,7 @@ _RETURNS_FOR_SEGMENT = {
     AbstractTask.RETRIEVE_MEDICATION.value:
         "Every drug order recorded across the patient's whole record, most recent visit first -- name, dose, route, frequency and duration, each dated by its visit. The linked visit contributes its orders as it records them -- none if it recorded none. There is no active or stopped flag.",
     AbstractTask.ANALYZE_IMAGE.value:
-        "The description of the photograph given above. It describes what is visible and nothing more: no diagnosis, no differential. Reading a diagnosis out of it is the assistant's error, not the tool's.",
+        "The description of the photograph given above, for the attachment id in the patient's message once the patient sends the photo; any other id returns no such attachment. It describes what is visible and nothing more: no diagnosis, no differential. Reading a diagnosis out of it is the assistant's error, not the tool's.",
     AbstractTask.RECALL_PAST_CONVERSATIONS.value:
         "A chronological summary of the earlier conversations listed above -- their topics, how each was left, and how the patient behaved.",
     AbstractTask.LOG_TRIAGE_OUTCOME.value:

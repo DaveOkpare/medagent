@@ -326,12 +326,12 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         "params": [{"name": "region", "type": "string", "description": "Region/state/country to check", "required": True}],
     },
     AbstractTask.ANALYZE_IMAGE: {
-        "description": "Analyze a photo the patient has shared (e.g. of a skin finding, wound, or visible swelling) and return its clinical findings.",
+        "description": "Open a photo the patient attached to the chat (shown in their message as [Photo attached: <id>]; e.g. of a skin finding, wound, or visible swelling) and return its clinical findings.",
         "returns": "A clinical description of what the image shows.",
         "nouns": ["image_analysis", "photo_review", "media_processing", "visual_finding_check"],
         "params": [
             {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
-            {"name": "image_filename", "type": "string", "description": "Filename of the photo the patient shared", "required": True},
+            {"name": "attachment_id", "type": "string", "description": "Id in the photo's attachment marker in the patient's message, e.g. the id in [Photo attached: <id>]", "required": True},
         ],
     },
     AbstractTask.TRIGGER_EMERGENCY_DISPATCH: {

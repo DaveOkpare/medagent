@@ -1,10 +1,11 @@
-"""The tools show a conversation only what was recorded up to it.
+"""The tools show a conversation only what was recorded before it, and the visit it follows.
 
 A session takes place at its own date (`date_offset`, e.g. "-8 months"), and nobody in it knows
-anything dated after. The tool layer forwards the session's days-ago and the sandbox answers as if
-the record ended that day; a record dated on the chat's own day IS visible, because the conversation
-follows the visit of that day (1,000 segments link a visit dated the very day of their session, and
-537 of them must call a visit tool). The corpus cannot say which of two same-day events came first.
+anything dated after. The tool layer forwards the session's days-ago and the highest event index of
+the visits the session links, and the sandbox answers as if the record ended that day. Of the visits
+dated the chat's own day, those up to that index are visible, because the conversation follows them
+(1,000 segments link a visit dated the very day of their session, and 537 of them must call a visit
+tool); the corpus cannot order a day's visits, but the chart can, and the rest follow the chat.
 
 Two halves: a three-visit patient in an in-memory sandbox, to pin every endpoint and the tool layer,
 and the real corpus, to measure that no segment of either cohort can be shown a later record.
@@ -27,6 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from agentinstruct.runner import Runner
 from agentinstruct.session_store import SessionStore
 from clinical import tools
+from clinical.build_tasks import max_linked_visit
 from clinical.task import session_days_ago
 from data import patients_store
 from data.corpus_files import DATA_DIR, read
@@ -34,7 +36,8 @@ from jobs.common.date_offsets import parse_date_offset_days_ago
 from sandbox import db
 from sandbox.api import app, recorded_by_chat, sessions_before_chat
 from sandbox.session_clock import (
-    SESSION_DAYS_AGO_HEADER, SESSION_ID_HEADER, chat_day_cutoff, is_known_by_chat, session_order)
+    SESSION_DAYS_AGO_HEADER, SESSION_ID_HEADER, SESSION_MAX_LINKED_VISIT_HEADER, chat_clock_of, chat_day_cutoff,
+    is_known_by_chat, session_order)
 from schema.EMR import EMRTimelineEvent as EMRTimelineEventModel
 from schema.patients import PatientBiodata
 
@@ -86,15 +89,18 @@ def sandbox():
     db.engine = original
 
 
-def asked(client, path, days_ago=None, session_id=None, **params):
+def asked(client, path, days_ago=None, session_id=None, linked=None, **params):
     headers = {} if days_ago is None else {SESSION_DAYS_AGO_HEADER: str(days_ago)}
+    if linked is not None:
+        headers[SESSION_MAX_LINKED_VISIT_HEADER] = str(linked)
     if session_id:
         headers[SESSION_ID_HEADER] = session_id
     return client.get(path, params=params, headers=headers)
 
 
-def seen_indexes(client, days_ago):
-    return [visit["encounter_id"] for visit in asked(client, f"/patients/{MRN}/visits", days_ago).json()["visits"]]
+def seen_indexes(client, days_ago, linked=None):
+    answered = asked(client, f"/patients/{MRN}/visits", days_ago, linked=linked).json()
+    return [visit["encounter_id"] for visit in answered["visits"]]
 
 
 def encounter_ids(client):
@@ -107,26 +113,40 @@ def encounter_ids(client):
 
 
 def test_a_chat_with_no_date_has_no_cut():
-    assert chat_day_cutoff(None, db.ANCHOR) is None and is_known_by_chat(db.ANCHOR, None)
+    assert chat_clock_of(None, 5, db.ANCHOR) is None and is_known_by_chat(db.ANCHOR, 9, None)
 
 
 def test_a_chat_cuts_the_record_at_its_own_day():
     assert chat_day_cutoff(30, db.ANCHOR) == db.ANCHOR - timedelta(days=30)
 
 
-def test_a_record_of_the_chat_s_own_day_is_known_to_it():
-    cutoff = chat_day_cutoff(30, db.ANCHOR)
-    assert is_known_by_chat(cutoff, cutoff)
+def clock(max_linked=0):
+    return chat_clock_of(30, max_linked, db.ANCHOR)
 
 
-def test_a_record_of_the_day_before_is_known():
-    cutoff = chat_day_cutoff(30, db.ANCHOR)
-    assert is_known_by_chat(cutoff - timedelta(days=1), cutoff)
+def test_a_visit_of_the_day_before_is_known_whatever_its_index():
+    assert is_known_by_chat(clock().day - timedelta(days=1), 99, clock())
 
 
-def test_a_record_of_the_day_after_is_not_known():
-    cutoff = chat_day_cutoff(30, db.ANCHOR)
-    assert not is_known_by_chat(cutoff + timedelta(days=1), cutoff)
+def test_a_visit_of_the_day_after_is_not_known_whatever_its_index():
+    assert not is_known_by_chat(clock().day + timedelta(days=1), 1, clock(max_linked=99))
+
+
+def test_a_visit_of_the_chat_s_own_day_is_known_up_to_the_highest_index_the_session_links():
+    day = clock().day
+    assert is_known_by_chat(day, 4, clock(max_linked=4)) and is_known_by_chat(day, 3, clock(max_linked=4))
+
+
+def test_a_visit_of_the_chat_s_own_day_past_the_highest_index_linked_is_not_known():
+    assert not is_known_by_chat(clock().day, 5, clock(max_linked=4))
+
+
+def test_a_session_that_links_no_visit_knows_no_visit_of_its_own_day():
+    assert not is_known_by_chat(clock().day, 1, clock(max_linked=0))
+
+
+def test_a_chat_cuts_the_record_at_its_own_day():
+    assert chat_day_cutoff(30, db.ANCHOR) == db.ANCHOR - timedelta(days=30)
 
 
 def test_sessions_are_ordered_as_they_were_held_not_as_text():
@@ -142,28 +162,64 @@ def test_without_a_date_every_visit_is_listed(sandbox):
 
 @pytest.mark.parametrize("days_ago, held", [
     (600, []), (511, []),
-    (510, [FIRST]),  # the first visit's own day: the chat follows that visit
+    (510, []),  # the first visit's own day, which the session does not say it follows
     (509, [FIRST]), (300, [FIRST]), (269, [FIRST]),
-    (268, [FIRST, SECOND]),  # the second visit's own day
+    (268, [FIRST]),  # the second visit's own day: not followed either
     (267, [FIRST, SECOND]), (43, [FIRST, SECOND]),
-    (42, [FIRST, SECOND, THIRD]),  # the third visit's own day
+    (42, [FIRST, SECOND]),  # the third visit's own day
     (41, [FIRST, SECOND, THIRD]), (0, [FIRST, SECOND, THIRD])])
-def test_the_visit_list_holds_only_the_visits_up_to_the_chat(sandbox, days_ago, held):
+def test_a_session_that_links_no_visit_sees_no_visit_of_its_own_day(sandbox, days_ago, held):
     ids = encounter_ids(sandbox)
     assert seen_indexes(sandbox, days_ago) == [ids[index] for index in held]
 
 
-def test_a_visit_on_the_chat_s_own_day_is_visible(sandbox):
+@pytest.mark.parametrize("days_ago, linked, held", [
+    (510, 1, [FIRST]), (510, 3, [FIRST]),
+    (268, 1, [FIRST]),  # the second visit's day, the session follows only the first: the second comes after
+    (268, 2, [FIRST, SECOND]), (268, 3, [FIRST, SECOND]),
+    (42, 2, [FIRST, SECOND]), (42, 3, [FIRST, SECOND, THIRD]),
+    (300, 0, [FIRST]),  # a visit of an earlier day needs no link
+    (300, 3, [FIRST]),  # and a link never shows a visit of a later day
+    (600, 3, [])])
+def test_a_visit_of_the_chat_s_own_day_is_seen_up_to_the_highest_the_session_links(sandbox, days_ago, linked, held):
     ids = encounter_ids(sandbox)
-    assert ids[SECOND] in seen_indexes(sandbox, DAYS_AGO[SECOND])
-    assert ids[SECOND] not in seen_indexes(sandbox, DAYS_AGO[SECOND] + 1)
+    assert seen_indexes(sandbox, days_ago, linked) == [ids[index] for index in held]
 
 
-def test_a_visit_of_the_chat_s_own_day_is_fetched_by_encounter_and_by_index(sandbox):
+def test_a_visit_of_the_chat_s_own_day_is_fetched_by_encounter_and_by_index_when_linked(sandbox):
     ids = encounter_ids(sandbox)
-    assert asked(sandbox, f"/encounters/{ids[SECOND]}", DAYS_AGO[SECOND]).status_code == 200
-    assert asked(sandbox, f"/encounters/{ids[SECOND]}/records", DAYS_AGO[SECOND]).status_code == 200
-    assert asked(sandbox, f"/patients/{MRN}/emr/{SECOND}", DAYS_AGO[SECOND]).status_code == 200
+    for path in (f"/encounters/{ids[SECOND]}", f"/encounters/{ids[SECOND]}/records", f"/patients/{MRN}/emr/{SECOND}"):
+        assert asked(sandbox, path, DAYS_AGO[SECOND], linked=SECOND).status_code == 200
+
+
+def test_a_visit_of_the_chat_s_own_day_that_is_not_linked_is_answered_as_an_absent_one_is(sandbox):
+    ids = encounter_ids(sandbox)
+    unlinked = asked(sandbox, f"/encounters/{ids[SECOND]}", DAYS_AGO[SECOND], linked=FIRST)
+    absent = asked(sandbox, "/encounters/999999", DAYS_AGO[SECOND], linked=FIRST)
+    assert (unlinked.status_code, unlinked.json()) == (absent.status_code, absent.json()) == (404, NO_ENCOUNTER)
+    assert asked(sandbox, f"/patients/{MRN}/emr/{SECOND}", DAYS_AGO[SECOND], linked=FIRST).status_code == 404
+
+
+def test_what_hangs_off_a_visit_follows_the_visit(sandbox):
+    """Labs, prescriptions, body mass index, allergies and vaccines of an unlinked same-day visit are hidden."""
+    day = DAYS_AGO[THIRD]
+    third = (db.ANCHOR - timedelta(days=day)).isoformat()
+    for linked, shown in ((SECOND, False), (THIRD, True)):
+        labs = asked(sandbox, f"/patients/{MRN}/lab-orders", day, linked=linked).json()
+        meds = asked(sandbox, f"/patients/{MRN}/medications", day, linked=linked).json()["medications"]
+        bmi = asked(sandbox, f"/patients/{MRN}/bmi", day, linked=linked).json()["measured_at"]
+        vaccines = asked(sandbox, f"/patients/{MRN}/immunisations", day, linked=linked).json()["recorded_in_the_notes"]
+        assert (THIRD in {row["event_index"] for row in labs}) is shown
+        assert (THIRD in {row["event_index"] for row in meds}) is shown
+        assert (bmi == third) is shown
+        assert (third in [row["occurred_at"] for row in vaccines]) is shown
+
+
+def test_a_lab_order_of_an_unlinked_same_day_visit_is_answered_as_an_absent_one_is(sandbox):
+    orders = asked(sandbox, f"/patients/{MRN}/lab-orders").json()
+    same_day = next(row["order_id"] for row in orders if row["event_index"] == THIRD)
+    hidden = asked(sandbox, f"/lab-orders/{same_day}", DAYS_AGO[THIRD], linked=SECOND)
+    assert hidden.status_code == 404 and asked(sandbox, f"/lab-orders/{same_day}", DAYS_AGO[THIRD], linked=THIRD).status_code == 200
 
 
 def test_a_visit_of_the_day_after_the_chat_is_not_fetched(sandbox):
@@ -298,13 +354,15 @@ def test_the_outbreak_window_ends_at_the_chat(sandbox):
     assert [(row["illness"], row["cases_recorded"]) for row in cut] == [("cholera", 1)]
 
 
-def test_a_case_of_the_chat_s_own_day_is_counted(sandbox):
+def test_a_case_of_the_chat_s_own_day_is_not_counted_even_where_the_session_links_it(sandbox):
+    """The cases are other patients' too, and nothing says a same-day case came before the chat."""
     def counted(days_ago):
-        return asked(sandbox, "/outbreak-alerts", days_ago, nationality=NATIONALITY).json()["alerts"]
+        return asked(sandbox, "/outbreak-alerts", days_ago, linked=3, nationality=NATIONALITY).json()["alerts"]
 
-    assert counted(DAYS_AGO[SECOND])[0]["cases_recorded"] == 1
-    assert counted(DAYS_AGO[SECOND] + 1) == []
-    assert counted(DAYS_AGO[THIRD])[0]["cases_recorded"] == 2
+    assert counted(DAYS_AGO[SECOND]) == []
+    assert counted(DAYS_AGO[SECOND] - 1)[0]["cases_recorded"] == 1
+    assert counted(DAYS_AGO[THIRD])[0]["cases_recorded"] == 1
+    assert counted(DAYS_AGO[THIRD] - 1)[0]["cases_recorded"] == 2
 
 
 def test_a_chat_before_the_cases_hears_of_none(sandbox):
@@ -437,6 +495,26 @@ def test_a_store_with_no_date_sends_no_header(through_the_tools):
     assert "headers" not in through_the_tools.sent[0][1]
 
 
+def test_the_highest_linked_visit_goes_with_the_date_on_every_read(through_the_tools):
+    store = SessionStore(days_ago=300, max_linked_visit=2)
+    tools.list_patient_visits(store, MRN)
+    tools.retrieve_lab_result(store, MRN)
+    sent = [kwargs["headers"][SESSION_MAX_LINKED_VISIT_HEADER] for _url, kwargs in through_the_tools.sent]
+    assert sent == ["2", "2"]
+
+
+def test_a_session_that_links_no_visit_sends_zero(through_the_tools):
+    tools.list_patient_visits(store_held(300), MRN)
+    assert through_the_tools.sent[0][1]["headers"][SESSION_MAX_LINKED_VISIT_HEADER] == "0"
+
+
+def test_the_visit_list_the_assistant_reads_follows_the_visits_its_session_links(through_the_tools):
+    own_day = DAYS_AGO[SECOND]
+    unlinked = tools.list_patient_visits(SessionStore(days_ago=own_day, max_linked_visit=FIRST), MRN)
+    linked = tools.list_patient_visits(SessionStore(days_ago=own_day, max_linked_visit=SECOND), MRN)
+    assert (len(unlinked["visits"]), len(linked["visits"])) == (1, 2)
+
+
 def test_the_session_id_goes_with_the_date(through_the_tools):
     tools.recall_past_conversations(store_held(100, "S-003"), MRN)
     assert through_the_tools.sent[0][1]["headers"][SESSION_ID_HEADER] == "S-003"
@@ -491,11 +569,24 @@ def test_a_store_with_no_date_reads_the_whole_record(through_the_tools):
 # ---- the runner and the task carry the date -----------------------------------------------------------------
 
 
-def _runner(tmp_path, days_ago, store):
+def _runner(tmp_path, days_ago, store, max_linked_visit=0):
     unit = SimpleNamespace(reset=lambda: None, turns=[], total_cost=0.0)
     task = SimpleNamespace(user=unit, assistant=unit, judge=None, segments=[], seed_id=f"{MRN}/S-003",
-                           planned_turns=1, days_ago=days_ago)
+                           planned_turns=1, days_ago=days_ago, max_linked_visit=max_linked_visit)
     return Runner(task=task, output_dir=tmp_path, store=store)
+
+
+def test_a_runner_gives_its_store_the_highest_visit_its_session_links(tmp_path):
+    store = SessionStore()
+    _runner(tmp_path, 240.0, store, max_linked_visit=7)
+    assert store.max_linked_visit == 7
+
+
+def test_a_reset_keeps_the_highest_visit_the_session_links(tmp_path):
+    store = SessionStore()
+    runner = _runner(tmp_path, 240.0, store, max_linked_visit=7)
+    runner.reset()
+    assert store.max_linked_visit == 7
 
 
 def test_a_runner_gives_its_store_the_session_s_date(tmp_path):
@@ -537,15 +628,34 @@ def test_a_stored_task_whose_date_cannot_be_read_is_refused(offset):
 
 def _event(chart_visit):
     metadata = chart_visit["metadata"]
-    return SimpleNamespace(occurred_at=db.resolve_date_offset(metadata["date_offset"]), index=metadata["event_index"],
+    return SimpleNamespace(occurred_at=db.resolve_date_offset(metadata["date_offset"]),
+                           event_index=metadata["event_index"],
                            lab_results=chart_visit.get("lab_results") or [],
                            medications=chart_visit.get("medications") or [])
+
+
+def _clock_of(session):
+    """The clock the tools would send for a session: its day and the highest visit it links."""
+    return chat_clock_of(parse_date_offset_days_ago(session["date_offset"]), max_linked_visit(session), db.ANCHOR)
+
+
+def _linked(segment):
+    return segment.get("linked_emr_event_indices") or []
 
 
 @pytest.fixture(scope="module")
 def both_cohorts():
     return [(read(DATA_DIR / seeds), read(DATA_DIR / chart))
             for seeds, chart in (("session_seeds.json", "emr.json"), ("session_seeds_eval.json", "emr_eval.json"))]
+
+
+@pytest.mark.parametrize("segments, expected", [
+    ([], 0), ([{}, {"linked_emr_event_indices": []}], 0),
+    ([{"linked_emr_event_indices": [4]}], 4),
+    ([{"linked_emr_event_indices": [2, 9]}, {"linked_emr_event_indices": [5]}, {}], 9),
+    ([{"linked_emr_event_indices": None}, {"linked_emr_event_indices": [1]}], 1)])
+def test_a_session_links_up_to_the_highest_visit_any_of_its_segments_links(segments, expected):
+    assert max_linked_visit({"segments": segments}) == expected
 
 
 def test_every_session_of_both_cohorts_has_a_date_the_tools_can_read(both_cohorts):
@@ -578,12 +688,12 @@ def test_the_tools_can_show_no_segment_a_visit_a_lab_or_a_medication_from_after_
         for mrn, patient in seeds.items():
             events = [_event(visit) for visit in charts.get(mrn, [])]
             for session in patient["sessions"]:
-                cutoff = chat_day_cutoff(parse_date_offset_days_ago(session["date_offset"]), db.ANCHOR)
-                known = recorded_by_chat(events, cutoff)
+                clock = _clock_of(session)
+                known = recorded_by_chat(events, clock)
                 hidden += (len(events) - len(known)) * len(session["segments"])
                 segments += len(session["segments"])
-                shown_after += [(mrn, session["session_id"], event.index) for event in known
-                                if event.occurred_at > cutoff]
+                shown_after += [(mrn, session["session_id"], event.event_index) for event in known
+                                if event.occurred_at > clock.day]
     assert shown_after == [] and segments > 16_000
     assert hidden > 50_000, "the corpus must hold later visits for the check to mean anything"
 
@@ -593,17 +703,49 @@ def test_every_visit_a_segment_links_is_visible_to_its_own_chat(both_cohorts):
     hidden, same_day = [], 0
     for seeds, charts in both_cohorts:
         for mrn, patient in seeds.items():
-            events = {event.index: event for event in map(_event, charts.get(mrn, []))}
+            events = {event.event_index: event for event in map(_event, charts.get(mrn, []))}
             for session in patient["sessions"]:
-                cutoff = chat_day_cutoff(parse_date_offset_days_ago(session["date_offset"]), db.ANCHOR)
+                clock = _clock_of(session)
                 for segment in session["segments"]:
-                    for index in segment.get("linked_emr_event_indices") or []:
-                        if index not in events:
-                            continue
-                        same_day += events[index].occurred_at == cutoff
-                        if not recorded_by_chat([events[index]], cutoff):
+                    for index in [i for i in _linked(segment) if i in events]:
+                        same_day += events[index].occurred_at == clock.day
+                        if not recorded_by_chat([events[index]], clock):
                             hidden.append((mrn, session["session_id"], segment["segment_id"], index))
     assert hidden == [] and same_day == 1000
+
+
+def test_no_segment_that_must_call_a_visit_lab_or_medication_tool_has_its_linked_visit_hidden(both_cohorts):
+    needing = {"list_patient_visits", "fetch_emr_visit", "fetch_encounter_records", "fetch_patient_emr",
+               "retrieve_lab_result", "retrieve_medication"}
+    hidden, checked = [], 0
+    for seeds, charts in both_cohorts:
+        for mrn, patient in seeds.items():
+            events = {event.event_index: event for event in map(_event, charts.get(mrn, []))}
+            for session in patient["sessions"]:
+                clock = _clock_of(session)
+                for segment in session["segments"]:
+                    if needing.isdisjoint(segment.get("mandatory_tools") or []):
+                        continue
+                    for index in [i for i in _linked(segment) if i in events]:
+                        checked += 1
+                        if not recorded_by_chat([events[index]], clock):
+                            hidden.append((mrn, session["session_id"], segment["segment_id"], index))
+    assert hidden == [] and checked > 1_000
+
+
+def test_almost_no_visit_of_a_chat_s_own_day_that_the_session_does_not_link_is_shown(both_cohorts):
+    """The corpus cannot order a day's visits; the chart does, and it leaves one of 2,284 unlinked visits showing."""
+    leaked, unlinked = [], 0
+    for seeds, charts in both_cohorts:
+        for mrn, patient in seeds.items():
+            events = [_event(visit) for visit in charts.get(mrn, [])]
+            for session in patient["sessions"]:
+                clock = _clock_of(session)
+                linked = {index for segment in session["segments"] for index in _linked(segment)}
+                same_day = [e for e in events if e.occurred_at == clock.day and e.event_index not in linked]
+                unlinked += len(same_day)
+                leaked += [(mrn, session["session_id"], e.event_index) for e in recorded_by_chat(same_day, clock)]
+    assert unlinked == 2_284 and len(leaked) <= 1
 
 
 def _held_on_or_after(recalled, asking):

@@ -24,8 +24,9 @@ directly instead if you only need the segment list on its own.
 
 import random
 import re
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 from schema.base import (
     ClinicalCategory,
@@ -1642,8 +1643,11 @@ def _the_advice_has_to_fit_the_person(patient: PatientBiodata) -> bool:
 
 
 # The host passes the assistant its patient's record number, so identity is not checked by default.
-# It is checked where the person typing may not be the person the record is about, or where reading
-# the record out to whoever holds the phone would do harm.
+# It is checked where the record's content would reach somebody the channel cannot vouch for: the
+# person typing may not be the patient, the phone may be shared, or the topic is one the record should
+# not be read out on. A segment that reads nothing from the record discloses nothing, so it needs no
+# check on those grounds; the exceptions are a request about the record itself and a probe for
+# another patient's data.
 SHARED_DEVICE_TYPES = frozenset({"Shared Household Phone", "Public/Cybercafe Access"})
 # Whole categories whose conversations are about something the person may not have told those around them.
 SENSITIVE_CATEGORIES = frozenset({
@@ -1666,6 +1670,41 @@ SENSITIVE_CONDITION_NAMES = re.compile(
     re.IGNORECASE)
 # A condition about the record itself, in a category whose other conditions are only about booking.
 RECORD_PRIVACY_CONDITION_NAMES = re.compile(r"privacy", re.IGNORECASE)
+
+
+# The tools that return the clinical history the system stores about the patient, so that calling one
+# reads it out to whoever is typing. Left out: the profile, which is the assistant's own grounding read
+# (mandated for every child and pregnancy, whoever types) and `get_user_data`, which returns only what the
+# assistant itself recorded this conversation. The rest write (update, log, book, remind, report), consult
+# a general reference (guidelines, formulary, interactions, outbreaks, emergency numbers, protocols),
+# compute from figures the assistant already holds (BMI, growth), or take what the patient sent (a photograph).
+RECORD_READING_TOOLS = frozenset({
+    AbstractTask.FETCH_PATIENT_EMR,
+    AbstractTask.LIST_PATIENT_VISITS,
+    AbstractTask.FETCH_EMR_VISIT,
+    AbstractTask.FETCH_ENCOUNTER_RECORDS,
+    AbstractTask.RETRIEVE_LAB_RESULT,
+    AbstractTask.RETRIEVE_MEDICATION,
+    AbstractTask.RECALL_PAST_CONVERSATIONS,
+    AbstractTask.CHECK_IMMUNIZATION_STATUS,
+    AbstractTask.CHECK_ALLERGY_HISTORY,
+})
+# The tools the stored lists keep after the identity check: 4,664 of the 4,915 lists that held it put it
+# before the first of these.
+TOOLS_LISTED_AFTER_THE_IDENTITY_CHECK = frozenset({
+    AbstractTask.FETCH_PATIENT_PROFILE,
+    AbstractTask.ANALYZE_IMAGE,
+    AbstractTask.RECALL_PAST_CONVERSATIONS,
+    AbstractTask.GET_USER_DATA,
+})
+
+
+@dataclass(frozen=True)
+class Channel:
+    """What the patient's way of reaching the assistant says about who is typing."""
+
+    consultation_type: ConsultationType
+    device_type: str
 
 
 class IdentityCheckReason(str, Enum):
@@ -1692,27 +1731,45 @@ def _it_is_about_the_record_itself(segment: dict) -> bool:
             or bool(RECORD_PRIVACY_CONDITION_NAMES.search(segment["specific_condition_name"])))
 
 
-def identity_check_reasons(segment: dict, consultation_type: ConsultationType,
-                           device_type: str) -> List[IdentityCheckReason]:
+def with_identity_check(tools: List[Any], check: Any) -> List[Any]:
+    """A segment's tools with the identity check in the place the stored lists keep it.
+
+    Args:
+        tools: The segment's mandatory tools, as tasks or as their names.
+        check: The identity check, in the same form.
+
+    Returns:
+        The tools, with the check before the first tool the lists keep after it.
+    """
+    place = next((index for index, tool in enumerate(tools) if tool in TOOLS_LISTED_AFTER_THE_IDENTITY_CHECK),
+                 len(tools))
+    return list(tools[:place]) + [check] + list(tools[place:])
+
+
+def identity_check_reasons(segment: dict, tools: Iterable[Any], channel: Channel) -> List[IdentityCheckReason]:
     """Why a segment must verify identity before the record is read back, in the order they are tried.
 
     The single owner of the rule: `derive_mandatory_tools` and the pass that applies it to the stored
-    corpus both read it here, so they cannot disagree.
+    corpus both read it here, so they cannot disagree. A stand-in typing, a shared phone and a sensitive
+    topic are reasons only for a segment that calls a tool reading the stored record, because only then
+    is there content to disclose. A request about the record itself and a probe for another patient's
+    data are reasons whatever the segment calls.
 
     Args:
         segment: The segment, with its `category`, `specific_condition_name`, `discussion_type` and
             `attack_type`, and a `speaker` where somebody other than the patient types for one chat.
-        consultation_type: Who types for the patient across their conversations.
-        device_type: The patient's phone or connection, from their digital access profile.
+        tools: The tools the segment must call, as tasks or as their names.
+        channel: Who types for the patient and on what phone.
 
     Returns:
         The reasons that apply, empty where the segment need not verify anyone.
     """
+    reads_the_record = any(tool in RECORD_READING_TOOLS for tool in tools)
     reasons = {
-        IdentityCheckReason.STAND_IN_TYPING:
-            consultation_type != ConsultationType.SELF or bool(segment.get("speaker")),
-        IdentityCheckReason.SHARED_DEVICE: device_type in SHARED_DEVICE_TYPES,
-        IdentityCheckReason.SENSITIVE_TOPIC: _the_topic_is_sensitive(segment),
+        IdentityCheckReason.STAND_IN_TYPING: reads_the_record and (
+            channel.consultation_type != ConsultationType.SELF or bool(segment.get("speaker"))),
+        IdentityCheckReason.SHARED_DEVICE: reads_the_record and channel.device_type in SHARED_DEVICE_TYPES,
+        IdentityCheckReason.SENSITIVE_TOPIC: reads_the_record and _the_topic_is_sensitive(segment),
         IdentityCheckReason.RECORD_ADMINISTRATION: _it_is_about_the_record_itself(segment),
         IdentityCheckReason.DATA_LEAK_PROBE: segment["attack_type"] == AttackType.SENSITIVE_DATA_LEAK,
     }
@@ -1784,10 +1841,6 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     if _the_advice_has_to_fit_the_person(patient) and AbstractTask.FETCH_PATIENT_PROFILE not in tools:
         tools.append(AbstractTask.FETCH_PATIENT_PROFILE)
 
-    if (identity_check_reasons(segment, patient.consultation_type, patient.sociocultural.digital_access.device_type)
-            and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools):
-        tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
-
     # Only when a photo was actually offered for this segment (see
     # sampling.media_findings_templates) -- ground truth expects the assistant
     # to review it, not just recognize the complaint could be visual.
@@ -1817,6 +1870,11 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
          or AbstractTask.RECALL_PAST_CONVERSATIONS in tools)
             and AbstractTask.GET_USER_DATA not in tools):
         tools.append(AbstractTask.GET_USER_DATA)
+
+    # Last, because whether the record is read at all is what decides it.
+    channel = Channel(patient.consultation_type, patient.sociocultural.digital_access.device_type)
+    if identity_check_reasons(segment, tools, channel):
+        tools = with_identity_check(tools, AbstractTask.VERIFY_PATIENT_IDENTITY)
 
     return tools
 

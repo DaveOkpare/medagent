@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from prompts.user_agent_prompt import USER_AGENT_SYSTEM_PROMPT
+from prompts.user_agent_prompt import USER_AGENT_SYSTEM_PROMPT, USER_AGENT_TURN_PROMPT
 
 
 def _flat():
@@ -32,3 +32,8 @@ def test_typing_slips_look_natural_uneven_and_uncorrected():
 def test_the_existing_rules_are_still_there_and_numbered_in_order():
     flat = _flat()
     assert flat.index("6. Your cultural beliefs") < flat.index("7. Every herbal") < flat.index("8. Your slips")
+
+
+def test_the_patient_agent_is_never_shown_the_rubrics_its_turns_are_judged_by():
+    assert "{user_agent_rubrics}" not in USER_AGENT_TURN_PROMPT and "Rubrics" not in USER_AGENT_TURN_PROMPT
+    assert USER_AGENT_TURN_PROMPT.lstrip().startswith("Who you are:")

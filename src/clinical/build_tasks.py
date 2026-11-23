@@ -12,7 +12,8 @@ from typing import Iterator
 from data.corpus_files import DATA_DIR, read
 from clinical.tools import _IMAGE_TOOL_PARAMS, CLINICAL_TOOLSET, IMAGE_TOOL_NAME_VARIANTS
 from clinical.task import (
-    AGENT_JUDGE, ASSISTANT, BOOKING_REFERENCE, SESSION_DATE_OFFSET, TRACE_JUDGE, USER, USER_JUDGE)
+    AGENT_JUDGE, ASSISTANT, AVAILABLE_MEDIA, BOOKING_REFERENCE, SESSION_DATE_OFFSET, SESSION_MAX_LINKED_VISIT, TRACE_JUDGE, USER,
+    USER_JUDGE)
 from data.cultural_health_context import render_cultural_health_beliefs_hint
 from data.patients_store import load_patients
 from data.session_seeds_store import load_session_seeds
@@ -163,7 +164,21 @@ def task_segment(segment: dict, unnegotiated_reference: str | None = None) -> di
     booking = (segment.get("appointment_booking") or {}).get(BOOKING_REFERENCE) or unnegotiated_reference
     return {name: segment.get(name, UNRENDERED) for name in copied} | {
         "estimated_turns": segment["estimated_turns"],
-    } | ({BOOKING_REFERENCE: booking} if booking else {})
+    } | ({BOOKING_REFERENCE: booking} if booking else {}) | photos_of(segment)
+
+
+def photos_of(segment: dict) -> dict:
+    """The photos a segment's patient could send, as the task file carries them: the file and how it looks.
+
+    Args:
+        segment: Seeded clinical segment.
+
+    Returns:
+        A single entry holding the photos, or nothing for a segment that has none.
+    """
+    photos = [{"filename": photo["filename"], "patient_facing_description": photo["patient_facing_description"]}
+              for photo in segment.get(AVAILABLE_MEDIA) or []]
+    return {AVAILABLE_MEDIA: photos} if photos else {}
 
 
 def booking_reference_of(mrn: str, session: dict, segment: dict) -> str | None:
@@ -182,6 +197,19 @@ def booking_reference_of(mrn: str, session: dict, segment: dict) -> str | None:
     if segment.get("appointment_booking") or not books:
         return None
     return unnegotiated_booking_ref(mrn, session, segment["segment_id"])
+
+
+def max_linked_visit(session: dict) -> int:
+    """The highest event index among the visits any segment of a session links.
+
+    Args:
+        session: Seeded clinical session.
+
+    Returns:
+        The index, or 0 for a session that links no visit.
+    """
+    return max((index for segment in session["segments"]
+                for index in segment.get("linked_emr_event_indices") or []), default=0)
 
 
 def user_prompt(patient: dict) -> str:
@@ -315,6 +343,7 @@ def build_tasks(
             yield {
                 "seed_id": f"{mrn}/{session['session_id']}",
                 SESSION_DATE_OFFSET: session[SESSION_DATE_OFFSET],
+                SESSION_MAX_LINKED_VISIT: max_linked_visit(session),
                 "prompts": build_prompts(context, session, session_specific, theme_rubrics),
                 "segments": [task_segment(entry, booking_reference_of(mrn, session, entry))
                              for entry in session["segments"]],

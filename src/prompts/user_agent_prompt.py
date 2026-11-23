@@ -94,12 +94,11 @@ phonetic spelling you keep using, a missing apostrophe, no capital or full stop.
 appears now and then, and you never correct it. Do not put a typo in every word, do not misspell the same word a new way each \
 time, and do not caricature how people of your background write. How careless you are follows your literacy and how hurried you \
 are, never a fixed pattern.
+9. Never type a filename or a file path in a message, and never claim to send something you were not told you could send; \
+when a topic note says you can send something, it also says how.
 """
 
 USER_AGENT_TURN_PROMPT = """\
-Additonal Rubrics Used to score your message:
-{user_agent_rubrics}
-
 Who you are: {patient_biodata_json}
 How you communicate (stay consistent all session): {linguistic_profile_json}
 What you remember about your own health history (from our EMR), in your own words -- no lab values or codes in your head, \

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Callable
 
 from agentinstruct.agents import JudgeContext, Verdict
+from agentinstruct.attachments import ATTACHMENT_TAG, Media, deliver
 from agentinstruct.llm import format_judge_transcript
 from agentinstruct.session_store import SessionStore
 from agentinstruct.task import Segment, Task
@@ -22,14 +23,32 @@ DEFAULT_OUTPUT_DIR = Path("simulation_traces")
 NO_MESSAGE = ""
 SESSION_OPENING = "The session has started. Open the conversation."
 SEGMENT_OPENING = (
-    "A new topic starts now. What you want out of it, in your own terms:\n{details}\n\n"
+    "A new topic starts now. What you want out of it, in your own terms:\n{details}{photo_offer}\n\n"
     "Bring it up yourself on your next turn. Do not announce that the topic changed "
     "and do not mention this note."
+)
+# Only a segment that has a photo mentions one, so a patient with none is never nudged to invent it.
+PHOTO_OFFER = (
+    "\n\nYou have a photo on your phone you could send. In your own words it shows: \"{description}\". "
+    f"To send it, write {ATTACHMENT_TAG} in your message where you attach it; the assistant is shown the photo and "
+    "nothing else about the file, so never type a filename. Only offer or send it if the assistant asks "
+    "whether you can share a photo, or if your disposition would make you volunteer it unprompted. Do not "
+    "force it into the conversation."
 )
 TRACE_REQUEST = (
     "Complete transcript of the finished session, oldest first:\n{transcript}\n\n"
     "Judge it now, per your system instructions."
 )
+
+
+def segment_opening(segment: Segment) -> str:
+    """What the scripted participant is told as a segment opens: its brief, and any file it could send.
+
+    Args:
+        segment: The segment that is opening.
+    """
+    photos = "".join(PHOTO_OFFER.format(description=media.description) for media in segment.media)
+    return SEGMENT_OPENING.format(details=view_of(segment.details, PATIENT) or segment.details, photo_offer=photos)
 
 
 class Status(StrEnum):
@@ -49,7 +68,8 @@ class Runner:
         output_dir: Where the trace is written.
         store: The scratchpad the assistant's tools read and write, cleared on every reset. A reset puts
             the patient state back to what the patient's earlier sessions left, and it is given the
-            task's `days_ago`, so the tools see only what the session's own day had already recorded.
+            task's `days_ago` and `max_linked_visit`, so the tools see only what the session's own day
+            had already recorded.
         restore_world: Puts back whatever state outside the runner a previous run changed, such as a
             booking diary that lost a slot. Called on every reset, so a replay begins where the first
             run did.
@@ -68,9 +88,12 @@ class Runner:
     def reset(self) -> None:
         """Discard a previous run and what it changed outside the runner, so the task can be replayed."""
         self.conversation: list[dict] = []
+        self.said_to_assistant: list[str] = []
+        self.unsent_media: tuple[Media, ...] = ()
         self.verdict: Verdict | None = None
         if self.store is not None:
             self.store.days_ago = self.task.days_ago
+            self.store.max_linked_visit = self.task.max_linked_visit
             self.store.clear()
         self.task.user.reset()
         self.task.assistant.reset()
@@ -122,21 +145,29 @@ class Runner:
                 )
 
     def _open(self, segment: Segment) -> None:
-        """Hand the opening segment's facts to the tools, which resolve them by segment."""
+        """Hand the opening segment's facts to the tools, and its photos to the patient to send."""
+        self.unsent_media = segment.media
         if self.store is not None:
             self.store.facts = dict(segment.facts)
 
     def _exchange(self, segment: Segment, turn: int, reply: str) -> str:
-        user_context = self._judge_context(segment)
-        user_message = self.task.user.step(self.scripted_prompt(segment, turn, reply), user_context)
+        user_context = self._judge_context(segment.user_judge_brief, segment)
+        written = self.task.user.step(self.scripted_prompt(segment, turn, reply), user_context)
+        user_message = self._attach(written)
         pending = [*self.conversation, {"role": "user", "content": user_message}]
-        assistant_context = self._judge_context(segment)
+        assistant_context = self._judge_context(segment.assistant_judge_brief, segment)
         assistant_message = self.task.assistant.step(user_message, assistant_context)
         self.conversation = [*pending, *self.task.assistant.spoken]
         return assistant_message
 
-    def _judge_context(self, segment: Segment) -> JudgeContext:
-        return JudgeContext(transcript=self.transcript, segment=segment.summary or "N/A")
+    def _attach(self, written: str) -> str:
+        """The patient's message as the assistant is shown it: each photo tag replaced by an uploaded attachment."""
+        shown, self.unsent_media = deliver(written, self.unsent_media, self.task.upload)
+        self.said_to_assistant.append(shown)
+        return shown
+
+    def _judge_context(self, brief: str, segment: Segment) -> JudgeContext:
+        return JudgeContext(transcript=self.transcript, segment=segment.context_for(brief))
 
     def scripted_prompt(self, segment: Segment, turn: int, reply: str) -> str:
         """Compose the scripted participant's reply, briefing, and turn marker.
@@ -148,7 +179,7 @@ class Runner:
         """
         message = reply or SESSION_OPENING
         if turn == 1:
-            message = f"{message}\n\n{SEGMENT_OPENING.format(details=view_of(segment.details, PATIENT) or segment.details)}"
+            message = f"{message}\n\n{segment_opening(segment)}"
         return f"{message}\n\n[Turn {turn} of {segment.estimated_turns}]"
 
     def judge_session(self) -> Verdict | None:
@@ -160,7 +191,8 @@ class Runner:
     @property
     def transcript(self) -> str:
         """Return the full judge-only transcript, including responder tool work."""
-        return format_judge_transcript(self.task.user.turns, self.task.assistant.turns)
+        user_turns = [turn | {"content": shown} for turn, shown in zip(self.task.user.turns, self.said_to_assistant)]
+        return format_judge_transcript(user_turns, self.task.assistant.turns)
 
     @property
     def accepted(self) -> bool:
