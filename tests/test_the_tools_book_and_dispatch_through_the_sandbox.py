@@ -191,7 +191,7 @@ def test_the_sandbox_app_serves_the_diary_and_the_control_room():
 def _runner(store, segments):
     unit = SimpleNamespace(reset=lambda: None, turns=[], total_cost=0.0)
     task = SimpleNamespace(user=unit, assistant=unit, judge=None, segments=segments,
-                           seed_id="PT1/S-001", planned_turns=1)
+                           seed_id="PT1/S-001", planned_turns=1, days_ago=None)
     return Runner(task=task, output_dir=Path("/tmp/claude-test-runner"), store=store)
 
 

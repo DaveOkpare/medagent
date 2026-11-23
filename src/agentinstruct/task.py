@@ -44,6 +44,8 @@ class Task:
         user: The participant who opens every exchange.
         assistant: The participant who responds to each user turn.
         judge: Optional judge for the completed session.
+        days_ago: How many days before the dataset's "now" the session takes place, which the tools
+            forward so that no record dated after the session is shown; `None` for no cut.
 
     Raises:
         ValueError: If no segments are supplied.
@@ -54,6 +56,7 @@ class Task:
     user: Agent
     assistant: Agent
     judge: JudgeAgent | None = None
+    days_ago: float | None = None
 
     def __post_init__(self) -> None:
         if not self.segments:

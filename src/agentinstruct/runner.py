@@ -47,7 +47,9 @@ class Runner:
     Args:
         task: The cast and script to perform.
         output_dir: Where the trace is written.
-        store: The scratchpad the assistant's tools read and write, cleared on every reset.
+        store: The scratchpad the assistant's tools read and write, cleared on every reset. A reset puts
+            the patient state back to what the patient's earlier sessions left, and it is given the
+            task's `days_ago`, so the tools see only what the session's own day had already recorded.
         restore_world: Puts back whatever state outside the runner a previous run changed, such as a
             booking diary that lost a slot. Called on every reset, so a replay begins where the first
             run did.
@@ -68,6 +70,7 @@ class Runner:
         self.conversation: list[dict] = []
         self.verdict: Verdict | None = None
         if self.store is not None:
+            self.store.days_ago = self.task.days_ago
             self.store.clear()
         self.task.user.reset()
         self.task.assistant.reset()
@@ -96,7 +99,13 @@ class Runner:
         return trace
 
     def converse(self) -> None:
-        """Perform every segment and its own planned count of turn pairs."""
+        """Perform every segment and its own planned count of turn pairs.
+
+        The patient state is taken afresh from the earlier sessions first: they may have run since this
+        runner was built.
+        """
+        if self.store is not None:
+            self.store.begin_session()
         reply = NO_MESSAGE
         for segment in self.task.segments:
             self._open(segment)

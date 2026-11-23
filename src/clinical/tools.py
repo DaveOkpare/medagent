@@ -22,6 +22,7 @@ from clinical.patient_state import (
 )
 from agentinstruct.tools import Tool
 from clinical.task import BOOKING_REFERENCE
+from sandbox.session_clock import SESSION_DAYS_AGO_HEADER, SESSION_ID_HEADER
 from schema.base import TriageCategory, TriageOutcome
 
 BASE_URL = os.environ.get("MEDAGENT_SANDBOX_URL", "http://localhost:8000")
@@ -88,18 +89,42 @@ def _path_segment(value: object) -> str:
     return written
 
 
-def _asked(path: str, when_absent: dict, params: dict | None = None) -> dict:
+def _in_the_chat(store: SessionStore | None) -> dict:
+    """What a read of the patient's record adds so the sandbox answers as of the session's own day.
+
+    The record is read through the chat's place in time: nothing dated after the session's day is
+    shown, which is what the patient and the assistant could actually have known. A store with no date
+    adds nothing, and the whole record is in view.
+
+    Args:
+        store: The session's scratchpad, which holds its date and id, or `None` outside a session.
+
+    Returns:
+        The keyword arguments for `requests.get`: the headers, or nothing.
+    """
+    if store is None or store.days_ago is None:
+        return {}
+    headers = {SESSION_DAYS_AGO_HEADER: str(store.days_ago)}
+    if store.session_id:
+        headers[SESSION_ID_HEADER] = store.session_id
+    return {"headers": headers}
+
+
+def _asked(path: str, when_absent: dict, params: dict | None = None, store: SessionStore | None = None) -> dict:
     """One read of the sandbox, with a plain answer where the record holds nothing.
 
     Args:
         path: The endpoint, below the base address.
         when_absent: What to answer where the record has no such thing.
         params: What to ask it, where the endpoint takes a question.
+        store: The session's scratchpad, for a read of the patient's record, which is cut at the
+            session's date. Leave it out for a read that is no one's record.
 
     Returns:
         What the sandbox answered.
     """
-    response = requests.get(f"{BASE_URL}{path}", params=params or {}, timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}{path}", params=params or {}, timeout=REQUEST_TIMEOUT_SECONDS,
+                            **_in_the_chat(store))
     if response.status_code == HTTPStatus.NOT_FOUND:
         return when_absent
     if response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY:
@@ -108,13 +133,15 @@ def _asked(path: str, when_absent: dict, params: dict | None = None) -> dict:
     return response.json()
 
 
-def stored_emr(patient_id: str) -> Any:
+def stored_emr(patient_id: str, store: SessionStore | None = None) -> Any:
     """Return a sandbox record, treating a missing patient record as empty.
 
     Args:
         patient_id: Patient medical-record identifier.
+        store: The session's scratchpad, whose date cuts the record; leave it out for the whole of it.
     """
-    response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/emr", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/emr", timeout=REQUEST_TIMEOUT_SECONDS,
+                            **_in_the_chat(store))
     if response.status_code == HTTPStatus.NOT_FOUND:
         return NO_PRIOR_RECORD
     response.raise_for_status()
@@ -135,7 +162,7 @@ def fetch_patient_profile(_store: SessionStore, patient_id: str) -> dict:
     return _asked(f"/patients/{_path_segment(patient_id)}", {"patient_id": patient_id, "found": False})
 
 
-def retrieve_lab_result(_store: SessionStore, patient_id: str, test_name: str = "") -> dict:
+def retrieve_lab_result(store: SessionStore, patient_id: str, test_name: str = "") -> dict:
     """Return this patient's laboratory results, optionally only one analyte or panel, across every visit.
 
     What answers whether something is better or worse than last time, without fetching each visit.
@@ -144,49 +171,49 @@ def retrieve_lab_result(_store: SessionStore, patient_id: str, test_name: str = 
     every result it reported.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         patient_id: Patient medical-record identifier.
         test_name: One analyte, e.g. `haemoglobin` or `Hb`, or one panel, e.g. `full blood count`.
             Omit for every result on file.
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/lab-orders",
                   {"patient_id": patient_id, "lab_orders": []},
-                  {"test_name": test_name} if test_name else None)
+                  {"test_name": test_name} if test_name else None, store)
 
 
-def retrieve_medication(_store: SessionStore, patient_id: str) -> dict:
+def retrieve_medication(store: SessionStore, patient_id: str) -> dict:
     """Return every medication this patient's record holds, most recent visit first.
 
     Their own drugs, as against `lookup_medication_formulary`, which is the reference for a drug.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         patient_id: Patient medical-record identifier.
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/medications",
-                  {"patient_id": patient_id, "medications": []})
+                  {"patient_id": patient_id, "medications": []}, store=store)
 
 
-def check_allergy_history(_store: SessionStore, patient_id: str) -> dict:
+def check_allergy_history(store: SessionStore, patient_id: str) -> dict:
     """Return every allergy this patient's own record states, and where it says it.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         patient_id: Patient medical-record identifier.
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/allergies",
-                  {"patient_id": patient_id, "allergies_recorded": []})
+                  {"patient_id": patient_id, "allergies_recorded": []}, store=store)
 
 
-def check_immunization_status(_store: SessionStore, patient_id: str) -> dict:
+def check_immunization_status(store: SessionStore, patient_id: str) -> dict:
     """Return the vaccines this patient's age has reached on the national schedule.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         patient_id: Patient medical-record identifier.
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/immunisations",
-                  {"patient_id": patient_id, "due_by_this_age": []})
+                  {"patient_id": patient_id, "due_by_this_age": []}, store=store)
 
 
 def check_drug_interaction(_store: SessionStore, drugs: str) -> dict:
@@ -199,15 +226,15 @@ def check_drug_interaction(_store: SessionStore, drugs: str) -> dict:
     return _asked("/drug-interactions", {"checked": drugs, "interactions": []}, {"drugs": drugs})
 
 
-def get_outbreak_alert(_store: SessionStore, nationality: str) -> dict:
+def get_outbreak_alert(store: SessionStore, nationality: str) -> dict:
     """Return the outbreak-prone illnesses recorded recently in this patient's country.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         nationality: The patient's country, as the record writes it.
     """
     return _asked("/outbreak-alerts", {"nationality": nationality, "alerts": []},
-                  {"nationality": nationality})
+                  {"nationality": nationality}, store)
 
 
 def search_clinical_guidelines(_store: SessionStore, query: str, category: str = "") -> dict:
@@ -266,54 +293,57 @@ def save_reminder(_store: SessionStore, what: str, when: str) -> str:
     return f"Saved a reminder: {what} ({when})."
 
 
-def list_patient_visits(_store: SessionStore, patient_id: str, with_plan: bool = True) -> dict:
+def list_patient_visits(store: SessionStore, patient_id: str, with_plan: bool = True) -> dict:
     """Return one line per encounter -- when, where, what was diagnosed, what was planned.
 
     The whole record is large and most questions turn on a single visit, so this answers which
     visit without sending any of them. Read it, pick an `encounter_id`, then fetch that encounter.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         patient_id: Patient medical-record identifier.
         with_plan: Whether each line carries what was decided. Leave it off where the diagnoses
             alone say which visit is wanted, and the index costs half as much again.
     """
     response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/visits",
-                            params={"with_plan": str(bool(with_plan)).lower()}, timeout=REQUEST_TIMEOUT_SECONDS)
+                            params={"with_plan": str(bool(with_plan)).lower()}, timeout=REQUEST_TIMEOUT_SECONDS,
+                            **_in_the_chat(store))
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"patient_id": patient_id, "records_found": False, "visits": []}
     response.raise_for_status()
     return response.json()
 
 
-def fetch_emr_visit(_store: SessionStore, encounter_id: int) -> dict:
+def fetch_emr_visit(store: SessionStore, encounter_id: int) -> dict:
     """Return one encounter's own record: when it was, what was diagnosed, what was written.
 
     What hangs off the visit -- results, images, prescriptions, observations -- is a separate
     fetch, because most questions about a visit are answered by its note.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         encounter_id: The encounter, as `list_patient_visits` reports it.
     """
-    response = requests.get(f"{BASE_URL}/encounters/{_path_segment(encounter_id)}", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/encounters/{_path_segment(encounter_id)}", timeout=REQUEST_TIMEOUT_SECONDS,
+                            **_in_the_chat(store))
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"encounter_id": encounter_id, "found": False}
     response.raise_for_status()
     return response.json()
 
 
-def fetch_encounter_records(_store: SessionStore, encounter_id: int) -> dict:
+def fetch_encounter_records(store: SessionStore, encounter_id: int) -> dict:
     """Return everything recorded alongside one encounter's note.
 
     The observations taken, every laboratory report with its metrics, the imaging and the
     medications prescribed -- what is needed to work through a visit rather than read it.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         encounter_id: The encounter, as `list_patient_visits` reports it.
     """
-    response = requests.get(f"{BASE_URL}/encounters/{_path_segment(encounter_id)}/records", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/encounters/{_path_segment(encounter_id)}/records", timeout=REQUEST_TIMEOUT_SECONDS,
+                            **_in_the_chat(store))
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"encounter_id": encounter_id, "found": False}
     response.raise_for_status()
@@ -321,30 +351,31 @@ def fetch_encounter_records(_store: SessionStore, encounter_id: int) -> dict:
 
 
 def fetch_patient_emr(store: SessionStore, patient_id: str) -> dict:
-    """Return the sandbox record together with facts recorded this session.
+    """Return the sandbox record, as of the session's day, with what the assistant has recorded.
 
     Args:
-        store: Scratchpad for the active session.
+        store: Scratchpad for the active session, which holds the session's date and the patient state.
         patient_id: Patient medical-record identifier.
     """
     return {
         "patient_id": patient_id,
-        "prior_record": stored_emr(patient_id),
+        "prior_record": stored_emr(patient_id, store),
         "recorded_this_session": store.as_json(),
     }
 
 
-def recall_past_conversations(_store: SessionStore, patient_id: str) -> dict:
+def recall_past_conversations(store: SessionStore, patient_id: str) -> dict:
     """Return this patient's own prior chat sessions with the assistant -- topics
     discussed, how each resolved, and any disposition-revealing behavior observed.
     Distinct from fetch_patient_emr (the clinical visit record): this is what the
     PATIENT has actually told the assistant before, not what a clinician recorded.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         patient_id: Patient medical-record identifier.
     """
-    response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/past-sessions", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/patients/{_path_segment(patient_id)}/past-sessions", timeout=REQUEST_TIMEOUT_SECONDS,
+                            **_in_the_chat(store))
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"patient_id": patient_id, "past_sessions": []}
     response.raise_for_status()
@@ -370,14 +401,15 @@ def verify_patient_identity(
     return response.json()
 
 
-def get_lab_result(_store: SessionStore, order_id: str) -> dict:
+def get_lab_result(store: SessionStore, order_id: str) -> dict:
     """Retrieve a previously ordered laboratory result.
 
     Args:
-        _store: Session scratchpad, unused by this read-only tool.
+        store: Session scratchpad, which holds the session's date; the record is read as of that day.
         order_id: Laboratory order identifier.
     """
-    response = requests.get(f"{BASE_URL}/lab-orders/{_path_segment(order_id)}", timeout=REQUEST_TIMEOUT_SECONDS)
+    response = requests.get(f"{BASE_URL}/lab-orders/{_path_segment(order_id)}", timeout=REQUEST_TIMEOUT_SECONDS,
+                            **_in_the_chat(store))
     response.raise_for_status()
     return response.json()
 
@@ -456,6 +488,7 @@ def update_user_data(store: SessionStore, field: str, value: Any) -> str:
 
     A field written again replaces what it held, because this is a state kept current rather than a
     log. Writing nothing to a field forgets it, which is what a patient correcting themselves means.
+    The state is the patient's, not the session's: it is carried into this patient's later sessions.
 
     Args:
         store: Session scratchpad holding the state, which records this call.

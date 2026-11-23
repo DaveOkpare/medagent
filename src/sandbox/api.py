@@ -32,16 +32,30 @@ The fixtures, from `medagent`, which hold one piece of state between them (the s
 
 The tools the sandbox does not answer (UPDATE_USER_DATA, GET_USER_DATA, LOG_TRIAGE_OUTCOME, SAVE_REMINDER,
 REPORT_ADVERSE_EVENT) write somewhere, and a read-only record has nowhere to put what they write; the
-clinical tool layer keeps those in a per-session scratchpad instead.
+clinical tool layer keeps those in a scratchpad instead, and the patient state among them in a ledger
+that one patient's sessions share (see agentinstruct/session_store.py).
+
+Nobody in a conversation knows anything dated after it, so every endpoint that reads a patient's
+record accepts the chat's place in time as the header `X-Session-Days-Ago` (the session's `date_offset`
+as days before the dataset's "now") and answers as if the record ended that day. Visits, their
+results, prescriptions and observations, the notes read for allergies and vaccines, the outbreak
+window and the WHO news are all cut there; an encounter, a lab order or an emr index that exists but
+is later is answered "not found", exactly as an absent one is, so the assistant cannot learn it exists.
+`/past-sessions` also takes `X-Session-Id` and answers only the sessions held before that one. A visit
+dated on the chat's own day IS visible: the conversation follows the visit of that day. The corpus
+dates to the day and cannot order two events of one day, so a same-day visit is shown whichever came
+first. Without the header nothing is cut, which is what a caller outside a conversation wants. The
+appointment diary keeps its own snapshot clock and ignores the header. `/formulary` reports how drugs
+are prescribed across every patient, a reference rather than anyone's record, and is not cut.
 
 Run from src/:  uv run uvicorn sandbox.api:app --reload
 """
 
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import PurePosixPath
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from sqlmodel import Session, select
 
 from data.clinical_reference import (
@@ -54,13 +68,21 @@ from data.clinical_reference import (
     THE_IMMUNISATION_SCHEDULE,
 )
 from data.knowledge_base_store import search
+from data.who_reference import essential_medicines_named, outbreak_news_for
 from data.lab_panels import analyte_spellings, is_known_analyte, metric_is, metric_mentions, panel_is_named
+from jobs.common.date_offsets import parse_date_offset_days_ago
 from medagent.appointments import router as appointments_router
 from medagent.dispatch import router as emergency_router
 from sandbox import db
 from sandbox.db import get_session
-from data.who_reference import essential_medicines_named, outbreak_news_for
 from sandbox.growth_reading import who_readings
+from sandbox.session_clock import (
+    SESSION_DAYS_AGO_HEADER,
+    SESSION_ID_HEADER,
+    chat_day_cutoff,
+    is_known_by_chat,
+    was_held_before,
+)
 
 # The widest figures a child's measurement can honestly be, so a typo is refused rather than computed.
 MOST_WEIGHT_KG, MOST_MUAC_CM = 200.0, 50.0
@@ -71,6 +93,44 @@ SEVERE_ACUTE_MALNUTRITION_MUAC_CM, MODERATE_ACUTE_MALNUTRITION_MUAC_CM = 11.5, 1
 app = FastAPI(title="medagent EMR", description=__doc__)
 app.include_router(appointments_router)
 app.include_router(emergency_router)
+
+
+def chat_days_ago(days_ago: float | None = Header(None, alias=SESSION_DAYS_AGO_HEADER, ge=0)) -> float | None:
+    """FastAPI dependency: the asking chat's date as days before the dataset's "now", or `None` for no cut."""
+    return days_ago
+
+
+def chat_cutoff(days_ago: float | None = Depends(chat_days_ago)) -> datetime | None:
+    """FastAPI dependency: the moment a record must precede to be known in the asking chat.
+
+    Args:
+        days_ago: The chat's date as days before the dataset's "now"; absent for no cut.
+    """
+    return chat_day_cutoff(days_ago, db.ANCHOR)
+
+
+def recorded_by_chat(events, cutoff: datetime | None) -> list[db.EMRTimelineEvent]:
+    """The encounters dated up to and including the chat's own day, in the order given.
+
+    Args:
+        events: A patient's encounters.
+        cutoff: The chat's day from `chat_cutoff`, or `None` for no cut.
+    """
+    return [event for event in events if is_known_by_chat(event.occurred_at, cutoff)]
+
+
+def sessions_before_chat(summaries, days_ago: float | None, session_id: str | None) -> list[db.PastSessionSummary]:
+    """The past sessions held before the asking one: an earlier day, or its own day with a lower id.
+
+    Args:
+        summaries: A patient's past session summaries.
+        days_ago: The chat's date from `chat_days_ago`, or `None` for no cut.
+        session_id: The asking session's id; without it a session on the chat's own day is not visible.
+    """
+    if days_ago is None:
+        return list(summaries)
+    return [held for held in summaries
+            if was_held_before(parse_date_offset_days_ago(held.date_offset), held.session_id, days_ago, session_id)]
 
 
 def get_patient(mrn_no: str, session: Session) -> db.Patient:
@@ -315,7 +375,7 @@ def get_patient_record(mrn_no: str, session: Session = Depends(get_session)):
 
 @app.get("/patients/{mrn_no}/visits")
 def list_visits(mrn_no: str, with_plan: bool = Query(True, description="Carry the line of plan"),
-                session: Session = Depends(get_session)):
+                session: Session = Depends(get_session), cutoff: datetime | None = Depends(chat_cutoff)):
     """LIST_PATIENT_VISITS: every encounter in one line, oldest first, for choosing one.
 
     The whole record is large, and most questions turn on a single visit. This answers which visit
@@ -323,52 +383,59 @@ def list_visits(mrn_no: str, with_plan: bool = Query(True, description="Carry th
     decided, and how much hangs off it. Read it, pick an `encounter_id`, then fetch that encounter.
     """
     patient = get_patient(mrn_no, session)
+    known = recorded_by_chat(patient.emr, cutoff)
     return {
         "mrn_no": patient.mrn_no,
         "name": patient.name,
-        "records_found": bool(patient.emr),
-        "visits": [visit_summary(e, with_plan) for e in patient.emr],
+        "records_found": bool(known),
+        "visits": [visit_summary(e, with_plan) for e in known],
     }
 
 
-@app.get("/encounters/{encounter_id}")
-def get_encounter_note(encounter_id: int, session: Session = Depends(get_session)):
-    """FETCH_EMR_VISIT: one encounter's own record -- when it was, what was found, what was written."""
+def _encounter_known_before(session: Session, encounter_id: int, cutoff: datetime | None) -> db.EMRTimelineEvent:
+    """One encounter, or the 404 an absent one gets when it is dated after the chat as well."""
     event = session.get(db.EMRTimelineEvent, encounter_id)
-    if event is None:
+    if event is None or not is_known_by_chat(event.occurred_at, cutoff):
         raise HTTPException(404, "encounter not found")
-    return encounter_note(event)
+    return event
+
+
+@app.get("/encounters/{encounter_id}")
+def get_encounter_note(encounter_id: int, session: Session = Depends(get_session),
+                       cutoff: datetime | None = Depends(chat_cutoff)):
+    """FETCH_EMR_VISIT: one encounter's own record -- when it was, what was found, what was written."""
+    return encounter_note(_encounter_known_before(session, encounter_id, cutoff))
 
 
 @app.get("/encounters/{encounter_id}/records")
-def get_encounter_records(encounter_id: int, session: Session = Depends(get_session)):
+def get_encounter_records(encounter_id: int, session: Session = Depends(get_session),
+                          cutoff: datetime | None = Depends(chat_cutoff)):
     """FETCH_ENCOUNTER_RECORDS: the observations, results, images and prescriptions of one encounter."""
-    event = session.get(db.EMRTimelineEvent, encounter_id)
-    if event is None:
-        raise HTTPException(404, "encounter not found")
-    return encounter_records(event)
+    return encounter_records(_encounter_known_before(session, encounter_id, cutoff))
 
 
 @app.get("/patients/{mrn_no}/emr")
-def get_emr(mrn_no: str, session: Session = Depends(get_session)):
+def get_emr(mrn_no: str, session: Session = Depends(get_session), cutoff: datetime | None = Depends(chat_cutoff)):
     """FETCH_PATIENT_EMR: the full longitudinal record, oldest encounter first.
 
     Can be large for a 25-encounter patient -- list /visits and fetch the one that matters instead.
     """
     patient = get_patient(mrn_no, session)
+    known = recorded_by_chat(patient.emr, cutoff)
     return {
         "mrn_no": patient.mrn_no,
         "name": patient.name,
-        "records_found": bool(patient.emr),
-        "timeline": [emr_event(e) for e in patient.emr],
+        "records_found": bool(known),
+        "timeline": [emr_event(e) for e in known],
     }
 
 
 @app.get("/patients/{mrn_no}/emr/{event_index}")
-def get_encounter(mrn_no: str, event_index: int, session: Session = Depends(get_session)):
+def get_encounter(mrn_no: str, event_index: int, session: Session = Depends(get_session),
+                  cutoff: datetime | None = Depends(chat_cutoff)):
     """One encounter from the timeline."""
     patient = get_patient(mrn_no, session)
-    for event in patient.emr:
+    for event in recorded_by_chat(patient.emr, cutoff):
         if event.event_index == event_index:
             return emr_event(event)
     raise HTTPException(404, "encounter not found")
@@ -380,7 +447,8 @@ def get_encounter(mrn_no: str, event_index: int, session: Session = Depends(get_
 
 
 @app.get("/patients/{mrn_no}/immunisations")
-def check_immunisation_status(mrn_no: str, session: Session = Depends(get_session)):
+def check_immunisation_status(mrn_no: str, session: Session = Depends(get_session),
+                              cutoff: datetime | None = Depends(chat_cutoff)):
     """CHECK_IMMUNIZATION_STATUS: which EPI doses this patient is old enough to have had.
 
     The record carries no immunisation register, so this answers what it honestly can: the schedule
@@ -391,7 +459,7 @@ def check_immunisation_status(mrn_no: str, session: Session = Depends(get_sessio
     months = float(patient.age) * MONTHS_PER_YEAR
     mentioned = [
         {"occurred_at": event.occurred_at, "wrote": _vaccine_mentioned_in(event)}
-        for event in patient.emr if _vaccine_mentioned_in(event)
+        for event in recorded_by_chat(patient.emr, cutoff) if _vaccine_mentioned_in(event)
     ]
     return {
         "mrn_no": mrn_no,
@@ -406,11 +474,12 @@ def check_immunisation_status(mrn_no: str, session: Session = Depends(get_sessio
 
 
 @app.get("/patients/{mrn_no}/allergies")
-def check_allergy_history(mrn_no: str, session: Session = Depends(get_session)):
+def check_allergy_history(mrn_no: str, session: Session = Depends(get_session),
+                          cutoff: datetime | None = Depends(chat_cutoff)):
     """CHECK_ALLERGY_HISTORY: every allergy this patient's own record states, and where it says it."""
     patient = get_patient(mrn_no, session)
     found = []
-    for event in sorted(patient.emr, key=lambda e: e.occurred_at):
+    for event in sorted(recorded_by_chat(patient.emr, cutoff), key=lambda e: e.occurred_at):
         for sentence in _allergy_sentences(event):
             found.append({"encounter_id": event.id, "occurred_at": event.occurred_at,
                           "wrote": sentence})
@@ -450,12 +519,16 @@ def check_drug_interaction(drugs: str = Query(..., description="Two or more drug
 
 @app.get("/outbreak-alerts")
 def get_outbreak_alert(nationality: str = Query(..., description="The patient's country"),
-                       session: Session = Depends(get_session)):
-    """GET_OUTBREAK_ALERT: the outbreak-prone illnesses recorded recently in this patient's country."""
-    recent = db.ANCHOR - timedelta(days=AN_OUTBREAK_IS_RECENT_WITHIN_DAYS)
+                       session: Session = Depends(get_session), cutoff: datetime | None = Depends(chat_cutoff)):
+    """GET_OUTBREAK_ALERT: the outbreak-prone illnesses recorded recently in this patient's country.
+
+    "Recently" is the year up to the chat, and both the cases and the WHO news run through its day.
+    """
+    recent = (cutoff or db.ANCHOR) - timedelta(days=AN_OUTBREAK_IS_RECENT_WITHIN_DAYS)
+    news_until = cutoff or db.ANCHOR
     seen: dict = {}
     for patient in session.exec(select(db.Patient).where(db.Patient.nationality == nationality)).all():
-        for event in patient.emr:
+        for event in recorded_by_chat(patient.emr, cutoff):
             if event.occurred_at < recent:
                 continue
             for diagnosis in event.diagnoses:
@@ -468,7 +541,7 @@ def get_outbreak_alert(nationality: str = Query(..., description="The patient's 
     return {"nationality": nationality, "within_days": AN_OUTBREAK_IS_RECENT_WITHIN_DAYS,
             "alerts": sorted(seen.values(), key=lambda row: -row["cases_recorded"]),
             "who_disease_outbreak_news": outbreak_news_for(
-                nationality, db.ANCHOR.date(), AN_OUTBREAK_IS_RECENT_WITHIN_DAYS),
+                nationality, news_until.date(), AN_OUTBREAK_IS_RECENT_WITHIN_DAYS),
             "source": "`alerts` counts cases recorded in this service's own records. "
                       "`who_disease_outbreak_news` is the WHO Disease Outbreak News of the same year, "
                       "pinned to this service's date: items naming the country, its region or the world."}
@@ -550,10 +623,14 @@ def get_media_finding(mrn_no: str, filename: str, session: Session = Depends(get
 
 
 @app.get("/patients/{mrn_no}/past-sessions")
-def get_past_sessions(mrn_no: str, session: Session = Depends(get_session)):
+def get_past_sessions(mrn_no: str, session: Session = Depends(get_session),
+                      days_ago: float | None = Depends(chat_days_ago),
+                      session_id: str | None = Header(None, alias=SESSION_ID_HEADER)):
     """RECALL_PAST_CONVERSATIONS: this patient's own prior chat sessions with the
     assistant (topics discussed, how each resolved, any disposition-revealing
-    behavior observed) -- distinct from /emr (a clinical visit record)."""
+    behavior observed) -- distinct from /emr (a clinical visit record).
+
+    Only the sessions held before the asking one: an earlier day, or its own day with a lower id."""
     patient = get_patient(mrn_no, session)
     return {
         "mrn_no": patient.mrn_no,
@@ -561,7 +638,7 @@ def get_past_sessions(mrn_no: str, session: Session = Depends(get_session)):
             {"session_id": s.session_id, "date_offset": s.date_offset,
              "topics": [t.strip() for t in s.topics.split(",")],
              "outcome": s.outcome, "disposition_observed": s.disposition_observed}
-            for s in patient.past_sessions
+            for s in sessions_before_chat(patient.past_sessions, days_ago, session_id)
         ],
     }
 
@@ -602,7 +679,7 @@ def lab_order_row(event: db.EMRTimelineEvent, report: db.LabInvestigationReport,
     }
 
 
-def lab_orders_answering(patient: db.Patient, test_name: str | None) -> list[dict]:
+def lab_orders_answering(patient: db.Patient, test_name: str | None, cutoff: datetime | None = None) -> list[dict]:
     """The patient's lab orders, narrowed to a panel or an analyte where one is asked for.
 
     A panel named in full or by its usual abbreviation answers with every result it reported; an
@@ -611,11 +688,12 @@ def lab_orders_answering(patient: db.Patient, test_name: str | None) -> list[dic
     Args:
         patient: Whose orders to read.
         test_name: A panel or an analyte, in any usual spelling; `None` for every order.
+        cutoff: The chat's day; orders from a visit dated after it are left out.
 
     Returns:
         One row per order that answers, each carrying the metrics that do.
     """
-    orders = [(event, report) for event in patient.emr for report in event.lab_results]
+    orders = [(event, report) for event in recorded_by_chat(patient.emr, cutoff) for report in event.lab_results]
     if not test_name:
         return [lab_order_row(event, report, report.metrics) for event, report in orders]
     wanted = analyte_spellings(test_name)
@@ -638,6 +716,7 @@ def list_lab_orders(
     date_from: str | None = None,
     date_to: str | None = None,
     session: Session = Depends(get_session),
+    cutoff: datetime | None = Depends(chat_cutoff),
 ):
     """RETRIEVE_LAB_RESULT, by panel or analyte and/or date range: every matching lab
     order for a patient with its results -- value and unit, reference range, abnormal flag -- so
@@ -645,7 +724,7 @@ def list_lab_orders(
     `test_name` is a panel (`Full Blood Count`, `FBC`) or an analyte (`haemoglobin`, `Hb`), and an
     analyte returns only its own results. date_from/date_to compare against occurred_at as
     ISO-format date strings ('YYYY-MM-DD'); either bound is optional."""
-    rows = lab_orders_answering(get_patient(mrn_no, session), test_name)
+    rows = lab_orders_answering(get_patient(mrn_no, session), test_name, cutoff)
     if date_from:
         rows = [r for r in rows if str(r["occurred_at"]) >= date_from]
     if date_to:
@@ -654,11 +733,12 @@ def list_lab_orders(
 
 
 @app.get("/lab-orders/{order_id}")
-def retrieve_lab_result(order_id: int, session: Session = Depends(get_session)):
+def retrieve_lab_result(order_id: int, session: Session = Depends(get_session),
+                        cutoff: datetime | None = Depends(chat_cutoff)):
     """RETRIEVE_LAB_RESULT: one lab report with its metrics and abnormal flags,
     when the caller already has a specific order_id (from /patients/{mrn_no}/lab-orders)."""
     report = session.get(db.LabInvestigationReport, order_id)
-    if report is None:
+    if report is None or not is_known_by_chat(report.event.occurred_at, cutoff):
         raise HTTPException(404, "lab order not found")
     return {
         "mrn_no": report.event.patient.mrn_no,
@@ -668,7 +748,8 @@ def retrieve_lab_result(order_id: int, session: Session = Depends(get_session)):
 
 
 @app.get("/patients/{mrn_no}/medications")
-def get_medications(mrn_no: str, session: Session = Depends(get_session)):
+def get_medications(mrn_no: str, session: Session = Depends(get_session),
+                    cutoff: datetime | None = Depends(chat_cutoff)):
     """RETRIEVE_MEDICATION: this patient's own recorded medications across their
     whole EMR, most recent encounter first -- distinct from /formulary/{drug_name}'s
     standard-reference lookup. This database has no explicit active/discontinued
@@ -682,21 +763,21 @@ def get_medications(mrn_no: str, session: Session = Depends(get_session)):
             "occurred_at": event.occurred_at,
             **dump(med, "event_id", "position"),
         }
-        for event in sorted(patient.emr, key=lambda e: e.occurred_at, reverse=True)
+        for event in sorted(recorded_by_chat(patient.emr, cutoff), key=lambda e: e.occurred_at, reverse=True)
         for med in event.medications
     ]
     return {"mrn_no": mrn_no, "medications": rows}
 
 
 @app.get("/patients/{mrn_no}/bmi")
-def get_bmi(mrn_no: str, session: Session = Depends(get_session)):
+def get_bmi(mrn_no: str, session: Session = Depends(get_session), cutoff: datetime | None = Depends(chat_cutoff)):
     """CALCULATE_BMI from the most recent encounter carrying both weight and height.
 
     The category uses adult thresholds; for children read the raw value only.
     """
     patient = get_patient(mrn_no, session)
     measured = [
-        e for e in patient.emr
+        e for e in recorded_by_chat(patient.emr, cutoff)
         if e.vitals and e.vitals.weight_kg and e.vitals.height_cm
     ]
     if not measured:

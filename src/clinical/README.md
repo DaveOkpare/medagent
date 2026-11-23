@@ -56,7 +56,9 @@ Add `--segment-cap 2` for a short trial. Run
 `uv run python -m clinical.task --help` for sampling, token, retry, and provider
 options.
 
-Traces and per-session scratchpads are written to `--output-dir`.
+Traces, per-session scratchpads and one patient-state ledger per patient
+(`<mrn>.patient_state.json`) are written to `--output-dir`. Tasks run by patient, then in the order the
+patient's sessions were held; run a patient's sessions one after another into the same directory.
 
 ## Score a trace
 
@@ -102,6 +104,31 @@ reference they need is held by the harness, not given to the assistant: each sto
 clinic diary is reset for it before a run so a replay sees the diary the first run saw. A segment with no
 referral has no diary, and the tools say so. The sandbox answers a refusal (a lost slot, a placeholder
 address) as data the assistant has to act on, not as an error.
+
+### What the tools can see: the record up to the chat
+
+Nobody in a conversation knows anything dated after it, so the tools read the record as of the session's own
+day. Each stored task carries its session's `date_offset` (`clinical.build_tasks`); `Sessions.runner_for` turns
+it into `days_ago` (the corpus's 30-day months and 365-day years) on the `Task`, `Runner` hands it to the
+`SessionStore`, and every tool that reads a patient's record sends it as the `X-Session-Days-Ago` header (with
+`X-Session-Id` for `recall_past_conversations`). The sandbox (`sandbox/api.py`, `sandbox/session_clock.py`) then
+leaves out every visit, result, prescription, observation, note, outbreak case, WHO news item and past session
+dated after that day. A visit dated on the chat's own day is visible: the conversation follows the visit of that
+day (1,000 segments link one). The corpus cannot order two events of one day, so a same-day visit the session
+does not concern is shown too; a past session of the same day is visible when its id is lower.
+An encounter, lab order or visit index that exists but is later gets the same "not found" an absent one gets.
+A task file with no `date_offset`, or a call with no header, is not cut. The appointment diary and
+`lookup_medication_formulary` (a prescribing pattern across all patients, not anyone's record) are not cut.
+
+### One patient state across a patient's sessions
+
+`update_user_data` and `get_user_data` keep one state per patient, not per session. The `SessionStore` of a
+session starts from the state the patient's earlier sessions ended with, and writes its own back to the
+ledger as it changes (`agentinstruct/state_ledger.py`). "Earlier" is by day, then by session id, because 138
+patients have an S-001 dated after their S-002. A session never reads a later one's state, a patient's
+state never reaches another patient, and `Runner.reset()` (or running a session again) restores the state as it
+stood before that session and forgets the entries of later sessions, which have to be run again. Each field
+still replaces what it held; forgetting a field is an explicit empty write.
 
 ### Where the reference answers come from
 

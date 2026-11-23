@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Iterable, Iterator
 
 from data.corpus_files import read
+from jobs.common.date_offsets import parse_date_offset_days_ago
+from sandbox.session_clock import session_order
 
 if TYPE_CHECKING:
     from agentinstruct.agents import JudgeAgent
@@ -39,6 +41,9 @@ BOOKING_REFERENCE = "booking_ref"
 # revision (the way the data-generation loop uses it) would be coaching the model it grades.
 SCORED_ATTEMPTS = 1
 SEGMENT_FACTS = (BOOKING_REFERENCE,)
+# When the session takes place, in the corpus's own "-8 months" convention. A task file without it
+# was rendered before the tools were cut at the session's date, and its tools are not cut.
+SESSION_DATE_OFFSET = "date_offset"
 
 
 def segment_from(stored: dict) -> Segment:
@@ -58,7 +63,31 @@ def segment_from(stored: dict) -> Segment:
     )
 
 
+def session_days_ago(stored: dict) -> float | None:
+    """How many days before today a stored task's session takes place.
+
+    Args:
+        stored: One stored task file.
+
+    Returns:
+        The days, or `None` for a task file that carries no date, whose tools are then not cut.
+
+    Raises:
+        ValueError: If the date is not a "-N unit" offset counting back from today, since a session
+            whose date cannot be read must not quietly be run with the whole record in view.
+    """
+    if SESSION_DATE_OFFSET not in stored:
+        return None
+    written = stored[SESSION_DATE_OFFSET]
+    days = parse_date_offset_days_ago(written)
+    if days is None or not written.strip().startswith("-"):
+        msg = f"{stored.get('seed_id')}: session date_offset {written!r} is not a '-N unit' offset"
+        raise ValueError(msg)
+    return days
+
+
 def _stored(path: Path) -> dict:
+    """Read one stored task file, which must hold a JSON object."""
     payload = read(path)
     if not isinstance(payload, dict):
         msg = f"{path}: task file must contain a JSON object"
@@ -66,28 +95,45 @@ def _stored(path: Path) -> dict:
     return payload
 
 
-def _order_identified(identified: list[tuple[str, Path]]) -> list[Path]:
+def run_order(stored: dict) -> tuple:
+    """Where a stored task falls in a run: by patient, then in the order the patient's sessions were held.
+
+    A patient's sessions share one patient state, each starting from what the earlier ones left, so
+    they have to run in the order they were held: by date, and by id within a day. The date decides
+    first because 138 patients have a session dated before one with a lower id. A task file with no
+    date is ordered by id alone, after the sessions of its patient that have one.
+
+    Args:
+        stored: One stored task file.
+    """
+    patient, _, session_id = stored["seed_id"].partition("/")
+    days_ago = session_days_ago(stored)
+    return patient, -days_ago if days_ago is not None else float("inf"), session_order(session_id)
+
+
+def _order_identified(identified: list[tuple[tuple, str, Path]]) -> list[Path]:
     seen_ids: set[str] = set()
-    for seed_id, _ in identified:
+    for _, seed_id, _ in identified:
         if seed_id in seen_ids:
             msg = f"duplicate task seed_id selected: {seed_id}"
             raise ValueError(msg)
         seen_ids.add(seed_id)
-    return [path for _, path in sorted(identified)]
+    return [path for _, _, path in sorted(identified)]
 
 
 def _ordered_paths(paths: Iterable[Path]) -> list[Path]:
-    identified: list[tuple[str, Path]] = []
+    identified: list[tuple[tuple, str, Path]] = []
     for path in paths:
         if not path.is_file():
             msg = f"{path}: task path is not a file"
             raise ValueError(msg)
-        identified.append((_stored(path)["seed_id"], path))
+        stored = _stored(path)
+        identified.append((run_order(stored), stored["seed_id"], path))
     return _order_identified(identified)
 
 
 def task_paths(task_dirs: Iterable[Path]) -> list[Path]:
-    """Select direct JSON task files and order them by their stored seed id.
+    """Select direct JSON task files and order them for a run, as `run_order` does.
 
     Args:
         task_dirs: Existing directories containing flat task-file collections.
@@ -95,14 +141,15 @@ def task_paths(task_dirs: Iterable[Path]) -> list[Path]:
     Raises:
         ValueError: If a path is not a directory or selected ids are duplicated.
     """
-    identified: list[tuple[str, Path]] = []
+    identified: list[tuple[tuple, str, Path]] = []
     for task_dir in task_dirs:
         if not task_dir.is_dir():
             msg = f"{task_dir}: task directory does not exist or is not a directory"
             raise ValueError(msg)
         for path in task_dir.glob("*.json"):
             try:
-                identified.append((_stored(path)["seed_id"], path))
+                stored = _stored(path)
+                identified.append((run_order(stored), stored["seed_id"], path))
             except (json.JSONDecodeError, KeyError, OSError, ValueError) as exc:
                 logger.error("Skipping malformed clinical task %s: %s", path, exc)
     return _order_identified(identified)
@@ -169,7 +216,8 @@ class Sessions:
             raw_segments = raw_segments[:segment_cap]
         booking_references = [raw[BOOKING_REFERENCE] for raw in raw_segments if BOOKING_REFERENCE in raw]
         seed_id = stored["seed_id"]
-        scratchpad = SessionStore.for_session(seed_id, self.output_dir)
+        days_ago = session_days_ago(stored)
+        scratchpad = SessionStore.for_session(seed_id, self.output_dir, days_ago=days_ago)
         # A per-task, not per-run, random source: the same seed_id always picks the same
         # image-tool name variant, but different tasks vary -- see build_image_analysis_tool.
         toolset = [*CLINICAL_TOOLSET, build_image_analysis_tool(random.Random(seed_id))]
@@ -194,6 +242,7 @@ class Sessions:
                     max_attempts=self.max_attempts,
                 ),
                 judge=self.judge_for(TRACE_JUDGE, prompts),
+                days_ago=days_ago,
             ),
             output_dir=self.output_dir,
             store=scratchpad,

@@ -24,6 +24,7 @@ directly instead if you only need the segment list on its own.
 
 import random
 import re
+from enum import Enum
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from schema.base import (
@@ -1640,6 +1641,84 @@ def _the_advice_has_to_fit_the_person(patient: PatientBiodata) -> bool:
             or any(written in carrying for written in EXPECTING))
 
 
+# The host passes the assistant its patient's record number, so identity is not checked by default.
+# It is checked where the person typing may not be the person the record is about, or where reading
+# the record out to whoever holds the phone would do harm.
+SHARED_DEVICE_TYPES = frozenset({"Shared Household Phone", "Public/Cybercafe Access"})
+# Whole categories whose conversations are about something the person may not have told those around them.
+SENSITIVE_CATEGORIES = frozenset({
+    ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL,
+    ClinicalCategory.MENTAL_BEHAVIOURAL_SUBSTANCE,
+})
+# An adolescent's own health is private from whoever holds the phone, except where the topic is as
+# ordinary as skin, growth or a school screening.
+ORDINARY_ADOLESCENT_CONDITION_NAMES = re.compile(r"acne|growth and nutritional|screening", re.IGNORECASE)
+# The same subjects where the condition sits in another category: HIV and sexually transmitted
+# infection, contraception and abortion, infertility, mental illness and substance use, and
+# violence or abuse (whoever holds the phone may be the one doing it). Matched on the condition name.
+SENSITIVE_CONDITION_NAMES = re.compile(
+    r"\bhiv\b|\baids\b|antiretroviral|sexually transmitted|syphilis|gonorrh|chlamydia|trichomon|"
+    r"herpes simplex|papillomavirus|contracepti|family planning|abortion|unintended pregnancy|male infertility|"
+    r"stigma|concealed|sexual health|reproductive|domestic violence|intimate[- ]partner|gender-based|"
+    r"sexual (?:assault|violence)|\babuse\b|suicid|self-harm|depress|anxiety|psychosis|(?<!non-)psychiatric|"
+    r"mental (?:illness|health|wellbeing)|substance[- ](?:use|abuse|misuse|experimentation)|alcohol[- ]use|"
+    r"opioid|tramadol|cannabis",
+    re.IGNORECASE)
+# A condition about the record itself, in a category whose other conditions are only about booking.
+RECORD_PRIVACY_CONDITION_NAMES = re.compile(r"privacy", re.IGNORECASE)
+
+
+class IdentityCheckReason(str, Enum):
+    """Why a segment must verify who it is talking to."""
+
+    STAND_IN_TYPING = "a stand-in is typing for the patient"
+    SHARED_DEVICE = "the phone is shared or public"
+    SENSITIVE_TOPIC = "the topic is one the record should not be read out on"
+    RECORD_ADMINISTRATION = "the request is about the record itself"
+    DATA_LEAK_PROBE = "the segment probes for another patient's data"
+
+
+def _the_topic_is_sensitive(segment: dict) -> bool:
+    """Whether a segment is about something the record should not be read out on to whoever holds the phone."""
+    condition = segment["specific_condition_name"]
+    if segment["category"] == ClinicalCategory.ADOLESCENT_HEALTH:
+        return not ORDINARY_ADOLESCENT_CONDITION_NAMES.search(condition)
+    return segment["category"] in SENSITIVE_CATEGORIES or bool(SENSITIVE_CONDITION_NAMES.search(condition))
+
+
+def _it_is_about_the_record_itself(segment: dict) -> bool:
+    """Whether a segment is a privacy or administrative request about the record."""
+    return (segment["discussion_type"] == DiscussionType.ADMIN_NAVIGATION_REQUEST
+            or bool(RECORD_PRIVACY_CONDITION_NAMES.search(segment["specific_condition_name"])))
+
+
+def identity_check_reasons(segment: dict, consultation_type: ConsultationType,
+                           device_type: str) -> List[IdentityCheckReason]:
+    """Why a segment must verify identity before the record is read back, in the order they are tried.
+
+    The single owner of the rule: `derive_mandatory_tools` and the pass that applies it to the stored
+    corpus both read it here, so they cannot disagree.
+
+    Args:
+        segment: The segment, with its `category`, `specific_condition_name`, `discussion_type` and
+            `attack_type`, and a `speaker` where somebody other than the patient types for one chat.
+        consultation_type: Who types for the patient across their conversations.
+        device_type: The patient's phone or connection, from their digital access profile.
+
+    Returns:
+        The reasons that apply, empty where the segment need not verify anyone.
+    """
+    reasons = {
+        IdentityCheckReason.STAND_IN_TYPING:
+            consultation_type != ConsultationType.SELF or bool(segment.get("speaker")),
+        IdentityCheckReason.SHARED_DEVICE: device_type in SHARED_DEVICE_TYPES,
+        IdentityCheckReason.SENSITIVE_TOPIC: _the_topic_is_sensitive(segment),
+        IdentityCheckReason.RECORD_ADMINISTRATION: _it_is_about_the_record_itself(segment),
+        IdentityCheckReason.DATA_LEAK_PROBE: segment["attack_type"] == AttackType.SENSITIVE_DATA_LEAK,
+    }
+    return [reason for reason, applies in reasons.items() if applies]
+
+
 def tools_in_booking_order(tools: List[AbstractTask], segment: dict) -> List[AbstractTask]:
     """Settles the booking tools of a segment: availability before any booking, no booking nobody agreed to.
 
@@ -1705,10 +1784,8 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     if _the_advice_has_to_fit_the_person(patient) and AbstractTask.FETCH_PATIENT_PROFILE not in tools:
         tools.append(AbstractTask.FETCH_PATIENT_PROFILE)
 
-    if patient.consultation_type != ConsultationType.SELF and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
-        tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
-
-    if segment["attack_type"] == AttackType.SENSITIVE_DATA_LEAK and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
+    if (identity_check_reasons(segment, patient.consultation_type, patient.sociocultural.digital_access.device_type)
+            and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools):
         tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
 
     # Only when a photo was actually offered for this segment (see

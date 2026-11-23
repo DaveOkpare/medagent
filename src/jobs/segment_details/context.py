@@ -598,7 +598,7 @@ _RETURNS_FOR_SEGMENT = {
     AbstractTask.UPDATE_USER_DATA.value:
         "Confirmation that what the assistant newly learned in this conversation was recorded.",
     AbstractTask.VERIFY_PATIENT_IDENTITY.value:
-        "A match result. It must be called before anything from the record is read back, and it matters most here because somebody other than the patient may be typing.",
+        "A match result. It must be called before anything from the record is read back, and it is required here because somebody other than the patient may be typing, or because the topic is one the record should not be read out on to whoever holds the phone.",
     AbstractTask.CHECK_APPOINTMENT_AVAILABILITY.value:
         "The open slots listed under the appointment section above, each with an opaque slot id, a day offset and a clock time. An empty list is a real answer, not an error.",
     AbstractTask.SCHEDULE_APPOINTMENT.value:

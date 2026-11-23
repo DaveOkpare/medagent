@@ -45,7 +45,7 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import read, write
 from sampling.add_segment_details import as_the_tools_read
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
-from sampling.supplementary_tools import OFFERED_IN_ORDER, TRIAGE_DISCUSSIONS
+from sampling.supplementary_tools import TRIAGE_DISCUSSIONS, offered_with
 
 DATA_DIR = ROOT / "data"
 SEED_FILES = {"main": "session_seeds.json", "eval": "session_seeds_eval.json"}
@@ -123,13 +123,7 @@ def the_namespace_offering_the_number(offered: Sequence[str]) -> List[str]:
     Returns:
         The offered tools, with the emergency number in the place the eligibility registry gives it.
     """
-    if THE_EMERGENCY_NUMBER in offered:
-        return list(offered)
-    place = OFFERED_IN_ORDER.index(THE_EMERGENCY_NUMBER)
-    standing = [OFFERED_IN_ORDER.index(tool) if tool in OFFERED_IN_ORDER else len(OFFERED_IN_ORDER)
-                for tool in offered]
-    after = next((position for position, rank in enumerate(standing) if rank > place), len(offered))
-    return list(offered[:after]) + [THE_EMERGENCY_NUMBER] + list(offered[after:])
+    return offered_with(offered, THE_EMERGENCY_NUMBER)
 
 
 def the_requirement_and_the_offer_separated(session: Dict[str, Any], tally: Counter) -> int:

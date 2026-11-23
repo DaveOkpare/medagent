@@ -33,6 +33,7 @@ from clinical.task import (
 from clinical.verdict import ClinicalVerdict
 from data import patients_store
 from data.corpus_files import DATA_DIR, read
+from jobs.common.date_offsets import parse_date_offset_days_ago
 from medagent.appointments import _LOST_SLOTS
 from sandbox import db
 from schema.patients import PatientBiodata
@@ -275,6 +276,17 @@ def test_the_slot_the_diary_offered_was_booked(session_run):
     booked = _the_call(session_run, "schedule_appointment")
     assert booked["booked"] is True and booked["slot_id"] == offered
     assert booked["appointment_reference"].startswith("APPT-")
+
+
+def test_the_task_carries_the_date_of_its_session(session_run):
+    assert session_run.stored["date_offset"] == session_run.seeds[MRN]["sessions"][0]["date_offset"]
+
+
+def test_the_lab_read_was_cut_at_the_session_s_own_date(session_run):
+    """The tools send the session's days-ago, so the sandbox shows no record from after the chat."""
+    days = parse_date_offset_days_ago(session_run.stored["date_offset"])
+    sent = session_run.spy.calls_to(f"/patients/{MRN}/lab-orders")
+    assert sent and all(call["headers"]["X-Session-Days-Ago"] == str(days) for call in sent)
 
 
 def test_the_lab_tool_answered_a_patient_with_no_record_with_no_orders(session_run):

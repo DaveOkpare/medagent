@@ -17,7 +17,7 @@ is noise rather than a decision.
 
 import re
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, FrozenSet, List, Tuple
+from typing import Any, Callable, Dict, FrozenSet, List, Sequence, Tuple
 
 PAEDIATRIC_MAX_AGE_YEARS = 18.0
 
@@ -90,6 +90,31 @@ _ELIGIBILITY: Tuple[Tuple[str, Callable[[SessionContext], bool]], ...] = (
 # The namespace in the order the registry above lists it, for a caller that has to place one tool
 # back into a session's offered list without rebuilding the rest.
 OFFERED_IN_ORDER: Tuple[str, ...] = tuple(tool for tool, _ in _ELIGIBILITY)
+
+
+def offered_with(offered: Sequence[str], tool: str) -> List[str]:
+    """A session's offered tools with one more among them, in the place the registry gives it.
+
+    Args:
+        offered: The tools the session already offers without requiring.
+        tool: A tool of the registry.
+
+    Returns:
+        The offered tools, unchanged where `tool` is already among them.
+
+    Raises:
+        ValueError: If `tool` is not in the registry.
+    """
+    if tool in offered:
+        return list(offered)
+    if tool not in OFFERED_IN_ORDER:
+        msg = f"Unknown tool: {tool}"
+        raise ValueError(msg)
+    rank = OFFERED_IN_ORDER.index(tool)
+    standing = [OFFERED_IN_ORDER.index(other) if other in OFFERED_IN_ORDER else len(OFFERED_IN_ORDER)
+                for other in offered]
+    after = next((position for position, held in enumerate(standing) if held > rank), len(offered))
+    return list(offered[:after]) + [tool] + list(offered[after:])
 
 
 def context_of(session: Dict[str, Any], patient: Dict[str, Any], is_first_session: bool) -> SessionContext:

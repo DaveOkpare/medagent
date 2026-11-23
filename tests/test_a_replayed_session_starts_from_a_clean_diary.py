@@ -48,7 +48,8 @@ def the_sandbox(monkeypatch):
 
 def _runner(tmp_path, restore_world=None, store=None):
     unit = SimpleNamespace(reset=lambda: None, turns=[], total_cost=0.0)
-    task = SimpleNamespace(user=unit, assistant=unit, judge=None, segments=[], seed_id="PT2/S-001", planned_turns=1)
+    task = SimpleNamespace(user=unit, assistant=unit, judge=None, segments=[], seed_id="PT2/S-001", planned_turns=1,
+                           days_ago=None)
     return Runner(task=task, output_dir=tmp_path, store=store, restore_world=restore_world)
 
 
