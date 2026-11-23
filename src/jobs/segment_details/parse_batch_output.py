@@ -5,10 +5,10 @@ The custom_id names the cohort, patient, session and segment, so merging is a di
 rather than a reconciliation, and a response that names a segment the request did not ask
 about is rejected outright.
 
-The model returns the brief as six JSON fields (`setting` ... `tools`); `brief_from_fields` joins them into
+The model returns the brief as seven JSON fields (`setting` ... `tools`); `brief_from_fields` joins them into
 the labelled paragraphs the corpus stores as a segment's `details`, so nothing downstream changes.
 
-A brief is only stored if it is usable: all six paragraphs present and in order, and clean against the rules the prompt set -- no product or app, no
+A brief is only stored if it is usable: all seven paragraphs present and in order, and clean against the rules the prompt set -- no product or app, no
 ambulance or emergency-number language on a segment whose escalation does not call for it,
 no patient who calls the assistant a doctor, and no reference forward to a session or segment that has not happened yet. Anything that
 fails is reported rather than written, so a bad generation costs coverage instead of quietly
@@ -37,7 +37,7 @@ GENERATED_DETAILS = "llm"
 # The word range the prompt gives each field, which is the one place these numbers live: the prompt's
 # own wording is checked against it in tests. The ranges are a soft guard for the model: a paragraph outside
 # one is reported by `brief_warnings` and still stored.
-WORDS_PER_FIELD = {"SETTING": (50, 90), "TRANSITION": (50, 90), "CONVERSATION": (100, 160),
+WORDS_PER_FIELD = {"SETTING": (50, 90), "TRANSITION": (50, 90), "CONVERSATION": (100, 160), "OUTCOME": (40, 80),
                    "PATIENT": (140, 200), "ASSISTANT": (100, 160), "TOOLS": (100, 180)}
 PARAGRAPH_LABELS = tuple(WORDS_PER_FIELD)
 # A count a little outside its range is a rounding of the model's, not padding or thinness.

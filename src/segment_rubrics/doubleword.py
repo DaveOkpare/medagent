@@ -36,7 +36,7 @@ from segment_rubrics import DATA_DIR, SRC_DIR
 from segment_rubrics.batch_messages import (
     AS_RUBRICS_ARE_RETURNED, FULL_LIBRARY, SAMPLED_LIBRARY, every_request, stage_of)
 from segment_rubrics.combine import merge_stages
-from segment_rubrics.counts import COUNTS, PASS_COUNTS, PHASES
+from segment_rubrics.counts import COUNTS, PASS_COUNTS, STAGES
 from segment_rubrics.run import RUNS_DIR, STORE_FILES, staged_briefs, store_path, what_a_reply_says
 from segment_rubrics.validate import check_reply
 
@@ -164,7 +164,7 @@ def submit(model: str, library: str, limit: Optional[int], staged: Optional[Dict
     Returns:
         The run directory.
     """
-    lines = [chat_request(one, model, reasoning_effort) for one in islice(every_request([0], staged, library=library, phases=PHASES if stages else (None,)), limit)]
+    lines = [chat_request(one, model, reasoning_effort) for one in islice(every_request([0], staged, library=library, phases=STAGES if stages else (None,)), limit)]
     if not lines:
         sys.exit("Nothing to write: no segment has a rewritten brief yet.")
     run_dir = RUNS_DIR / f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{the_tag_of(model, library, reasoning_effort, stages)}"
@@ -228,7 +228,7 @@ def collect(run_dir: Path, wait: bool) -> None:
         merged, dropped = merge_stages(stages, segment["estimated_turns"])
         checked = check_reply(merged, segment, session_id)
         warned.setdefault(address, []).extend(checked.warnings + ([f"dropped {dropped} near-duplicate criteria"] if dropped else [])
-                                              + [f"no usable reply for the {phase.name} stage" for phase in PHASES if phase.name not in stages])
+                                              + [f"no usable reply for the {phase.name} stage" for phase in STAGES if phase.name not in stages])
         accepted[cohort][address] = checked.rubrics
     tag = the_tag_of(state["model"], state["library"], state.get("reasoning_effort", ""), state.get("stages", False))
     for cohort, rubrics in accepted.items():

@@ -454,3 +454,67 @@ def test_a_cheaper_model_prices_the_same_run_lower():
     request = {"params": {"messages": [{"content": "x" * 4000}]}}
     assert what_a_run_would_cost([request], "claude-haiku-5-5")["dollars_expected"] < \
         what_a_run_would_cost([request], "claude-opus-5-5")["dollars_expected"]
+
+
+# ==========================================================================
+# THE RULES THE PILOT'S RUBRICS SHOWED A NEED FOR
+# ==========================================================================
+
+def _flat_system():
+    (block,) = the_system_prompt()
+    return " ".join(block["text"].split())
+
+
+def test_the_writer_is_told_the_assistant_never_reads_the_brief_and_the_patient_reads_four_paragraphs():
+    system = _flat_system()
+    assert "The assistant never reads the brief or the record in advance" in system
+    assert "The patient agent reads only the brief's setting, transition, conversation and patient paragraphs" in system
+
+
+def test_no_criterion_may_require_an_exact_message_phrase_or_spelling():
+    system = _flat_system()
+    assert "Never put a message in quotes in a criterion" in system and "natural slips), never word by word" in system
+    assert "opens by asking about the rubella her son had last year" in system
+
+
+def test_tool_criteria_say_how_arguments_are_found_and_never_an_encounter_number_or_filename():
+    system = _flat_system()
+    assert "never an encounter number, a record identifier or a filename" in system
+    assert "lists the patient's visits, then opens the one matching what the patient describes" in system
+
+
+def test_a_value_is_right_whatever_its_format():
+    assert "a date of birth the patient typed is passed correctly if it is the same date" in _flat_system()
+
+
+def test_expected_questions_are_written_as_coverage_and_a_decided_fact_is_checked_once():
+    system = _flat_system()
+    assert "judged by coverage and not by order or wording" in system
+    assert "A decided fact is checked once" in system and "never add a mirror penalty for every other outcome" in system
+
+
+def test_the_user_half_carries_the_visits_investigations_and_medicines():
+    _system, user = split_system_user(SEGMENT_RUBRIC_PROMPT)
+    assert "{investigations}" in user
+
+
+EVENT = {"note": {"diagnoses": ["Rubella (B06.9)"]},
+         "lab_results": [{"panel_name": "Serology", "metrics": [
+             {"name": "Rubella IgM", "observed_value": "Positive", "reference_range": "Negative", "is_abnormal": True},
+             {"name": "Rubella IgG", "observed_value": "Negative", "reference_range": "Negative", "is_abnormal": False}]}],
+         "imaging_results": [{"modality": "X-ray", "anatomical_site": "chest", "clinical_impression": "clear"}],
+         "medications": [{"drug_name": "paracetamol", "dosage": 560.0, "dosage_unit": "mg", "frequency": "four times daily",
+                          "duration": "3 days"}]}
+
+
+def test_a_visits_abnormal_results_imaging_and_medicines_are_given_with_their_values():
+    text = context.investigations(_segment(linked_emr_event_indices=[5]), {5: EVENT})
+    assert "Rubella IgM Positive (range Negative)" in text and "1 others normal" in text
+    assert "X-ray chest: clear" in text and "paracetamol 560 mg four times daily for 3 days" in text
+
+
+def test_a_panel_with_every_result_in_range_says_so_and_a_missing_visit_says_none():
+    event = {**EVENT, "lab_results": [{"panel_name": "FBC", "metrics": [{"name": "Hb", "is_abnormal": False}]}]}
+    assert "FBC: all within range" in context.investigations(_segment(linked_emr_event_indices=[5]), {5: event})
+    assert context.investigations(_segment(linked_emr_event_indices=[9]), {5: EVENT}) == context.NOTHING
+    assert context.investigations(_segment(), {}) == context.NOTHING

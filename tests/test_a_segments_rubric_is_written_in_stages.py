@@ -12,7 +12,7 @@ from jobs.segment_details.parse_batch_output import PARAGRAPH_LABELS
 from schema.rubrics import RubricCriterion
 from segment_rubrics.batch_messages import custom_id, every_request, parse_custom_id, stage_of
 from segment_rubrics.combine import NEAR_DUPLICATE, ID_PREFIX, merge_stages
-from segment_rubrics.counts import COUNTS, PASS_COUNTS, PHASES, pass_sentence, turn_window
+from segment_rubrics.counts import COUNTS, MANNER, PASS_COUNTS, PHASES, STAGES, pass_sentence, turn_window
 from segment_rubrics.doubleword import the_tag_of
 from segment_rubrics.validate import check_reply
 
@@ -181,3 +181,39 @@ def test_a_run_by_stages_is_stored_apart_from_a_whole_segment_run():
     model = "deepseek-ai/DeepSeek-V4-Flash-0731"
     assert the_tag_of(model, "sample", "none", True) == "deepseek-v4-flash-0731_sample_think-none_stages"
     assert the_tag_of(model, "sample", "none", False) == "deepseek-v4-flash-0731_sample_think-none"
+
+
+# ==========================================================================
+# THE MANNER STAGE
+# ==========================================================================
+
+def test_a_sixth_stage_covers_the_manner_across_the_whole_conversation():
+    assert STAGES == PHASES + (MANNER,) and MANNER.name == "manner" and (MANNER.starts, MANNER.ends) == (0.0, 1.0)
+    assert turn_window(MANNER, 30) == (1, 30)
+
+
+def test_the_manner_stage_is_asked_for_plain_language_empathy_culture_and_the_patients_consistency():
+    sentence = pass_sentence(MANNER, 30)
+    for covered in ("plain words suited to this patient's literacy", "empathy", "beliefs, culture and means", "no jargon"):
+        assert covered in sentence
+
+
+def test_manner_criteria_are_joined_last_with_their_own_stage_letter_and_the_whole_segments_turns():
+    merged, _ = merge_stages({"opening": {"ai_agent": [_c("Ensures that the assistant asks who is typing")], "user_agent": []},
+                              "manner": {"ai_agent": [_c("Ensures that explanations use plain words for a low-literacy mother")],
+                                         "user_agent": []}}, 30)
+    last = merged["ai_agent"][-1]
+    assert (last["id"], last["phase"], last["turns"]) == ("SG-AI-M002", "manner", [1, 30])
+
+
+def test_a_manner_criterion_that_repeats_a_conversation_stage_criterion_is_dropped():
+    same = "Ensures that the assistant explains the result in plain words a low-literacy mother can follow"
+    merged, dropped = merge_stages({"advice": {"ai_agent": [_c(same)], "user_agent": []},
+                                    "manner": {"ai_agent": [_c(same + ".")], "user_agent": []}}, 30)
+    assert dropped == 1 and [one["phase"] for one in merged["ai_agent"]] == ["advice"]
+
+
+def test_a_staged_segment_gets_six_requests_including_the_manner_one():
+    six = "\n\n".join(f"{label}: text" for label in PARAGRAPH_LABELS)
+    requests = list(every_request(staged={"PT000001|S-001|SEG-01": six}, phases=STAGES))
+    assert [stage_of(one["custom_id"]) for one in requests][-1] == "manner" and len(requests) == 6

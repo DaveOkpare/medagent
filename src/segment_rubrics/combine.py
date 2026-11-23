@@ -9,7 +9,7 @@ conversation the criteria that can apply to a turn are the ones whose window hol
 from difflib import SequenceMatcher
 from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
-from segment_rubrics.counts import AI_AGENT, PHASES, USER_AGENT, Phase, turn_window
+from segment_rubrics.counts import AI_AGENT, STAGES, USER_AGENT, Phase, turn_window
 
 SIDES = (AI_AGENT, USER_AGENT)
 ID_PREFIX = {AI_AGENT: "SG-AI", USER_AGENT: "SG-UA"}
@@ -33,10 +33,10 @@ def merge_stages(stages: Mapping[str, Mapping[str, Sequence[Dict[str, Any]]]], e
     Returns:
         The joined criteria per side, in stage order, and how many near-duplicates were dropped.
     """
-    by_name: Dict[str, Phase] = {phase.name: phase for phase in PHASES}
+    by_name: Dict[str, Phase] = {phase.name: phase for phase in STAGES}
     joined: Dict[str, List[Dict[str, Any]]] = {side: [] for side in SIDES}
     dropped = 0
-    for phase in PHASES:
+    for phase in STAGES:
         for side in SIDES:
             for criterion in stages.get(phase.name, {}).get(side, ()):
                 if any(_same_thing(criterion["match_criteria"], kept["match_criteria"]) for kept in joined[side]):

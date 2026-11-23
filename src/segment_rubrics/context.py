@@ -103,6 +103,42 @@ def encounter_summary(segment: Mapping[str, Any], plan_items: Mapping[int, Mappi
     return "\n".join(lines) or NOTHING
 
 
+def _lab_line(panel: Mapping[str, Any]) -> str:
+    """One panel as its abnormal results with their values and ranges, and how many were normal."""
+    abnormal = [f"{one['name']} {one['observed_value']} (range {one['reference_range']})"
+                for one in panel.get("metrics") or [] if one.get("is_abnormal")]
+    normal = sum(not one.get("is_abnormal") for one in panel.get("metrics") or [])
+    return f"{panel.get('panel_name')}: " + ("; ".join(abnormal) if abnormal else "all within range") + \
+        (f" ({normal} others normal)" if abnormal and normal else "")
+
+
+def investigations(segment: Mapping[str, Any], events: Mapping[int, Mapping[str, Any]]) -> str:
+    """What the linked visits found, ordered and prescribed, for criteria that check the record is used and not invented.
+
+    Args:
+        segment: The segment.
+        events: The patient's EMR events by their own `event_index`.
+
+    Returns:
+        Per linked visit: the diagnoses, each lab panel's abnormal results, each imaging impression and each medicine
+        with its dose; or a note that the segment links no visit.
+    """
+    lines = []
+    for index in segment.get("linked_emr_event_indices") or []:
+        event = events.get(index)
+        if event is None:
+            continue
+        diagnoses = (event.get("note") or {}).get("diagnoses") or []
+        meds = [f"{one['drug_name']} {one['dosage']:g} {one['dosage_unit']} {one['frequency']} for {one['duration']}"
+                for one in event.get("medications") or []]
+        lines.append(f"Visit {index}: diagnoses {', '.join(str(one) for one in diagnoses) or 'as summarised above'}")
+        lines += [f"  Lab - {_lab_line(panel)}" for panel in event.get("lab_results") or []]
+        lines += [f"  Imaging - {one.get('modality')} {one.get('anatomical_site')}: {one.get('clinical_impression')}"
+                  for one in event.get("imaging_results") or []]
+        lines += [f"  Medicines - {'; '.join(meds)}"] if meds else []
+    return "\n".join(lines) or NOTHING
+
+
 def guidance(segment: Mapping[str, Any]) -> str:
     """The few guideline passages a criterion about safe content can be held against."""
     asked = f"{segment.get('specific_condition_name') or ''} {segment.get('category') or ''}".strip()

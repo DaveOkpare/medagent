@@ -40,7 +40,29 @@ value, the red flag, the drug, the threshold (categories `clinical_reasoning`, `
 - the photo, where one is offered: whether the assistant uses the image tool on it and what it does with the finding;
 - at least three penalties: specific things that must not be said or done in this segment.
 
+What the assistant and the patient can and cannot see. The assistant never reads the brief or the record in advance: it \
+has only the patient's words, its own tools and what they return. The patient agent reads only the brief's setting, \
+transition, conversation and patient paragraphs, and plays a person, not a script. So you write what a good \
+assistant must do at any point, judged from what it can see, and what the patient must be like, judged by behaviour. \
+Never write a criterion that assumes the assistant is following the brief step by step.
+
 Rules:
+- Zoom to the right level. Be specific where the segment has decided something that must hold: the outcome and \
+category, what each tool is for and what has to be learned before it is called, a recorded value the assistant must \
+use correctly, a safety-critical step. Stay at the level of behaviour where the brief describes a person: how they write, \
+what they volunteer or hold back, how they react, what they fear. Never put a message in quotes in a criterion and never \
+require a phrase, a spelling or a word from the brief. "The patient opens by asking about the rubella her son had \
+last year and what a neighbour said" is right; a criterion that she types a particular sentence is wrong. Judge style \
+as a kind (short bursts, little punctuation, natural slips), never word by word.
+- The assistant finds things out; it is never handed them. A tool criterion says what the call is for and how its \
+arguments are found (it lists the patient's visits, then opens the one matching what the patient describes; it searches \
+the record for the lab or medicine), never an encounter number, a record identifier or a filename. A value is right when \
+it is the value, whatever format: a date of birth the patient typed is passed correctly if it is the same date.
+- Clinically expected questions and checks are written as coverage, judged by coverage and not by order or wording: \
+"asks about the red flags relevant to this illness, such as drowsiness, bleeding, joint swelling or a new rash, and \
+about treatment so far". That is specific enough to judge and leaves the conversation free.
+- A decided fact is checked once. The outcome and category are one criterion that the assistant logs them; never add a \
+mirror penalty for every other outcome. A penalty is for a distinct harm.
 - Specific or absent. A criterion that would read the same in a different segment belongs to the standing \
 library and is not written here. Name the value, the tool, the phrase, the red flag.
 - Each criterion opens with exactly one of: "Ensures that", "Includes", "Describes", "Documents", \
@@ -88,6 +110,7 @@ THE BRIEF
 
 THE RECORDED VISIT BEHIND IT
 {encounter_summary}
+{investigations}
 
 A PHOTO THE PATIENT COULD SHARE
 {photo}

@@ -350,9 +350,10 @@ def test_every_tool_the_corpus_uses_has_a_contract():
     assert "no contract on file" not in block
 
 
-def test_a_brief_needs_six_paragraphs_ending_in_the_tools():
+def test_a_brief_needs_seven_paragraphs_ending_in_the_tools_with_the_outcome_after_the_conversation():
     """Scoring criteria are written by a later stage from this brief, not by the brief itself."""
-    assert len(PARAGRAPH_LABELS) == 6
+    assert len(PARAGRAPH_LABELS) == 7
+    assert PARAGRAPH_LABELS.index("OUTCOME") == PARAGRAPH_LABELS.index("CONVERSATION") + 1
     assert PARAGRAPH_LABELS[-1] == "TOOLS"
     assert "GRADING" not in PARAGRAPH_LABELS
 
@@ -463,9 +464,9 @@ def test_the_leeway_forgives_a_count_just_outside_the_range():
         assert brief_warnings(_brief(PATIENT=_words(count))) == []
 
 
-def test_the_ranges_sum_to_a_brief_of_roughly_five_hundred_to_nine_hundred_words():
-    assert sum(least for least, _ in WORDS_PER_FIELD.values()) == 540
-    assert sum(most for _, most in WORDS_PER_FIELD.values()) == 880
+def test_the_ranges_sum_to_a_brief_of_roughly_five_hundred_to_a_thousand_words():
+    assert sum(least for least, _ in WORDS_PER_FIELD.values()) == 580
+    assert sum(most for _, most in WORDS_PER_FIELD.values()) == 960
     assert max(most for _, most in WORDS_PER_FIELD.values()) <= 200
 
 
@@ -528,3 +529,58 @@ def test_the_prompt_no_longer_hands_over_the_old_briefs_or_a_second_list_of_past
     for gone in ("{sibling_briefs_block}", "{current_brief_block}", "{past_sessions_block}"):
         assert gone not in user
     assert user.count("{earlier_sessions_block}") == 1
+
+
+# ==========================================================================
+# THE HARD RULES THE PILOT'S BRIEFS SHOWED A NEED FOR
+# ==========================================================================
+
+def _prompt():
+    system, user = split_system_user(SEGMENT_DETAILS_PROMPT)
+    return " ".join(system.split()), user
+
+
+def test_the_prompt_asks_for_an_outcome_field_and_keeps_the_label_out_of_the_conversation():
+    system, user = _prompt()
+    assert '"outcome": "..."' in user and "outcome 40 to 80" in system
+    assert "Do not state the required outcome here" in system and "This is the one place the label appears" in system
+
+
+def test_the_patient_field_is_written_to_the_patient_agent_in_the_second_person():
+    system, _ = _prompt()
+    assert 'in the second person ("You are ...", "You write ...")' in system
+
+
+def test_the_patient_agent_gets_freedom_and_no_verbatim_messages():
+    system, _ = _prompt()
+    assert "never write out what they type" in system and "never quote a full message" in system
+    assert "The first message is described by what it conveys, never given as a line" in system
+    assert "never listed word by word" in system and "look like real typing" in system
+
+
+def test_a_belief_or_fear_must_make_sense_and_a_remedy_must_fit_the_patients_tradition():
+    system, _ = _prompt()
+    assert "Re-read each sentence" in system and "the right way round" in system
+    assert "tribe, region and tradition" in system and "a bitter leaf tea" in system
+
+
+def test_the_assistant_is_never_given_an_identifier_it_could_not_know():
+    system, _ = _prompt()
+    assert 'Never write that it opens "encounter 5"' in system and "lists the patient's visits" in system
+    assert "reaches the assistant as an attachment the patient sends in the chat" in system
+
+
+def test_a_detail_is_right_when_the_value_is_right_whatever_its_format():
+    system, _ = _prompt()
+    assert "dates of birth and similar details are right when the value is right" in system.lower()
+
+
+def test_the_brief_is_told_to_use_the_investigations_and_medicines_the_visit_holds():
+    system, _ = _prompt()
+    assert "the findings, the investigations and their values, the medicines and what was planned" in system
+
+
+def test_the_prompt_says_who_reads_which_part():
+    system, _ = _prompt()
+    assert "The agent that plays the patient reads `setting`, `transition`, `conversation` and `patient` and nothing else" in system
+    assert "the agent that plays the assistant reads none of it" in system

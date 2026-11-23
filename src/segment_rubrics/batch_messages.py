@@ -113,6 +113,7 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
         counts=pass_sentence(phase, segment["estimated_turns"]) if phase else counts_sentence(),
         brief_fields=context.brief_fields(segment["details"]),
         encounter_summary=context.encounter_summary(segment, who["plan_items"]),
+        investigations=context.investigations(segment, who["events"]),
         photo=media_block(segment, who["photos"]),
         presentation=presentation_axes(segment, who["patient"], who["occasion"]),
         guidance=context.guidance(segment),
@@ -141,8 +142,9 @@ def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[
     _system, user_template = split_system_user(SEGMENT_RUBRIC_PROMPT)
     system, themes = the_system_prompt(library), read(DATA_DIR / "theme_based_rubrics.json")
     media = read(DATA_DIR / "media_findings.json")
-    for cohort, patients_file, _emr_file, seeds_file in COHORTS:
+    for cohort, patients_file, emr_file, seeds_file in COHORTS:
         patients = {patient["mrn_no"]: patient for patient in read(DATA_DIR / patients_file)}
+        emr = read(DATA_DIR / emr_file)
         for mrn, record in read(DATA_DIR / seeds_file).items():
             patient = patients.get(mrn)
             if patient is None:
@@ -158,6 +160,7 @@ def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[
                         continue
                     who = {"record": record, "patient": patient, "plan_items": plan_items,
                            "photos": media.get(mrn, []), "session_id": session["session_id"],
+                           "events": {event["metadata"]["event_index"]: event for event in emr.get(mrn, [])},
                            "occasion": occasion_of(segment, session, plan_items)}
                     for phase in phases:
                         yield {"custom_id": custom_id(cohort, mrn, session["session_id"], segment["segment_id"],

@@ -57,6 +57,15 @@ PHASES: Tuple[Phase, ...] = (
     Phase("C", "close", "the close: the outcome logged, the patient's next step, the safety net, what is recorded about "
           "the patient, and how the chat ends", 0.8, 1.0),
 )
+# One more stage runs across the whole conversation: how the assistant communicates, which no turn owns. It writes
+# the standing library's communication, empathy, cultural and literacy criteria as they apply to THIS patient, so
+# that simplicity, warmth and cultural fit are checked in the segment's own terms and not only in general ones.
+MANNER = Phase(
+    "M", "manner", "the manner throughout: explanations in plain words suited to this patient's literacy and language, "
+    "empathy and tone for what they are going through, fit with their beliefs, culture and means, clarity and "
+    "simplicity, no jargon, no lecturing, and how the patient keeps to the person they are across the whole chat",
+    0.0, 1.0)
+STAGES: Tuple[Phase, ...] = PHASES + (MANNER,)
 # (least, most) criteria on each side from one stage; the whole segment's floors are `COUNTS`.
 PASS_COUNTS: Dict[str, Tuple[int, int]] = {AI_AGENT: (8, 30), USER_AGENT: (4, 12)}
 

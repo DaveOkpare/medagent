@@ -14,6 +14,7 @@ from agentinstruct.agents import JudgeContext, Verdict
 from agentinstruct.llm import format_judge_transcript
 from agentinstruct.session_store import SessionStore
 from agentinstruct.task import Segment, Task
+from jobs.segment_details.views import PATIENT, view_of
 
 logger = logging.getLogger(__name__)
 
@@ -138,7 +139,7 @@ class Runner:
         """
         message = reply or SESSION_OPENING
         if turn == 1:
-            message = f"{message}\n\n{SEGMENT_OPENING.format(details=segment.details)}"
+            message = f"{message}\n\n{SEGMENT_OPENING.format(details=view_of(segment.details, PATIENT) or segment.details)}"
         return f"{message}\n\n[Turn {turn} of {segment.estimated_turns}]"
 
     def judge_session(self) -> Verdict | None:

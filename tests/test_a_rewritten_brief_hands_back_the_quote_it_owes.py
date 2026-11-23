@@ -138,7 +138,7 @@ def test_the_system_prompt_is_one_cached_block_carrying_the_rule() -> None:
 
 def test_the_reply_is_constrained_to_the_two_ids_and_a_field_a_paragraph() -> None:
     schema = AS_A_BRIEF_IS_RETURNED["schema"]
-    wanted = ["assistant", "conversation", "patient", "segment_id", "session_id", "setting", "tools", "transition"]
+    wanted = ["assistant", "conversation", "outcome", "patient", "segment_id", "session_id", "setting", "tools", "transition"]
     assert sorted(schema["properties"]) == wanted
     assert sorted(schema["required"]) == wanted
     assert schema["additionalProperties"] is False
