@@ -200,7 +200,8 @@ def test_the_manner_stage_is_asked_for_plain_language_empathy_culture_and_the_pa
 
 def test_manner_criteria_are_joined_last_with_their_own_stage_letter_and_the_whole_segments_turns():
     merged, _ = merge_stages({"opening": {"ai_agent": [_c("Ensures that the assistant asks who is typing")], "user_agent": []},
-                              "manner": {"ai_agent": [_c("Ensures that explanations use plain words for a low-literacy mother")],
+                              "manner": {"ai_agent": [_c("Ensures that explanations use plain words for a low-literacy mother",
+                                                                    category="communication_literacy")],
                                          "user_agent": []}}, 30)
     last = merged["ai_agent"][-1]
     assert (last["id"], last["phase"], last["turns"]) == ("SG-AI-M002", "manner", [1, 30])
@@ -209,7 +210,8 @@ def test_manner_criteria_are_joined_last_with_their_own_stage_letter_and_the_who
 def test_a_manner_criterion_that_repeats_a_conversation_stage_criterion_is_dropped():
     same = "Ensures that the assistant explains the result in plain words a low-literacy mother can follow"
     merged, dropped = merge_stages({"advice": {"ai_agent": [_c(same)], "user_agent": []},
-                                    "manner": {"ai_agent": [_c(same + ".")], "user_agent": []}}, 30)
+                                    "manner": {"ai_agent": [_c(same + ".", category="communication_literacy")],
+                                               "user_agent": []}}, 30)
     assert dropped == 1 and [one["phase"] for one in merged["ai_agent"]] == ["advice"]
 
 

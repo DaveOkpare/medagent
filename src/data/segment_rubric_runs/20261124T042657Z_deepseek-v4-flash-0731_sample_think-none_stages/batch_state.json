@@ -1,0 +1,8 @@
+{
+ "provider": "doubleword",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+ "library": "sample",
+ "reasoning_effort": "none",
+ "stages": true,
+ "batch_id": "c14e70f4-39e8-4bca-b05f-2f75b898e63f"
+}

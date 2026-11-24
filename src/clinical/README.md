@@ -144,8 +144,9 @@ filename and the patient's own words for it. The patient is told only how the ph
 in its place: an id derived from session, patient and file (so a replay is shown the same id) and nothing
 else. The assistant opens it with its image tool, `attachment_id`, which the sandbox answers only in the session
 that uploaded it and for that patient (`GET /patients/{mrn}/attachments/{id}/analysis`, `X-Session-Id`);
-any other id is `NO_IMAGE_FINDING`, "no such attachment". Uploads live in the sandbox's memory, so a sandbox
-restarted mid-session forgets them. A patient who never sends the tag leaves the mandated image tool uncalled,
+any other id is `NO_IMAGE_FINDING`, "no such attachment". Uploads live in a SQLite file beside the record
+database (`MEDAGENT_ATTACHMENTS_DB`), so a sandbox restarted mid-session, or a second worker, still opens
+them. A patient who never sends the tag leaves the mandated image tool uncalled,
 which `clinical.outcome` reports as a missing tool. The judges read the transcript with the marker the
 assistant saw, not the tag.
 

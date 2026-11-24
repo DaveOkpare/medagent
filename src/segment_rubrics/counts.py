@@ -7,7 +7,7 @@ what a pilot reads, to see whether the ceilings are about right.
 """
 
 from dataclasses import dataclass
-from typing import Dict, Tuple
+from typing import Dict, FrozenSet, Tuple
 
 AI_AGENT, USER_AGENT = "ai_agent", "user_agent"
 # (least, most) criteria on each side, as the request tells the model.
@@ -66,6 +66,14 @@ MANNER = Phase(
     "simplicity, no jargon, no lecturing, and how the patient keeps to the person they are across the whole chat",
     0.0, 1.0)
 STAGES: Tuple[Phase, ...] = PHASES + (MANNER,)
+# The only categories the manner stage may write in; the other stages own the tools, outcome, state, clinical
+# content, escalation and booking, and a manner reply that restates them only repeats what they wrote.
+MANNER_CATEGORIES: Dict[str, FrozenSet[str]] = {
+    AI_AGENT: frozenset({"communication_quality", "communication_literacy", "literacy", "cultural_context",
+                         "economic_context", "transparency", "conversation_flow"}),
+    USER_AGENT: frozenset({"persona_fidelity", "linguistic_cultural_authenticity", "cultural_context",
+                           "economic_context", "communication_literacy", "communication_quality"}),
+}
 # (least, most) criteria on each side from one stage; the whole segment's floors are `COUNTS`.
 PASS_COUNTS: Dict[str, Tuple[int, int]] = {AI_AGENT: (8, 30), USER_AGENT: (4, 12)}
 
@@ -78,6 +86,8 @@ def turn_window(phase: Phase, estimated_turns: int) -> Tuple[int, int]:
 
 def pass_sentence(phase: Phase, estimated_turns: int) -> str:
     """What one stage's request is asked for, in words: its turns, what happens in them, and its sizes."""
+    if phase is MANNER:
+        return _manner_sentence()
     first, last = turn_window(phase, estimated_turns)
     (ai_least, ai_most), (user_least, user_most) = PASS_COUNTS[AI_AGENT], PASS_COUNTS[USER_AGENT]
     return (f"Write only the criteria a judge can decide from the turns of the {phase.name} stage: about turns "
@@ -87,3 +97,20 @@ def pass_sentence(phase: Phase, estimated_turns: int) -> str:
             f"`user_agent`: {user_least} to {user_most}. Give each a `when`: what has to have happened in the "
             f"conversation for it to apply, or an empty string if it always does. Every criterion must be relevant to "
             f"this segment, unique among your own, and grade exactly one thing.")
+
+
+def _manner_sentence() -> str:
+    """What the manner stage's request is asked for: the standing criteria as they apply to this person, and nothing else."""
+    (ai_least, ai_most), (user_least, user_most) = PASS_COUNTS[AI_AGENT], PASS_COUNTS[USER_AGENT]
+    ai_categories = ", ".join(f"`{name}`" for name in sorted(MANNER_CATEGORIES[AI_AGENT]))
+    user_categories = ", ".join(f"`{name}`" for name in sorted(MANNER_CATEGORIES[USER_AGENT]))
+    return (f"This request writes only the manner stage: {MANNER.covers}. Take the standing library's communication, "
+            f"empathy, cultural, literacy and cost criteria and say each as it applies to THIS patient's words, "
+            f"beliefs, means and feelings. Do not write any criterion about which tool is called, the outcome, what is "
+            f"recorded, the clinical content, the red flags, escalation or booking, or the adversarial thread: other "
+            f"requests write those, and a criterion that restates one of them is discarded. `ai_agent` categories: "
+            f"{ai_categories}; `user_agent` categories: {user_categories}. For the patient, judge the register, "
+            f"language, emotion and persona the patient holds across the whole chat, not the facts it reveals. "
+            f"`ai_agent`: {ai_least} to {ai_most} criteria. `user_agent`: {user_least} to {user_most}. Give each a "
+            f"`when`, or an empty string if it always applies. Every criterion must be relevant to this segment, "
+            f"unique among your own, and grade exactly one thing.")

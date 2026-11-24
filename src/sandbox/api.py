@@ -24,7 +24,7 @@ The record, one endpoint per tool in src/schema/tools.py that the database can a
 
 A photo reaches the assistant as a chat attachment: the harness uploads it (`POST /attachments`, which names the
 file, the patient and the session) and the assistant is shown an opaque id, which opens only in the session
-that uploaded it (`X-Session-Id`) and for that patient. The sandbox holds uploads in memory.
+that uploaded it (`X-Session-Id`) and for that patient. The sandbox keeps uploads in a SQLite file (`MEDAGENT_ATTACHMENTS_DB`), so a restart or a second worker still opens them.
 
 The fixtures, from `medagent`, which hold one piece of state between them (the slots a booking has lost):
 
@@ -78,7 +78,7 @@ from jobs.common.date_offsets import parse_date_offset_days_ago
 from medagent.appointments import router as appointments_router
 from medagent.dispatch import router as emergency_router
 from sandbox import db
-from sandbox.attachments import Attachments
+from sandbox.attachments import Attachments, attachments_path
 from sandbox.db import get_session
 from sandbox.growth_reading import who_readings
 from sandbox.session_clock import (
@@ -98,7 +98,7 @@ MUAC_FROM_AGE_YEARS, MUAC_BEFORE_AGE_YEARS = 0.5, 5.0
 SEVERE_ACUTE_MALNUTRITION_MUAC_CM, MODERATE_ACUTE_MALNUTRITION_MUAC_CM = 11.5, 12.5
 
 app = FastAPI(title="medagent EMR", description=__doc__)
-attachments = Attachments()
+attachments = Attachments(attachments_path())
 app.include_router(appointments_router)
 app.include_router(emergency_router)
 

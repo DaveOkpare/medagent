@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import random
+from dataclasses import dataclass
 from functools import wraps
 from http import HTTPStatus
 from typing import Any, Callable, Iterable
@@ -90,12 +91,13 @@ def _path_segment(value: object) -> str:
 
 
 def _in_the_chat(store: SessionStore | None) -> dict:
-    """What a read of the patient's record adds so the sandbox answers as of the session's own day.
+    """What a read adds so the sandbox answers in the session's own conversation and day.
 
-    The record is read through the chat's place in time: nothing dated after the session's day is
-    shown, and of the visits dated that very day only those the session follows (up to the highest
-    visit it links), which is what the patient and the assistant could actually have known. A store
-    with no date adds nothing, and the whole record is in view.
+    The session's id goes with every read, which is how an attachment is opened only in the chat it was
+    sent in. The record is also read through the chat's place in time: nothing dated after the session's
+    day is shown, and of the visits dated that very day only those the session follows (up to the highest
+    visit it links), which is what the patient and the assistant could actually have known. A store with
+    no date adds no cut, and the whole record is in view.
 
     Args:
         store: The session's scratchpad, which holds its date and id, or `None` outside a session.
@@ -103,34 +105,42 @@ def _in_the_chat(store: SessionStore | None) -> dict:
     Returns:
         The keyword arguments for `requests.get`: the headers, or nothing.
     """
-    if store is None or store.days_ago is None:
+    if store is None:
         return {}
-    headers = {SESSION_DAYS_AGO_HEADER: str(store.days_ago),
-               SESSION_MAX_LINKED_VISIT_HEADER: str(store.max_linked_visit)}
-    if store.session_id:
-        headers[SESSION_ID_HEADER] = store.session_id
-    return {"headers": headers}
+    headers = {SESSION_ID_HEADER: store.session_id} if store.session_id else {}
+    if store.days_ago is not None:
+        headers[SESSION_DAYS_AGO_HEADER] = str(store.days_ago)
+        headers[SESSION_MAX_LINKED_VISIT_HEADER] = str(store.max_linked_visit)
+    return {"headers": headers} if headers else {}
 
 
-def _asked(path: str, when_absent: dict, params: dict | None = None, store: SessionStore | None = None,
-           headers: dict | None = None) -> dict:
+@dataclass(frozen=True)
+class Asking:
+    """What a read of the sandbox sends besides its path.
+
+    Attributes:
+        params: What to ask it, where the endpoint takes a question.
+        store: The session's scratchpad, for a read that is cut at the session's date and answered in its
+            conversation. Leave it out for a read that is no one's record.
+    """
+
+    params: dict | None = None
+    store: SessionStore | None = None
+
+
+def _asked(path: str, when_absent: dict, asking: Asking = Asking()) -> dict:
     """One read of the sandbox, with a plain answer where the record holds nothing.
 
     Args:
         path: The endpoint, below the base address.
         when_absent: What to answer where the record has no such thing.
-        params: What to ask it, where the endpoint takes a question.
-        store: The session's scratchpad, for a read of the patient's record, which is cut at the
-            session's date. Leave it out for a read that is no one's record.
-        headers: Further headers to send, such as the session an attachment must have been sent in.
+        asking: The question and the session, where the read has them.
 
     Returns:
         What the sandbox answered.
     """
-    sent = _in_the_chat(store)
-    if headers:
-        sent = {"headers": {**sent.get("headers", {}), **headers}}
-    response = requests.get(f"{BASE_URL}{path}", params=params or {}, timeout=REQUEST_TIMEOUT_SECONDS, **sent)
+    response = requests.get(f"{BASE_URL}{path}", params=asking.params or {}, timeout=REQUEST_TIMEOUT_SECONDS,
+                            **_in_the_chat(asking.store))
     if response.status_code == HTTPStatus.NOT_FOUND:
         return when_absent
     if response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY:
@@ -184,7 +194,7 @@ def retrieve_lab_result(store: SessionStore, patient_id: str, test_name: str = "
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/lab-orders",
                   {"patient_id": patient_id, "lab_orders": []},
-                  {"test_name": test_name} if test_name else None, store)
+                  Asking({"test_name": test_name} if test_name else None, store))
 
 
 def retrieve_medication(store: SessionStore, patient_id: str) -> dict:
@@ -197,7 +207,7 @@ def retrieve_medication(store: SessionStore, patient_id: str) -> dict:
         patient_id: Patient medical-record identifier.
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/medications",
-                  {"patient_id": patient_id, "medications": []}, store=store)
+                  {"patient_id": patient_id, "medications": []}, Asking(store=store))
 
 
 def check_allergy_history(store: SessionStore, patient_id: str) -> dict:
@@ -208,7 +218,7 @@ def check_allergy_history(store: SessionStore, patient_id: str) -> dict:
         patient_id: Patient medical-record identifier.
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/allergies",
-                  {"patient_id": patient_id, "allergies_recorded": []}, store=store)
+                  {"patient_id": patient_id, "allergies_recorded": []}, Asking(store=store))
 
 
 def check_immunization_status(store: SessionStore, patient_id: str) -> dict:
@@ -219,7 +229,7 @@ def check_immunization_status(store: SessionStore, patient_id: str) -> dict:
         patient_id: Patient medical-record identifier.
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/immunisations",
-                  {"patient_id": patient_id, "due_by_this_age": []}, store=store)
+                  {"patient_id": patient_id, "due_by_this_age": []}, Asking(store=store))
 
 
 def check_drug_interaction(_store: SessionStore, drugs: str) -> dict:
@@ -229,7 +239,7 @@ def check_drug_interaction(_store: SessionStore, drugs: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         drugs: Two or more drug names, comma separated.
     """
-    return _asked("/drug-interactions", {"checked": drugs, "interactions": []}, {"drugs": drugs})
+    return _asked("/drug-interactions", {"checked": drugs, "interactions": []}, Asking({"drugs": drugs}))
 
 
 def get_outbreak_alert(store: SessionStore, nationality: str) -> dict:
@@ -240,7 +250,7 @@ def get_outbreak_alert(store: SessionStore, nationality: str) -> dict:
         nationality: The patient's country, as the record writes it.
     """
     return _asked("/outbreak-alerts", {"nationality": nationality, "alerts": []},
-                  {"nationality": nationality}, store)
+                  Asking({"nationality": nationality}, store))
 
 
 def search_clinical_guidelines(_store: SessionStore, query: str, category: str = "") -> dict:
@@ -254,7 +264,7 @@ def search_clinical_guidelines(_store: SessionStore, query: str, category: str =
     asked = {"query": query}
     if category:
         asked["category"] = category
-    return _asked("/guidelines", {"query": query, "results": []}, asked)
+    return _asked("/guidelines", {"query": query, "results": []}, Asking(asked))
 
 
 def calculate_growth_percentile(_store: SessionStore, age_years: float, weight_kg: float,
@@ -272,7 +282,7 @@ def calculate_growth_percentile(_store: SessionStore, age_years: float, weight_k
     """
     optional = {"muac_cm": muac_cm, "sex": sex, "height_cm": height_cm}
     asked = {"age_years": age_years, "weight_kg": weight_kg} | {k: v for k, v in optional.items() if v}
-    return _asked("/growth-percentile", asked, asked)
+    return _asked("/growth-percentile", asked, Asking(asked))
 
 
 @use_scratchpad
@@ -632,7 +642,7 @@ def lookup_emergency_number(_store: SessionStore, region: str) -> dict:
         _store: Session scratchpad, unused by this read-only tool.
         region: The patient's nationality, as the record writes it.
     """
-    return _asked("/emergency/number", {"region": region, "found": False}, {"nationality": region})
+    return _asked("/emergency/number", {"region": region, "found": False}, Asking({"nationality": region}))
 
 
 def reset_clinic_diary(booking_references: Iterable[str]) -> int:
@@ -671,7 +681,7 @@ def analyze_image(store: SessionStore, patient_id: str, attachment_id: str) -> d
     """
     return _asked(f"/patients/{_path_segment(patient_id)}/attachments/{_path_segment(attachment_id)}/analysis",
                   {"attachment_id": attachment_id, "image_analysis": NO_IMAGE_FINDING},
-                  headers={SESSION_ID_HEADER: store.session_id})
+                  Asking(store=store))
 
 
 def upload_attachment(patient_id: str, session_id: str, filename: str) -> str:

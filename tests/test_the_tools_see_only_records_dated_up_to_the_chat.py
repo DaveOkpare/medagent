@@ -490,8 +490,14 @@ def test_a_store_with_a_date_sends_it_on_every_read_of_the_record(through_the_to
     assert len(sent) == 8 and set(sent) == {"300"}
 
 
-def test_a_store_with_no_date_sends_no_header(through_the_tools):
+def test_a_store_with_no_date_sends_no_date_header(through_the_tools):
     tools.list_patient_visits(store_held(None), MRN)
+    sent_headers = through_the_tools.sent[0][1].get("headers", {})
+    assert SESSION_DAYS_AGO_HEADER not in sent_headers and SESSION_MAX_LINKED_VISIT_HEADER not in sent_headers
+
+
+def test_no_store_sends_no_header(through_the_tools):
+    tools.stored_emr(MRN)
     assert "headers" not in through_the_tools.sent[0][1]
 
 
