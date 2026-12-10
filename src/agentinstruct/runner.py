@@ -151,11 +151,12 @@ class Runner:
             self.store.facts = dict(segment.facts)
 
     def _exchange(self, segment: Segment, turn: int, reply: str) -> str:
-        user_context = self._judge_context(segment.user_judge_brief, segment)
+        user_context = self._judge_context(segment.context_for(segment.user_judge_brief, segment.user_judge_rubric))
         written = self.task.user.step(self.scripted_prompt(segment, turn, reply), user_context)
         user_message = self._attach(written)
         pending = [*self.conversation, {"role": "user", "content": user_message}]
-        assistant_context = self._judge_context(segment.assistant_judge_brief, segment)
+        assistant_context = self._judge_context(
+            segment.context_for(segment.assistant_judge_brief, segment.assistant_judge_rubric))
         assistant_message = self.task.assistant.step(user_message, assistant_context)
         self.conversation = [*pending, *self.task.assistant.spoken]
         return assistant_message
@@ -166,8 +167,8 @@ class Runner:
         self.said_to_assistant.append(shown)
         return shown
 
-    def _judge_context(self, brief: str, segment: Segment) -> JudgeContext:
-        return JudgeContext(transcript=self.transcript, segment=segment.context_for(brief))
+    def _judge_context(self, segment_context: str) -> JudgeContext:
+        return JudgeContext(transcript=self.transcript, segment=segment_context)
 
     def scripted_prompt(self, segment: Segment, turn: int, reply: str) -> str:
         """Compose the scripted participant's reply, briefing, and turn marker.

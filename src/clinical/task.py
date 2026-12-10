@@ -43,6 +43,10 @@ BOOKING_REFERENCE = "booking_ref"
 # revision (the way the data-generation loop uses it) would be coaching the model it grades.
 SCORED_ATTEMPTS = 1
 SEGMENT_FACTS = (BOOKING_REFERENCE,)
+# A segment's own criteria, per judged side, as the task file carries them.
+SEGMENT_RUBRICS = "rubrics"
+# What of a segment criterion its judge reads: the rest only fills the context it is sent every turn.
+JUDGED_FIELDS = ("id", "weight", "phase", "when", "match_criteria")
 # The photos a segment's patient could send: the harness holds each file's name, and the patient is
 # told only how it looks.
 AVAILABLE_MEDIA = "available_media"
@@ -73,7 +77,31 @@ def segment_from(stored: dict) -> Segment:
                     for photo in stored.get(AVAILABLE_MEDIA) or []),
         user_judge_brief=view_of(brief, PATIENT_JUDGE),
         assistant_judge_brief=view_of(brief, ASSISTANT_JUDGE),
+        user_judge_rubric=rubric_for_judge(stored, "user_agent"),
+        assistant_judge_rubric=rubric_for_judge(stored, "ai_agent"),
     )
+
+
+def rubric_for_judge(stored: dict, side: str) -> str:
+    """One side's segment criteria as its judge reads them, and the standing criteria they stand in for.
+
+    Args:
+        stored: One raw segment entry from a clinical task file.
+        side: `ai_agent` or `user_agent`.
+
+    Returns:
+        The criteria as JSON, then the ids of the standing criteria not to rule on; empty for a segment
+        with none.
+    """
+    criteria = (stored.get(SEGMENT_RUBRICS) or {}).get(side)
+    if not criteria:
+        return ""
+    shown = [{name: one[name] for name in JUDGED_FIELDS if one.get(name)} for one in criteria]
+    written = json.dumps(shown, ensure_ascii=False)
+    replaced = sorted({one["source"] for one in criteria if one.get("source")})
+    if replaced:
+        written += f"\nThese adapt the standing criteria {', '.join(replaced)}: do not rule on those in this segment."
+    return written
 
 
 def session_days_ago(stored: dict) -> float | None:

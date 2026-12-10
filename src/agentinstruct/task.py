@@ -9,6 +9,7 @@ from agentinstruct.agents import NOT_APPLICABLE
 from agentinstruct.attachments import Media
 
 BRIEF_HEADING = "BRIEF FOR THIS SEGMENT (rule on the behavior it describes, never on its wording):"
+RUBRIC_HEADING = "RUBRIC FOR THIS SEGMENT (rule on these by id, as well as the standing criteria):"
 
 if TYPE_CHECKING:
     from agentinstruct.agents import Agent, JudgeAgent
@@ -30,6 +31,9 @@ class Segment:
         user_judge_brief: The paragraphs of the segment's brief the scripted participant's judge rules
             with; empty for a brief with none.
         assistant_judge_brief: The same for the responding participant's judge.
+        user_judge_rubric: The segment's own criteria for the scripted participant, as its judge reads
+            them; empty for a segment with none.
+        assistant_judge_rubric: The same for the responding participant's judge.
     """
 
     segment_id: str
@@ -40,24 +44,29 @@ class Segment:
     media: tuple[Media, ...] = ()
     user_judge_brief: str = ""
     assistant_judge_brief: str = ""
+    user_judge_rubric: str = ""
+    assistant_judge_rubric: str = ""
 
     @property
     def summary(self) -> str:
         """Render domain-owned judge context without interpreting it."""
         return " | ".join(f"{name.replace('_', ' ')}: {value}" for name, value in self.context.items())
 
-    def context_for(self, brief: str) -> str:
-        """The context one judge rules with: the decided facts, then its own paragraphs of the brief.
+    def context_for(self, brief: str, rubric: str = "") -> str:
+        """The context one judge rules with: the decided facts, its paragraphs of the brief and its criteria.
 
         Args:
             brief: The judge's own view of the brief, such as `user_judge_brief`.
+            rubric: The segment's criteria for that judge, such as `user_judge_rubric`.
 
         Returns:
-            The facts and the headed brief, whichever exist, or `N/A` where neither does.
+            The facts, the headed brief and the headed criteria, whichever exist, or `N/A` where none does.
         """
         parts = [self.summary] if self.summary else []
         if brief:
             parts.append(f"{BRIEF_HEADING}\n{brief}")
+        if rubric:
+            parts.append(f"{RUBRIC_HEADING}\n{rubric}")
         return "\n\n".join(parts) or NOT_APPLICABLE
 
 

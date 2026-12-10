@@ -36,8 +36,11 @@ segment owns the next `estimated_turns` turns of the trace, and is scored on tho
 the criteria that apply to it: the generic file and its own discussion type's theme list, not the
 neighbouring segment's. The session score stays as the view of the whole conversation.
 
+A segment with a rubric of its own is scored on that too, and not on the standing criteria its rubric
+adapts. In the session score a standing criterion goes only when every segment of the session adapted it.
+
 Usage:
-    python -m clinical.score TRACE.json [TRACE.json ...]
+    python -m clinical.score [--segment-rubrics TAG] TRACE.json [TRACE.json ...]
 """
 
 from __future__ import annotations
@@ -50,14 +53,14 @@ from dataclasses import dataclass
 from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Set, Tuple
 
 from data.corpus_files import DATA_DIR, read
+from data.segment_stores import Rubric, cohort_of, load_segment_rubrics, rubric_of
 from schema.rubrics import RubricCriterion, RubricVerdict
 
 CriteriaById = Dict[str, RubricCriterion]
 COMPLETED = "COMPLETED"
-EVAL_RECORD_PREFIX = "EV"
 THEME_FILE = "theme_based_rubrics.json"
 LEAST_SCORE, MOST_SCORE = 0.0, 1.0
 
@@ -150,6 +153,30 @@ def criteria_for(side: Side, themes: Iterable[str],
     own = (session_rubrics or {}).get(side.value) or []
     _added_once(by_id, (RubricCriterion.model_validate(entry) for entry in own))
     return by_id
+
+
+def _adapted_ids(side: Side, rubric: Rubric) -> Set[str]:
+    """The standing criteria one side's segment rubric adapts."""
+    return {one["source"] for one in rubric.get(side.value) or [] if one.get("source")}
+
+
+def criteria_of_session(side: Side, session: Mapping[str, Any],
+                        rubrics: Mapping[str, Rubric]) -> CriteriaById:
+    """The candidate criteria for one side of a whole session, its segments' own included.
+
+    Args:
+        side: Which participant the criteria judge.
+        session: The session's seed.
+        rubrics: The segments' own rubrics by segment id, from `segment_rubrics_of`.
+
+    Returns:
+        The standing and the segments' criteria by id, less the standing ones every segment adapted.
+    """
+    own = [entry for rubric in rubrics.values() for entry in rubric.get(side.value) or []]
+    by_id = criteria_for(side, session["themes"], {side.value: own})
+    adapted = [_adapted_ids(side, rubrics.get(segment["segment_id"], {})) for segment in session["segments"]]
+    everywhere = set.intersection(*adapted) if adapted else set()
+    return {cid: criterion for cid, criterion in by_id.items() if cid not in everywhere}
 
 
 def verdicts_of(turns: Iterable[Mapping[str, Any]]) -> List[RubricVerdict]:
@@ -274,16 +301,35 @@ def _theme_criteria(side: Side, theme: str) -> CriteriaById:
     return criteria_for(side, [theme])
 
 
-def score_segments(trace: Mapping[str, Any], session: Mapping[str, Any]) -> List[SegmentScore]:
+def criteria_of_segment(side: Side, discussion_type: str, rubric: Rubric) -> CriteriaById:
+    """The candidate criteria for one side of one segment.
+
+    Args:
+        side: Which participant the criteria judge.
+        discussion_type: The segment's discussion type.
+        rubric: The segment's own rubric, empty for one with none.
+
+    Returns:
+        The standing criteria less those the rubric adapts, and the rubric's own, by id.
+    """
+    adapted = _adapted_ids(side, rubric)
+    standing = {cid: one for cid, one in _theme_criteria(side, discussion_type).items() if cid not in adapted}
+    own = (RubricCriterion.model_validate(entry) for entry in rubric.get(side.value) or [])
+    return standing | {one.id: one for one in own}
+
+
+def score_segments(trace: Mapping[str, Any], session: Mapping[str, Any],
+                   rubrics: Optional[Mapping[str, Rubric]] = None) -> List[SegmentScore]:
     """Score each segment the trace reached on its own turns.
 
     Args:
         trace: A completed trace.
         session: The session's seed, which says where each segment's turns end.
+        rubrics: The segments' own rubrics by segment id, from `segment_rubrics_of`.
 
     Returns:
-        One result per segment whose turns are all in the trace. A segment's criteria are the generic ones
-        and those of its own discussion type.
+        One result per segment whose turns are all in the trace. A segment's criteria are the generic ones,
+        those of its own discussion type and its own rubric's.
 
     Raises:
         ValueError: If the trace did not complete.
@@ -294,8 +340,9 @@ def score_segments(trace: Mapping[str, Any], session: Mapping[str, Any]) -> List
     turns = {side: trace.get(TURNS_OF[side]) or [] for side in Side}
     scored = []
     for segment, first, last in segment_ranges(session, len(turns[Side.AI_AGENT])):
+        rubric = (rubrics or {}).get(segment["segment_id"], {})
         by_side = {side: score_side(verdicts_of(turns[side][first:last]),
-                                    _theme_criteria(side, segment["discussion_type"])) for side in Side}
+                                    criteria_of_segment(side, segment["discussion_type"], rubric)) for side in Side}
         scored.append(SegmentScore(segment["segment_id"], segment["discussion_type"],
                                    by_side[Side.AI_AGENT], by_side[Side.USER_AGENT]))
     return scored
@@ -341,7 +388,7 @@ def session_of(seed_id: str) -> Dict[str, Any]:
         ValueError: If the corpus holds no such session.
     """
     mrn, session_id = seed_id.split("/")
-    name = "session_seeds_eval.json" if mrn.startswith(EVAL_RECORD_PREFIX) else "session_seeds.json"
+    name = "session_seeds_eval.json" if cohort_of(mrn) == "eval" else "session_seeds.json"
     for session in (_seeds_in(name).get(mrn) or {}).get("sessions") or []:
         if session["session_id"] == session_id:
             return session
@@ -349,26 +396,38 @@ def session_of(seed_id: str) -> Dict[str, Any]:
     raise ValueError(msg)
 
 
-def themes_of(seed_id: str) -> List[str]:
-    """The discussion types a session covers, read from its seed.
+@lru_cache(maxsize=2)
+def _rubric_store(cohort: str, tag: str) -> Dict[str, Rubric]:
+    """One cohort's segment rubrics, read once: a report asks for them per trace."""
+    return load_segment_rubrics(cohort, tag)
+
+
+def segment_rubrics_of(seed_id: str, tag: str = "") -> Dict[str, Rubric]:
+    """A session's segment rubrics, as its task file carried them.
 
     Args:
         seed_id: `PT000001/S-001` or `EV000001/S-001`.
+        tag: The store the task was built with, or empty for the main store.
 
     Returns:
-        The session's `themes`.
+        A rubric per segment id; an empty one for a segment the store does not hold.
 
     Raises:
         ValueError: If the corpus holds no such session.
+        FileNotFoundError: If a tag was asked for and there is no store under it.
     """
-    return list(session_of(seed_id)["themes"])
+    mrn, session_id = seed_id.split("/")
+    store = _rubric_store(cohort_of(mrn), tag)
+    return {segment["segment_id"]: rubric_of(store, f"{mrn}|{session_id}", segment["segment_id"])
+            for segment in session_of(seed_id)["segments"]}
 
 
-def _summary(path: Path) -> Dict[str, Any]:
+def _summary(path: Path, tag: str) -> Dict[str, Any]:
     """One trace's per-side result, as plain data."""
     trace = read(path)
-    themes = themes_of(trace["seed_id"])
-    scored = score_trace(trace, {side: criteria_for(side, themes) for side in Side})
+    session = session_of(trace["seed_id"])
+    rubrics = segment_rubrics_of(trace["seed_id"], tag)
+    scored = score_trace(trace, {side: criteria_of_session(side, session, rubrics) for side in Side})
     return {"seed_id": trace["seed_id"],
             **{side.value: one.__dict__ for side, one in scored.items()}}
 
@@ -377,8 +436,10 @@ def main() -> None:
     """Print each trace's score as JSON."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("traces", nargs="+", type=Path, help="completed trace files")
+    parser.add_argument("--segment-rubrics", default="", metavar="TAG",
+                        help="tag of the segment rubric store the tasks were built with")
     arguments = parser.parse_args()
-    json.dump([_summary(path) for path in arguments.traces], sys.stdout, indent=1)
+    json.dump([_summary(path, arguments.segment_rubrics) for path in arguments.traces], sys.stdout, indent=1)
     sys.stdout.write("\n")
 
 

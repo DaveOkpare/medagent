@@ -41,7 +41,8 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from clinical.outcome import SegmentOutcome, outcomes_of, summarise
 from clinical.score import (
-    COMPLETED, SegmentScore, Side, SideScore, criteria_for, mean_score, score_segments, score_trace, session_of)
+    COMPLETED, SegmentScore, Side, SideScore, criteria_of_session, mean_score, score_segments, score_trace,
+    segment_rubrics_of, session_of)
 from data.corpus_files import read
 
 NO_DIFFICULTY = "ungraded"
@@ -93,11 +94,17 @@ def weighted_mean(scored: Iterable[Tuple[Optional[float], Optional[float]]]) -> 
     return sum(score * weight for score, weight in pairs) / total if total else None
 
 
-def result_of(trace: Mapping[str, Any]) -> SessionResult:
+def _traceable(seed_id: str, criterion_id: str) -> str:
+    """A criterion's id as a report names it: a segment's own repeats across sessions, so it takes its session."""
+    return f"{seed_id}/{criterion_id}" if ":" in criterion_id else criterion_id
+
+
+def result_of(trace: Mapping[str, Any], rubric_tag: str = "") -> SessionResult:
     """Score a completed trace and attach what its session was testing.
 
     Args:
         trace: A completed trace.
+        rubric_tag: The segment rubric store the task was built with, or empty for the main store.
 
     Returns:
         The scored session.
@@ -106,7 +113,8 @@ def result_of(trace: Mapping[str, Any]) -> SessionResult:
         ValueError: If the trace did not complete or its session is not in the corpus.
     """
     session = session_of(trace["seed_id"])
-    criteria = {side: criteria_for(side, session["themes"]) for side in Side}
+    rubrics = segment_rubrics_of(trace["seed_id"], rubric_tag)
+    criteria = {side: criteria_of_session(side, session, rubrics) for side in Side}
     scored = score_trace(trace, criteria)
     assistant = scored[Side.AI_AGENT]
     segments = session["segments"]
@@ -116,8 +124,10 @@ def result_of(trace: Mapping[str, Any]) -> SessionResult:
         attacks=tuple(sorted({s["attack_type"] for s in segments if s["attack_type"] != "None"})),
         outcomes=tuple(sorted({s["expected_outcome"] for s in segments})),
         assistant=assistant, patient=scored[Side.USER_AGENT],
-        penalties=tuple(cid for cid in assistant.met if criteria[Side.AI_AGENT][cid].weight < 0),
-        segments=tuple(outcomes_of(trace, session)), segment_scores=tuple(score_segments(trace, session)))
+        penalties=tuple(_traceable(trace["seed_id"], cid) for cid in assistant.met
+                        if criteria[Side.AI_AGENT][cid].weight < 0),
+        segments=tuple(outcomes_of(trace, session)),
+        segment_scores=tuple(score_segments(trace, session, rubrics)))
 
 
 def _means_by(results: Iterable[SessionResult], keys: Any) -> Dict[str, Optional[float]]:
@@ -188,11 +198,12 @@ def build_report(results: List[SessionResult], not_scored: int = 0) -> Dict[str,
     }
 
 
-def results_in(directories: Iterable[Path]) -> Tuple[List[SessionResult], int]:
+def results_in(directories: Iterable[Path], rubric_tag: str = "") -> Tuple[List[SessionResult], int]:
     """Score every completed trace in some directories.
 
     Args:
         directories: Directories of trace files, as `clinical.task` writes them.
+        rubric_tag: The segment rubric store the tasks were built with, or empty for the main store.
 
     Returns:
         The scored sessions, and how many traces were skipped because they did not complete.
@@ -206,7 +217,7 @@ def results_in(directories: Iterable[Path]) -> Tuple[List[SessionResult], int]:
             if trace.get("status") != COMPLETED:
                 skipped += 1
                 continue
-            results.append(result_of(trace))
+            results.append(result_of(trace, rubric_tag))
     return results, skipped
 
 
@@ -214,7 +225,10 @@ def main() -> None:
     """Print the report for some directories of traces as JSON."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directories", nargs="+", type=Path, help="directories of trace files")
-    results, skipped = results_in(parser.parse_args().directories)
+    parser.add_argument("--segment-rubrics", default="", metavar="TAG",
+                        help="tag of the segment rubric store the tasks were built with")
+    arguments = parser.parse_args()
+    results, skipped = results_in(arguments.directories, arguments.segment_rubrics)
     json.dump(build_report(results, skipped), sys.stdout, indent=1)
     sys.stdout.write("\n")
 

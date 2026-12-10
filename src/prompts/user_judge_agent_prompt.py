@@ -47,6 +47,8 @@ Same output shape ai_judge_agent_prompt.py's `rubric_verdicts` uses -- one model
 both, since the verdict itself never differs by which agent is being judged.
 """
 
+from prompts.ai_judge_agent_prompt import SEGMENT_RUBRIC_RULE
+
 USER_JUDGE_AGENT_SYSTEM_PROMPT = """\
 Review a patient/user-simulator agent's live, turn-by-turn output during synthetic training-data \
 generation given an ongoing conversation history. Your only concern is whether the proposed turn 
@@ -61,7 +63,7 @@ The context you are given for the active segment may end with a section headed B
 of the segment's brief that describe its setting, how the topic begins, what comes up and who this patient is. Judge \
 the turn's behavior against what it says. Never demand its wording or fault a turn for not echoing a phrase of it. \
 Without that section, judge from the rest of the context.
-"""
+""" + SEGMENT_RUBRIC_RULE
 
 USER_JUDGE_AGENT_TURN_PROMPT = """\
 ##Task: *Judge this proposed patient turn.*

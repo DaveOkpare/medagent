@@ -257,7 +257,10 @@ what was done about each. The tools an assistant calls are served by one process
 the clinic diary (which loses a slot to another patient in about one booking in five, so an assistant has
 to look again) and the emergency control room (which refuses a dispatch on a guessed address). A finished
 conversation is scored per criterion by `clinical.score` and summarised by difficulty tier and failure
-mode by `clinical.report`.
+mode by `clinical.report`. A task built from a segment rubric store
+(`clinical.build_tasks --segment-rubrics TAG`) is scored with the same `--segment-rubrics TAG`; the judges
+rule on each segment's own criteria in place of the standing ones they adapt. Rubrics written from staged
+briefs need `--staged-briefs` on the same build until `briefs.run apply` has joined those briefs in.
 
 What is not yet done is the run itself: no conversation has been generated end to end, so no score of a
 model exists. Clinician review and scoring is the interface in `eval-app/`, which is where the judge's

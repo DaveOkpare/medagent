@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from clinical.score import (
     COMPLETED, DATA_DIR, Side, criteria_for, mean_by_group, mean_score, score_side, score_trace,
-    themes_of, verdicts_of)
+    session_of, verdicts_of)
 from data.corpus_files import read
 from schema.rubrics import RubricCriterion, RubricVerdict
 
@@ -268,13 +268,13 @@ def test_every_discussion_type_a_session_covers_has_a_theme_rubric(filename):
 def test_a_real_eval_session_yields_its_themes_and_a_scoreable_candidate_set():
     mrn = next(iter(read(DATA_DIR / "session_seeds_eval.json")))
     session = read(DATA_DIR / "session_seeds_eval.json")[mrn]["sessions"][0]
-    themes = themes_of(f"{mrn}/{session['session_id']}")
+    themes = session_of(f"{mrn}/{session['session_id']}")["themes"]
     assert themes == session["themes"] and criteria_for(Side.AI_AGENT, themes)
 
 
 def test_a_session_the_corpus_does_not_hold_is_refused():
     with pytest.raises(ValueError, match="No session"):
-        themes_of("PT000001/S-999")
+        session_of("PT000001/S-999")
 
 
 def test_the_real_generic_criteria_score_an_end_to_end_trace():

@@ -37,6 +37,7 @@ from briefs.batch_messages import as_requests_are_batched
 from briefs.spend import RATES
 from briefs.run import AS_THE_STAGE_NAMES_A_COHORT, ERRORS_TO_PRINT, report_spend, the_segments_read
 from data.corpus_files import read, write
+from data.segment_stores import STORE_FILES, read_staged_briefs, store_file
 from segment_rubrics import DATA_DIR
 from segment_rubrics.batch_messages import (
     MODEL, address_of, every_request, parse_custom_id, request_json, what_a_run_would_cost)
@@ -44,19 +45,11 @@ from segment_rubrics.counts import COUNTS
 from segment_rubrics.validate import check_reply
 
 RUNS_DIR = DATA_DIR / "segment_rubric_runs"
-# The file each cohort's accepted rubrics are stored in, keyed by the segment's address.
-STORE_FILES = {"train": "segment_rubrics.json", "eval": "segment_rubrics_eval.json"}
-# Where the briefs `briefs.run collect` staged wait, by cohort, before `briefs.run apply` joins them in.
-STAGED_BRIEF_FILES = ("brief_rewrites.json", "brief_rewrites_eval.json")
 
 
 def staged_briefs() -> Dict[str, str]:
     """Every brief `briefs.run collect` has staged, by segment address, for both cohorts."""
-    held: Dict[str, str] = {}
-    for name in STAGED_BRIEF_FILES:
-        path = DATA_DIR / name
-        held.update(read(path) if path.exists() else {})
-    return held
+    return read_staged_briefs(DATA_DIR)
 
 
 def the_rubrics_returned(result: Any) -> Tuple[Optional[Dict[str, Any]], str]:
@@ -209,8 +202,7 @@ def collect(run_dir: Path, wait: bool, tag: str = "") -> None:
 
 def store_path(cohort: str, tag: str) -> Path:
     """Where a cohort's rubrics are kept, in a store of their own when the run is tagged."""
-    name = STORE_FILES[cohort]
-    return DATA_DIR / (name.replace(".json", f"_{tag}.json") if tag else name)
+    return DATA_DIR / store_file(cohort, tag)
 
 
 def store(accepted: Dict[str, Dict[str, Dict[str, Any]]], rejected: List[Tuple[str, str]], run_dir: Path,

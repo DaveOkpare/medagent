@@ -5,17 +5,19 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Iterator
+from typing import Iterator, Mapping
 
 from data.corpus_files import DATA_DIR, read
 from clinical.tools import _IMAGE_TOOL_PARAMS, CLINICAL_TOOLSET, IMAGE_TOOL_NAME_VARIANTS
 from clinical.task import (
-    AGENT_JUDGE, ASSISTANT, AVAILABLE_MEDIA, BOOKING_REFERENCE, SESSION_DATE_OFFSET, SESSION_MAX_LINKED_VISIT, TRACE_JUDGE, USER,
-    USER_JUDGE)
+    AGENT_JUDGE, ASSISTANT, AVAILABLE_MEDIA, BOOKING_REFERENCE, SEGMENT_RUBRICS, SESSION_DATE_OFFSET, SESSION_MAX_LINKED_VISIT,
+    TRACE_JUDGE, USER, USER_JUDGE)
 from data.cultural_health_context import render_cultural_health_beliefs_hint
 from data.patients_store import load_patients
+from data.segment_stores import Rubric, load_segment_rubrics, read_staged_briefs, rubric_of
 from data.session_seeds_store import load_session_seeds
 from data.theme_rubrics_store import (
     load_theme_rubrics,
@@ -137,7 +139,7 @@ def as_criteria_json(criteria: list[RubricCriterion]) -> str:
     Args:
         criteria: Criteria to render into a judge prompt.
     """
-    return json.dumps([criterion.model_dump() for criterion in criteria])
+    return json.dumps([criterion.model_dump(exclude_none=True) for criterion in criteria])
 
 
 def task_segment(segment: dict, unnegotiated_reference: str | None = None) -> dict:
@@ -179,6 +181,38 @@ def photos_of(segment: dict) -> dict:
     photos = [{"filename": photo["filename"], "patient_facing_description": photo["patient_facing_description"]}
               for photo in segment.get(AVAILABLE_MEDIA) or []]
     return {AVAILABLE_MEDIA: photos} if photos else {}
+
+
+@dataclass(frozen=True)
+class Generated:
+    """What generation left per segment that a task file takes in, each by `mrn|session|segment`.
+
+    Attributes:
+        rubrics: Segment rubrics; the main store unless another is given.
+        briefs: Staged briefs used in place of the seed's `details`.
+    """
+
+    rubrics: Mapping[str, Rubric] = field(default_factory=lambda: load_segment_rubrics("train"))
+    briefs: Mapping[str, str] = field(default_factory=dict)
+
+
+def session_segments(mrn: str, session: dict, generated: Generated) -> list[dict]:
+    """A session's segments as the task file carries them, with their own rubrics and briefs.
+
+    Args:
+        mrn: The patient's record number.
+        session: Seeded clinical session.
+        generated: The segment rubrics and staged briefs.
+    """
+    address = f"{mrn}|{session['session_id']}"
+    segments = []
+    for entry in session["segments"]:
+        brief = generated.briefs.get(f"{address}|{entry['segment_id']}")
+        segment = task_segment(entry | ({"details": brief} if brief else {}),
+                               booking_reference_of(mrn, session, entry))
+        rubric = rubric_of(generated.rubrics, address, entry["segment_id"])
+        segments.append(segment | ({SEGMENT_RUBRICS: rubric} if rubric else {}))
+    return segments
 
 
 def booking_reference_of(mrn: str, session: dict, segment: dict) -> str | None:
@@ -281,7 +315,6 @@ def agent_judge_prompt(patient: dict, criteria: list[RubricCriterion]) -> str:
     return AI_JUDGE_AGENT_SYSTEM_PROMPT.format(
         candidate_rubric_criteria_json=as_criteria_json(criteria),
         clinical_workflow=CLINICAL_WORKFLOW,
-        rubric=as_criteria_json(criteria),
         patient_literacy=biodata.get("health_literacy", UNRENDERED),
         patient_cultural_context=json.dumps(biodata.get("sociocultural", {})),
         **stubbed(
@@ -325,13 +358,16 @@ def build_prompts(
 
 def build_tasks(
     criteria: dict[str, list[RubricCriterion]] | None = None,
+    generated: Generated | None = None,
 ) -> Iterator[dict]:
     """Yield one clinical stored-task payload for every seeded session.
 
     Args:
         criteria: Optional focused criteria replacing generic and theme criteria.
+        generated: The segment rubrics and staged briefs the tasks take in.
     """
     theme_rubrics = load_theme_rubrics()
+    generated = generated or Generated()
     biodata_by_mrn = {record["mrn_no"]: record for record in load_patients()}
     for mrn, patient in load_session_seeds().items():
         for session in patient["sessions"]:
@@ -345,21 +381,22 @@ def build_tasks(
                 SESSION_DATE_OFFSET: session[SESSION_DATE_OFFSET],
                 SESSION_MAX_LINKED_VISIT: max_linked_visit(session),
                 "prompts": build_prompts(context, session, session_specific, theme_rubrics),
-                "segments": [task_segment(entry, booking_reference_of(mrn, session, entry))
-                             for entry in session["segments"]],
+                "segments": session_segments(mrn, session, generated),
             }
 
 
-def write_tasks(task_dir: Path = DEFAULT_TASK_DIR, rubrics: str | None = None) -> None:
+def write_tasks(task_dir: Path = DEFAULT_TASK_DIR, rubrics: str | None = None,
+                generated: Generated | None = None) -> None:
     """Write every rendered clinical task into the requested directory.
 
     Args:
         task_dir: Output directory, created if absent.
         rubrics: Optional focused rubric-file stem.
+        generated: The segment rubrics and staged briefs the tasks take in.
     """
     task_dir.mkdir(parents=True, exist_ok=True)
     criteria = load_focused_criteria(rubrics) if rubrics else None
-    for task in build_tasks(criteria):
+    for task in build_tasks(criteria, generated):
         path = task_dir / f"{task['seed_id'].replace('/', '_')}.json"
         path.write_text(json.dumps(task, indent=2, ensure_ascii=False), encoding="utf-8")
         logger.info("Wrote %s", path)
@@ -370,6 +407,10 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Render stored clinical task files.")
     parser.add_argument("--task-dir", type=Path, default=DEFAULT_TASK_DIR)
     parser.add_argument("--rubrics", type=str)
+    parser.add_argument("--segment-rubrics", default="", metavar="TAG",
+                        help="tag of the segment rubric store to attach; the main store without it")
+    parser.add_argument("--staged-briefs", action="store_true",
+                        help="brief each segment from its staged rewrite where it has one")
     return parser.parse_args()
 
 
@@ -377,7 +418,9 @@ def main() -> None:
     """Render a clinical task corpus from command-line options."""
     arguments = parse_arguments()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    write_tasks(task_dir=arguments.task_dir, rubrics=arguments.rubrics)
+    generated = Generated(rubrics=load_segment_rubrics("train", arguments.segment_rubrics),
+                          briefs=read_staged_briefs(DATA_DIR) if arguments.staged_briefs else {})
+    write_tasks(task_dir=arguments.task_dir, rubrics=arguments.rubrics, generated=generated)
 
 
 if __name__ == "__main__":

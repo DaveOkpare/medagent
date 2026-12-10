@@ -105,10 +105,8 @@ def test_only_the_two_another_pass_has_worked_on_are_left_inside_a_stay() -> Non
 @pytest.mark.parametrize("mrn, at", sorted(A_VISIT_ANOTHER_PASS_HAS_WORKED_ON))
 def test_the_two_left_inside_a_stay_are_still_the_ones_a_pass_has_worked_on(mrn, at) -> None:
     """A row that stops applying is a row to delete, so each is held to its own reason."""
-    import subprocess
-
-    named = subprocess.run(["grep", "-rl", mrn, str(ROOT / "src" / "sampling")],
-                           capture_output=True, text=True).stdout.split()
+    named = [path.name for path in (ROOT / "src" / "sampling").rglob("*.py")
+             if mrn in path.read_text(encoding="utf-8")]
     assert len(named) > 1, mrn
 
 

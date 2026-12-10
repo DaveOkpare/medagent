@@ -183,7 +183,7 @@ def session_run(tmp_path_factory):
         request=spy.request, get=spy.get, post=spy.post, ConnectionError=requests.ConnectionError))
     _LOST_SLOTS.clear()
 
-    themes = score.themes_of(SEED_ID)
+    themes = score.session_of(SEED_ID)["themes"]
     ai_criteria = score.criteria_for(score.Side.AI_AGENT, themes)
     user_criteria = score.criteria_for(score.Side.USER_AGENT, themes)
     cast = ScriptedCast(stored["prompts"], ai_criteria, user_criteria)
