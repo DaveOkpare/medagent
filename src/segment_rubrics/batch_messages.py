@@ -1,4 +1,4 @@
-"""Build the Message Batches requests that write every segment's own rubrics.
+"""Build the requests that write every segment's own rubrics.
 
 One request per segment whose brief has been rewritten, because a rubric written from the old template
 brief would be as generic as the brief. The system half of the prompt carries the standing library and is
@@ -8,6 +8,7 @@ written out and priced with no key and no network.
 """
 
 import json
+from dataclasses import dataclass
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
 
 from briefs.batch_messages import A_BATCH_CACHE, price_requests
@@ -110,7 +111,7 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
     return user_template.format(
         session_id=who["session_id"], segment_id=segment["segment_id"],
         segment_facts=context.segment_facts(segment),
-        counts=pass_sentence(phase, segment["estimated_turns"]) if phase else counts_sentence(),
+        counts=pass_sentence(phase) if phase else counts_sentence(),
         brief_fields=context.brief_fields(segment["details"]),
         encounter_summary=context.encounter_summary(segment, who["plan_items"]),
         investigations=context.investigations(segment, who["events"]),
@@ -122,25 +123,37 @@ def _user_message(user_template: str, segment: Dict[str, Any], who: Dict[str, An
         theme_library=context.theme_library(segment["discussion_type"], themes))
 
 
-def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[str, str]] = None,
-                  model: str = MODEL, library: str = FULL_LIBRARY,
-                  phases: Sequence[Optional[Phase]] = (None,)) -> Iterator[Dict[str, Any]]:
-    """One batch request per segment with a rewritten brief, across both cohorts.
+@dataclass(frozen=True)
+class Written:
+    """One segment a rubric is written for, with everything its requests are built from.
+
+    Attributes:
+        cohort: `train` or `eval`.
+        mrn: The patient.
+        segment: The segment, carrying the brief the rubric is written from.
+        who: What surrounds it: `record`, `patient`, `plan_items`, `photos`, `events`, `occasion`, `session_id`.
+    """
+
+    cohort: str
+    mrn: str
+    segment: Dict[str, Any]
+    who: Dict[str, Any]
+
+    def custom_id(self, stage: str = "") -> str:
+        """The id of this segment's request for one stage."""
+        return custom_id(self.cohort, self.mrn, self.who["session_id"], self.segment["segment_id"], stage)
+
+
+def segments_to_write(skipped: Optional[List[int]] = None, staged: Optional[Mapping[str, str]] = None
+                      ) -> Iterator[Written]:
+    """Every segment with a rewritten brief, across both cohorts.
 
     Args:
         skipped: A one-item list the count of segments without a rewritten brief is added to.
         staged: Rewritten briefs by segment address, for writing rubrics before the briefs are applied to
-            the corpus; only the segments named here get a request, and each is written from its staged brief.
-            `None` reads the briefs the corpus holds.
-        model: The model that writes the rubrics.
-        library: `full` or `sample`, as `the_system_prompt` takes it.
-        phases: The stages to write a request for; the default `(None,)` is one request for the whole segment.
-
-    Yields:
-        Each request: a `custom_id` and the `params` of a non-streaming message.
+            the corpus; only the segments named here are yielded, each carrying its staged brief. `None` reads
+            the briefs the corpus holds.
     """
-    _system, user_template = split_system_user(SEGMENT_RUBRIC_PROMPT)
-    system, themes = the_system_prompt(library), read(DATA_DIR / "theme_based_rubrics.json")
     media = read(DATA_DIR / "media_findings.json")
     for cohort, patients_file, emr_file, seeds_file in COHORTS:
         patients = {patient["mrn_no"]: patient for patient in read(DATA_DIR / patients_file)}
@@ -158,17 +171,51 @@ def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[
                         if skipped is not None:
                             skipped[0] += 1
                         continue
-                    who = {"record": record, "patient": patient, "plan_items": plan_items,
-                           "photos": media.get(mrn, []), "session_id": session["session_id"],
-                           "events": {event["metadata"]["event_index"]: event for event in emr.get(mrn, [])},
-                           "occasion": occasion_of(segment, session, plan_items)}
-                    for phase in phases:
-                        yield {"custom_id": custom_id(cohort, mrn, session["session_id"], segment["segment_id"],
-                                                      phase.name if phase else ""),
-                               "params": {"model": model, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
-                                          "output_config": {"effort": AN_EFFORT, "format": AS_RUBRICS_ARE_RETURNED},
-                                          "messages": [{"role": "user", "content": _user_message(
-                                              user_template, written, who, themes, phase)}]}}
+                    yield Written(cohort, mrn, written, {
+                        "record": record, "patient": patient, "plan_items": plan_items,
+                        "photos": media.get(mrn, []), "session_id": session["session_id"],
+                        "events": {event["metadata"]["event_index"]: event for event in emr.get(mrn, [])},
+                        "occasion": occasion_of(segment, session, plan_items)})
+
+
+def every_request(skipped: Optional[List[int]] = None, staged: Optional[Mapping[str, str]] = None,
+                  model: str = MODEL, library: str = FULL_LIBRARY,
+                  phases: Sequence[Optional[Phase]] = (None,)) -> Iterator[Dict[str, Any]]:
+    """The rubric requests of every segment with a rewritten brief, across both cohorts.
+
+    Args:
+        skipped: As `segments_to_write` takes it.
+        staged: As `segments_to_write` takes it.
+        model: The model that writes the rubrics.
+        library: `full` or `sample`, as `the_system_prompt` takes it.
+        phases: The stages to write a request for; the default `(None,)` is one request for the whole segment.
+
+    Yields:
+        Each request: a `custom_id` and the `params` of a non-streaming message.
+    """
+    _system, user_template = split_system_user(SEGMENT_RUBRIC_PROMPT)
+    system, themes = the_system_prompt(library), read(DATA_DIR / "theme_based_rubrics.json")
+    for one in segments_to_write(skipped, staged):
+        for phase in phases:
+            message = _user_message(user_template, one.segment, one.who, themes, phase)
+            yield {"custom_id": one.custom_id(phase.name if phase else ""),
+                   "params": {"model": model, "max_tokens": MAX_OUTPUT_TOKENS, "system": system,
+                              "output_config": {"effort": AN_EFFORT, "format": AS_RUBRICS_ARE_RETURNED},
+                              "messages": [{"role": "user", "content": message}]}}
+
+
+def segment_context(one: Written) -> str:
+    """What a later request needs to know about a segment: its facts, brief, record, guidance and route."""
+    segment, who = one.segment, one.who
+    parts = (("THE SEGMENT", context.segment_facts(segment)),
+             ("THE BRIEF", context.brief_fields(segment["details"])),
+             ("THE RECORDED VISIT BEHIND IT", context.encounter_summary(segment, who["plan_items"])
+              + "\n" + context.investigations(segment, who["events"])),
+             ("A PHOTO THE PATIENT COULD SHARE", media_block(segment, who["photos"])),
+             ("WHAT THE GUIDANCE SAYS", context.guidance(segment)),
+             ("ESCALATION AND BOOKING", context.escalation_and_booking(segment)),
+             ("EARLIER CONVERSATIONS IT CARRIES FORWARD FROM", context.carried_forward(segment, who["record"])))
+    return "\n\n".join(f"{title}\n{body}" for title, body in parts)
 
 
 def _with_its_brief(segment: Dict[str, Any], address: str, staged: Optional[Mapping[str, str]]) -> Optional[Dict[str, Any]]:

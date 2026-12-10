@@ -34,11 +34,8 @@ from jobs.common.io_utils import read_jsonl, write_jsonl
 from jobs.common.openai_batch_client import TERMINAL_STATUSES
 from segment_rubrics import DATA_DIR, SRC_DIR
 from segment_rubrics.batch_messages import (
-    AS_RUBRICS_ARE_RETURNED, FULL_LIBRARY, SAMPLED_LIBRARY, every_request, stage_of)
-from segment_rubrics.combine import merge_stages
-from segment_rubrics.counts import COUNTS, PASS_COUNTS, STAGES
+    FULL_LIBRARY, SAMPLED_LIBRARY, every_request)
 from segment_rubrics.run import RUNS_DIR, STORE_FILES, staged_briefs, store_path, what_a_reply_says
-from segment_rubrics.validate import check_reply
 
 BASE_URL = "https://api.doubleword.ai/v1"
 KEY_ENV = "DOUBLEWORD_API_KEY"
@@ -93,13 +90,12 @@ def chat_request(request: Dict[str, Any], model: str, reasoning_effort: str = ""
                                   {"role": "user", "content": params["messages"][0]["content"]}],
                      "response_format": {"type": "json_schema",
                                          "json_schema": {"name": "segment_rubrics", "strict": True,
-                                                         "schema": AS_RUBRICS_ARE_RETURNED["schema"]}}}}
+                                                         "schema": params["output_config"]["format"]["schema"]}}}}
 
 
-def the_tag_of(model: str, library: str, reasoning_effort: str = "", stages: bool = False) -> str:
-    """The name a run's rubrics are stored under, such as `deepseek-v4-flash-0731_sample_think-none_stages`."""
-    return (f"{model.split('/')[-1].lower()}_{library}" + (f"_think-{reasoning_effort}" if reasoning_effort else "")
-            + ("_stages" if stages else ""))
+def the_tag_of(model: str, library: str, reasoning_effort: str = "") -> str:
+    """The name a run's rubrics are stored under, such as `deepseek-v4-flash-0731_sample_think-none`."""
+    return (f"{model.split('/')[-1].lower()}_{library}" + (f"_think-{reasoning_effort}" if reasoning_effort else ""))
 
 
 def reply_of(line: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], str]:
@@ -150,7 +146,7 @@ def dollars_of(usages: Iterable[Dict[str, Any]], model: str) -> Dict[str, Any]:
 
 
 def submit(model: str, library: str, limit: Optional[int], staged: Optional[Dict[str, str]],
-           reasoning_effort: str = "", stages: bool = False) -> Path:
+           reasoning_effort: str = "") -> Path:
     """Write the batch file, upload it and start the batch.
 
     Args:
@@ -159,15 +155,14 @@ def submit(model: str, library: str, limit: Optional[int], staged: Optional[Dict
         limit: Only the first N requests.
         staged: Staged briefs by address, or `None` to read the corpus's.
         reasoning_effort: Passed to the model; empty leaves its default.
-        stages: Write a request for each stage of every segment's conversation, not one for the whole segment.
 
     Returns:
         The run directory.
     """
-    lines = [chat_request(one, model, reasoning_effort) for one in islice(every_request([0], staged, library=library, phases=STAGES if stages else (None,)), limit)]
+    lines = [chat_request(one, model, reasoning_effort) for one in islice(every_request([0], staged, library=library), limit)]
     if not lines:
         sys.exit("Nothing to write: no segment has a rewritten brief yet.")
-    run_dir = RUNS_DIR / f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{the_tag_of(model, library, reasoning_effort, stages)}"
+    run_dir = RUNS_DIR / f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{the_tag_of(model, library, reasoning_effort)}"
     run_dir.mkdir(parents=True, exist_ok=True)
     path = run_dir / "requests.jsonl"
     path.write_text("".join(json.dumps(line, ensure_ascii=False) + "\n" for line in lines), encoding="utf-8")
@@ -177,7 +172,7 @@ def submit(model: str, library: str, limit: Optional[int], staged: Optional[Dict
     batch = client.batches.create(input_file_id=uploaded.id, endpoint=ENDPOINT, completion_window=COMPLETION_WINDOW)
     (run_dir / "batch_state.json").write_text(json.dumps(
         {"provider": "doubleword", "model": model, "library": library, "reasoning_effort": reasoning_effort,
-          "stages": stages, "batch_id": batch.id}, indent=1), encoding="utf-8")
+          "batch_id": batch.id}, indent=1), encoding="utf-8")
     print(f"{len(lines)} requests for {model} ({library} library) -> {batch.id}\n   collect {run_dir}")
     return run_dir
 
@@ -206,31 +201,17 @@ def collect(run_dir: Path, wait: bool) -> None:
     accepted: Dict[str, Dict[str, Dict[str, Any]]] = {cohort: {} for cohort in STORE_FILES}
     rejected: List[Tuple[str, str]] = []
     warned: Dict[str, List[str]] = {}
-    staged_replies: Dict[str, Dict[str, Dict[str, Any]]] = {}
     for line in lines:
         identifier = as_this_repo_names_it(line["custom_id"])
         reply, why = reply_of(line)
-        stage = stage_of(identifier)
-        address, rubrics, rejections, warnings = what_a_reply_says(
-            identifier, reply, why, segments, PASS_COUNTS if stage else COUNTS, whole_segment=not stage)
+        address, rubrics, rejections, warnings = what_a_reply_says(identifier, reply, why, segments)
         if warnings:
             warned.setdefault(address, []).extend(warnings)
         if rubrics is None:
             rejected.append((identifier, "; ".join(rejections)))
-        elif stage:
-            staged_replies.setdefault(identifier.rsplit("::", 1)[0], {})[stage] = rubrics
         else:
             accepted[identifier.split("::")[1]][address] = rubrics
-    for identifier, stages in staged_replies.items():
-        cohort, mrn, session_id, segment_id = identifier.split("::")[1:5]
-        address = f"{mrn}|{session_id}|{segment_id}"
-        segment = segments[cohort][address]
-        merged, dropped = merge_stages(stages, segment["estimated_turns"])
-        checked = check_reply(merged, segment, session_id)
-        warned.setdefault(address, []).extend(checked.warnings + ([f"dropped {dropped} near-duplicate criteria"] if dropped else [])
-                                              + [f"no usable reply for the {phase.name} stage" for phase in STAGES if phase.name not in stages])
-        accepted[cohort][address] = checked.rubrics
-    tag = the_tag_of(state["model"], state["library"], state.get("reasoning_effort", ""), state.get("stages", False))
+    tag = the_tag_of(state["model"], state["library"], state.get("reasoning_effort", ""))
     for cohort, rubrics in accepted.items():
         path = store_path(cohort, tag)
         held = read(path) if path.exists() else {}
@@ -273,7 +254,6 @@ def main() -> None:
     sending.add_argument("--limit", type=int)
     sending.add_argument("--reasoning-effort", default="", help="`none` switches thinking off; empty is the model's default")
     sending.add_argument("--staged", action="store_true", help="write from the staged briefs, not the corpus's")
-    sending.add_argument("--stages", action="store_true", help="one request per stage of each segment's conversation")
     collecting = commands.add_parser("collect")
     collecting.add_argument("run_dir", type=Path)
     collecting.add_argument("--wait", action="store_true")
@@ -281,7 +261,7 @@ def main() -> None:
     arguments = parser.parse_args()
     if arguments.command == "submit":
         submit(arguments.model, arguments.library, arguments.limit, staged_briefs() if arguments.staged else None,
-               arguments.reasoning_effort, arguments.stages)
+               arguments.reasoning_effort)
     elif arguments.command == "collect":
         collect(arguments.run_dir, arguments.wait)
     else:

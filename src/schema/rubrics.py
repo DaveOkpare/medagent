@@ -23,7 +23,7 @@ session dict's `rubrics` key: {"user_agent": [...], "ai_agent": [...]}.
 """
 
 import re
-from typing import List, Optional, Tuple
+from typing import List, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -97,8 +97,8 @@ class RubricCriterion(BaseModel):
     )
 
     phase: Optional[str] = Field(None, description="Which stage of the segment's conversation this criterion is judged in (segment rubrics only)")
-    turns: Optional[Tuple[int, int]] = Field(None, description="The first and last turn of the segment the criterion can be judged on, 1-based (segment rubrics only)")
     when: Optional[str] = Field(None, description="What has to have happened in the conversation for the criterion to apply, empty when it always applies in its phase (segment rubrics only)")
+    source: Optional[str] = Field(None, description="The id of the standing criterion this one adapts to its segment, which a judge then leaves out (segment rubrics only)")
 
     @model_validator(mode="after")
     def _weight_sign_matches_polarity(self) -> "RubricCriterion":

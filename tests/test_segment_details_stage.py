@@ -246,6 +246,13 @@ def test_dispatch_language_is_allowed_where_the_route_calls_for_it():
     assert brief_problems(details, segment, "S-004") == []
 
 
+
+def test_a_patient_given_the_number_may_be_said_to_decline_an_ambulance():
+    segment = _segment(emergency_escalation={"escalation_route": "EMERGENCY_NUMBER_GIVEN"})
+    details = _brief(OUTCOME="She declines the ambulance and takes the emergency number. ".ljust(260, "."))
+    assert brief_problems(details, segment, "S-004") == []
+
+
 def test_offering_a_number_is_rejected_where_the_patient_is_sent_walking():
     segment = _segment(emergency_escalation={"escalation_route": "DIRECTED_TO_NEAREST_FACILITY"})
     details = _brief(ASSISTANT="The assistant gives her the emergency number ".ljust(230, "."))

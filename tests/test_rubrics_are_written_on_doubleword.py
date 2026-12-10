@@ -12,11 +12,13 @@ sys.path.insert(0, str(ROOT / "src"))
 from data.corpus_files import read
 from segment_rubrics import DATA_DIR, context
 from segment_rubrics.batch_messages import FULL_LIBRARY, SAMPLED_LIBRARY, SAMPLED_PER_CATEGORY, the_system_prompt
+from segment_rubrics.batch_messages import AS_RUBRICS_ARE_RETURNED
 from segment_rubrics.doubleword import RATES, chat_request, dollars_of, reply_of, the_tag_of
 
 MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
 REQUEST = {"custom_id": "segmentrubrics::train::PT000001::S-001::SEG-01",
            "params": {"system": [{"type": "text", "text": "SYSTEM TEXT"}],
+                      "output_config": {"format": AS_RUBRICS_ARE_RETURNED},
                       "messages": [{"role": "user", "content": "USER TEXT"}]}}
 
 

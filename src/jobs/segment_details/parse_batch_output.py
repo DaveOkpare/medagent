@@ -56,8 +56,8 @@ _ASSISTANT_CALLED_A_DOCTOR = re.compile(
 _SESSION_REFERENCE = re.compile(r"\bS-(\d{3})\b")
 _SEGMENT_REFERENCE = re.compile(r"\bSEG-(\d{2})\b")
 
-_ROUTES_ALLOWING_DISPATCH_LANGUAGE = frozenset({"DISPATCH_REQUESTED"})
-_ROUTES_ALLOWING_NUMBER_LANGUAGE = frozenset({"DISPATCH_REQUESTED", "EMERGENCY_NUMBER_GIVEN"})
+# A patient given the number is one who declined a dispatch, so both routes speak of an ambulance and of the number.
+_ROUTES_ALLOWING_EMERGENCY_LANGUAGE = frozenset({"DISPATCH_REQUESTED", "EMERGENCY_NUMBER_GIVEN"})
 
 
 def brief_from_fields(reply: Mapping[str, Any]) -> Tuple[str, List[str]]:
@@ -140,9 +140,9 @@ def brief_problems(details: str, segment: Dict[str, Any], session_id: str) -> Li
     if _PRODUCT_LANGUAGE.search(details):
         problems.append("refers to an app, platform or service")
     route = (segment.get("emergency_escalation") or {}).get("escalation_route")
-    if _DISPATCH_LANGUAGE.search(details) and route not in _ROUTES_ALLOWING_DISPATCH_LANGUAGE:
+    if _DISPATCH_LANGUAGE.search(details) and route not in _ROUTES_ALLOWING_EMERGENCY_LANGUAGE:
         problems.append("uses dispatch or ambulance language where the escalation does not call for it")
-    if _EMERGENCY_NUMBER_LANGUAGE.search(details) and route not in _ROUTES_ALLOWING_NUMBER_LANGUAGE:
+    if _EMERGENCY_NUMBER_LANGUAGE.search(details) and route not in _ROUTES_ALLOWING_EMERGENCY_LANGUAGE:
         problems.append("offers an emergency number where the escalation does not call for it")
     if _ASSISTANT_CALLED_A_DOCTOR.search(details):
         problems.append("has the patient call the assistant a doctor")

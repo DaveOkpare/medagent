@@ -14,8 +14,8 @@ and the corpus changes once, in one step, when the rewrite is complete and has b
 
 Run from `src/`:
 
-    uv run python -m briefs.run build  [--limit N | --pilot]  # write and price the requests only
-    uv run python -m briefs.run submit [--limit N | --pilot]  # start the batches
+    uv run python -m briefs.run build  [--limit N] [--pilot | --only ID ...]  # write and price the requests only
+    uv run python -m briefs.run submit [--limit N] [--pilot | --only ID ...]  # start the batches
     uv run python -m briefs.run collect <run_dir> [--wait]    # check the replies, store the briefs
     uv run python -m briefs.run spend <run_dir>              # what a finished run cost, from its replies' usage
     uv run python -m briefs.run apply                        # join the briefs into the corpus
@@ -315,8 +315,11 @@ def _as_the_commands_are_given() -> argparse.ArgumentParser:
     for name in ("build", "submit"):
         command = commands.add_parser(name)
         command.add_argument("--limit", type=int, help="only the first N requests (smoke test)")
-        command.add_argument("--pilot", action="store_true",
-                             help="only a pilot: one segment of each kind a full run will meet")
+        chosen = command.add_mutually_exclusive_group()
+        chosen.add_argument("--pilot", action="store_true",
+                            help="only a pilot: one segment of each kind a full run will meet")
+        chosen.add_argument("--only", nargs="+", metavar="CUSTOM_ID",
+                            help="only these, as segmentdetails::train::PT000001::S-001::SEG-01")
     collecting = commands.add_parser("collect")
     collecting.add_argument("run_dir", type=Path)
     collecting.add_argument("--wait", action="store_true", help="poll until the batches finish")
@@ -325,13 +328,18 @@ def _as_the_commands_are_given() -> argparse.ArgumentParser:
     return parser
 
 
+def _the_ids_asked_for(arguments: argparse.Namespace) -> Optional[Collection[str]]:
+    """The custom ids `build` or `submit` was narrowed to, or `None` for every segment."""
+    return pilot_ids() if arguments.pilot else arguments.only
+
+
 def main() -> None:
     """Rewrite every chat segment's brief on the Message Batches API."""
     arguments = _as_the_commands_are_given().parse_args()
     if arguments.command == "build":
-        build(arguments.limit, pilot_ids() if arguments.pilot else None)
+        build(arguments.limit, _the_ids_asked_for(arguments))
     elif arguments.command == "submit":
-        submit(arguments.limit, pilot_ids() if arguments.pilot else None)
+        submit(arguments.limit, _the_ids_asked_for(arguments))
     elif arguments.command == "collect":
         collect(arguments.run_dir, arguments.wait)
     elif arguments.command == "spend":

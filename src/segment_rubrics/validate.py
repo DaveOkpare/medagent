@@ -78,8 +78,14 @@ def _mended(entry: Any, warnings: List[str], side: str) -> Any:
     return {**entry, "match_criteria": text, "weight": weight}
 
 
-def _usable(side: str, entries: Any, warnings: List[str]) -> List[RubricCriterion]:
-    """The criteria of one list that pass the schema, once mended; the rest are dropped with a warning."""
+def usable_criteria(side: str, entries: Any, warnings: List[str]) -> List[RubricCriterion]:
+    """The criteria of one list that pass the schema, once mended; the rest are dropped with a warning.
+
+    Args:
+        side: `ai_agent` or `user_agent`.
+        entries: The list as the model returned it.
+        warnings: Added to for each criterion mended or dropped.
+    """
     kept: List[RubricCriterion] = []
     for entry in entries if isinstance(entries, list) else []:
         try:
@@ -146,7 +152,7 @@ def check_reply(reply: Any, segment: Mapping[str, Any], session_id: str,
     if not isinstance(reply, dict):
         return Checked(rejections=["the reply is not a JSON object"])
     checked = Checked()
-    kept = {side: _usable(side, reply.get(side), checked.warnings) for side in SIDES}
+    kept = {side: usable_criteria(side, reply.get(side), checked.warnings) for side in SIDES}
     checked.rejections = [f"{side} holds no usable criterion" for side in SIDES if not kept[side]]
     if checked.rejections:
         return checked
