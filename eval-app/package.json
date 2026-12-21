@@ -2,7 +2,7 @@
   "name": "medagent-eval-app",
   "version": "0.1.0",
   "private": true,
-  "description": "Physician review interface for verifying and editing generated MedAgent chat sessions.",
+  "description": "Physician validation platform for the MedAgent synthetic dataset: EMR, patient map, chats and rubric review.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,9 +10,10 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "node --no-warnings --test \"tests/*.test.ts\"",
-    "sync-rubrics": "node scripts/sync-rubrics.mjs"
+    "import": "node --no-warnings --env-file-if-exists=.env.local scripts/import-corpus.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "bcryptjs": "^2.4.3",
     "better-sqlite3": "^13.2.0",
     "clsx": "^2.1.1",

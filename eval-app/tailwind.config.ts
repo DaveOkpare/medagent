@@ -10,6 +10,7 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      opacity: { 8: "0.08", 12: "0.12", 15: "0.15", 85: "0.85" },
       colors: {
         canvas: "rgb(var(--canvas) / <alpha-value>)",
         surface: "rgb(var(--surface) / <alpha-value>)",

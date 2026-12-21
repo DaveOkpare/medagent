@@ -4,8 +4,9 @@ import { flagCriterionSources, scoreRowsFromRatings, type RatingExportRow } from
 
 function row(partial: Partial<RatingExportRow> & Pick<RatingExportRow, "criterion_id" | "weight" | "verdict">): RatingExportRow {
   return {
-    session_id: "S-001",
-    mrn: "PT000001",
+    session_key: "S-001",
+    patient_id: "PT000001",
+    turn_index: 0,
     rater_id: "R001",
     side: "assistant",
     comment: "",
@@ -26,9 +27,9 @@ test("one score row per session x rater x side, using the shared scoring rule", 
     row({ criterion_id: "A", weight: 6, verdict: "na", rater_id: "R002" }),
   ]);
   assert.deepEqual(scores, [
-    { session_id: "S-001", mrn: "PT000001", rater_id: "R001", side: "assistant", earned: 1, available: 10, score: 0.1 },
-    { session_id: "S-001", mrn: "PT000001", rater_id: "R001", side: "patient", earned: 3, available: 3, score: 1 },
-    { session_id: "S-001", mrn: "PT000001", rater_id: "R002", side: "assistant", earned: 0, available: 0, score: null },
+    { session_key: "S-001", patient_id: "PT000001", rater_id: "R001", side: "assistant", earned: 1, available: 10, score: 0.1 },
+    { session_key: "S-001", patient_id: "PT000001", rater_id: "R001", side: "patient", earned: 3, available: 3, score: 1 },
+    { session_key: "S-001", patient_id: "PT000001", rater_id: "R002", side: "assistant", earned: 0, available: 0, score: null },
   ]);
 });
 
@@ -45,7 +46,7 @@ test("scores are rounded to four decimals", () => {
 });
 
 test("a clinician criterion carries its author and its wording into the export", () => {
-  const stored = { session_id: "S-001", mrn: "PT000001", rater_id: "R002", side: "assistant" as const, weight: 4,
+  const stored = { session_key: "S-001", patient_id: "PT000001", turn_index: 0, rater_id: "R002", side: "assistant" as const, weight: 4,
     verdict: "met" as const, comment: "", submitted_at: "2026-11-18T10:00:00.000Z" };
   const flagged = flagCriterionSources(
     [{ ...stored, criterion_id: "CUSTOM-S-001-1" }, { ...stored, criterion_id: "GEN-AI-001" }],

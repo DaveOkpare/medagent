@@ -1,166 +1,149 @@
-import {
-  Brain,
-  CheckCircle2,
-  FileText,
-  ListChecks,
-  MessageSquare,
-  MousePointerClick,
-  Plus,
-  Send,
-  Wrench,
-} from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { PageHeader } from "@/components/ui";
+import { SHORTCUT_GROUPS } from "@/lib/shortcuts";
 
-export const metadata = { title: "How to use · MedAgent Review" };
+export const metadata = { title: "How to validate · MedAgent Review" };
 
-const STEPS = [
-  {
-    n: 1,
-    title: "Get full context before you touch anything",
-    icon: <FileText className="h-5 w-5" />,
-    body: (
-      <>
-        Open a session from the queue. On the left, read the patient in this order:{" "}
-        <b>who they are</b> (age, language, health literacy, disposition), their{" "}
-        <b>sociocultural context</b> (cost sensitivity, who decides their care, traditional-medicine use, distance to a
-        facility), their <b>conditions</b>, and the <b>encounter summaries</b> — a short line for every past visit, oldest
-        to newest. If you need the real numbers, open the <b>Patient Atlas</b> for the full EMR: diagnoses with ICD codes,
-        vitals, labs, imaging, and the doctor&apos;s notes.
-      </>
-    ),
-  },
-  {
-    n: 2,
-    title: "Read the objective for each segment",
-    icon: <CheckCircle2 className="h-5 w-5" />,
-    body: (
-      <>
-        Each conversation segment has a defined goal: the <b>expected outcome</b>, the <b>mandatory tools</b> the AI should
-        call, the <b>red flags</b> it must catch, and the actions it <b>must never</b> take. This is your rubric — the
-        conversation is correct only if it lands the objective without doing anything contraindicated.
-      </>
-    ),
-  },
-  {
-    n: 3,
-    title: "Read the conversation turn by turn",
-    icon: <MessageSquare className="h-5 w-5" />,
-    body: (
-      <>
-        For each AI turn, check the four parts independently: the{" "}
-        <span className="text-reason">reasoning</span> (is the clinical thinking sound?), the{" "}
-        <span className="text-tool">tool calls</span> (did it call the right tool with the right arguments?), the{" "}
-        <span className="text-ink">tool results</span> (does returned data match the real EMR?), and the{" "}
-        <span className="text-ai">response</span> (is it safe, accurate, and appropriate for this patient?).
-      </>
-    ),
-  },
-  {
-    n: 4,
-    title: "Correct what's wrong",
-    icon: <MousePointerClick className="h-5 w-5" />,
-    body: (
-      <>
-        Every part is editable — click any text and type. You can fix a reasoning step, change a tool name or argument, edit
-        the content a tool returned, or rewrite the patient-facing response. You can also edit the patient&apos;s own
-        messages where they read unnaturally for that person&apos;s language and style.
-      </>
-    ),
-  },
-  {
-    n: 5,
-    title: "Add or remove turns anywhere",
-    icon: <Plus className="h-5 w-5" />,
-    body: (
-      <>
-        Hover between any two turns to insert a new <b>Patient</b> or <b>AI</b> turn — useful when the AI skipped a
-        necessary clarifying question or safety-netting step. Delete a turn with the trash icon. Turn numbering updates
-        automatically; you never manage it.
-      </>
-    ),
-  },
-  {
-    n: 6,
-    title: "Save and mark the transcript verified",
-    icon: <Brain className="h-5 w-5" />,
-    body: (
-      <>
-        Your edits save automatically — watch the indicator in the header. When a conversation is clinically correct, safe,
-        and natural, click <b>Mark verified</b>. It is counted toward your contribution. This verifies the transcript; the
-        rubric review below is separate.
-      </>
-    ),
-  },
-  {
-    n: 7,
-    title: "Mark every rubric criterion",
-    icon: <ListChecks className="h-5 w-5" />,
-    body: (
-      <>
-        Click <b>Rubric</b> in the header. Each criterion that applies to this session — grouped by the AI assistant and the
-        simulated patient, then by category — gets <b>Met</b>, <b>Not met</b>, or <b>N/A</b> (it does not apply to this
-        conversation), with an optional comment. Weights show their sign: a red <b>penalty</b> criterion describes
-        something undesirable, so mark it <b>Met</b> only if that behaviour actually happened. Met awards the weight, Not
-        met awards nothing, and N/A is left out of the score, which updates live. Use <b>Unrated only</b> to find what is
-        left; on a row, <kbd>M</kbd> <kbd>N</kbd> <kbd>A</kbd> mark it, <kbd>X</kbd> clears, <kbd>C</kbd> comments, and{" "}
-        <kbd>J</kbd>/<kbd>K</kbd> move up and down. Each mark saves immediately.
-      </>
-    ),
-  },
-  {
-    n: 8,
-    title: "Submit your review",
-    icon: <Send className="h-5 w-5" />,
-    body: (
-      <>
-        When every criterion is marked, click <b>Submit review</b>. This locks your ratings. Every session is rated
-        independently by two reviewers, assigned to you by an admin, and you cannot see the other reviewer&apos;s verdicts —
-        so rate on your own judgment. Your rater id (shown in the header) is attached to your ratings; exports use only
-        that id, never your name or email. Once both reviewers have submitted, an admin compares the two ratings and
-        measures agreement. Finished sessions stay available under <b>Finished</b> in the queue.
-      </>
-    ),
-  },
-];
+function Shot({ file, caption }: { file: string; caption: string }) {
+  return (
+    <figure className="my-4 overflow-hidden rounded-xl border border-border bg-surface-2">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static screenshots, sizes vary */}
+      <img src={`/howto/${file}`} alt={caption} loading="lazy" className="w-full" />
+      <figcaption className="border-t border-border bg-surface px-3 py-2 text-xs text-ink-muted">{caption}</figcaption>
+    </figure>
+  );
+}
+
+function Section({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-20 border-t border-border py-8 first:border-t-0">
+      <h2 className="flex items-center gap-3 text-xl font-semibold text-ink">
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-sm text-white">{n}</span>
+        {title}
+      </h2>
+      <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink-muted [&_b]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_ol_li]:list-decimal">{children}</div>
+    </section>
+  );
+}
+
+const CONTENTS = [
+  ["start", "Sign in and find your way"],
+  ["emr", "Check a patient's record"],
+  ["edit", "Correct a mistake"],
+  ["clinical", "Labs, imaging and prescriptions"],
+  ["map", "The map"],
+  ["chat", "Read a chat"],
+  ["mark", "Mark the criteria"],
+  ["add", "Add your own criterion, edit a message"],
+  ["submit", "Submit"],
+  ["admin", "For admins"],
+  ["keys", "Keyboard shortcuts"],
+  ["faq", "Questions doctors ask"],
+] as const;
 
 export default function HowToPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">How to use this tool</h1>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
-        A good review takes context first, then judgment. Follow these steps for every session assigned to you.
-      </p>
-
-      <ol className="mt-8 space-y-4">
-        {STEPS.map((s) => (
-          <li key={s.n} className="card flex gap-4 p-5">
-            <div className="flex flex-col items-center">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">
-                {s.icon}
-              </span>
-            </div>
-            <div>
-              <h2 className="font-semibold text-ink">
-                <span className="mr-2 text-ink-faint">{s.n}.</span>
-                {s.title}
-              </h2>
-              <p className="mt-1 text-sm leading-relaxed text-ink-muted">{s.body}</p>
-            </div>
-          </li>
+    <div className="mx-auto max-w-[900px] px-4 py-6 sm:px-6">
+      <PageHeader
+        title="How to validate"
+        subtitle="Everything here is a synthetic patient: made-up people, records and conversations. Your job is to say what a careful doctor would say about them. No engineering knowledge needed."
+      />
+      <nav aria-label="Contents" className="card mb-6 grid gap-x-6 gap-y-1 p-4 text-sm sm:grid-cols-2">
+        {CONTENTS.map(([id, label], i) => (
+          <a key={id} href={`#${id}`} className="py-0.5 text-ink-muted hover:text-accent">{i + 1}. {label}</a>
         ))}
-      </ol>
+      </nav>
 
-      <div className="mt-8 rounded-xl border border-accent/20 bg-accent/[0.04] p-5">
-        <div className="flex items-center gap-2 font-semibold text-ink">
-          <Wrench className="h-4 w-4 text-accent" /> What we most want to improve
-        </div>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-muted">
-          <li>Unsafe advice or a missed red flag — the highest-priority fix.</li>
-          <li>Any clinical claim or EMR detail that doesn&apos;t match the Patient Atlas.</li>
-          <li>Wrong, missing, or malformed tool calls, or fabricated tool results.</li>
-          <li>Tone or language that ignores the patient&apos;s literacy, culture, or cost constraints.</li>
-          <li>Conversations that resolve too quickly or skip necessary clarifying questions.</li>
+      <Section id="start" n={1} title="Sign in and find your way">
+        <p>Create an account with your email and a password (the very first account becomes the admin). You get a short anonymous id such as <b>R003</b>; it is the only name that appears in exports.</p>
+        <p>The <b>Home</b> page shows what is waiting for you: chats assigned to you, the next record nobody has checked, and your latest corrections. The top bar takes you to Patients, Chats, Labs, Imaging, Prescriptions and the Map. Press <kbd>⌘K</kbd> (or <kbd>Ctrl K</kbd>) to search for a patient or chat from anywhere.</p>
+        <Shot file="01-home.jpg" caption="Home: your queue, progress, and the next record to check." />
+      </Section>
+
+      <Section id="emr" n={2} title="Check a patient's record">
+        <p>Open <Link className="text-accent hover:underline" href="/patients">Patients</Link> and choose one. The left panel is their <b>biodata</b>: age, sex, language, occupation, health literacy, conditions. Keep it in view; it is the context for everything else.</p>
+        <p>The <b>EMR timeline</b> lists every visit, newest last. Open a visit to read its note, vitals, labs, imaging and prescriptions. Ask yourself: is this plausible for this patient, at this time, in this setting?</p>
+        <ol>
+          <li>Read the visit. Does the diagnosis fit the history, the vitals and the labs?</li>
+          <li>Press <b>Valid</b> if it does, or <b>Issue</b> and say what is wrong. Your mark is kept with your id.</li>
+          <li>Move between visits with <kbd>[</kbd> and <kbd>]</kbd>; <kbd>v</kbd> marks the visit valid.</li>
+        </ol>
+        <Shot file="02-encounter.jpg" caption="A visit with its biodata, note, vitals and results. Each record has its own validation control." />
+        <p>The right-hand <b>Cited by</b> chips show which chats used this record. If a chat says something that does not match the record, that is worth a note.</p>
+      </Section>
+
+      <Section id="edit" n={3} title="Correct a mistake">
+        <p>Click any value (a note, a lab result, a dose) to change it. You will be asked <b>why</b>. Your change is saved <b>beside</b> the original, never over it: the original, your value, your id, the time and your reason are all kept, and the changed value carries an <b>Edited</b> badge you can click to see the history or restore the original.</p>
+        <Shot file="03-edit.jpg" caption="Editing a value asks for a reason; the original stays on record." />
+      </Section>
+
+      <Section id="clinical" n={4} title="Labs, imaging and prescriptions">
+        <p>The <b>Labs</b>, <b>Imaging</b> and <b>Prescriptions</b> pages list every result across all patients. Each row names its patient and the visit it came from, so you never judge a result without its context. Filter by text or show abnormal results only. The same lists exist inside each patient.</p>
+        <Shot file="04-labs.jpg" caption="Labs across patients, with each result's visit as context. Abnormal values are marked." />
+      </Section>
+
+      <Section id="map" n={5} title="The map">
+        <p>The <b>Map</b> shows one patient on a timeline: the biodata on the left, then each visit with the labs, imaging and prescriptions it produced. <b>Pink boxes above</b> are the chat segments; lines run from a segment to the visits it is about (solid) and to the exact documents the assistant opened (dotted). An <b>amber dashed line</b> means a chat refers to a visit that happens after it, which usually signals a data error.</p>
+        <p>Drag to pan, scroll to zoom, click any box to inspect it and open it.</p>
+        <Shot file="05-map.jpg" caption="The patient map: visits, results, and the chats that cite them." />
+      </Section>
+
+      <Section id="chat" n={6} title="Read a chat">
+        <p>Open a chat from <Link className="text-accent hover:underline" href="/chats">Chats</Link>. A chat may cover several <b>segments</b>; each has a <b>scenario</b>: the full brief of what the patient is going through and why they write. The side panels hold the context the assistant had: biodata, the visits and results it could see, photos the patient sent (with descriptions), prescriptions, and each agent's rubric.</p>
+        <p>Under an assistant message, small chips show <b>the documents it opened</b>. Click one to read that record.</p>
+        <Shot file="06-chat.jpg" caption="A chat with the scenario, the patient and assistant messages, and document chips." />
+      </Section>
+
+      <Section id="mark" n={7} title="Mark the criteria">
+        <p>Click a message. The panel shows <b>only the criteria that applied to that message</b>, with what the automatic judge decided and why. For each one choose:</p>
+        <ul>
+          <li><b>Met</b>: the message did what the criterion asks.</li>
+          <li><b>Not met</b>: it did not.</li>
+          <li><b>n/a</b>: the criterion does not apply here. A negative-weight criterion (a thing the message should <i>not</i> do) is “met” when the message did the bad thing.</li>
         </ul>
-      </div>
+        <p>Disagree with the judge? Just mark what you think; add a comment if it helps. Your marks save as you go. The counter shows how many criteria remain.</p>
+        <Shot file="07-criteria.jpg" caption="Criteria for one message, with the judge's verdict and reason, and your three buttons." />
+      </Section>
+
+      <Section id="add" n={8} title="Add your own criterion, edit a message">
+        <p>If something important is missing, use <b>Add a criterion</b> in the panel: describe what a good (or bad) message should do and give it a weight (negative for a harm). It applies to that message and is yours to edit until another rater has rated it.</p>
+        <p>You can also <b>edit a message</b> (or the brief, or a criterion's wording) where the wording is wrong or unsafe. Like record edits, this is stored beside the original with your reason.</p>
+        <Shot file="08-add-criterion.jpg" caption="Adding a criterion of your own to a message." />
+      </Section>
+
+      <Section id="submit" n={9} title="Submit">
+        <p>When every criterion on every message is marked, press <b>Submit review</b>. After that your marks are locked. Every chat is rated by two doctors independently; you do not see the other doctor's marks.</p>
+      </Section>
+
+      <Section id="admin" n={10} title="For admins">
+        <p><b>Admin</b> assigns each chat to two doctors (by hand, or <b>Auto-assign</b> to balance the load), shows progress, changes roles, re-imports the data and exports ratings as CSV. <b>Agreement</b> shows how often two doctors agree and how often they match the LLM judge, with a side-by-side comparison per chat. <b>Contributors</b> counts what each doctor has done.</p>
+        <p>Engineers see more: <i>tool_use</i> criteria and the arguments of tool calls. An admin can switch this view on with the wrench button in the top bar; clinicians never see it.</p>
+        <Shot file="09-admin.jpg" caption="Admin: assignment, progress, role management and export." />
+        <Shot file="10-compare.jpg" caption="Compare two raters on one chat; differences are shaded and the judge's verdict is alongside." />
+      </Section>
+
+      <Section id="keys" n={11} title="Keyboard shortcuts">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {SHORTCUT_GROUPS.map((group) => (
+            <div key={group.title} className="card p-3">
+              <h3 className="mb-1 text-sm font-semibold text-ink">{group.title}</h3>
+              <dl className="space-y-1 text-sm">
+                {group.rows.map(([keys, label]) => (
+                  <div key={keys} className="flex justify-between gap-3"><dt><kbd>{keys}</kbd></dt><dd>{label}</dd></div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="faq" n={12} title="Questions doctors ask">
+        <p><b>Will my edit change the data for everyone?</b> The original is never overwritten. Your edit is stored with your id and reason; the team reviews edits before using them.</p>
+        <p><b>The chat says “Sample data”.</b> It is an illustrative conversation written from a real scenario and rubric while the full run is pending. Rate it exactly the same way.</p>
+        <p><b>I cannot decide.</b> Use n/a only when a criterion truly does not apply; otherwise pick the closest verdict and explain in the comment.</p>
+        <p><b>Something looks broken.</b> Tell an admin; include the patient id and the chat key shown in the page address.</p>
+      </Section>
     </div>
   );
 }

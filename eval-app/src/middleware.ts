@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/jwt";
 
 // Public paths that never require a session.
-const PUBLIC = ["/login", "/register", "/about", "/how-to"];
+const PUBLIC = ["/login", "/register", "/about", "/how-to", "/howto"];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;

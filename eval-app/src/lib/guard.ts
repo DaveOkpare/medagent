@@ -5,7 +5,7 @@
  */
 import { NextResponse } from "next/server";
 import { getCurrentDoctor } from "./auth";
-import { ReviewError } from "./review-shared";
+import { ReviewError } from "./review-error";
 import type { Doctor } from "./types";
 
 export async function requireDoctor(): Promise<Doctor> {

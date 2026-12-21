@@ -1,24 +1,27 @@
 import { redirect } from "next/navigation";
 import { AdminClient } from "@/components/admin/admin-client";
-import { AdminOnly } from "@/components/admin/admin-only";
-import { listAdminSessions, listRaterAccounts } from "@/lib/assignment-repo";
+import { PageHeader, Stat } from "@/components/ui";
+import { listAdminSessions, listRaterAccounts } from "@/lib/assignment-service";
 import { getCurrentDoctor } from "@/lib/auth";
-
-export const dynamic = "force-dynamic";
-export const metadata = { title: "Admin · MedAgent Review" };
+import { getStore } from "@/lib/server";
 
 export default async function AdminPage() {
   const doctor = await getCurrentDoctor();
-  if (!doctor) redirect("/login?next=/admin");
-  if (!doctor.isAdmin) return <AdminOnly />;
-
+  if (!doctor?.isAdmin) redirect("/");
+  const gateway = await getStore();
+  const [sessions, raters] = await Promise.all([listAdminSessions(gateway), listRaterAccounts(gateway)]);
+  const doubleRated = sessions.filter((s) => s.isDoubleRated).length;
+  const submitted = sessions.reduce((n, s) => n + s.assignees.filter((a) => a.status === "submitted").length, 0);
   return (
-    <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-ink">Admin</h1>
-      <p className="mb-6 mt-1 text-sm text-ink-muted">
-        Assign sessions to raters, follow progress, compare double-rated sessions and export the ratings.
-      </p>
-      <AdminClient sessions={await listAdminSessions()} raters={await listRaterAccounts()} />
+    <div className="mx-auto max-w-[1100px] px-4 py-6 sm:px-6">
+      <PageHeader title="Admin" subtitle="Assign every conversation to two independent doctors, follow progress, then export the ratings." />
+      <div className="mb-6 grid gap-3 sm:grid-cols-4">
+        <Stat label="Conversations" value={sessions.length} />
+        <Stat label="Two raters" value={doubleRated} hint={`of ${sessions.length}`} />
+        <Stat label="Submitted reviews" value={submitted} />
+        <Stat label="Accounts" value={raters.length} />
+      </div>
+      <AdminClient sessions={sessions} raters={raters} />
     </div>
   );
 }

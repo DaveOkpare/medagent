@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "patients": [
+    {
+      "patient_id": "PT000004",
+      "name": "Mamadou Diallo",
+      "age": 28,
+      "sex": "M",
+      "nationality": "Guinean",
+      "tier": "Tier 2: Chronic Cases/Illnesses",
+      "encounter_count": 19,
+      "session_count": 41,
+      "segment_count": 61,
+      "rubric_segment_count": 1
+    },
+    {
+      "patient_id": "PT000013",
+      "name": "Theoneste Habimana",
+      "age": 24,
+      "sex": "M",
+      "nationality": "Rwandan",
+      "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
+      "encounter_count": 21,
+      "session_count": 23,
+      "segment_count": 46,
+      "rubric_segment_count": 1
+    },
+    {
+      "patient_id": "PT000063",
+      "name": "Ijeoma Okeke",
+      "age": 37,
+      "sex": "F",
+      "nationality": "Nigerian",
+      "tier": "Tier 1: Acute / Simple Cases/Illnesses",
+      "encounter_count": 2,
+      "session_count": 12,
+      "segment_count": 17,
+      "rubric_segment_count": 1
+    },
+    {
+      "patient_id": "PT000195",
+      "name": "Yusuf Ali Nur",
+      "age": 43,
+      "sex": "M",
+      "nationality": "Somali",
+      "tier": "Tier 2: Chronic Cases/Illnesses",
+      "encounter_count": 25,
+      "session_count": 21,
+      "segment_count": 44,
+      "rubric_segment_count": 1
+    },
+    {
+      "patient_id": "PT000253",
+      "name": "Thandeka Mthembu",
+      "age": 24,
+      "sex": "F",
+      "nationality": "South African",
+      "tier": "Tier 1: Acute / Simple Cases/Illnesses",
+      "encounter_count": 9,
+      "session_count": 12,
+      "segment_count": 18,
+      "rubric_segment_count": 1
+    },
+    {
+      "patient_id": "PT000373",
+      "name": "Bheki Ndlovu",
+      "age": 38,
+      "sex": "M",
+      "nationality": "South African",
+      "tier": "Tier 1: Acute / Simple Cases/Illnesses",
+      "encounter_count": 9,
+      "session_count": 16,
+      "segment_count": 26,
+      "rubric_segment_count": 1
+    },
+    {
+      "patient_id": "PT000414",
+      "name": "Mostafa Gaber",
+      "age": 43,
+      "sex": "M",
+      "nationality": "Egyptian",
+      "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
+      "encounter_count": 18,
+      "session_count": 18,
+      "segment_count": 40,
+      "rubric_segment_count": 1
+    },
+    {
+      "patient_id": "PT000491",
+      "name": "Ruth Alemu",
+      "age": 6,
+      "sex": "F",
+      "nationality": "Ethiopian",
+      "tier": "Tier 2: Chronic Cases/Illnesses",
+      "encounter_count": 7,
+      "session_count": 39,
+      "segment_count": 54,
+      "rubric_segment_count": 1
+    }
+  ]
+}

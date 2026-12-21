@@ -1,213 +1,116 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Download, GitCompare, Loader2, Shuffle, UserMinus, UserPlus } from "lucide-react";
-import type { AdminSessionRow, AssigneeSummary, RaterAccount } from "@/lib/types";
-import { REQUIRED_RATERS_PER_SESSION } from "@/lib/assignment";
-import { StatusBadge } from "../status-badge";
+import { useState, useTransition } from "react";
+import { Download, Shuffle, UploadCloud, UserMinus, UserPlus } from "lucide-react";
+import Link from "next/link";
+import { Pill } from "@/components/ui";
+import type { AdminSessionRow, RaterAccount, RaterStatus } from "@/lib/assignment-service";
+import { ROLES, type Role } from "@/lib/types";
 
-const EXPORT_LINKS = [
-  { href: "/api/export?format=csv", label: "Ratings CSV" },
-  { href: "/api/export?format=json", label: "Ratings JSON" },
-  { href: "/api/export?format=scores", label: "Scores CSV" },
+const STATUS_TONE: Record<RaterStatus, "neutral" | "warn" | "ok"> = { not_started: "neutral", in_progress: "warn", submitted: "ok" };
+const STATUS_TEXT: Record<RaterStatus, string> = { not_started: "not started", in_progress: "in progress", submitted: "submitted" };
+
+async function call(url: string, method: string, body?: unknown): Promise<{ ok: boolean; data: Record<string, unknown> }> {
+  const res = await fetch(url, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  return { ok: res.ok, data };
+}
+
+const EXPORTS = [
+  { href: "/api/export?format=csv", label: "All ratings (CSV)" },
+  { href: "/api/export?format=scores", label: "Scores per rater (CSV)" },
+  { href: "/api/export?format=json", label: "All ratings (JSON)" },
 ];
-
-async function callApi(url: string, method: string, body?: unknown): Promise<{ ok: boolean; data: Record<string, unknown> }> {
-  const res = await fetch(url, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  return { ok: res.ok, data: await res.json().catch(() => ({})) };
-}
-
-function AssigneeCell({
-  assignee,
-  sessionId,
-  onRemove,
-}: {
-  assignee: AssigneeSummary;
-  sessionId: string;
-  onRemove: (sessionId: string, userId: string) => void;
-}) {
-  const canRemove = assignee.status === "not_started";
-  return (
-    <div className="flex items-center gap-2">
-      <span className="chip py-0 font-mono text-[10px]">{assignee.raterId}</span>
-      <span className="truncate text-sm text-ink">{assignee.fullName}</span>
-      <StatusBadge status={assignee.status} />
-      {canRemove && (
-        <button
-          onClick={() => onRemove(sessionId, assignee.userId)}
-          className="btn-subtle h-6 w-6 p-0"
-          title="Unassign"
-          aria-label={`Unassign ${assignee.raterId} from ${sessionId}`}
-        >
-          <UserMinus className="h-3.5 w-3.5" />
-        </button>
-      )}
-    </div>
-  );
-}
-
-function AssignControl({
-  sessionId,
-  candidates,
-  onAssign,
-}: {
-  sessionId: string;
-  candidates: RaterAccount[];
-  onAssign: (sessionId: string, userId: string) => void;
-}) {
-  const [userId, setUserId] = useState("");
-  return (
-    <div className="flex items-center gap-1.5">
-      <select
-        className="field h-8 w-44 py-1 text-xs"
-        value={userId}
-        onChange={(e) => setUserId(e.target.value)}
-        aria-label={`Rater to assign to ${sessionId}`}
-      >
-        <option value="">Assign a rater…</option>
-        {candidates.map((r) => (
-          <option key={r.userId} value={r.userId}>
-            {r.raterId} · {r.fullName}
-          </option>
-        ))}
-      </select>
-      <button
-        className="btn-ghost h-8 px-2"
-        disabled={!userId}
-        onClick={() => {
-          onAssign(sessionId, userId);
-          setUserId("");
-        }}
-        title="Assign"
-        aria-label={`Assign to ${sessionId}`}
-      >
-        <UserPlus className="h-3.5 w-3.5" />
-      </button>
-    </div>
-  );
-}
 
 export function AdminClient({ sessions, raters }: { sessions: AdminSessionRow[]; raters: RaterAccount[] }) {
   const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<{ text: string; isError: boolean } | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+  const assignable = raters.filter((r) => !r.isAdmin);
 
-  async function run(action: () => Promise<{ ok: boolean; data: Record<string, unknown> }>, success?: (data: Record<string, unknown>) => string) {
-    setBusy(true);
-    setMessage(null);
-    try {
+  const run = (action: () => Promise<{ ok: boolean; data: Record<string, unknown> }>, success: (data: Record<string, unknown>) => string) =>
+    startTransition(async () => {
       const { ok, data } = await action();
-      if (ok) setMessage(success ? { text: success(data), isError: false } : null);
-      else setMessage({ text: String(data.error ?? "Request failed."), isError: true });
+      setMessage(ok ? success(data) : String(data.error ?? "That did not work."));
       router.refresh();
-    } catch {
-      setMessage({ text: "Network error.", isError: true });
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const autoAssign = () =>
-    run(
-      () => callApi("/api/admin/assignments/auto", "POST"),
-      (data) => {
-        const shortfalls = (data.shortfalls as unknown[]).length;
-        const created = `${data.created} assignment${data.created === 1 ? "" : "s"} created.`;
-        return shortfalls > 0 ? `${created} ${shortfalls} session(s) still need more raters (register more non-admin accounts).` : created;
-      },
-    );
-  const assign = (sessionId: string, userId: string) => run(() => callApi("/api/admin/assignments", "POST", { sessionId, userId }));
-  const unassign = (sessionId: string, userId: string) => run(() => callApi("/api/admin/assignments", "DELETE", { sessionId, userId }));
+    });
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2">
-        <button className="btn-primary" onClick={autoAssign} disabled={busy}>
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Shuffle className="h-4 w-4" />}
-          Auto-assign (balanced)
+    <div className="space-y-8">
+      <section className="card flex flex-wrap items-center gap-3 p-4">
+        <button type="button" disabled={pending} className="btn-primary" onClick={() => run(() => call("/api/admin/assignments/auto", "POST"), (d) => `Created ${d.created} assignments.`)}>
+          <Shuffle className="h-4 w-4" /> Auto-assign two raters per chat
         </button>
-        <Link href="/agreement" className="btn-ghost">
-          <GitCompare className="h-4 w-4" /> Agreement
-        </Link>
-        <span className="ml-auto flex flex-wrap items-center gap-2">
-          {EXPORT_LINKS.map((l) => (
-            <a key={l.href} href={l.href} download className="btn-ghost">
-              <Download className="h-4 w-4" /> {l.label}
-            </a>
-          ))}
+        <button type="button" disabled={pending} className="btn-ghost" onClick={() => run(() => call("/api/import", "POST"), (d) => `Imported ${d.patients} patients, ${d.encounters} encounters, ${d.conversations} conversations.`)}>
+          <UploadCloud className="h-4 w-4" /> Re-import corpus
+        </button>
+        <span className="ml-auto flex flex-wrap gap-2">
+          {EXPORTS.map((e) => <a key={e.href} href={e.href} className="btn-ghost"><Download className="h-4 w-4" />{e.label}</a>)}
         </span>
-      </div>
-
-      {message && (
-        <p className={message.isError ? "rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger" : "rounded-lg bg-ok/10 px-3 py-2 text-sm text-ok"}>
-          {message.text}
-        </p>
-      )}
-
-      <section className="card overflow-hidden">
-        <div className="border-b border-border px-5 py-3">
-          <h2 className="font-semibold text-ink">Sessions</h2>
-          <p className="text-xs text-ink-faint">
-            Each session needs exactly {REQUIRED_RATERS_PER_SESSION} independent raters. Only a rater who has not started can be unassigned.
-          </p>
-        </div>
-        <ul className="divide-y divide-border">
-          {sessions.map((s) => {
-            const taken = new Set(s.assignees.map((a) => a.userId));
-            const candidates = raters.filter((r) => !taken.has(r.userId));
-            const slotsOpen = REQUIRED_RATERS_PER_SESSION - s.assignees.length;
-            return (
-              <li key={s.sessionId} className="grid gap-3 px-5 py-4 lg:grid-cols-[200px_1fr_auto] lg:items-center">
-                <div>
-                  <p className="font-medium text-ink">{s.sessionId}</p>
-                  <p className="text-xs text-ink-faint">
-                    {s.patientName} · {s.mrnNo} · {s.criteriaCount} criteria
-                  </p>
-                </div>
-                <div className="space-y-1.5">
-                  {s.assignees.map((a) => (
-                    <AssigneeCell key={a.userId} assignee={a} sessionId={s.sessionId} onRemove={unassign} />
-                  ))}
-                  {slotsOpen > 0 && <AssignControl sessionId={s.sessionId} candidates={candidates} onAssign={assign} />}
-                </div>
-                <div className="text-sm">
-                  {s.isDoubleRated ? (
-                    <Link href={`/admin/compare/${s.sessionId}`} className="btn-ghost h-8">
-                      <GitCompare className="h-3.5 w-3.5" /> Compare
-                    </Link>
-                  ) : (
-                    <span className="text-xs text-ink-faint">
-                      {s.assignees.filter((a) => a.status === "submitted").length}/{REQUIRED_RATERS_PER_SESSION} submitted
-                    </span>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        {message && <p role="status" className="w-full text-sm text-ink-muted">{message}</p>}
       </section>
 
-      <section className="card overflow-hidden">
-        <div className="border-b border-border px-5 py-3">
-          <h2 className="font-semibold text-ink">Raters</h2>
-          <p className="text-xs text-ink-faint">Auto-assign draws on non-admin accounts; assign an admin by hand if needed.</p>
-        </div>
-        <ul className="divide-y divide-border">
-          {raters.map((r) => (
-            <li key={r.userId} className="flex items-center gap-3 px-5 py-2.5 text-sm">
-              <span className="chip py-0 font-mono text-[10px]">{r.raterId}</span>
-              <span className="text-ink">{r.fullName}</span>
-              {r.isAdmin && <span className="chip py-0 text-[10px]">admin</span>}
-              <span className="ml-auto text-xs text-ink-faint">{r.assignedCount} assigned</span>
-            </li>
+      <section>
+        <h2 className="mb-3 text-lg font-semibold">Conversations</h2>
+        <div className="card divide-y divide-border">
+          {sessions.length === 0 && <p className="p-4 text-sm text-ink-muted">No conversations imported yet. Use Re-import corpus.</p>}
+          {sessions.map((session) => (
+            <div key={session.sessionKey} className="flex flex-wrap items-center gap-3 p-3 text-sm">
+              <div className="min-w-[200px] flex-1">
+                <Link href={`/chats/${session.sessionKey}`} className="font-medium text-ink hover:underline">{session.patientName}</Link>
+                <span className="ml-2 text-ink-faint">{session.sessionKey.split("_")[1]}</span>
+                {session.isFixture && <span className="ml-2"><Pill tone="warn">Sample</Pill></span>}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {session.assignees.map((a) => (
+                  <span key={a.userId} className="inline-flex items-center gap-1">
+                    <Pill tone={STATUS_TONE[a.status]}>{a.raterId} · {STATUS_TEXT[a.status]}</Pill>
+                    {a.status === "not_started" && (
+                      <button type="button" className="btn-icon h-6 w-6" aria-label={`Unassign ${a.raterId}`} onClick={() => run(() => call("/api/admin/assignments", "DELETE", { sessionKey: session.sessionKey, userId: a.userId }), () => `Unassigned ${a.raterId}.`)}><UserMinus className="h-3.5 w-3.5" /></button>
+                    )}
+                  </span>
+                ))}
+                {session.assignees.length < 2 && (
+                  <label className="inline-flex items-center gap-1 text-xs text-ink-muted">
+                    <UserPlus className="h-3.5 w-3.5" />
+                    <select
+                      className="field w-auto py-1 text-xs"
+                      aria-label={`Assign a rater to ${session.sessionKey}`}
+                      value=""
+                      onChange={(e) => e.target.value && run(() => call("/api/admin/assignments", "POST", { sessionKey: session.sessionKey, userId: e.target.value }), () => "Assigned.")}
+                    >
+                      <option value="">Assign…</option>
+                      {assignable.filter((r) => !session.assignees.some((a) => a.userId === r.userId)).map((r) => <option key={r.userId} value={r.userId}>{r.raterId} · {r.fullName}</option>)}
+                    </select>
+                  </label>
+                )}
+                {session.isDoubleRated && <Link href={`/admin/compare/${session.sessionKey}`} className="btn-ghost py-1 text-xs">Compare</Link>}
+              </div>
+            </div>
           ))}
-        </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-lg font-semibold">Accounts</h2>
+        <div className="card divide-y divide-border">
+          {raters.map((rater) => (
+            <div key={rater.userId} className="flex items-center gap-3 p-3 text-sm">
+              <span className="w-14 font-mono text-xs text-ink-faint">{rater.raterId}</span>
+              <span className="flex-1 font-medium">{rater.fullName}</span>
+              <span className="text-xs text-ink-muted">{rater.assignedCount} chats</span>
+              <select
+                className="field w-auto py-1 text-xs"
+                aria-label={`Role of ${rater.fullName}`}
+                value={rater.role}
+                onChange={(e) => run(() => call("/api/admin/users", "PATCH", { userId: rater.userId, role: e.target.value as Role }), () => "Role updated.")}
+              >
+                {ROLES.map((role) => <option key={role} value={role}>{role}</option>)}
+              </select>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

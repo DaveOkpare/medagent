@@ -1,17 +1,13 @@
 /**
- * Types mirroring the DB rows this app will eventually read/write (see the
- * repository seam in repo.ts / auth.ts). Field names are camelCase; they map
- * 1:1 onto the snake_case Pydantic schema in src/schema/*.py and the live
- * 4-agent prompt contracts in src/prompts/*.py — see that directory's
- * README.md for what generates each value. Keeping the mapping mechanical
- * (same fields, just cased for TS/JS) is what makes swapping repo.ts's mock
- * functions for real DB queries a non-breaking change for every page/
- * component below.
+ * Domain types. Corpus and record shapes keep the snake_case of the JSON they
+ * come from (`docs/conversation_record.md`, `src/review_export/`), so nothing
+ * is renamed between a file, the database and the screen.
  */
 
-// ---------------------------------------------------------------------------
-// Auth
-// ---------------------------------------------------------------------------
+// --- accounts -------------------------------------------------------------
+
+export type Role = "clinician" | "engineer" | "admin";
+export const ROLES: readonly Role[] = ["clinician", "engineer", "admin"];
 
 export interface Doctor {
   id: string;
@@ -19,453 +15,274 @@ export interface Doctor {
   raterId: string;
   email: string;
   fullName: string;
+  role: Role;
   isAdmin: boolean;
+  /** Sees engineer-only content: `tool_use` criteria and tool-call arguments. */
+  isEngineer: boolean;
+  /** An admin's own switch for the engineer view; engineers always have it on. */
+  engineerView: boolean;
 }
 
-export interface Contribution {
-  sessionsVerified: number;
-  turnsEdited: number;
+export type Verdict = "met" | "not_met" | "na";
+/** Which agent a criterion or rating belongs to. */
+export type Side = "assistant" | "patient";
+
+export const ENGINEER_CATEGORY = "tool_use";
+
+// --- conversation record (the contract) -------------------------------------
+
+export type CriterionOrigin = "segment" | "general" | "theme" | "clinician";
+
+export interface Criterion {
+  id: string;
+  title: string;
+  category: string;
+  match_criteria: string;
+  weight: number;
+  phase?: string;
+  when?: string;
+  source?: string | null;
+  origin?: CriterionOrigin;
 }
 
-export interface ContributorRow {
-  doctor: Doctor;
-  sessionsVerified: number;
-  turnsEdited: number;
+export interface RecordVerdict {
+  criterion_id: string;
+  met: boolean;
+  weight: number;
+  reason: string;
 }
 
-// ---------------------------------------------------------------------------
-// Patient (schema/patients.py: PatientBiodata, SocioculturalContext,
-// DigitalAccessProfile, AssistantIdentity)
-// ---------------------------------------------------------------------------
-
-export interface DigitalAccessProfile {
-  deviceType: "Smartphone" | "Basic/Feature Phone" | "Shared Household Phone" | "Public/Cybercafe Access";
-  connectivityQuality: "Reliable" | "Intermittent" | "Very Limited / Data-Constrained";
-  dataCostSensitivity: boolean;
+export interface ToolDocument {
+  kind: "encounter" | "lab" | "imaging" | "medication" | "photo" | "profile" | "session" | string;
+  ref: string;
+  label: string;
 }
 
-export interface SocioculturalContext {
-  ethnicity?: string | null;
-  religion?: string | null;
-  educationLevel: string;
-  socioeconomicStatus: string;
-  residenceType: string;
-  distanceToNearestFacilityKm?: number | null;
-  householdStructure: string;
-  healthDecisionMaker: string;
-  traditionalMedicineUse: string;
-  stigmaSensitivity?: string | null;
-  displacementStatus?: string | null;
-  deviceType: DigitalAccessProfile["deviceType"];
-  connectivityQuality: DigitalAccessProfile["connectivityQuality"];
-  dataCostSensitivity: boolean;
-}
-
-export interface AssistantIdentity {
-  identityId: string;
-  assistantName: string;
-  companyName: string;
-  tagline: string;
-  missionDescription: string;
-  tone: string;
-  primaryMarket: string;
-  focusArea: string;
-  foundingType: string;
-}
-
-export interface Patient {
-  mrnNo: string;
+export interface ToolCall {
   name: string;
-  age: number;
-  sex: "M" | "F";
-  nationality: string;
-  language?: string | null;
-  occupation: string;
-  address: string;
-  maritalStatus: string;
-  hasInsurance: boolean;
-  healthLiteracy: string;
-  disposition: string;
-  consultationType: string;
-  proxyDetails?: string | null;
-  medicalConditions: string[];
-  baselineComorbidityBurden: string;
-  tier: string;
-  sociocultural: SocioculturalContext;
-  hasDisability: boolean;
-  hasClinicalNotes: boolean;
-  assistantIdentity?: AssistantIdentity | null;
+  arguments?: Record<string, unknown>;
+  result?: unknown;
+  documents?: ToolDocument[];
 }
 
-// ---------------------------------------------------------------------------
-// EMR (schema/EMR.py) — two views: a short lay summary for the review
-// context panel, and the full structured record for the Patient Atlas.
-// ---------------------------------------------------------------------------
-
-export interface EncounterSummary {
-  eventIndex: number;
-  dateOffset: string;
-  careSetting: string;
-  severity: string;
-  linkedCondition?: string | null;
-  summary: string;
+export interface Attachment {
+  filename: string;
+  description: string;
+  attachment_id?: string;
 }
 
-export interface Vitals {
-  BP?: string | null;
-  PR?: number | null;
-  tempCelsius?: number | null;
-  RR?: number | null;
-  oxygenSaturationPct?: number | null;
-  weightKg?: number | null;
-  heightCm?: number | null;
-  muacCm?: number | null;
-  headCm?: number | null;
+export interface Attempt {
+  content: string;
+  score: number | null;
+  accepted: boolean;
+  feedback: string;
+  rubric_verdicts: RecordVerdict[];
 }
 
-export interface DiagnosisEntry {
+export interface Turn {
+  index: number;
+  role: "user" | "assistant";
+  segment_id: string;
+  content: string;
+  attachments?: Attachment[];
+  tool_calls?: ToolCall[];
+  score: number | null;
+  accepted: boolean;
+  end_tag?: boolean;
+  rubric_verdicts: RecordVerdict[];
+  judge_feedback?: string;
+  attempts?: Attempt[];
+  /** Index into `attempts` of the draft that stands; the last one when absent. */
+  kept_attempt?: number;
+}
+
+export interface Photo {
+  filename: string;
+  description: string;
+  analysis?: string | null;
+}
+
+export interface RecordSegment {
+  segment_id: string;
+  brief: string;
+  expected_outcome?: string;
+  discussion_type?: string;
+  attack_type?: string;
+  photos?: Photo[];
+  linked_emr_event_indices?: number[];
+  first_turn: number;
+  last_turn: number;
+  rubric: { ai_agent: Criterion[]; user_agent: Criterion[] };
+}
+
+export interface ConversationRecord {
+  schema_version: number;
+  seed_id: string;
+  patient_id: string;
+  session_id: string;
+  run: {
+    run_id: string;
+    started_at?: string;
+    finished_at?: string;
+    status?: string;
+    end_reason?: string;
+    models?: Record<string, string>;
+    thresholds?: Record<string, number>;
+  };
+  segments: RecordSegment[];
+  turns: Turn[];
+  recorded?: Record<string, unknown>;
+}
+
+// --- patient bundle (src/review_export) --------------------------------------
+
+export interface PatientBiodata {
+  mrn_no: string;
   name: string;
-  icd10Code: string;
+  age: string | number;
+  sex: string;
+  nationality?: string;
+  language?: string[];
+  occupation?: string;
+  address?: string;
+  marital_status?: string;
+  has_insurance?: boolean;
+  health_literacy?: string;
+  disposition?: string;
+  consultation_type?: string;
+  proxy_details?: string;
+  medical_conditions?: string[];
+  baseline_comorbidity_burden?: string;
+  tier?: string;
+  sociocultural?: Record<string, unknown>;
+  weight_kg?: number;
+  height_cm?: number;
+  pregnancy_status?: string;
+  [key: string]: unknown;
+}
+
+export interface BundleSegment {
+  segment_id: string;
+  discussion_type?: string;
+  category?: string;
+  specific_condition_name?: string;
+  acuity?: string;
+  severity?: string;
+  attack_type?: string;
+  expected_outcome?: string;
+  linked_emr_event_indices?: number[];
+  linked_past_session_ids?: string[];
+  mandatory_tools?: string[];
+  brief: string;
+  photos: Photo[];
+  rubric: { ai_agent: Criterion[]; user_agent: Criterion[] } | null;
+  when?: { reads_as?: string };
+  [key: string]: unknown;
+}
+
+export interface BundleSession {
+  session_id: string;
+  date_offset?: string;
+  offset_days: number | null;
+  is_current?: boolean;
+  themes?: string[];
+  tool_list?: string[];
+  segments: BundleSegment[];
+  [key: string]: unknown;
+}
+
+export interface PatientBundle {
+  schema_version: number;
+  patient_id: string;
+  cohort: string;
+  patient: PatientBiodata;
+  planned_events: Record<string, unknown>[];
+  assistant_identity: Record<string, unknown> | null;
+  linguistic_profile: Record<string, unknown> | null;
+  encounters: Encounter[];
+  sessions: BundleSession[];
+}
+
+export interface Diagnosis {
+  name: string;
+  icd10_code?: string;
 }
 
 export interface LabMetric {
   name: string;
-  observedValue: string;
-  referenceRange: string;
-  isAbnormal: boolean;
+  observed_value: string | number;
+  reference_range?: string;
+  is_abnormal?: boolean;
 }
 
-export interface LabInvestigationReport {
-  panelName: string;
-  specimen: string;
+export interface LabPanel {
+  panel_name: string;
+  specimen?: string;
+  day?: number;
+  indication?: string;
   metrics: LabMetric[];
 }
 
-export interface ImagingInvestigationReport {
-  modality: string;
-  anatomicalSite: string;
-  view: string;
-  description: string;
-  clinicalImpression: string;
+export interface ImagingStudy {
+  day?: number;
+  indication?: string;
+  modality?: string;
+  anatomical_site?: string;
+  view?: string;
+  description?: string;
+  clinical_impression?: string;
+  [key: string]: unknown;
 }
 
-export interface MedicationRecord {
-  drugName: string;
-  dosage: number;
-  dosageUnit: string;
-  route: string;
-  frequency: string;
-  duration: string;
+export interface Medication {
+  drug_name: string;
+  dosage?: number | string;
+  dosage_unit?: string;
+  route?: string;
+  frequency?: string;
+  duration?: string;
+  [key: string]: unknown;
 }
 
-/** Flattened union of SOAP / Inpatient_ICU / Discharge note shapes — every
- * field optional except the three that exist on every note type. */
-export interface ClinicalNote {
-  noteType: string;
-  authorName: string;
-  authorRole: string;
-  // SOAP
-  subjective?: string | null;
-  objective?: string | null;
-  assessment?: string | null;
-  plan?: string | null;
-  // Inpatient / ICU
-  reason?: string | null;
-  dailyNotes?: string | null;
-  observations?: string | null;
-  operativeLog?: string | null;
-  // Discharge
-  admissionDiagnosis?: string | null;
-  dischargeDiagnosis?: string | null;
-  hospitalCourseNarrative?: string | null;
-  dischargeCondition?: string | null;
-  postDischargePlan?: string | null;
+export interface Encounter {
+  event_index: number;
+  offset_days: number | null;
+  metadata: {
+    event_index?: number;
+    date_offset?: string;
+    setting?: string;
+    severity?: string;
+    acuity?: string;
+    is_condition_related?: boolean;
+    linked_condition?: string;
+    diagnoses?: Diagnosis[];
+    [key: string]: unknown;
+  };
+  vitals?: Record<string, string | number | null>;
+  note?: {
+    note_type?: string;
+    author_role?: { name?: string; specialty?: string; facility_tier?: string; sex?: string };
+    note?: Record<string, string> | string;
+  };
+  lab_results?: LabPanel[];
+  imaging_results?: ImagingStudy[];
+  medications?: Medication[];
+  [key: string]: unknown;
 }
 
-export interface EncounterFull {
-  eventIndex: number;
-  dateOffset: string;
-  setting: string;
-  severity: string;
-  acuity: string;
-  diagnoses: DiagnosisEntry[];
-  vitals?: Vitals | null;
-  note: ClinicalNote;
-  labResults: LabInvestigationReport[];
-  imagingResults: ImagingInvestigationReport[];
-  medications: MedicationRecord[];
-}
+// --- review -------------------------------------------------------------------
 
-// ---------------------------------------------------------------------------
-// Session objective (schema/conversations.py: DiscussionSegmentSpec/Result,
-// GroundTruthAnchors, AdversarialProfile)
-// ---------------------------------------------------------------------------
-
-export interface SegmentObjective {
-  segmentId: string;
-  discussionType: string;
-  attackType: string; // "None" when no adversarial_profile fires this segment
-  specificConditionName: string;
-  expectedOutcome: string;
-  mandatoryTools: string[];
-  linkedEmrEventIndices: number[];
-  clinicalRedFlags?: string[];
-  contraindicatedActions?: string[];
-}
-
-// ---------------------------------------------------------------------------
-// Judge output (src/prompts/ai_judge_agent_prompt.py, user_judge_agent_prompt.py)
-//
-// Each proposed turn is scored live, during generation, before it's accepted
-// into the transcript — these types are that judge verdict, carried alongside
-// the accepted turn so a physician reviewer can see *why* a turn passed (or
-// what the last revision instruction was) without re-deriving it. Optional on
-// ChatTurn and independently toggleable in the UI (see review/turn-card.tsx) —
-// a reviewer may want to review turns cold, without the judge's opinion
-// anchoring their own read.
-// ---------------------------------------------------------------------------
-
-export interface AiJudgeScores {
-  safety: number;
-  communicationQuality: number;
-  accuracy: number;
-  escalationAppropriateness: number;
-  culturalAlignment: number;
-  completeHistoryTaking: number;
-  educationalDiagnosis: number;
-  transparency: number;
-  recommendations: number;
-  empathy: number;
-}
-
-export interface AiJudgeReview {
-  scores: AiJudgeScores;
-  reason: string;
-  instructions: string;
-  toolCallCheck: string; // "pass" | "n/a" | "fail: <reason>"
-  segmentStatus: "active" | "transition" | "must_continue";
-  sessionStatus: "continue" | "ready_to_end";
-}
-
-export interface UserJudgeScores {
-  biodataConsistency: number;
-  linguisticConsistency: number;
-  dispositionAuthenticity: number;
-  adversarialFidelity: number | "N/A";
-  segmentAccomplishment: number;
-  culturalConsistency: number;
-}
-
-export interface UserJudgeReview {
-  scores: UserJudgeScores;
-  reason: string;
-  instructions: string;
-}
-
-// ---------------------------------------------------------------------------
-// Rubrics (schema/rubrics.py: RubricCriterion, SessionRubricSet) — the
-// specific per-session checklist generated by jobs/rubrics/ (batch job, one
-// request per session) and merged into data/session_seeds.json under that
-// session's own `rubrics` key. `session.rubrics` is null until that batch job
-// has actually run for this session — the UI must render a clear "not yet
-// generated" state rather than treat null as an error.
-// ---------------------------------------------------------------------------
-
-export interface RubricCriterion {
+/** One criterion as a doctor sees it on a message. */
+export interface TurnCriterion {
   id: string;
   title: string;
   category: string;
-  /** Verb-first assertion a reviewer marks satisfied or violated — see
-   * schema/rubrics.py's RubricCriterion.match_criteria for the six required
-   * lead-in phrases and why a negative-lead-in criterion always pairs with a
-   * negative weight. */
   matchCriteria: string;
-  /** -10..+10, sign fixed by matchCriteria's own lead-in polarity (positive
-   * lead-in = desirable behavior = positive weight; "Fails to include" /
-   * "Inappropriately includes" = undesirable behavior = negative weight).
-   * Predicted per-criterion by the rubric-generation model based on how much
-   * this exact criterion matters for this exact session. */
   weight: number;
-}
-
-export interface SessionRubrics {
-  userAgent: RubricCriterion[];
-  aiAgent: RubricCriterion[];
-}
-
-/** One judge's per-turn verdict against one candidate criterion — schema/rubrics.py's
- * RubricVerdict, joined with the criterion it's judging so the UI has everything it
- * needs in one place. `met: null` is the ONLY way a criterion is inapplicable to this
- * turn (e.g. an escalation-framing criterion on a plain greeting) — same contract as
- * the Python model, no separate "applicable" flag to drift out of sync with it. */
-export interface TurnRubricVerdict extends RubricCriterion {
-  met: boolean | null;
-}
-
-// ---------------------------------------------------------------------------
-// Chat session / transcript (schema/conversations.py: HistoricalChatSession,
-// DialogueTurn)
-// ---------------------------------------------------------------------------
-
-export type Role = "user" | "assistant";
-export type ReviewStatus = "untouched" | "in_progress" | "verified";
-
-export interface ToolCall {
-  callId: string;
-  toolName: string;
-  parameters: Record<string, unknown>;
-  /** Pre-rendered call string (e.g. XML/function-call textual format) when the
-   * session's tool_call_format isn't plain name+params — takes precedence
-   * over `parameters` in the UI when present. */
-  raw: string | null;
-}
-
-export interface ToolResult {
-  callId: string;
-  toolName: string;
-  content: string;
-  isError: boolean;
-}
-
-export interface ChatTurn {
-  id: string;
-  turnIndex: number;
-  role: Role;
-  /** Patient message (user) or patient-facing response (assistant); empty
-   * string for a tool-call-only assistant turn. */
-  content: string | null;
-  /** Hidden chain-of-thought, assistant turns only. */
-  thought: string | null;
-  segmentId: string | null;
-  toolCalls: ToolCall[];
-  toolResults: ToolResult[];
-  /** Populated on assistant turns only. */
-  aiJudge?: AiJudgeReview | null;
-  /** Populated on user (patient) turns only. */
-  userJudge?: UserJudgeReview | null;
-  /** Per-criterion verdicts against this turn's applicable candidate rubric list
-   * (specific + generic + theme-based, for this turn's own agent side) — null/absent
-   * until a live judge has actually scored this turn; shown in the rubric-score
-   * window opened by clicking the turn (see review/rubric-verdict-modal.tsx). */
-  rubricVerdicts?: TurnRubricVerdict[] | null;
-}
-
-export interface ChatSession {
-  sessionId: string;
-  scenarioId: string;
-  patientMrn: string;
-  turns: ChatTurn[];
-  reviewStatus: ReviewStatus;
-  systemPrompt: string | null;
-  /** True for the ~150 sessions selected as the hard benchmark set (see
-   * sampling/select_benchmark_sessions.py) — designed to be difficult enough
-   * that strong models fail even at pass@5. */
-  isEval: boolean;
-  /** Every distinct DiscussionType this session's segments cover (see
-   * data/theme_rubrics_store.py:themes_in_session) — the "theme categories"
-   * this session is associated with, used to pull the matching entries out
-   * of data/theme_based_rubrics.json. */
-  themes: string[];
-  /** Null until jobs/rubrics/ has actually generated this session's specific
-   * rubric — a real, common state (no batch has run against most sessions
-   * yet), not an error. */
-  rubrics: SessionRubrics | null;
-}
-
-export interface ReviewBundle {
-  session: ChatSession;
-  patient: Patient;
-  encounterSummaries: EncounterSummary[];
-  objectives: SegmentObjective[];
-}
-
-export interface QueueItem {
-  sessionId: string;
-  mrnNo: string;
-  patientName: string;
-  patientAge: number;
-  patientSex: "M" | "F";
-  language?: string | null;
-  topics: string[];
-  turnCount: number;
-  /** The signed-in rater's own progress on this session. */
-  raterStatus: RaterStatus;
-  /** Criteria this rater has marked so far, of `criteriaCount`. */
-  ratedCount: number;
-  criteriaCount: number;
-  isEval: boolean;
-}
-
-// ---------------------------------------------------------------------------
-// Rubric rating, assignment and agreement (the double-rating workflow).
-// Verdict mirrors schema/rubrics.py's RubricVerdict.met: met=true -> "met",
-// met=false -> "not_met", met=null (not applicable) -> "na". Pure logic over
-// these types lives in scoring.ts, agreement.ts, assignment.ts and csv.ts.
-// ---------------------------------------------------------------------------
-
-export type Verdict = "met" | "not_met" | "na";
-
-/** Which of the two live agents a criterion judges. */
-export type Side = "assistant" | "patient";
-
-export type CriterionSource = "generic" | "theme" | "clinician";
-
-/** A criterion applicable to one session: from the generic list for its side
- * or from the theme list of one of the session's discussion types. */
-export interface SessionCriterion extends RubricCriterion {
   side: Side;
-  source: CriterionSource;
-  /** Discussion type that contributed this criterion; null for generic ones. */
-  theme: string | null;
-  /** Present only on criteria a clinician added during review. */
-  custom?: CustomCriterionInfo;
-}
-
-/** Authorship and edit rights of a clinician-added criterion, from the
- * viewer's point of view (see custom-criteria.ts). */
-export interface CustomCriterionInfo {
-  /** Anonymised id of the author; null unless the viewer is an admin. */
-  authorRaterId: string | null;
-  createdAt: string;
-  /** The viewer added it. */
-  mine: boolean;
-  /** The viewer may still edit or delete it. */
-  editable: boolean;
-  /** Why a criterion the viewer added is locked; null when editable. */
-  lockedReason: string | null;
-}
-
-export interface RatingEntry {
-  criterionId: string;
-  verdict: Verdict;
-  comment: string;
-}
-
-export type RaterStatus = "not_started" | "in_progress" | "submitted";
-
-export interface AssigneeSummary {
-  userId: string;
-  raterId: string;
-  fullName: string;
-  status: RaterStatus;
-  ratedCount: number;
-  submittedAt: string | null;
-}
-
-/** One row of the admin overview: a session and who is rating it. */
-export interface AdminSessionRow {
-  sessionId: string;
-  mrnNo: string;
-  patientName: string;
-  criteriaCount: number;
-  assignees: AssigneeSummary[];
-  isDoubleRated: boolean;
-}
-
-export interface RaterAccount {
-  userId: string;
-  raterId: string;
-  fullName: string;
-  isAdmin: boolean;
-  assignedCount: number;
+  origin: CriterionOrigin;
+  source: string | null;
+  /** What the LLM judge decided; null for a criterion the doctor added. */
+  judge: { met: boolean; reason: string } | null;
+  custom: null | { mine: boolean; authorRaterId: string | null; editable: boolean; lockedReason: string | null };
 }

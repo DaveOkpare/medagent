@@ -130,3 +130,58 @@ body {
            focus-within:bg-accent/5;
   }
 }
+
+@layer components {
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium leading-4;
+  }
+  .pill-neutral { @apply bg-surface-2 text-ink-muted; }
+  .pill-ok { @apply bg-ok/12 text-ok; }
+  .pill-warn { @apply bg-warn/15 text-warn; }
+  .pill-danger { @apply bg-danger/12 text-danger; }
+  .pill-accent { @apply bg-accent/12 text-accent; }
+  .pill-user { @apply bg-user/12 text-user; }
+  .pill-ai { @apply bg-ai/12 text-ai; }
+  .pill-tool { @apply bg-tool/15 text-tool; }
+
+  .tab {
+    @apply relative inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink;
+  }
+  .tab-active {
+    @apply text-ink after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded-full after:bg-accent;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold text-ink;
+  }
+
+  .kv dt {
+    @apply text-[11px] font-semibold uppercase tracking-wide text-ink-faint;
+  }
+  .kv dd {
+    @apply mb-2 text-sm text-ink;
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+/* Landing on /encounters/3#lab-1 highlights the exact record. */
+:target {
+  scroll-margin-top: 5rem;
+  animation: target-flash 2.4s ease-out;
+}
+@keyframes target-flash {
+  0% { box-shadow: 0 0 0 3px rgb(var(--accent) / 0.55); }
+  100% { box-shadow: 0 0 0 3px rgb(var(--accent) / 0); }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn-icon {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-2 hover:text-ink;
+  }
+}

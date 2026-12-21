@@ -1,5 +1,5 @@
 /**
- * Row shapes for the admin export. One rating row per session x rater x
+ * Row shapes for the admin export. One rating row per session x turn x rater x
  * criterion (submitted reviews only), and one score row per session x rater x
  * side derived from those same rows. Raters appear only as their anonymised
  * rater id -- never an email or a name.
@@ -10,8 +10,9 @@ import type { Side, Verdict } from "./types.ts";
 export type ExportCriterionSource = "corpus" | "clinician";
 
 export interface RatingExportRow {
-  session_id: string;
-  mrn: string;
+  session_key: string;
+  patient_id: string;
+  turn_index: number;
   rater_id: string;
   side: Side;
   criterion_id: string;
@@ -23,7 +24,7 @@ export interface RatingExportRow {
   source: ExportCriterionSource;
   /** Anonymised rater id of the author of a clinician criterion; empty otherwise. */
   author_rater_id: string;
-  /** The wording of a clinician criterion; empty for a corpus criterion, whose text lives in the rubric files. */
+  /** The wording of a clinician criterion; empty for a corpus criterion, whose text lives in the record. */
   criterion_text: string;
 }
 
@@ -35,8 +36,8 @@ export interface ClinicianCriterionInfo {
 }
 
 export interface ScoreExportRow {
-  session_id: string;
-  mrn: string;
+  session_key: string;
+  patient_id: string;
   rater_id: string;
   side: Side;
   earned: number;
@@ -46,8 +47,9 @@ export interface ScoreExportRow {
 }
 
 export const RATING_COLUMNS: (keyof RatingExportRow)[] = [
-  "session_id",
-  "mrn",
+  "session_key",
+  "patient_id",
+  "turn_index",
   "rater_id",
   "side",
   "criterion_id",
@@ -61,8 +63,8 @@ export const RATING_COLUMNS: (keyof RatingExportRow)[] = [
 ];
 
 export const SCORE_COLUMNS: (keyof ScoreExportRow)[] = [
-  "session_id",
-  "mrn",
+  "session_key",
+  "patient_id",
   "rater_id",
   "side",
   "earned",
@@ -97,12 +99,12 @@ function roundScore(score: number | null): number | null {
 export function scoreRowsFromRatings(rows: RatingExportRow[]): ScoreExportRow[] {
   const groups = new Map<string, RatingExportRow[]>();
   for (const row of rows) {
-    const key = JSON.stringify([row.session_id, row.rater_id, row.side]);
+    const key = JSON.stringify([row.session_key, row.rater_id, row.side]);
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
   return [...groups.values()].map((group) => {
     const { earned, available, score } = scoreVerdicts(group.map((r) => ({ weight: r.weight, verdict: r.verdict })));
-    const { session_id, mrn, rater_id, side } = group[0];
-    return { session_id, mrn, rater_id, side, earned, available, score: roundScore(score) };
+    const { session_key, patient_id, rater_id, side } = group[0];
+    return { session_key, patient_id, rater_id, side, earned, available, score: roundScore(score) };
   });
 }
