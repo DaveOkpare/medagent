@@ -14,6 +14,8 @@ npm test             # unit and store tests, no credentials needed
 npm run typecheck
 ```
 
+On macOS with the repo in iCloud Drive, keep dependencies out of sync: install into `node_modules.nosync` and link it (`mkdir node_modules.nosync && ln -s node_modules.nosync node_modules`) before `npm ci`; iCloud otherwise evicts the files and tools hang.
+
 The first account you register is the admin. With no Supabase variables the app uses a local SQLite file
 (`data/validation.db`) and imports `corpus/` on first start.
 
