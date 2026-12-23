@@ -54,10 +54,27 @@ before, after) and the screens overlay the latest edit.
 | --- | --- | --- |
 | EMR | Patients ▸ patient ▸ timeline / encounter | biodata always visible; edit any value with a reason; mark each record Valid / Issue |
 | Labs, imaging, prescriptions | top-bar pages and patient tabs | each result shows its encounter; abnormal filter |
-| Map | Map, patient ▸ Map | biodata → encounters → results → chat segments that cite them (linked encounters and opened documents) |
+| Map | Map, patient ▸ Map | **Linkages**: biodata, conditions, planned timeline, visits, diagnoses/labs/imaging/drugs, chat sessions, segments and rubrics on one time axis, with reference checks. **Records & chats**: visits with their results and the segments that cite them |
 | Chats | Chats ▸ chat | scenario brief, both rubrics, EMR context, photos, judge reasons; click a message for only its criteria; mark met / not met / n/a; add criteria; edit messages |
 | How to validate | `/how-to` | screenshots in `eval-app/public/howto/` |
 | Admin | Admin, Agreement, Contributors | two raters per chat, auto-assign, compare, agreement, CSV/JSON export, roles |
+
+## Who gets which chat
+
+Two doctors review every chat. Doctors take chats themselves with **Take my next chat** on the home
+page; the Admin page's auto-assign button fills the same queue in bulk.
+
+- **Coverage first:** every chat gets a first doctor before any chat gets a second. A second doctor is
+  offered a chat the first has already submitted before one that is merely claimed.
+- **Evaluation first:** the `eval` cohort is the default. The training (`main`) cohort stays closed
+  until every evaluation chat has two submitted reviews, then each doctor may take one with
+  **Take a training chat**. With no evaluation chats imported, training is open.
+- **Open limit:** a doctor holds at most 3 unsubmitted chats (`MAX_OPEN_ASSIGNMENTS`).
+- **Admins** are outside all of this: they open any chat, press **Review this chat**, and mark it. Their
+  reviews never count towards the two doctors or the training unlock.
+
+The rules are pure functions in `eval-app/src/lib/assignment.ts`; the cohort comes from the patient
+bundle's `cohort` field (`python -m review_export --cohort eval --all` exports the evaluation set).
 
 Roles: `clinician`, `engineer`, `admin`. `tool_use` criteria and tool-call arguments/results are
 removed **on the server** for everyone but engineers (and admins who switch the engineer view on).
@@ -69,8 +86,8 @@ Set three variables and restart; the backend is chosen only by the environment:
 | Variable | Where in Supabase |
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Project Settings ▸ API ▸ Project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings ▸ API ▸ `anon` public key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings ▸ API ▸ `service_role` key (server only, never in the browser) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings ▸ API Keys ▸ the **publishable** key (`sb_publishable_…`); on the "Legacy" tab it is the `anon` key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings ▸ API Keys ▸ "Publishable and secret API keys" tab ▸ the **secret** key (`sb_secret_…`, click Reveal); on the "Legacy anon, service_role API keys" tab it is `service_role`. Either works. Server only, never in the browser |
 
 ### What you must do in Supabase
 
@@ -100,8 +117,8 @@ cookie. RLS exists so the anon key, which is public, can read little and write n
 
 ## Limits
 
-- The `viz/` tool is not folded in as-is: the patient map is rebuilt in the app from the
-  exported bundles and chat citations. The Python integrity checks in `viz/build_graph.py`
-  (issues, semantic checks) are not reproduced.
+- The `viz/` graph is rebuilt in the app (`linkage-graph.ts`) from the exported bundles. It keeps the
+  reference checks (dangling or forward-in-time citations, visits without a planned event) but not the
+  clinical coherence checks in `viz/semantic_checks.py` (doses, ages, sex, dates); run `viz/` for those.
 - Sample conversations are illustrative, not pipeline output.
 - Engineers and admins can see tool arguments; the engineer view is a role or an admin toggle.

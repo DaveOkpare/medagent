@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { planAutoAssignments, type AssignableSession } from "../src/lib/assignment.ts";
+import {
+  EVAL_COHORT,
+  isTrainingOpen,
+  pickNextSession,
+  planAutoAssignments,
+  TRAIN_COHORT,
+  type AssignableSession,
+  type CohortSession,
+} from "../src/lib/assignment.ts";
 
 function loadsOf(plan: { sessionId: string; raterId: string }[], raterIds: string[]): number[] {
   return raterIds.map((id) => plan.filter((a) => a.raterId === id).length);
@@ -52,4 +60,42 @@ test("no raters and no sessions are both safe", () => {
 test("ids of raters not in the roster do not skew loads", () => {
   const { assignments } = planAutoAssignments([{ sessionId: "S1", assigned: ["GONE"] }], ["R001", "R002"]);
   assert.deepEqual(assignments, [{ sessionId: "S1", raterId: "R001" }]);
+});
+
+test("every session gets a first rater before any gets a second", () => {
+  const sessions: AssignableSession[] = ["S1", "S2", "S3"].map((sessionId) => ({ sessionId, assigned: [] }));
+  const { assignments } = planAutoAssignments(sessions, ["R001", "R002", "R003"]);
+  const firstSecondRaterAt = assignments.findIndex((a) => assignments.some((b) => b !== a && b.sessionId === a.sessionId && assignments.indexOf(b) < assignments.indexOf(a)));
+  const sessionsCoveredBefore = new Set(assignments.slice(0, firstSecondRaterAt).map((a) => a.sessionId));
+  assert.equal(sessionsCoveredBefore.size, 3);
+});
+
+function cohortSession(sessionId: string, cohort: string, assigned: string[] = [], submitted: string[] = []): CohortSession {
+  return { sessionId, cohort, assigned, submitted };
+}
+
+test("training opens only when every evaluation session has two submissions", () => {
+  assert.equal(isTrainingOpen([cohortSession("E1", EVAL_COHORT, ["a", "b"], ["a"])]), false);
+  assert.equal(isTrainingOpen([cohortSession("E1", EVAL_COHORT, ["a", "b"], ["a", "b"]), cohortSession("T1", TRAIN_COHORT)]), true);
+});
+
+test("training is open when there is no evaluation session to wait for", () => {
+  assert.equal(isTrainingOpen([]), true);
+  assert.equal(isTrainingOpen([cohortSession("T1", TRAIN_COHORT)]), true);
+});
+
+test("the next session is an unclaimed one, ahead of any that needs a second rater", () => {
+  const sessions = [cohortSession("S1", EVAL_COHORT, ["a"], ["a"]), cohortSession("S2", EVAL_COHORT)];
+  assert.equal(pickNextSession(sessions, "b"), "S2");
+});
+
+test("with none unclaimed, a session already scored comes before one merely claimed", () => {
+  const sessions = [cohortSession("S1", EVAL_COHORT, ["a"]), cohortSession("S2", EVAL_COHORT, ["a"], ["a"])];
+  assert.equal(pickNextSession(sessions, "b"), "S2");
+});
+
+test("the next session skips full ones and ones the rater is on, and is null when none is left", () => {
+  const sessions = [cohortSession("S1", EVAL_COHORT, ["a", "b"]), cohortSession("S2", EVAL_COHORT, ["c", "d"]), cohortSession("S3", EVAL_COHORT, ["b"])];
+  assert.equal(pickNextSession(sessions, "b"), null);
+  assert.equal(pickNextSession([], "b"), null);
 });

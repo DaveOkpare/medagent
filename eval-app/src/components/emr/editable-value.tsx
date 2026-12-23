@@ -121,8 +121,8 @@ export function EditableValue({ target, value, edit, multiline, children, classN
   }
 
   if (editing) {
-    return (
-      <div className="card my-1 space-y-2 border-accent/40 p-3" onKeyDown={onKeyDown}>
+    const editor = (
+      <div className={clsx("card space-y-2 border-accent/40 p-3 shadow-lift", multiline ? "my-1" : "absolute left-0 top-full z-30 mt-1 w-72 max-w-[85vw] text-left font-normal normal-case tracking-normal")} onKeyDown={onKeyDown}>
         {label && <div className="label">{label}</div>}
         {multiline ? (
           <textarea ref={field as React.RefObject<HTMLTextAreaElement>} value={draft} onChange={(e) => setDraft(e.target.value)} rows={Math.min(14, Math.max(3, draft.split("\n").length + 1))} className="field" />
@@ -131,16 +131,23 @@ export function EditableValue({ target, value, edit, multiline, children, classN
         )}
         <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why are you changing this? (required)" className="field" />
         {error && <p className="text-xs text-danger">{error}</p>}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button onClick={save} disabled={saving} className="btn-primary h-8 px-3 text-xs">
             {saving && <Loader2 className="h-3 w-3 animate-spin" />} Save correction
           </button>
           <button onClick={() => setEditing(false)} className="btn-subtle h-8 px-3 text-xs">
             Cancel
           </button>
-          <span className="ml-auto text-[11px] text-ink-faint">The original stays on record · ⌘↵ to save</span>
+          <span className="text-[11px] text-ink-faint sm:ml-auto">The original stays on record · ⌘↵ to save</span>
         </div>
       </div>
+    );
+    if (multiline) return editor;
+    return (
+      <span className="relative inline-block">
+        {children ?? String(value ?? "—")}
+        {editor}
+      </span>
     );
   }
 

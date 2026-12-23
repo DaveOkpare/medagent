@@ -1,6 +1,6 @@
 import { HeartPulse, ShieldCheck, Target, Users } from "lucide-react";
 
-export const metadata = { title: "About · MedAgent Review" };
+export const metadata = { title: "About · MedAgent Validate" };
 
 export default function AboutPage() {
   return (

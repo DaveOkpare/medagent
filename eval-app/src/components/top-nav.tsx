@@ -40,7 +40,7 @@ export function TopNav({ doctor }: { doctor: Doctor | null }) {
     <header className="sticky top-0 z-30 border-b border-border bg-surface/85 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-[1700px] items-center gap-4 px-4 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold text-ink">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent/10 text-accent">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white shadow-card">
             <Stethoscope className="h-[18px] w-[18px]" strokeWidth={2} />
           </span>
           <span className="hidden 2xl:inline">MedAgent Validate</span>
@@ -53,7 +53,7 @@ export function TopNav({ doctor }: { doctor: Doctor | null }) {
               href={link.href}
               className={clsx(
                 "rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors",
-                isActive(pathname, link.href) ? "bg-surface-2 text-ink" : "text-ink-muted hover:text-ink",
+                isActive(pathname, link.href) ? "bg-accent/12 text-accent" : "text-ink-muted hover:bg-surface-2 hover:text-ink",
               )}
             >
               {link.label}

@@ -3,7 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, Stethoscope } from "lucide-react";
+import { CheckCircle2, Loader2, Stethoscope } from "lucide-react";
+
+const WHAT_YOU_DO = [
+  "Check patient records against your clinical eye",
+  "Mark what a chat got right and wrong, criterion by criterion",
+  "Correct mistakes: your edit sits beside the original, never over it",
+];
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
@@ -42,20 +48,30 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-md flex-col justify-center px-4 py-10">
-      <div className="mb-6 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-accent/10 text-accent">
-          <Stethoscope className="h-6 w-6" />
-        </span>
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
-          {isRegister ? "Create your account" : "Welcome back"}
-        </h1>
-        <p className="mt-1 text-sm text-ink-muted">
-          {isRegister
-            ? "Register to start reviewing conversations."
-            : "Sign in to continue your reviews."}
-        </p>
-      </div>
+    <div className="mx-auto grid min-h-[calc(100vh-3.5rem)] max-w-5xl items-center gap-8 px-4 py-10 lg:grid-cols-[1.05fr_1fr]">
+      <aside className="hero rise hidden p-10 lg:block">
+        <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/20"><Stethoscope className="h-6 w-6" /></span>
+        <h2 className="mt-6 text-3xl font-semibold leading-tight tracking-tight">Make the AI safe for the clinic. Start with your judgment.</h2>
+        <ul className="mt-6 space-y-3 text-white/90">
+          {WHAT_YOU_DO.map((line) => (
+            <li key={line} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" /><span>{line}</span></li>
+          ))}
+        </ul>
+        <p className="mt-8 text-sm text-white/70">Every patient here is synthetic. Nothing you do touches a real record.</p>
+      </aside>
+
+      <div className="rise" style={{ "--rise-delay": "0.1s" } as React.CSSProperties}>
+        <div className="mb-6 lg:text-left text-center">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-brand text-white shadow-lift lg:hidden">
+            <Stethoscope className="h-6 w-6" />
+          </span>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink lg:mt-0">
+            {isRegister ? "Create your account" : "Welcome back, doctor"}
+          </h1>
+          <p className="mt-1 text-sm text-ink-muted">
+            {isRegister ? "Register to start validating records and conversations." : "Sign in to pick up where you left off."}
+          </p>
+        </div>
 
       <form onSubmit={submit} className="card space-y-4 p-6">
         {isRegister && (
@@ -81,7 +97,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-ink-muted">
+      <p className="mt-4 text-center text-sm text-ink-muted lg:text-left">
         {isRegister ? (
           <>
             Already have an account?{" "}
@@ -94,6 +110,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           </>
         )}
       </p>
+      </div>
     </div>
   );
 }

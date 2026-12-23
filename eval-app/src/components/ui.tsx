@@ -73,7 +73,7 @@ export function ProgressBar({
   label?: string;
 }) {
   const percent = max === 0 ? 0 : Math.min(100, Math.round((value / max) * 100));
-  const fill = { accent: "bg-accent", ok: "bg-ok", warn: "bg-warn" }[tone];
+  const fill = { accent: "bg-brand", ok: "bg-ok", warn: "bg-warn" }[tone];
   return (
     <div
       role="progressbar"
@@ -81,22 +81,74 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={max}
       aria-label={label}
-      className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2"
+      className="h-2 w-full overflow-hidden rounded-full bg-surface-2"
     >
-      <div className={clsx("h-full rounded-full transition-all", fill)} style={{ width: `${percent}%` }} />
+      <div className={clsx("h-full rounded-full transition-all duration-700", fill)} style={{ width: `${percent}%` }} />
     </div>
   );
 }
 
-export function Stat({ label, value, hint, icon }: { label: string; value: ReactNode; hint?: ReactNode; icon?: ReactNode }) {
+export type TileTone = "accent" | "user" | "reason" | "tool" | "ok";
+
+// Spelled out so Tailwind's class scan finds each name.
+const TILE_CLASS: Record<TileTone, string> = {
+  accent: "tile-accent",
+  user: "tile-user",
+  reason: "tile-reason",
+  tool: "tile-tool",
+  ok: "tile-ok",
+};
+
+export function IconTile({ tone = "accent", children }: { tone?: TileTone; children: ReactNode }) {
+  return <span className={clsx("tile", TILE_CLASS[tone])}>{children}</span>;
+}
+
+export function Stat({
+  label,
+  value,
+  hint,
+  icon,
+  tone = "accent",
+}: {
+  label: string;
+  value: ReactNode;
+  hint?: ReactNode;
+  icon?: ReactNode;
+  tone?: TileTone;
+}) {
   return (
-    <div className="card p-4">
-      <div className="flex items-center justify-between">
-        <span className="label">{label}</span>
-        {icon && <span className="text-ink-faint">{icon}</span>}
+    <div className="card flex items-center gap-3.5 p-4">
+      {icon && <IconTile tone={tone}>{icon}</IconTile>}
+      <div className="min-w-0">
+        <div className="label">{label}</div>
+        <div className="text-2xl font-semibold leading-tight tabular-nums text-ink">{value}</div>
+        {hint && <div className="truncate text-xs text-ink-muted">{hint}</div>}
       </div>
-      <div className="mt-1.5 text-2xl font-semibold tabular-nums text-ink">{value}</div>
-      {hint && <div className="mt-0.5 text-xs text-ink-muted">{hint}</div>}
+    </div>
+  );
+}
+
+const RING_RADIUS = 42;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+/** A circular progress mark; `light` draws it for the gradient hero. */
+export function ProgressRing({ value, max, label, light = false }: { value: number; max: number; label: string; light?: boolean }) {
+  const fraction = max === 0 ? 0 : Math.min(1, value / max);
+  const track = light ? "rgb(255 255 255 / 0.25)" : "rgb(var(--border))";
+  const arc = light ? "white" : "rgb(var(--accent))";
+  return (
+    <div role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} aria-label={label} className="relative h-24 w-24 shrink-0">
+      <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
+        <circle cx="50" cy="50" r={RING_RADIUS} fill="none" stroke={track} strokeWidth="9" />
+        <circle
+          cx="50" cy="50" r={RING_RADIUS} fill="none" stroke={arc} strokeWidth="9" strokeLinecap="round"
+          strokeDasharray={RING_CIRCUMFERENCE} strokeDashoffset={RING_CIRCUMFERENCE * (1 - fraction)}
+          className="transition-all duration-700"
+        />
+      </svg>
+      <div className={clsx("absolute inset-0 grid place-items-center text-lg font-semibold tabular-nums", light ? "text-white" : "text-ink")}>
+        {Math.round(fraction * 100)}%
+      </div>
     </div>
   );
 }
@@ -119,7 +171,7 @@ export function Avatar({ name, className }: { name: string; className?: string }
     .map((part) => part[0].toUpperCase())
     .join("");
   return (
-    <span className={clsx("grid shrink-0 place-items-center rounded-full bg-accent/12 font-semibold text-accent", className ?? "h-9 w-9 text-xs")}>
+    <span className={clsx("grid shrink-0 place-items-center rounded-full bg-brand font-semibold text-white", className ?? "h-9 w-9 text-xs")}>
       {letters}
     </span>
   );

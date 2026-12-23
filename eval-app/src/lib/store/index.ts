@@ -1,20 +1,36 @@
 /**
  * Picks the storage backend from the environment, once per process.
- * Supabase when NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are
- * both set, SQLite otherwise.
+ * Supabase when the project URL and a server key are both set, SQLite otherwise.
+ * Supabase renamed its keys: the secret key (SUPABASE_SECRET_KEY) replaces the
+ * legacy service role key, the publishable key replaces the anon key. Either
+ * spelling is read.
  */
 import { SqliteAuthProvider, SupabaseAuthProvider, type AuthProvider } from "./auth-provider.ts";
 import type { Gateway } from "./gateway.ts";
 import { openSqliteGateway } from "./sqlite-gateway.ts";
 import { openSupabaseGateway, type SupabaseSettings } from "./supabase-gateway.ts";
 
-export function supabaseSettingsFromEnv(env: NodeJS.ProcessEnv = process.env): SupabaseSettings | null {
-  const url = env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+type EnvVars = Record<string, string | undefined>;
+
+function firstSet(env: EnvVars, names: string[]): string | null {
+  for (const name of names) {
+    const value = env[name]?.trim();
+    if (value) return value;
+  }
+  return null;
+}
+
+export function supabaseSettingsFromEnv(env: EnvVars = process.env): SupabaseSettings | null {
+  const url = firstSet(env, ["NEXT_PUBLIC_SUPABASE_URL"]);
+  const serviceRoleKey = firstSet(env, ["SUPABASE_SECRET_KEY", "SUPABASE_SERVICE_ROLE_KEY"]);
   return url && serviceRoleKey ? { url, serviceRoleKey } : null;
 }
 
-export function backendName(env: NodeJS.ProcessEnv = process.env): "supabase" | "sqlite" {
+export function supabaseBrowserKeyFromEnv(env: EnvVars = process.env): string | null {
+  return firstSet(env, ["NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "NEXT_PUBLIC_SUPABASE_ANON_KEY"]);
+}
+
+export function backendName(env: EnvVars = process.env): "supabase" | "sqlite" {
   return supabaseSettingsFromEnv(env) ? "supabase" : "sqlite";
 }
 
@@ -42,7 +58,7 @@ export function getAuthProvider(): AuthProvider {
     const settings = supabaseSettingsFromEnv();
     const gateway = getGateway();
     authHolder.__medagentAuth = settings
-      ? new SupabaseAuthProvider(gateway, { ...settings, anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || null })
+      ? new SupabaseAuthProvider(gateway, { ...settings, anonKey: supabaseBrowserKeyFromEnv() })
       : new SqliteAuthProvider(gateway);
   }
   return authHolder.__medagentAuth;

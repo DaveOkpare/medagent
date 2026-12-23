@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { PageHeader } from "@/components/ui";
 import { SHORTCUT_GROUPS } from "@/lib/shortcuts";
 
-export const metadata = { title: "How to validate · MedAgent Review" };
+export const metadata = { title: "How to validate · MedAgent Validate" };
 
 function Shot({ file, caption }: { file: string; caption: string }) {
   return (
@@ -84,7 +84,9 @@ export default function HowToPage() {
       </Section>
 
       <Section id="map" n={5} title="The map">
-        <p>The <b>Map</b> shows one patient on a timeline: the biodata on the left, then each visit with the labs, imaging and prescriptions it produced. <b>Pink boxes above</b> are the chat segments; lines run from a segment to the visits it is about (solid) and to the exact documents the assistant opened (dotted). An <b>amber dashed line</b> means a chat refers to a visit that happens after it, which usually signals a data error.</p>
+        <p>The <b>Linkages</b> view (the default) lays one patient out on a single time axis, oldest on the left: the biodata and conditions in the left column, then the planned timeline, the EMR visits, the chat sessions and their segments. Turn on <b>EMR detail</b> to see each visit&apos;s diagnoses, labs, imaging and drugs, and <b>Rubrics</b> to see what each segment is graded against. Lines show what cites what; a <b>red dashed line</b> is a chat citing something that happens after it, and the Reference checks panel lists every broken reference.</p>
+        <Shot file="11-linkages.jpg" caption="Linkages: biodata, EMR, labs, chat seeds and rubrics on one time axis." />
+        <p>The <b>Records &amp; chats</b> view shows one patient on a timeline: the biodata on the left, then each visit with the labs, imaging and prescriptions it produced. <b>Pink boxes above</b> are the chat segments; lines run from a segment to the visits it is about (solid) and to the exact documents the assistant opened (dotted). An <b>amber dashed line</b> means a chat refers to a visit that happens after it, which usually signals a data error.</p>
         <p>Drag to pan, scroll to zoom, click any box to inspect it and open it.</p>
         <Shot file="05-map.jpg" caption="The patient map: visits, results, and the chats that cite them." />
       </Section>

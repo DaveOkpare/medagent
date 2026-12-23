@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import clsx from "clsx";
 import { ExternalLink, Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 import type { MapEdge, MapNode, MapNodeKind, PatientMap } from "@/lib/map-graph";
+import { useViewport } from "./use-viewport";
 
 const KIND_LABEL: Record<MapNodeKind, string> = {
   patient: "Biodata",
@@ -25,9 +26,6 @@ const KIND_COLOR: Record<MapNodeKind, string> = {
 };
 
 const FILTERABLE: MapNodeKind[] = ["lab", "imaging", "medication", "segment"];
-const MIN_SCALE = 0.4;
-const MAX_SCALE = 2.5;
-const ZOOM_STEP = 1.25;
 const VIEW_WIDTH = 1000;
 const VIEW_HEIGHT = 640;
 const START_SCALE = 0.85;
@@ -48,9 +46,8 @@ function edgePath(from: MapNode, to: MapNode): string {
 export function PatientMapView({ map }: { map: PatientMap }) {
   const [hidden, setHidden] = useState<Set<MapNodeKind>>(new Set());
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [view, setView] = useState({ x: 8, y: 0, scale: START_SCALE });
+  const { view, setView, zoomIn, zoomOut, handlers } = useViewport({ x: 8, y: 0, scale: START_SCALE }, VIEW_WIDTH);
   const fitScale = Math.min(1, VIEW_WIDTH / map.width, VIEW_HEIGHT / map.height);
-  const drag = useRef<{ x: number; y: number; originX: number; originY: number } | null>(null);
   const byId = useMemo(() => new Map(map.nodes.map((n) => [n.id, n])), [map]);
   const selected = selectedId ? byId.get(selectedId) ?? null : null;
 
@@ -70,7 +67,6 @@ export function PatientMapView({ map }: { map: PatientMap }) {
     const b = byId.get(e.to);
     return !!a && !!b && !hidden.has(a.kind) && !hidden.has(b.kind);
   };
-  const zoom = (factor: number) => setView((v) => ({ ...v, scale: Math.min(MAX_SCALE, Math.max(MIN_SCALE, v.scale * factor)) }));
   const toggle = (kind: MapNodeKind) => setHidden((h) => { const next = new Set(h); if (next.has(kind)) next.delete(kind); else next.add(kind); return next; });
 
   return (
@@ -86,8 +82,8 @@ export function PatientMapView({ map }: { map: PatientMap }) {
           <span className="chip"><span className="h-2.5 w-2.5 rounded-full border-2 border-rose-500" />Abnormal result</span>
           <span className="chip"><span className="h-0 w-4 border-t-2 border-dashed border-amber-500" />Cites a later visit</span>
           <div className="ml-auto flex items-center gap-1">
-            <button type="button" className="btn-icon" onClick={() => zoom(1 / ZOOM_STEP)} aria-label="Zoom out"><ZoomOut className="h-4 w-4" /></button>
-            <button type="button" className="btn-icon" onClick={() => zoom(ZOOM_STEP)} aria-label="Zoom in"><ZoomIn className="h-4 w-4" /></button>
+            <button type="button" className="btn-icon" onClick={zoomOut} aria-label="Zoom out"><ZoomOut className="h-4 w-4" /></button>
+            <button type="button" className="btn-icon" onClick={zoomIn} aria-label="Zoom in"><ZoomIn className="h-4 w-4" /></button>
             <button type="button" className="btn-icon" onClick={() => setView({ x: 0, y: 0, scale: fitScale })} aria-label="Fit the whole map" title="Fit the whole map"><Maximize2 className="h-4 w-4" /></button>
           </div>
         </div>
@@ -96,17 +92,7 @@ export function PatientMapView({ map }: { map: PatientMap }) {
           aria-label="Map of the patient's records and the chats that cite them"
           className="block h-[620px] w-full cursor-grab touch-none select-none bg-surface-2/40 active:cursor-grabbing"
           viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-          onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY, originX: view.x, originY: view.y }; }}
-          onPointerMove={(e) => {
-            if (!drag.current) return;
-            const unitsPerPixel = VIEW_WIDTH / e.currentTarget.getBoundingClientRect().width;
-            const dx = (e.clientX - drag.current.x) * unitsPerPixel;
-            const dy = (e.clientY - drag.current.y) * unitsPerPixel;
-            setView((v) => ({ ...v, x: drag.current!.originX + dx, y: drag.current!.originY + dy }));
-          }}
-          onPointerUp={() => { drag.current = null; }}
-          onPointerLeave={() => { drag.current = null; }}
-          onWheel={(e) => zoom(e.deltaY < 0 ? ZOOM_STEP : 1 / ZOOM_STEP)}
+          {...handlers}
           onClick={(e) => { if (e.target === e.currentTarget) setSelectedId(null); }}
         >
           <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>

@@ -3,24 +3,28 @@
 @tailwind utilities;
 
 /*
- * Calm clinical theme. Colors are RGB triplets so Tailwind can apply opacity
- * (rgb(var(--x) / <alpha-value>)). Light is the default; .dark on <html> flips
- * every token at once.
+ * Warm clinical theme: ivory canvas, deep ink, a teal-to-indigo brand gradient and a
+ * coral highlight for moments worth noticing. Colors are RGB triplets so Tailwind
+ * can apply opacity (rgb(var(--x) / <alpha-value>)). Light is the default; .dark on
+ * <html> flips every token at once.
  */
 :root {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
 
-  --canvas: 246 248 250;
+  --canvas: 248 246 242;
   --surface: 255 255 255;
-  --surface-2: 240 243 246;
-  --border: 224 229 235;
-  --ink: 22 30 42;
-  --ink-muted: 88 99 114;
-  --ink-faint: 140 150 163;
+  --surface-2: 242 239 233;
+  --border: 230 225 216;
+  --ink: 24 31 46;
+  --ink-muted: 88 96 112;
+  --ink-faint: 138 144 156;
 
-  --accent: 13 148 136;
-  --accent-soft: 209 236 232;
+  --accent: 13 138 128;
+  --accent-soft: 208 236 231;
+  --brand-from: 13 148 136;
+  --brand-to: 67 97 238;
+  --highlight: 240 112 80;
 
   --user: 37 99 235;
   --ai: 13 148 136;
@@ -33,16 +37,19 @@
 }
 
 .dark {
-  --canvas: 14 17 22;
-  --surface: 21 26 33;
-  --surface-2: 29 36 45;
-  --border: 44 52 63;
-  --ink: 224 230 240;
-  --ink-muted: 150 164 184;
-  --ink-faint: 104 118 140;
+  --canvas: 11 15 23;
+  --surface: 18 24 35;
+  --surface-2: 27 35 49;
+  --border: 41 51 68;
+  --ink: 228 233 243;
+  --ink-muted: 152 165 187;
+  --ink-faint: 106 119 142;
 
-  --accent: 45 212 191;
-  --accent-soft: 17 68 64;
+  --accent: 52 211 190;
+  --accent-soft: 16 66 66;
+  --brand-from: 20 170 154;
+  --brand-to: 79 108 245;
+  --highlight: 255 138 101;
 
   --user: 96 165 250;
   --ai: 45 212 191;
@@ -90,6 +97,31 @@ body {
   .card {
     @apply rounded-xl border border-border bg-surface shadow-card;
   }
+  .card-lift {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lift;
+  }
+
+  .bg-brand {
+    background-image: linear-gradient(135deg, rgb(var(--brand-from)), rgb(var(--brand-to)));
+  }
+
+  /* The home and sign-in hero: brand gradient with two soft lights so it reads as depth, not flat color. */
+  .hero {
+    @apply relative overflow-hidden rounded-2xl text-white;
+    background-image:
+      radial-gradient(60rem 24rem at 100% -20%, rgb(255 255 255 / 0.22), transparent 60%),
+      radial-gradient(30rem 20rem at -10% 120%, rgb(var(--highlight) / 0.35), transparent 60%),
+      linear-gradient(135deg, rgb(var(--brand-from)), rgb(var(--brand-to)));
+  }
+
+  .tile {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl;
+  }
+  .tile-accent { @apply bg-accent/12 text-accent; }
+  .tile-user { @apply bg-user/12 text-user; }
+  .tile-reason { @apply bg-reason/12 text-reason; }
+  .tile-tool { @apply bg-tool/15 text-tool; }
+  .tile-ok { @apply bg-ok/12 text-ok; }
 
   .chip {
     @apply inline-flex items-center gap-1 rounded-full border border-border bg-surface-2
@@ -101,7 +133,7 @@ body {
            font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-accent text-white hover:opacity-90;
+    @apply btn bg-brand text-white shadow-card hover:-translate-y-px hover:shadow-lift active:translate-y-0;
   }
   .btn-ghost {
     @apply btn border border-border bg-surface text-ink hover:bg-surface-2;
@@ -164,6 +196,20 @@ body {
 }
 
 html { scroll-behavior: smooth; }
+
+/* Content settles in on arrival; each child can stagger with --rise-delay. */
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--rise-delay, 0s);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  html { scroll-behavior: auto; }
+}
 
 /* Landing on /encounters/3#lab-1 highlights the exact record. */
 :target {

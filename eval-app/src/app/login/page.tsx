@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth/auth-form";
 
-export const metadata = { title: "Sign in · MedAgent Review" };
+export const metadata = { title: "Sign in · MedAgent Validate" };
 
 export default function LoginPage() {
   return (

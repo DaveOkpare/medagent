@@ -1,8 +1,18 @@
 /**
- * Who rates what: a rater's queue, the admin overview, and manual and
- * automatic assignment. Every conversation needs exactly two independent raters.
+ * Who rates what: a rater's queue, the admin overview, and manual,
+ * automatic and self-service assignment. Every conversation needs two
+ * independent doctors; admins are outside that count and may review any chat.
  */
-import { planAutoAssignments, REQUIRED_RATERS_PER_SESSION } from "./assignment.ts";
+import {
+  EVAL_COHORT,
+  isTrainingOpen,
+  MAX_OPEN_ASSIGNMENTS,
+  pickNextSession,
+  planAutoAssignments,
+  REQUIRED_RATERS_PER_SESSION,
+  TRAIN_COHORT,
+  type CohortSession,
+} from "./assignment.ts";
 import { listConversationSummaries } from "./corpus.ts";
 import { ReviewError } from "./review-error.ts";
 import { isEngineerOnly } from "./turn-criteria.ts";
@@ -40,9 +50,12 @@ export interface AdminSessionRow {
   sessionKey: string;
   patientId: string;
   patientName: string;
+  cohort: string;
   turnCount: number;
   isFixture: boolean;
   assignees: AssigneeSummary[];
+  /** Doctors on this chat, admins excluded; two is full. */
+  doctorCount: number;
   isDoubleRated: boolean;
 }
 
@@ -75,6 +88,29 @@ async function snapshot(gateway: Gateway): Promise<Snapshot> {
     gateway.select("profiles", {}, { orderBy: [["rater_id", "asc"]] }),
   ]);
   return { assignments, ratings, submissions, profiles };
+}
+
+function adminIdsOf(profiles: ProfileRow[]): Set<string> {
+  return new Set(profiles.filter((profile) => profile.role === "admin").map((profile) => profile.id));
+}
+
+/** Every conversation with its cohort and its doctors (admins are not counted: they review on top of the two). */
+async function cohortSessions(gateway: Gateway): Promise<CohortSession[]> {
+  const [data, summaries, patients] = await Promise.all([
+    snapshot(gateway),
+    listConversationSummaries(gateway),
+    gateway.select("patients", {}, { columns: ["patient_id", "cohort"] }),
+  ]);
+  const adminIds = adminIdsOf(data.profiles);
+  const cohortOf = new Map(patients.map((patient) => [patient.patient_id, patient.cohort]));
+  const doctorsOn = (rows: { session_key: string; user_id: string }[], key: string): string[] =>
+    rows.filter((row) => row.session_key === key && !adminIds.has(row.user_id)).map((row) => row.user_id);
+  return summaries.map((summary) => ({
+    sessionId: summary.session_key,
+    cohort: cohortOf.get(summary.patient_id) ?? TRAIN_COHORT,
+    assigned: doctorsOn(data.assignments, summary.session_key),
+    submitted: doctorsOn(data.submissions, summary.session_key),
+  }));
 }
 
 function assigneesOf(data: Snapshot, sessionKey: string): AssigneeSummary[] {
@@ -144,18 +180,23 @@ export async function listAdminSessions(gateway: Gateway): Promise<AdminSessionR
   const [data, summaries, patients] = await Promise.all([
     snapshot(gateway),
     listConversationSummaries(gateway),
-    gateway.select("patients", {}, { columns: ["patient_id", "name"] }),
+    gateway.select("patients", {}, { columns: ["patient_id", "name", "cohort"] }),
   ]);
+  const adminIds = adminIdsOf(data.profiles);
   return summaries.map((summary: ConversationSummaryRow) => {
     const assignees = assigneesOf(data, summary.session_key);
+    const doctors = assignees.filter((a) => !adminIds.has(a.userId));
+    const patient = patients.find((p) => p.patient_id === summary.patient_id);
     return {
       sessionKey: summary.session_key,
       patientId: summary.patient_id,
-      patientName: patients.find((p) => p.patient_id === summary.patient_id)?.name ?? summary.patient_id,
+      patientName: patient?.name ?? summary.patient_id,
+      cohort: patient?.cohort ?? TRAIN_COHORT,
       turnCount: summary.turn_count,
       isFixture: summary.is_fixture,
       assignees,
-      isDoubleRated: assignees.length === REQUIRED_RATERS_PER_SESSION && assignees.every((a) => a.status === "submitted"),
+      doctorCount: doctors.length,
+      isDoubleRated: doctors.length === REQUIRED_RATERS_PER_SESSION && doctors.every((a) => a.status === "submitted"),
     };
   });
 }
@@ -178,7 +219,8 @@ export async function assignRater(gateway: Gateway, sessionKey: string, userId: 
   if ((await gateway.count("assignments", { session_key: sessionKey, user_id: userId })) > 0) {
     throw new ReviewError(409, "That rater is already assigned to this conversation.");
   }
-  if ((await gateway.count("assignments", { session_key: sessionKey })) >= REQUIRED_RATERS_PER_SESSION) {
+  const doctors = (await cohortSessions(gateway)).find((session) => session.sessionId === sessionKey)?.assigned ?? [];
+  if (doctors.length >= REQUIRED_RATERS_PER_SESSION) {
     throw new ReviewError(409, `This conversation already has ${REQUIRED_RATERS_PER_SESSION} raters.`);
   }
   await gateway.insert("assignments", {
@@ -202,19 +244,83 @@ export interface AutoAssignResult {
   shortfalls: { sessionId: string; missing: number }[];
 }
 
-/** Fills every conversation up to two raters, balancing load across non-admin accounts. */
+/** Gives every evaluation conversation a first doctor, then a second, balancing load across non-admin accounts. */
 export async function autoAssign(gateway: Gateway, adminId: string): Promise<AutoAssignResult> {
-  const [data, summaries] = await Promise.all([snapshot(gateway), listConversationSummaries(gateway)]);
+  const [data, sessions] = await Promise.all([snapshot(gateway), cohortSessions(gateway)]);
   const pool = data.profiles.filter((p) => p.role !== "admin").map((p) => p.id);
-  const sessions = summaries.map((s) => ({
-    sessionId: s.session_key,
-    assigned: data.assignments.filter((a) => a.session_key === s.session_key).map((a) => a.user_id),
-  }));
-  const plan = planAutoAssignments(sessions, pool);
+  const plan = planAutoAssignments(sessions.filter((session) => session.cohort === EVAL_COHORT), pool);
   const now = new Date().toISOString();
   await gateway.insert(
     "assignments",
     plan.assignments.map(({ sessionId, raterId }) => ({ session_key: sessionId, user_id: raterId, assigned_by: adminId, assigned_at: now })),
   );
   return { created: plan.assignments.length, shortfalls: plan.shortfalls };
+}
+
+export interface ClaimOptions {
+  /** Doctors may take evaluation chats now. */
+  evalAvailable: boolean;
+  /** Every evaluation chat has been scored twice, so training chats are offered. */
+  trainingOpen: boolean;
+  trainingAvailable: boolean;
+  evalTotal: number;
+  evalScoredTwice: number;
+  /** The doctor already holds the most unfinished chats allowed. */
+  atLimit: boolean;
+}
+
+async function openAssignmentCount(gateway: Gateway, doctor: Doctor): Promise<number> {
+  const [assigned, submitted] = await Promise.all([
+    gateway.count("assignments", { user_id: doctor.id }),
+    gateway.count("submissions", { user_id: doctor.id }),
+  ]);
+  return assigned - submitted;
+}
+
+/** What a doctor may ask for next, and how close the evaluation set is to opening the training set. */
+export async function claimOptionsFor(gateway: Gateway, doctor: Doctor): Promise<ClaimOptions> {
+  const [sessions, open] = await Promise.all([cohortSessions(gateway), openAssignmentCount(gateway, doctor)]);
+  const evalSessions = sessions.filter((session) => session.cohort === EVAL_COHORT);
+  const trainingOpen = isTrainingOpen(sessions);
+  const trainSessions = sessions.filter((session) => session.cohort === TRAIN_COHORT);
+  return {
+    evalAvailable: pickNextSession(evalSessions, doctor.id) !== null,
+    trainingOpen,
+    trainingAvailable: trainingOpen && pickNextSession(trainSessions, doctor.id) !== null,
+    evalTotal: evalSessions.length,
+    evalScoredTwice: evalSessions.filter((session) => session.submitted.length >= REQUIRED_RATERS_PER_SESSION).length,
+    atLimit: open >= MAX_OPEN_ASSIGNMENTS,
+  };
+}
+
+async function claimFrom(gateway: Gateway, doctor: Doctor, cohort: string): Promise<string> {
+  if (doctor.isAdmin) throw new ReviewError(403, "Admins open any chat from the Chats page.");
+  if ((await openAssignmentCount(gateway, doctor)) >= MAX_OPEN_ASSIGNMENTS) {
+    throw new ReviewError(409, `Finish and submit one of your ${MAX_OPEN_ASSIGNMENTS} open chats first.`);
+  }
+  const sessions = await cohortSessions(gateway);
+  if (cohort === TRAIN_COHORT && !isTrainingOpen(sessions)) {
+    throw new ReviewError(403, "Training chats open once every evaluation chat has been scored by two doctors.");
+  }
+  const sessionKey = pickNextSession(sessions.filter((session) => session.cohort === cohort), doctor.id);
+  if (sessionKey === null) throw new ReviewError(409, "No chat is left for you in this set.");
+  await gateway.insert("assignments", { session_key: sessionKey, user_id: doctor.id, assigned_by: doctor.id, assigned_at: new Date().toISOString() });
+  return sessionKey;
+}
+
+/** Self-service: gives the doctor the next evaluation chat, unseen ones first. */
+export async function claimNextEvalChat(gateway: Gateway, doctor: Doctor): Promise<string> {
+  return claimFrom(gateway, doctor, EVAL_COHORT);
+}
+
+/** Self-service: the next training chat, offered only after evaluation has been scored twice over. */
+export async function claimNextTrainChat(gateway: Gateway, doctor: Doctor): Promise<string> {
+  return claimFrom(gateway, doctor, TRAIN_COHORT);
+}
+
+/** Lets an admin mark any chat, outside the two-doctor count. Repeating it changes nothing. */
+export async function claimChatAsAdmin(gateway: Gateway, admin: Doctor, sessionKey: string): Promise<void> {
+  if ((await gateway.count("conversations", { session_key: sessionKey })) === 0) throw new ReviewError(404, "Conversation not found.");
+  if ((await gateway.count("assignments", { session_key: sessionKey, user_id: admin.id })) > 0) return;
+  await gateway.insert("assignments", { session_key: sessionKey, user_id: admin.id, assigned_by: admin.id, assigned_at: new Date().toISOString() });
 }

@@ -10,6 +10,8 @@ export interface ChatViewer {
   canEdit: boolean;
   /** Assigned to this conversation: may mark criteria and submit. */
   canRate: boolean;
+  /** An admin who has not yet taken this chat: may start marking it. */
+  canClaim: boolean;
 }
 
 export interface ChatWorkspaceProps {

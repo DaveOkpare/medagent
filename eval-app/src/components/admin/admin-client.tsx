@@ -61,6 +61,7 @@ export function AdminClient({ sessions, raters }: { sessions: AdminSessionRow[];
                 <Link href={`/chats/${session.sessionKey}`} className="font-medium text-ink hover:underline">{session.patientName}</Link>
                 <span className="ml-2 text-ink-faint">{session.sessionKey.split("_")[1]}</span>
                 {session.isFixture && <span className="ml-2"><Pill tone="warn">Sample</Pill></span>}
+                <span className="ml-2"><Pill tone={session.cohort === "eval" ? "accent" : "neutral"}>{session.cohort === "eval" ? "Eval" : "Train"}</Pill></span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {session.assignees.map((a) => (
@@ -71,7 +72,7 @@ export function AdminClient({ sessions, raters }: { sessions: AdminSessionRow[];
                     )}
                   </span>
                 ))}
-                {session.assignees.length < 2 && (
+                {session.doctorCount < 2 && (
                   <label className="inline-flex items-center gap-1 text-xs text-ink-muted">
                     <UserPlus className="h-3.5 w-3.5" />
                     <select

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import { AlertTriangle, BookOpen, Check, ClipboardList, FileText, Gavel, Lock, Loader2, Send, UserRound } from "lucide-react";
+import { ClaimButton } from "@/components/claim-button";
 import { CriteriaPanel, type CustomForm } from "./criteria-panel";
 import { ContextPanel, JudgePanel, RubricsPanel, ScenarioPanel } from "./side-panels";
 import { SegmentDivider, TurnBubble } from "./transcript";
@@ -247,6 +248,7 @@ export function ChatWorkspace(props: ChatWorkspaceProps) {
             <span title="Your marks so far, scored with the corpus rule">Assistant <b className="text-ink">{formatScore(sideScores.assistant.score)}</b></span>
             <span>Patient <b className="text-ink">{formatScore(sideScores.patient.score)}</b></span>
           </div>
+          {viewer.canClaim && <ClaimButton url={`/api/chats/${sessionKey}/claim`} label="Review this chat" className="btn-primary h-9" />}
           {viewer.canRate && !submitted && (
             confirmSubmit ? (
               <span className="flex items-center gap-2">
