@@ -36,7 +36,7 @@ export default async function ChatPage({ params, searchParams }: { params: Promi
       briefEdits={view.briefEdits}
       criterionEdits={view.criterionEdits}
       review={review}
-      viewer={{ id: doctor.id, isAdmin: doctor.isAdmin, isEngineer: doctor.isEngineer, canEdit: review.assigned || doctor.isAdmin, canRate: review.assigned, canClaim: doctor.isAdmin && !review.assigned }}
+      viewer={{ id: doctor.id, raterId: doctor.raterId, isAdmin: doctor.isAdmin, isEngineer: doctor.isEngineer, canEdit: review.assigned || doctor.isAdmin, canRate: review.assigned, canClaim: doctor.isAdmin && !review.assigned, toolChecksOptional: doctor.role !== "engineer" }}
       encounters={encounters}
       knownSessionKeys={siblings.map((s) => s.session_key)}
       initialTurn={Number.isNaN(parsedTurn) ? 0 : parsedTurn}

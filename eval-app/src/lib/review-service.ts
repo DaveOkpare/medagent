@@ -16,7 +16,8 @@ import { getConversation, type ConversationView } from "./corpus.ts";
 import { ReviewError } from "./review-error.ts";
 import { selectOne, type Gateway } from "./store/gateway.ts";
 import type { CustomCriterionRow, TurnRatingRow } from "./store/rows.ts";
-import { criteriaForTurn, fromCustom, indexCriteria, sideOfTurn, visibleCriteria } from "./turn-criteria.ts";
+import { ORIGIN_ADDED } from "./provenance.ts";
+import { criteriaForTurn, fromCustom, indexCriteria, isOptionalFor, sideOfTurn, visibleCriteria } from "./turn-criteria.ts";
 import type { Doctor, TurnCriterion, Verdict } from "./types.ts";
 
 export const MAX_COMMENT_LENGTH = 1000;
@@ -105,11 +106,10 @@ export async function getReviewState(gateway: Gateway, doctor: Doctor, key: stri
   const criteria = groupCriteria(view, customByTurn, doctor);
   const ratings: Record<string, MyRating> = {};
   for (const row of mine) ratings[ratingKey(row.turn_index, row.criterion_id)] = { verdict: row.verdict, comment: row.comment };
-  const total = Object.values(criteria).reduce((sum, list) => sum + list.length, 0);
-  const rated = Object.entries(criteria).reduce(
-    (sum, [turn, list]) => sum + list.filter((c) => ratings[ratingKey(Number(turn), c.id)]).length,
-    0,
-  );
+  // The engineering checks are optional for a doctor who switched them on, so submitting never waits on them.
+  const required = Object.entries(criteria).map(([turn, list]) => ({ turn: Number(turn), list: list.filter((c) => !isOptionalFor(doctor.role, c.category)) }));
+  const total = required.reduce((sum, { list }) => sum + list.length, 0);
+  const rated = required.reduce((sum, { turn, list }) => sum + list.filter((c) => ratings[ratingKey(turn, c.id)]).length, 0);
   return {
     assigned: assigned > 0,
     submittedAt: submitted.includes(doctor.id)
@@ -224,6 +224,7 @@ export async function addCustomCriterion(
     title: titleFromText(parsed.value.text),
     match_criteria: parsed.value.text,
     weight: parsed.value.weight,
+    origin: ORIGIN_ADDED,
     user_id: doctor.id,
     rater_id: doctor.raterId,
     created_at: now,

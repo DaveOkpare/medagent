@@ -19,7 +19,7 @@ export interface Doctor {
   isAdmin: boolean;
   /** Sees engineer-only content: `tool_use` criteria and tool-call arguments. */
   isEngineer: boolean;
-  /** An admin's own switch for the engineer view; engineers always have it on. */
+  /** The viewer's own switch for the engineering checks; engineers always have them on. */
   engineerView: boolean;
 }
 
@@ -31,7 +31,10 @@ export const ENGINEER_CATEGORY = "tool_use";
 
 // --- conversation record (the contract) -------------------------------------
 
-export type CriterionOrigin = "segment" | "general" | "theme" | "clinician";
+/** `code` criteria are about the tool calls and are decided by a program, never by the judge model. */
+export type CriterionOrigin = "segment" | "general" | "theme" | "clinician" | "code";
+/** Who ruled on a criterion: the judge model, or a program reading the tool calls ("auto-verified"). */
+export type VerdictSource = "judge" | "code";
 
 export interface Criterion {
   id: string;
@@ -43,6 +46,8 @@ export interface Criterion {
   when?: string;
   source?: string | null;
   origin?: CriterionOrigin;
+  /** The machine-readable rule of a code criterion, e.g. `{ type, tool, args }`. */
+  check?: Record<string, unknown> | null;
 }
 
 export interface RecordVerdict {
@@ -50,6 +55,8 @@ export interface RecordVerdict {
   met: boolean;
   weight: number;
   reason: string;
+  /** Absent in older records, which only the judge ruled on. */
+  source?: VerdictSource;
 }
 
 export interface ToolDocument {
@@ -94,6 +101,18 @@ export interface Turn {
   attempts?: Attempt[];
   /** Index into `attempts` of the draft that stands; the last one when absent. */
   kept_attempt?: number;
+  /** Present on a message a doctor added; the corpus messages have none. */
+  added?: AddedMark;
+}
+
+/** Who wrote an added message, when and why. */
+export interface AddedMark {
+  id: string;
+  authorRaterId: string;
+  at: string;
+  updatedAt: string;
+  reason: string;
+  origin: string;
 }
 
 export interface Photo {
@@ -283,6 +302,8 @@ export interface TurnCriterion {
   origin: CriterionOrigin;
   source: string | null;
   /** What the LLM judge decided; null for a criterion the doctor added. */
-  judge: { met: boolean; reason: string } | null;
+  judge: { met: boolean; reason: string; source: VerdictSource } | null;
+  /** The rule behind an auto-verified criterion. */
+  check: Record<string, unknown> | null;
   custom: null | { mine: boolean; authorRaterId: string | null; editable: boolean; lockedReason: string | null };
 }

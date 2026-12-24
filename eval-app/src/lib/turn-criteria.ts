@@ -2,7 +2,8 @@
  * Which criteria a doctor sees on a message, and how they look: the judge's
  * verdicts for that turn (`rubric_verdicts`), joined to the segment's rubric
  * for the wording, plus any criteria doctors added to that message. Engineer-only
- * criteria (`tool_use`) and tool-call arguments are removed for everyone else.
+ * criteria (`tool_use`) and tool-call arguments are removed unless the viewer has
+ * the engineer view on (an engineer always does; anyone else can switch it on).
  */
 import { ENGINEER_CATEGORY } from "./types.ts";
 import type {
@@ -11,6 +12,7 @@ import type {
   Criterion,
   CriterionOrigin,
   RecordVerdict,
+  Role,
   Side,
   ToolCall,
   Turn,
@@ -29,6 +31,14 @@ export function keptAttemptIndex(turn: Pick<Turn, "attempts" | "kept_attempt">):
 
 export function isEngineerOnly(category: string): boolean {
   return category === ENGINEER_CATEGORY;
+}
+
+/**
+ * Whether marking a criterion is optional for this role. A doctor who switches the engineer view on may mark
+ * the engineering checks, but submitting a review never waits on them; for an engineer they are the job.
+ */
+export function isOptionalFor(role: Role, category: string): boolean {
+  return isEngineerOnly(category) && role !== "engineer";
 }
 
 export interface IndexedCriterion {
@@ -66,7 +76,8 @@ export function fromVerdict(verdict: RecordVerdict, indexed: IndexedCriterion | 
     side: indexed?.side ?? side,
     origin: criterion ? originOf(criterion) : "segment",
     source: criterion?.source ?? null,
-    judge: { met: verdict.met, reason: verdict.reason },
+    judge: { met: verdict.met, reason: verdict.reason, source: verdict.source ?? "judge" },
+    check: criterion?.check ?? null,
     custom: null,
   };
 }
@@ -88,6 +99,7 @@ export function fromCustom(row: CustomCriterionRow, viewer: CustomViewer, locked
     origin: "clinician",
     source: null,
     judge: null,
+    check: null,
     custom: {
       mine,
       authorRaterId: viewer.isAdmin || mine ? row.rater_id : null,

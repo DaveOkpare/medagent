@@ -4,6 +4,8 @@
  * side derived from those same rows. Raters appear only as their anonymised
  * rater id -- never an email or a name.
  */
+import { isAddedTurnIndex } from "./added-turns.ts";
+import { ORIGIN_ADDED } from "./provenance.ts";
 import { scoreVerdicts } from "./scoring.ts";
 import type { Side, Verdict } from "./types.ts";
 
@@ -20,6 +22,8 @@ export interface RatingExportRow {
   verdict: Verdict;
   comment: string;
   submitted_at: string;
+  /** `clinician_added` for a message a doctor wrote into the conversation; `corpus` for the generated ones. */
+  turn_origin: "corpus" | typeof ORIGIN_ADDED;
   /** "clinician" for a criterion a rater added during review. */
   source: ExportCriterionSource;
   /** Anonymised rater id of the author of a clinician criterion; empty otherwise. */
@@ -28,7 +32,7 @@ export interface RatingExportRow {
   criterion_text: string;
 }
 
-export type StoredRatingRow = Omit<RatingExportRow, "source" | "author_rater_id" | "criterion_text">;
+export type StoredRatingRow = Omit<RatingExportRow, "source" | "author_rater_id" | "criterion_text" | "turn_origin">;
 
 export interface ClinicianCriterionInfo {
   authorRaterId: string;
@@ -50,6 +54,7 @@ export const RATING_COLUMNS: (keyof RatingExportRow)[] = [
   "session_key",
   "patient_id",
   "turn_index",
+  "turn_origin",
   "rater_id",
   "side",
   "criterion_id",
@@ -79,10 +84,11 @@ export function flagCriterionSources(
   clinicianCriteria: Map<string, ClinicianCriterionInfo>,
 ): RatingExportRow[] {
   return rows.map((row) => {
+    const turn_origin = isAddedTurnIndex(row.turn_index) ? ORIGIN_ADDED : "corpus";
     const added = clinicianCriteria.get(row.criterion_id);
     return added === undefined
-      ? { ...row, source: "corpus", author_rater_id: "", criterion_text: "" }
-      : { ...row, source: "clinician", author_rater_id: added.authorRaterId, criterion_text: added.text };
+      ? { ...row, turn_origin, source: "corpus", author_rater_id: "", criterion_text: "" }
+      : { ...row, turn_origin, source: "clinician", author_rater_id: added.authorRaterId, criterion_text: added.text };
   });
 }
 

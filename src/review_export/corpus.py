@@ -12,17 +12,21 @@ from data.corpus_files import DATA_DIR, read
 from review_export.bundle import PatientSource
 
 RUBRICS_FILENAME = "segment_rubrics_deepseek-v4-flash-0731_sample_think-none_rounds.json"
+EVAL_RUBRICS_FILENAME = "segment_rubrics_eval_deepseek-v4-flash-0731_sample_think-none_rounds.json"
+EVAL_PILOT_FILENAME = "eval_pilot_40_sessions.json"
 MEDIA_FINDINGS_FILENAME = "media_findings.json"
 
 
 class Cohort(Enum):
     """A cohort of the corpus, and the files that hold it."""
 
-    MAIN = ("main", "patients.json", "emr.json", "session_seeds.json", "brief_rewrites.json")
-    EVAL = ("eval", "patient_eval.json", "emr_eval.json", "session_seeds_eval.json", "brief_rewrites_eval.json")
+    MAIN = ("main", "patients.json", "emr.json", "session_seeds.json", "brief_rewrites.json", RUBRICS_FILENAME)
+    EVAL = ("eval", "patient_eval.json", "emr_eval.json", "session_seeds_eval.json", "brief_rewrites_eval.json",
+            EVAL_RUBRICS_FILENAME)
 
-    def __init__(self, label: str, patients: str, emr: str, seeds: str, briefs: str) -> None:
+    def __init__(self, label: str, patients: str, emr: str, seeds: str, briefs: str, rubrics: str) -> None:
         self.label = label
+        self.rubrics_file = rubrics
         self.patients_file = patients
         self.emr_file = emr
         self.seeds_file = seeds
@@ -112,6 +116,19 @@ def read_rubrics(data_dir: Path = DATA_DIR) -> dict[str, dict]:
     return read(data_dir / RUBRICS_FILENAME)
 
 
+def eval_pilot_patient_ids(data_dir: Path = DATA_DIR) -> list[str]:
+    """The evaluation patients the pilot sessions belong to, in rank order, each once.
+
+    Args:
+        data_dir: The corpus directory.
+
+    Returns:
+        Record numbers, e.g. `EV000064`.
+    """
+    sessions = read(data_dir / EVAL_PILOT_FILENAME)
+    return list(dict.fromkeys(session["mrn_no"] for session in sessions))
+
+
 def load_corpus(data_dir: Path, cohort: Cohort) -> Corpus:
     """Read one cohort's files.
 
@@ -131,5 +148,5 @@ def load_corpus(data_dir: Path, cohort: Cohort) -> Corpus:
         seeds=read(data_dir / cohort.seeds_file),
         media_findings=read(data_dir / MEDIA_FINDINGS_FILENAME),
         brief_rewrites=read(briefs_path) if briefs_path.exists() else {},
-        rubrics=read_rubrics(data_dir),
+        rubrics=read(data_dir / cohort.rubrics_file),
     )

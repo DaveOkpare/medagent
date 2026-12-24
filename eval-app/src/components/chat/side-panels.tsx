@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import clsx from "clsx";
-import { Camera, ExternalLink, FlaskConical, Pill as PillIcon, ScanLine, Search } from "lucide-react";
+import { Camera, ExternalLink, FileText, FlaskConical, History, Pill as PillIcon, ScanLine, Search, UserRound } from "lucide-react";
 import { EditableValue, EditedBadge } from "@/components/emr/editable-value";
 import { Pill } from "@/components/ui";
+import { turnLabel } from "@/lib/added-turns";
 import { parseBrief } from "@/lib/brief-parse";
-import { encounterPath, itemAnchor } from "@/lib/documents";
+import { encounterPath, itemAnchor, resolveDocument } from "@/lib/documents";
 import type { FieldEdit } from "@/lib/edit-overlay";
 import { agoLabel, categoryLabel, formatOutcome } from "@/lib/format";
-import type { Attempt, Criterion, Encounter, PatientBiodata, RecordSegment, Turn } from "@/lib/types";
+import type { Attempt, Criterion, Encounter, PatientBiodata, RecordSegment, ToolDocument, Turn } from "@/lib/types";
 import { keptAttemptIndex } from "@/lib/turn-criteria";
 
 const SECTION_HELP: Record<string, string> = {
@@ -126,7 +127,9 @@ export function RubricsPanel({ segment, turns, showTools, onJump }: { segment: R
   );
 }
 
-function EncounterCard({ encounter, patientId, linked }: { encounter: Encounter; patientId: string; linked: boolean }) {
+function EncounterCard({ encounter, patientId, linked, opened }: { encounter: Encounter; patientId: string; linked: boolean; opened: ReadonlySet<string> }) {
+  const wasOpened = (kind: string, position: number) => opened.has(`${kind}|${encounter.event_index}:${position}`);
+  const openedMark = <span className="rounded bg-accent/12 px-1 text-[10px] font-semibold uppercase tracking-wide text-accent">opened</span>;
   const labs = encounter.lab_results ?? [];
   const note = encounter.note?.note;
   const text = typeof note === "string" ? note : (note?.assessment ?? Object.values(note ?? {})[0] ?? "");
@@ -144,25 +147,73 @@ function EncounterCard({ encounter, patientId, linked }: { encounter: Encounter;
         {labs.map((panel, i) => (
           <li key={i}>
             <Link href={`${encounterPath(patientId, encounter.event_index)}#${itemAnchor("lab", i)}`} className="inline-flex items-center gap-1.5 text-ink-muted hover:text-accent">
-              <FlaskConical className="h-3 w-3" /> {panel.panel_name}
+              <FlaskConical className="h-3 w-3" /> {panel.panel_name} {wasOpened("lab", i) && openedMark}
               {panel.metrics.some((m) => m.is_abnormal) && <span className="text-warn">· {panel.metrics.filter((m) => m.is_abnormal).map((m) => `${m.name} ${m.observed_value}`).slice(0, 3).join(", ")}</span>}
             </Link>
           </li>
         ))}
         {(encounter.imaging_results ?? []).map((study, i) => (
-          <li key={`i${i}`}><Link href={`${encounterPath(patientId, encounter.event_index)}#${itemAnchor("imaging", i)}`} className="inline-flex items-center gap-1.5 text-ink-muted hover:text-accent"><ScanLine className="h-3 w-3" /> {study.modality} — {study.anatomical_site}</Link></li>
+          <li key={`i${i}`}><Link href={`${encounterPath(patientId, encounter.event_index)}#${itemAnchor("imaging", i)}`} className="inline-flex items-center gap-1.5 text-ink-muted hover:text-accent"><ScanLine className="h-3 w-3" /> {study.modality} — {study.anatomical_site} {wasOpened("imaging", i) && openedMark}</Link></li>
         ))}
         {(encounter.medications ?? []).map((drug, i) => (
-          <li key={`m${i}`}><Link href={`${encounterPath(patientId, encounter.event_index)}#${itemAnchor("medication", i)}`} className="inline-flex items-center gap-1.5 text-ink-muted hover:text-accent"><PillIcon className="h-3 w-3" /> {drug.drug_name} {drug.dosage} {drug.dosage_unit} {drug.frequency}</Link></li>
+          <li key={`m${i}`}><Link href={`${encounterPath(patientId, encounter.event_index)}#${itemAnchor("medication", i)}`} className="inline-flex items-center gap-1.5 text-ink-muted hover:text-accent"><PillIcon className="h-3 w-3" /> {drug.drug_name} {drug.dosage} {drug.dosage_unit} {drug.frequency} {wasOpened("medication", i) && openedMark}</Link></li>
         ))}
       </ul>
     </div>
   );
 }
 
-export function ContextPanel({ patient, patientId, segment, encounters }: { patient: PatientBiodata; patientId: string; segment: RecordSegment; encounters: Encounter[] }) {
+interface ContextPanelProps {
+  patient: PatientBiodata;
+  patientId: string;
+  segment: RecordSegment;
+  encounters: Encounter[];
+  turn: Turn;
+  turns: Turn[];
+  known: ReadonlySet<string>;
+}
+
+const DOCUMENT_ICON: Record<string, typeof FileText> = { encounter: History, lab: FlaskConical, imaging: ScanLine, medication: PillIcon, photo: Camera, profile: UserRound, session: History };
+const DOCUMENT_NAME: Record<string, string> = { encounter: "Visit", lab: "Lab", imaging: "Imaging", medication: "Prescription", photo: "Photo", profile: "Profile", session: "Past chat" };
+
+function uniqueDocuments(turns: Turn[]): ToolDocument[] {
+  const seen = new Set<string>();
+  const out: ToolDocument[] = [];
+  for (const doc of turns.flatMap((t) => (t.tool_calls ?? []).flatMap((call) => call.documents ?? []))) {
+    const key = `${doc.kind}|${doc.ref}`;
+    if (!seen.has(key)) out.push(doc);
+    seen.add(key);
+  }
+  return out;
+}
+
+function DocumentList({ docs, patientId, known, empty }: { docs: ToolDocument[]; patientId: string; known: ReadonlySet<string>; empty: string }) {
+  if (docs.length === 0) return <p className="rounded-lg border border-dashed border-border px-3 py-3 text-center text-xs text-ink-muted">{empty}</p>;
+  return (
+    <ul className="space-y-1">
+      {docs.map((doc) => {
+        const ref = resolveDocument(doc, { patientId, knownSessionKeys: known });
+        const Icon = DOCUMENT_ICON[doc.kind] ?? FileText;
+        const body = <><Icon className="h-3.5 w-3.5 shrink-0" /><span className="font-semibold">{DOCUMENT_NAME[doc.kind] ?? doc.kind}</span><span className="truncate">{doc.label}</span></>;
+        const cls = "flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs text-ink-muted";
+        return <li key={`${doc.kind}|${doc.ref}`}>{ref.href ? <Link href={ref.href} className={clsx(cls, "hover:border-accent hover:text-accent")}>{body}<ExternalLink className="ml-auto h-3 w-3 shrink-0" /></Link> : <span className={cls} title="Not available in this app">{body}</span>}</li>;
+      })}
+    </ul>
+  );
+}
+
+const PATIENT_PAGES = [
+  { path: "labs", label: "Labs", icon: FlaskConical },
+  { path: "imaging", label: "Imaging", icon: ScanLine },
+  { path: "prescriptions", label: "Prescriptions", icon: PillIcon },
+  { path: "chats", label: "Other chats", icon: History },
+] as const;
+
+export function ContextPanel({ patient, patientId, segment, encounters, turn, turns, known }: ContextPanelProps) {
   const linked = new Set(segment.linked_emr_event_indices ?? []);
   const ordered = [...encounters].sort((a, b) => Number(linked.has(b.event_index)) - Number(linked.has(a.event_index)) || a.event_index - b.event_index);
+  const segmentTurns = turns.filter((t) => t.segment_id === segment.segment_id);
+  const opened = new Set(uniqueDocuments(segmentTurns).map((doc) => `${doc.kind}|${doc.ref}`));
   return (
     <div className="space-y-4">
       <div>
@@ -171,13 +222,23 @@ export function ContextPanel({ patient, patientId, segment, encounters }: { pati
           <b>{patient.name}</b>, {patient.age} · {patient.sex === "F" ? "female" : "male"} · {patient.nationality}. {patient.occupation}.
         </p>
         <p className="mt-1 text-xs text-ink-muted">Conditions: {(patient.medical_conditions ?? []).join(", ") || "none recorded"} · Literacy: {String(patient.health_literacy ?? "").replace(/\s*\(.*\)/, "")} · {String(patient.consultation_type ?? "")}</p>
-        <Link href={`/patients/${patientId}`} className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">Open the full record <ExternalLink className="h-3 w-3" /></Link>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          <Link href={`/patients/${patientId}`} className="btn-ghost h-7 px-2 text-xs"><UserRound className="h-3 w-3" /> Full record</Link>
+          {PATIENT_PAGES.map(({ path, label, icon: Icon }) => (
+            <Link key={path} href={`/patients/${patientId}/${path}`} className="btn-ghost h-7 px-2 text-xs"><Icon className="h-3 w-3" /> {label}</Link>
+          ))}
+          <Link href={`/patients/${patientId}/map`} className="btn-ghost h-7 px-2 text-xs">Map</Link>
+        </div>
+      </div>
+      <div>
+        <h3 className="mb-1.5 text-sm font-semibold text-ink">Opened by the assistant in this message</h3>
+        <DocumentList docs={uniqueDocuments([turn])} patientId={patientId} known={known} empty="This message opened no record." />
       </div>
       <div>
         <h3 className="mb-2 text-sm font-semibold text-ink">Encounters this segment is about or opened</h3>
         {ordered.length === 0 && <p className="rounded-lg border border-dashed border-border px-3 py-4 text-center text-xs text-ink-muted">This segment cites no encounter; it is a conversation without records behind it.</p>}
         <div className="space-y-2.5">
-          {ordered.map((encounter) => <EncounterCard key={encounter.event_index} encounter={encounter} patientId={patientId} linked={linked.has(encounter.event_index)} />)}
+          {ordered.map((encounter) => <EncounterCard key={encounter.event_index} encounter={encounter} patientId={patientId} linked={linked.has(encounter.event_index)} opened={opened} />)}
         </div>
       </div>
     </div>
@@ -187,9 +248,17 @@ export function ContextPanel({ patient, patientId, segment, encounters }: { pati
 export function JudgePanel({ turn, models, isFixture }: { turn: Turn; models: Record<string, string>; isFixture: boolean }) {
   const attempts: Attempt[] = turn.attempts ?? [];
   const kept = keptAttemptIndex(turn);
+  if (turn.added) {
+    return (
+      <div className="space-y-2">
+        <h3 className="text-sm font-semibold text-ink">LLM judge · {turnLabel(turn)}</h3>
+        <p className="rounded-lg bg-surface-2 px-3 py-2 text-xs text-ink-muted">Written by {turn.added.authorRaterId}, so the judge never saw it. Add criteria to it from the Criteria tab if it should be marked.</p>
+      </div>
+    );
+  }
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-semibold text-ink">LLM judge · message {turn.index + 1}</h3>
+      <h3 className="text-sm font-semibold text-ink">LLM judge · {turnLabel(turn)}</h3>
       {isFixture && <p className="rounded-lg bg-warn/10 px-3 py-2 text-xs text-warn">Sample data: this conversation is a fixture built from a real brief and rubric until the pipeline writes real ones. Judge scores here are simulated.</p>}
       <dl className="kv">
         <dt>Score</dt><dd>{turn.score === null ? "No applicable positive criterion" : `${Math.round(turn.score * 100)}%`} {turn.accepted ? "· accepted" : "· not accepted"}</dd>

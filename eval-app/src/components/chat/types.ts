@@ -4,6 +4,8 @@ import type { Encounter, PatientBiodata, RecordSegment, Turn, TurnCriterion } fr
 
 export interface ChatViewer {
   id: string;
+  /** The anonymised id other raters see; it marks which added messages are the viewer's own. */
+  raterId: string;
   isAdmin: boolean;
   isEngineer: boolean;
   /** Assigned to this conversation (or an admin): may edit messages and criteria. */
@@ -12,6 +14,8 @@ export interface ChatViewer {
   canRate: boolean;
   /** An admin who has not yet taken this chat: may start marking it. */
   canClaim: boolean;
+  /** The engineering checks (`tool_use`) may be left unmarked: submitting does not wait on them. */
+  toolChecksOptional: boolean;
 }
 
 export interface ChatWorkspaceProps {

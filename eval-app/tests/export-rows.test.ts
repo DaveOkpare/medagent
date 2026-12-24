@@ -7,6 +7,7 @@ function row(partial: Partial<RatingExportRow> & Pick<RatingExportRow, "criterio
     session_key: "S-001",
     patient_id: "PT000001",
     turn_index: 0,
+    turn_origin: "corpus",
     rater_id: "R001",
     side: "assistant",
     comment: "",

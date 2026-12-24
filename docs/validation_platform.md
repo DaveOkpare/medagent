@@ -38,6 +38,8 @@ cd src
 PYTHONPYCACHEPREFIX=/tmp/pyc python -m review_export                    # pilot patients
 PYTHONPYCACHEPREFIX=/tmp/pyc python -m review_export --patients PT000004
 PYTHONPYCACHEPREFIX=/tmp/pyc python -m review_export --all              # whole cohort
+PYTHONPYCACHEPREFIX=/tmp/pyc python -m review_export --cohort eval       # the 40 evaluation pilot patients
+PYTHONPYCACHEPREFIX=/tmp/pyc python -m review_export --records-from RUN/records   # copy a pipeline run's chats
 ```
 
 Until the pipeline has produced real conversations, `records/` holds **sample** conversations
@@ -59,6 +61,26 @@ before, after) and the screens overlay the latest edit.
 | How to validate | `/how-to` | screenshots in `eval-app/public/howto/` |
 | Admin | Admin, Agreement, Contributors | two raters per chat, auto-assign, compare, agreement, CSV/JSON export, roles |
 
+## What doctors add, and how it is tagged
+
+Nothing a doctor writes replaces corpus material. It is stored beside it, tagged with an `origin`, with
+who wrote it (the anonymised rater id), when, and why.
+
+| Doctor action | Table | `origin` | Link to the original |
+|---|---|---|---|
+| Correct a message, brief, EMR value or a criterion's title, text or weight | `record_edits` | `clinician_edit` | `entity_type` + `entity_key`; keeps the value before and after |
+| Add a message (patient or assistant) after any message | `added_turns` | `clinician_added` | `after_turn_index` (where it sits); its index is 10000 + a sequence number |
+| Add a criterion to a message | `custom_criteria` | `clinician_added` | `turn_index` (the message it applies to) |
+
+Reworded criteria are a separate path from added ones: they are corrections linked to the original
+criterion (shown as "Reworded by R001, see the original"), refused once the other rater has marked the
+criterion, and not allowed on auto-verified (code) criteria or on `tool_use` criteria the viewer cannot see.
+An added message belongs to its author until another doctor rates it, adds a criterion to it or writes a
+message after it. After that it is fixed.
+
+`/api/export?format=contributions` (Admin page) lists all three kinds, one row each, with the origin
+column. The ratings export carries `turn_origin` (`corpus` or `clinician_added`) per row.
+
 ## Who gets which chat
 
 Two doctors review every chat. Doctors take chats themselves with **Take my next chat** on the home
@@ -74,10 +96,14 @@ page; the Admin page's auto-assign button fills the same queue in bulk.
   reviews never count towards the two doctors or the training unlock.
 
 The rules are pure functions in `eval-app/src/lib/assignment.ts`; the cohort comes from the patient
-bundle's `cohort` field (`python -m review_export --cohort eval --all` exports the evaluation set).
+bundle's `cohort` field (`python -m review_export --cohort eval` exports the evaluation pilot patients). Chats come from the
+pipeline: run it, then `--records-from <run>/records` copies the `EV*` records in unchanged. Verdicts the pipeline decided from the
+tool calls carry `source: "code"` and show as **Auto-verified** to engineers.
 
 Roles: `clinician`, `engineer`, `admin`. `tool_use` criteria and tool-call arguments/results are
-removed **on the server** for everyone but engineers (and admins who switch the engineer view on).
+removed **on the server** until the viewer has the engineering checks on. Engineers always do; a clinician or
+admin switches them on with the wrench in the top bar. For them marking those checks is optional: submitting a
+review never waits on them.
 
 ## Supabase (optional)
 
@@ -92,7 +118,7 @@ Set three variables and restart; the backend is chosen only by the environment:
 ### What you must do in Supabase
 
 1. **Create a project** (any region). Note the project URL and the two keys above.
-2. **Run the schema**: open SQL editor and run `supabase/migrations/0001_validation_platform.sql`
+2. **Run the schema**: open SQL editor and run `supabase/migrations/0001_validation_platform.sql`, then `0002_clinician_contributions.sql` (adds the `origin` tags and the `added_turns` table; run it before deploying a version that uses them)
    (or `supabase link` then `supabase db push`). It creates the tables, indexes, the
    `next_sequence` function and row level security.
 3. **Auth ▸ Providers ▸ Email**: enable email + password. For a closed team, turn **Confirm email
@@ -121,4 +147,4 @@ cookie. RLS exists so the anon key, which is public, can read little and write n
   reference checks (dangling or forward-in-time citations, visits without a planned event) but not the
   clinical coherence checks in `viz/semantic_checks.py` (doses, ages, sex, dates); run `viz/` for those.
 - Sample conversations are illustrative, not pipeline output.
-- Engineers and admins can see tool arguments; the engineer view is a role or an admin toggle.
+- Tool arguments and `tool_use` criteria are visible to engineers and to anyone who switches the engineering view on.

@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Fragment, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { Check, CircleSlash, MessageSquarePlus, MessageSquareText, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Check, CircleSlash, Loader2, MessageSquarePlus, MessageSquareText, Pencil, Plus, Trash2, Wrench, X } from "lucide-react";
 import { Pill } from "@/components/ui";
 import { categoryLabel } from "@/lib/format";
+import { isEngineerOnly } from "@/lib/turn-criteria";
 import type { MyRating } from "@/lib/review-service";
-import { MAX_CUSTOM_TEXT_LENGTH } from "@/lib/custom-criteria";
+import { postEdit } from "@/components/emr/editable-value";
+import { MAX_CUSTOM_TEXT_LENGTH, MAX_CUSTOM_WEIGHT, MIN_CUSTOM_WEIGHT } from "@/lib/custom-criteria";
+import type { FieldEdit } from "@/lib/edit-overlay";
 import type { Verdict, TurnCriterion } from "@/lib/types";
 
 const MARKS: { verdict: Verdict; label: string; key: string; icon: typeof Check; active: string }[] = [
@@ -14,6 +18,13 @@ const MARKS: { verdict: Verdict; label: string; key: string; icon: typeof Check;
   { verdict: "not_met", label: "Not met", key: "n", icon: X, active: "border-danger bg-danger/15 text-danger" },
   { verdict: "na", label: "N/A", key: "a", icon: CircleSlash, active: "border-ink-faint bg-surface-2 text-ink" },
 ];
+
+const CHECK_RULE_MAX = 160;
+
+function checkRule(check: Record<string, unknown>): string {
+  const text = JSON.stringify(check);
+  return text.length <= CHECK_RULE_MAX ? text : `${text.slice(0, CHECK_RULE_MAX - 1)}…`;
+}
 
 function judgeVerdict(criterion: TurnCriterion): Verdict | null {
   if (!criterion.judge) return null;
@@ -26,11 +37,17 @@ interface RowProps {
   active: boolean;
   rating: MyRating | undefined;
   canRate: boolean;
+  /** Marking this one may be left undone. */
+  optional: boolean;
   onActivate: () => void;
   onMark: (verdict: Verdict | null) => void;
   onComment: (comment: string) => void;
   onEditCustom: () => void;
   onDeleteCustom: () => void;
+  /** Opens the wording editor; null when this criterion cannot be reworded. */
+  onReword: (() => void) | null;
+  /** The doctors' corrections of this criterion's wording, by field. */
+  rewordings: Record<string, FieldEdit> | undefined;
   commentOpen: boolean;
   setCommentOpen: (open: boolean) => void;
 }
@@ -70,17 +87,23 @@ function CriterionRow(props: RowProps) {
               {criterion.weight}
             </Pill>
             <Pill tone={criterion.category === "tool_use" ? "tool" : "neutral"}>{categoryLabel(criterion.category)}</Pill>
+            {props.optional && <span className="text-[10px] font-medium uppercase tracking-wide text-ink-faint" title="Submitting does not wait for the engineering checks">optional</span>}
             {criterion.origin === "clinician" && <Pill tone="accent">Clinician-added{criterion.custom?.mine ? " · yours" : criterion.custom?.authorRaterId ? ` · ${criterion.custom.authorRaterId}` : ""}</Pill>}
             {criterion.source && <span className="font-mono text-[10px] text-ink-faint" title="The standing criterion this one adapts">↳ {criterion.source}</span>}
           </div>
           {criterion.matchCriteria && <p className="mt-1.5 text-[13px] leading-relaxed text-ink-muted">{criterion.matchCriteria}</p>}
           {criterion.judge && (
             <p className="mt-1.5 text-xs text-ink-muted">
-              <span className={clsx("font-semibold", criterion.judge.met ? "text-ok" : "text-danger")}>Judge: {criterion.judge.met ? "met" : "not met"}</span>
+              <span className={clsx("font-semibold", criterion.judge.met ? "text-ok" : "text-danger")}>{criterion.judge.source === "code" ? "Auto-verified" : "Judge"}: {criterion.judge.met ? "met" : "not met"}</span>
               {criterion.judge.reason && <> — {criterion.judge.reason}</>}
             </p>
           )}
+          <RewordedNote rewordings={props.rewordings} />
+          {criterion.check && <p className="mt-1 break-all font-mono text-[10px] text-ink-faint" title="The rule a program applied to the tool calls">{checkRule(criterion.check)}</p>}
         </div>
+        {props.onReword && (
+          <button onClick={props.onReword} className="btn-subtle h-6 w-6 shrink-0 p-0" title="Reword this criterion (the original is kept)" aria-label="Reword criterion"><Pencil className="h-3 w-3" /></button>
+        )}
         {criterion.custom?.mine && (
           <div className="flex shrink-0 gap-0.5">
             <button disabled={!criterion.custom.editable} onClick={props.onEditCustom} className="btn-subtle h-6 w-6 p-0" title={criterion.custom.lockedReason ?? "Edit your criterion"} aria-label="Edit criterion"><Pencil className="h-3 w-3" /></button>
@@ -121,7 +144,7 @@ function CriterionRow(props: RowProps) {
           <MessageSquareText className="h-3.5 w-3.5" />
           {rating?.comment ? "1" : ""}
         </button>
-        {differs && <span className="text-[11px] font-medium text-warn">differs from judge</span>}
+        {differs && <span className="text-[11px] font-medium text-warn">{criterion.judge?.source === "code" ? "differs from the check" : "differs from judge"}</span>}
       </div>
       {props.commentOpen && canRate && (
         <div className="mt-2 pl-7" onClick={(e) => e.stopPropagation()}>
@@ -144,6 +167,74 @@ function CriterionRow(props: RowProps) {
         </div>
       )}
     </li>
+  );
+}
+
+const REWORD_LABELS: Record<string, string> = { title: "Title", match_criteria: "What it asks", weight: "Weight" };
+
+function RewordedNote({ rewordings }: { rewordings: Record<string, FieldEdit> | undefined }) {
+  const changed = Object.values(rewordings ?? {}).filter((edit) => edit.changed);
+  if (changed.length === 0) return null;
+  return (
+    <details className="mt-1.5 text-[11px] text-ink-muted" onClick={(e) => e.stopPropagation()}>
+      <summary className="cursor-pointer font-medium text-warn">Reworded by {changed[0].by}: see the original</summary>
+      <ul className="mt-1 space-y-1 rounded-lg bg-surface-2 p-2">
+        {changed.map((edit) => (
+          <li key={edit.field}><b>{REWORD_LABELS[edit.field] ?? edit.field}</b> was “{String(edit.original)}” <span className="text-ink-faint">· {edit.reason}</span></li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+export interface RewordValues {
+  title: string;
+  match_criteria: string;
+  weight: number;
+}
+
+/** Corrects the wording or weight of a criterion that came with the chat; the original is kept and linked. */
+function RewordCriterionForm({ sessionKey, criterion, onClose }: { sessionKey: string; criterion: TurnCriterion; onClose: () => void }) {
+  const router = useRouter();
+  const original: RewordValues = { title: criterion.title, match_criteria: criterion.matchCriteria, weight: criterion.weight };
+  const [values, setValues] = useState(original);
+  const [reason, setReason] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const changed = (Object.keys(original) as (keyof RewordValues)[]).filter((field) => values[field] !== original[field]);
+
+  async function save(event: React.FormEvent) {
+    event.preventDefault();
+    if (changed.length === 0) return setError("Change something first.");
+    setBusy(true);
+    for (const field of changed) {
+      const problem = await postEdit({ entityType: "criterion", entityKey: `${sessionKey}#${criterion.id}`, field }, values[field], reason);
+      if (problem) {
+        setBusy(false);
+        return setError(problem);
+      }
+    }
+    setBusy(false);
+    onClose();
+    router.refresh();
+  }
+
+  return (
+    <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="card mt-2 space-y-2 border-accent/40 p-3" onKeyDown={(e) => e.key === "Escape" && onClose()}>
+      <h4 className="text-sm font-semibold text-ink">Reword this criterion</h4>
+      <p className="text-[11px] text-ink-muted">Saved as a correction linked to <span className="font-mono">{criterion.id}</span>. The original stays on record and can be restored.</p>
+      <input value={values.title} onChange={(e) => setValues({ ...values, title: e.target.value })} className="field text-sm" aria-label="Title" />
+      <textarea value={values.match_criteria} onChange={(e) => setValues({ ...values, match_criteria: e.target.value })} rows={4} className="field text-sm" aria-label="What it asks" />
+      <label className="flex items-center gap-2 text-xs text-ink-muted">Weight
+        <input type="number" min={MIN_CUSTOM_WEIGHT} max={MAX_CUSTOM_WEIGHT} value={values.weight} onChange={(e) => setValues({ ...values, weight: Number(e.target.value) })} className="field h-8 w-20 text-sm" />
+      </label>
+      <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why is the wording wrong? (required)" className="field text-sm" />
+      {error && <p className="text-xs text-danger">{error}</p>}
+      <div className="flex gap-2">
+        <button disabled={busy} className="btn-primary h-8 px-3 text-xs">{busy && <Loader2 className="h-3 w-3 animate-spin" />} Save correction</button>
+        <button type="button" onClick={onClose} className="btn-subtle h-8 px-3 text-xs">Cancel</button>
+      </div>
+    </form>
   );
 }
 
@@ -218,6 +309,13 @@ export interface CriteriaPanelProps {
   activeIndex: number;
   canRate: boolean;
   canAdd: boolean;
+  /** Names the selected message in the heading. */
+  turnLabel: string;
+  sessionKey: string;
+  /** What doctors have already corrected, by criterion id then field. */
+  criterionEdits: Record<string, Record<string, FieldEdit>>;
+  toolChecksOptional: boolean;
+  toolChecksHidden: boolean;
   categories: string[];
   commentOpenFor: string | null;
   adding: CustomForm | null;
@@ -230,14 +328,20 @@ export interface CriteriaPanelProps {
   onDeleteCustom: (criterion: TurnCriterion) => void;
 }
 
+/** A criterion that came with the chat (not a doctor's own, not a program's rule) may be reworded. */
+function mayReword(criterion: TurnCriterion): boolean {
+  return criterion.origin !== "clinician" && criterion.origin !== "code";
+}
+
 export function CriteriaPanel(props: CriteriaPanelProps) {
   const { criteria, ratings, turnIndex, canRate } = props;
+  const [rewording, setRewording] = useState<string | null>(null);
   const rated = criteria.filter((c) => ratings[`${turnIndex}:${c.id}`]).length;
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-ink">Criteria for message {turnIndex + 1}</h3>
+          <h3 className="text-sm font-semibold text-ink">Criteria for {props.turnLabel}</h3>
           <p className="text-xs text-ink-muted">Only what applied to this message. {criteria.length === 0 ? "" : `${rated} of ${criteria.length} marked.`}</p>
         </div>
         {props.canAdd && !props.adding && (
@@ -246,6 +350,11 @@ export function CriteriaPanel(props: CriteriaPanelProps) {
           </button>
         )}
       </div>
+      {props.toolChecksHidden && (
+        <p className="rounded-lg bg-tool/10 px-3 py-2 text-xs text-ink-muted">
+          <Wrench className="mr-1 inline h-3 w-3 text-tool" />Engineering checks (tool calls and their arguments) are hidden. If you know AI or software, switch them on with the wrench in the top bar; marking them is optional.
+        </p>
+      )}
       {!canRate && <p className="rounded-lg bg-surface-2 px-3 py-2 text-xs text-ink-muted">Read only: this chat is not assigned to you, so you can read the judge’s verdicts but not mark them.</p>}
       {props.adding && <AddCriterionForm initial={props.adding} categories={props.categories} onCancel={() => props.setAdding(null)} onSave={props.onSaveCustom} />}
       {criteria.length === 0 && !props.adding && (
@@ -256,21 +365,26 @@ export function CriteriaPanel(props: CriteriaPanelProps) {
       )}
       <ul className="space-y-2.5">
         {criteria.map((criterion, position) => (
+          <Fragment key={criterion.id}>
           <CriterionRow
-            key={criterion.id}
             criterion={criterion}
             position={position}
             active={position === props.activeIndex}
             rating={ratings[`${turnIndex}:${criterion.id}`]}
             canRate={canRate}
+            optional={props.toolChecksOptional && isEngineerOnly(criterion.category)}
             onActivate={() => props.setActiveIndex(position)}
             onMark={(verdict) => props.onMark(criterion, verdict)}
             onComment={(comment) => props.onComment(criterion, comment)}
             onEditCustom={() => props.setAdding({ id: criterion.id, text: criterion.matchCriteria, weight: criterion.weight, category: criterion.category })}
             onDeleteCustom={() => props.onDeleteCustom(criterion)}
+            onReword={props.canAdd && mayReword(criterion) ? () => setRewording(rewording === criterion.id ? null : criterion.id) : null}
+            rewordings={props.criterionEdits[criterion.id]}
             commentOpen={props.commentOpenFor === criterion.id}
             setCommentOpen={(open) => props.setCommentOpenFor(open ? criterion.id : null)}
           />
+          {rewording === criterion.id && <li><RewordCriterionForm sessionKey={props.sessionKey} criterion={criterion} onClose={() => setRewording(null)} /></li>}
+          </Fragment>
         ))}
       </ul>
     </div>

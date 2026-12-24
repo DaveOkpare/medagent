@@ -13,6 +13,7 @@ function edit(field: string, original: unknown, edited: unknown, createdAt: stri
     original,
     edited,
     reason: "check",
+    origin: "clinician_edit",
     user_id: "u1",
     rater_id: "R001",
     created_at: createdAt,

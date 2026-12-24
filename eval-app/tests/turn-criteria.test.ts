@@ -86,3 +86,29 @@ test("without a recorded index the last draft stands", () => {
 test("a turn with no drafts keeps index zero", () => {
   assert.equal(keptAttemptIndex({}), 0);
 });
+
+test("a verdict with no source was ruled on by the judge", () => {
+  const rec = record();
+  const [first] = criteriaForTurn(rec.turns[0] as Turn, indexCriteria(rec), []);
+  assert.equal(first.judge?.source, "judge");
+  assert.equal(first.check, null);
+});
+
+test("a code verdict keeps its source and its criterion's rule", () => {
+  const rec = record();
+  const rule = { type: "called", tool: "analyze_image" };
+  rec.segments[0].rubric.ai_agent[1] = { ...criterion("A2", "tool_use", 4), origin: "code", check: rule };
+  (rec.turns[0] as Turn).rubric_verdicts[0] = { criterion_id: "A2", met: true, weight: 4, reason: "called once", source: "code" };
+  const code = criteriaForTurn(rec.turns[0] as Turn, indexCriteria(rec), []).find((c) => c.id === "A2");
+  assert.equal(code?.judge?.source, "code");
+  assert.deepEqual(code?.check, rule);
+  assert.equal(code?.origin, "code");
+});
+
+test("a clinician never sees a code criterion, which is a tool_use one", () => {
+  const rec = record();
+  rec.segments[0].rubric.ai_agent[1] = { ...criterion("A2", "tool_use", 4), origin: "code", check: { type: "called", tool: "x" } };
+  const shown = redactForClinician(rec);
+  assert.deepEqual(shown.turns[0].rubric_verdicts.map((v) => v.criterion_id), ["A1"]);
+  assert.equal(JSON.stringify(shown).includes('"check"'), false);
+});

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { Bot, Camera, ChevronDown, FileText, History, Loader2, Pencil, User, Wrench } from "lucide-react";
+import { Bot, Camera, ChevronDown, FileText, History, Loader2, MessageSquarePlus, Pencil, Trash2, User, Wrench } from "lucide-react";
 import { postEdit, EditedBadge } from "@/components/emr/editable-value";
 import { resolveDocument } from "@/lib/documents";
 import type { FieldEdit } from "@/lib/edit-overlay";
@@ -99,12 +99,16 @@ interface BubbleProps {
   known: ReadonlySet<string>;
   isEngineer: boolean;
   canEdit: boolean;
+  /** The viewer wrote this added message (or is an admin), so may reword or remove it. */
+  canChangeAdded: boolean;
+  /** Opens the composer for a message to follow this one. */
+  onAddAfter: () => void;
   /** Increment to open the editor on the selected message (the `e` shortcut). */
   editToken: number;
   onSelect: () => void;
 }
 
-export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit, patientId, known, isEngineer, canEdit, editToken, onSelect }: BubbleProps) {
+export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit, patientId, known, isEngineer, canEdit, canChangeAdded, onAddAfter, editToken, onSelect }: BubbleProps) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
@@ -115,6 +119,7 @@ export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit
   const rated = criteria.filter((c) => ratings[`${turn.index}:${c.id}`]).length;
   const complete = criteria.length > 0 && rated === criteria.length;
   const target = { entityType: "turn" as const, entityKey: `${sessionKey}#${turn.index}`, field: "content" };
+  const added = turn.added ?? null;
 
   const lastToken = useRef(editToken);
   useEffect(() => {
@@ -133,10 +138,29 @@ export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit
 
   async function save() {
     setBusy(true);
-    const problem = await postEdit(target, draft, reason);
+    const problem = added ? await changeAdded("PATCH", { content: draft, reason }) : await postEdit(target, draft, reason);
     setBusy(false);
     if (problem) return setError(problem);
     setEditing(false);
+    router.refresh();
+  }
+
+  async function changeAdded(method: "PATCH" | "DELETE", body?: object): Promise<string | null> {
+    const res = await fetch(`/api/chats/${sessionKey}/turns/${turn.index}`, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (res.ok) return null;
+    return ((await res.json().catch(() => ({}))) as { error?: string }).error ?? "That could not be saved.";
+  }
+
+  async function remove() {
+    if (!window.confirm("Remove this message you added? Your marks and criteria on it go with it.")) return;
+    setBusy(true);
+    const problem = await changeAdded("DELETE");
+    setBusy(false);
+    if (problem) return setError(problem);
     router.refresh();
   }
 
@@ -151,7 +175,7 @@ export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit
         onClick={onSelect}
         onKeyDown={(e) => e.key === "Enter" && e.target === e.currentTarget && onSelect()}
         aria-pressed={selected}
-        aria-label={`Message ${turn.index + 1}, ${isUser ? "patient" : "assistant"}`}
+        aria-label={added ? `Added message, ${isUser ? "patient" : "assistant"}` : `Message ${turn.index + 1}, ${isUser ? "patient" : "assistant"}`}
         className={clsx(
           "min-w-0 max-w-[88%] cursor-pointer rounded-2xl border px-4 py-3 text-left shadow-card transition focus-ring",
           isUser ? "rounded-tl-sm bg-surface" : "rounded-tr-sm bg-accent/[0.06]",
@@ -160,7 +184,7 @@ export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit
       >
         <div className="mb-1 flex items-center gap-2 text-[11px] text-ink-faint">
           <span className="font-medium text-ink-muted">{isUser ? "Patient" : "Assistant"}</span>
-          <span className="tabular-nums">#{turn.index + 1}</span>
+          {added ? <span className="pill pill-accent" title={`Added by ${added.authorRaterId}: ${added.reason}`}>Added · {added.authorRaterId}</span> : <span className="tabular-nums">#{turn.index + 1}</span>}
           {turn.score !== null && <span title="The LLM judge's score for this message">judge {Math.round(turn.score * 100)}%</span>}
           <span className="ml-auto flex items-center gap-1.5">
             {edit?.changed && <EditedBadge edit={edit} target={target} />}
@@ -175,7 +199,7 @@ export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit
         {editing ? (
           <div className="space-y-2" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.key === "Escape" && setEditing(false)}>
             <textarea autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} rows={Math.min(12, Math.max(3, draft.split("\n").length + 1))} className="field" />
-            <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why are you changing this message? (required)" className="field" />
+            <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={added ? "Why does this message belong? (required)" : "Why are you changing this message? (required)"} className="field" />
             {error && <p className="text-xs text-danger">{error}</p>}
             <div className="flex gap-2">
               <button disabled={busy} onClick={save} className="btn-primary h-8 px-3 text-xs">{busy && <Loader2 className="h-3 w-3 animate-spin" />} Save correction</button>
@@ -197,7 +221,7 @@ export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit
         {!isUser && isEngineer && turn.tool_calls && <EngineerTools calls={turn.tool_calls} />}
         <Attempts attempts={turn.attempts ?? []} kept={keptAttemptIndex(turn)} feedback={turn.judge_feedback ?? ""} />
 
-        {canEdit && !editing && selected && (
+        {canEdit && (!added || canChangeAdded) && !editing && selected && (
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -208,6 +232,15 @@ export function TurnBubble({ sessionKey, turn, selected, criteria, ratings, edit
             <Pencil className="h-3 w-3" /> Edit message <kbd>e</kbd>
           </button>
         )}
+        {added && !editing && selected && canChangeAdded && canEdit && (
+          <button disabled={busy} onClick={(e) => { e.stopPropagation(); void remove(); }} className="ml-3 mt-2 inline-flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-danger"><Trash2 className="h-3 w-3" /> Remove</button>
+        )}
+        {canEdit && !editing && selected && (
+          <button onClick={(e) => { e.stopPropagation(); onAddAfter(); }} className="ml-3 mt-2 inline-flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-accent" title="Write a message that follows this one">
+            <MessageSquarePlus className="h-3 w-3" /> Add message after
+          </button>
+        )}
+        {error && !editing && <p className="mt-1 text-xs text-danger">{error}</p>}
       </div>
     </div>
   );

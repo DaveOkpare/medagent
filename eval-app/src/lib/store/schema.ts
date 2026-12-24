@@ -11,6 +11,8 @@ export interface TableSpec {
   primaryKey: string[];
   /** Columns that may be NULL; every other column is NOT NULL. */
   nullable?: string[];
+  /** What a column holds in rows written before it existed; also lets an old database gain it. */
+  defaults?: Record<string, string>;
   /** Extra columns that are unique on their own. */
   unique?: string[];
   indexes?: string[][];
@@ -87,11 +89,13 @@ export const TABLES = {
       original: "json",
       edited: "json",
       reason: "text",
+      origin: "text",
       user_id: "text",
       rater_id: "text",
       created_at: "text",
     },
     primaryKey: ["id"],
+    defaults: { origin: "clinician_edit" },
     indexes: [["scope"], ["entity_type", "entity_key"], ["user_id"]],
   },
   validations: {
@@ -147,12 +151,35 @@ export const TABLES = {
       title: "text",
       match_criteria: "text",
       weight: "int",
+      origin: "text",
       user_id: "text",
       rater_id: "text",
       created_at: "text",
       updated_at: "text",
     },
     primaryKey: ["id"],
+    defaults: { origin: "clinician_added" },
+    indexes: [["session_key"]],
+  },
+  added_turns: {
+    columns: {
+      id: "text",
+      session_key: "text",
+      seq: "int",
+      turn_index: "int",
+      after_turn_index: "int",
+      segment_id: "text",
+      role: "text",
+      content: "text",
+      reason: "text",
+      origin: "text",
+      user_id: "text",
+      rater_id: "text",
+      created_at: "text",
+      updated_at: "text",
+    },
+    primaryKey: ["id"],
+    defaults: { origin: "clinician_added" },
     indexes: [["session_key"]],
   },
   counters: {

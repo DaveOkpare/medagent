@@ -18,6 +18,8 @@ function columnsOf(table: string): Record<string, string> {
     const parts = /^\s+(\w+) (text|integer|double precision|boolean|jsonb)\b/.exec(line);
     if (parts) columns[parts[1]] = parts[2];
   }
+  const added = sql.matchAll(new RegExp(`alter table public\\.${table} add column (\\w+) (text|integer|double precision|boolean|jsonb)\\b`, "g"));
+  for (const [, column, type] of added) columns[column] = type;
   return columns;
 }
 

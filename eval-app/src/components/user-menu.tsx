@@ -38,7 +38,7 @@ export function UserMenu({ doctor }: { doctor: Doctor | null }) {
     );
   }
 
-  const canSwitchView = doctor.role === "admin";
+  const canSwitchView = doctor.role !== "engineer";
   return (
     <div className="flex items-center gap-1.5">
       {canSwitchView && (
@@ -46,7 +46,7 @@ export function UserMenu({ doctor }: { doctor: Doctor | null }) {
           onClick={toggleEngineerView}
           disabled={busy}
           className={`btn-subtle h-9 w-9 p-0 ${doctor.engineerView ? "bg-tool/15 text-tool" : ""}`}
-          title={doctor.engineerView ? "Engineer view on: tool_use criteria and tool arguments are shown" : "Show engineer-only content"}
+          title={doctor.engineerView ? "Engineering checks shown: tool_use criteria and tool arguments. Click to hide them" : "Show the engineering checks (tool_use criteria and tool arguments)"}
           aria-pressed={doctor.engineerView}
         >
           <Wrench className="h-4 w-4" />

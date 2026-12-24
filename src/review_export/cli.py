@@ -5,6 +5,8 @@ Run from `src/`:
     python -m review_export                       # the patients named in the pilot rubric file
     python -m review_export --patients PT000004   # chosen patients
     python -m review_export --all                 # the whole cohort
+    python -m review_export --cohort eval         # the evaluation pilot patients
+    python -m review_export --records-from runs/first/records   # also bring in pipeline records
 """
 
 import argparse
@@ -14,7 +16,8 @@ from pathlib import Path
 
 from data.corpus_files import DATA_DIR
 from review_export.bundle import built_bundle, index_document
-from review_export.corpus import Cohort, Corpus, load_corpus, read_rubrics
+from review_export.corpus import Cohort, Corpus, eval_pilot_patient_ids, load_corpus, read_rubrics
+from review_export.pipeline_records import copy_pipeline_records
 from review_export.records import built_record, dialogues_for_session, missing_dialogue_keys, record_filename
 from review_export.rubrics import patients_in_rubric_keys
 
@@ -42,12 +45,16 @@ def parse_arguments(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--all", action="store_true", help="export every patient of the cohort")
     parser.add_argument("--cohort", choices=[cohort.label for cohort in Cohort], default=Cohort.MAIN.label)
     parser.add_argument("--out", type=Path, default=DEFAULT_PATIENTS_OUT, help="where the bundles go")
+    parser.add_argument("--records-from", type=Path, help="a pipeline run's records folder to copy into the corpus")
     parser.add_argument("--records-out", type=Path, default=DEFAULT_RECORDS_OUT, help="where the records go")
     return parser.parse_args(argv)
 
 
 def selected_patient_ids(arguments: argparse.Namespace, corpus: Corpus) -> list[str]:
-    """The patients to export: the ones named, all of them, or those the pilot rubrics cover.
+    """The patients to export: the ones named, all of them, or the pilot's.
+
+    The pilot's are those the cohort's rubrics cover; the evaluation cohort has none until its rubrics are
+    written, so it falls back to the patients of the 40 pilot sessions.
 
     Args:
         arguments: The parsed command line.
@@ -60,7 +67,9 @@ def selected_patient_ids(arguments: argparse.Namespace, corpus: Corpus) -> list[
         return arguments.patients
     if arguments.all:
         return corpus.patient_ids()
-    return patients_in_rubric_keys(corpus.rubrics)
+    if corpus.rubrics:
+        return patients_in_rubric_keys(corpus.rubrics)
+    return eval_pilot_patient_ids() if corpus.cohort is Cohort.EVAL else []
 
 
 def write_json(path: Path, payload: object, indent: int | None = None) -> None:
@@ -79,6 +88,8 @@ def write_json(path: Path, payload: object, indent: int | None = None) -> None:
 def export_bundles(corpus: Corpus, patient_ids: list[str], out_dir: Path) -> list[dict]:
     """Write one bundle per patient and the corpus index beside the folder.
 
+    The index covers every bundle in the folder, so exporting one cohort keeps the other in it.
+
     Args:
         corpus: The cohort being exported.
         patient_ids: The patients to export.
@@ -90,8 +101,20 @@ def export_bundles(corpus: Corpus, patient_ids: list[str], out_dir: Path) -> lis
     bundles = [built_bundle(corpus.source_for(patient_id)) for patient_id in patient_ids]
     for bundle in bundles:
         write_json(out_dir / f"{bundle['patient_id']}.json", bundle)
-    write_json(out_dir.parent / INDEX_FILENAME, index_document(bundles), indent=RECORD_INDENT)
+    write_json(out_dir.parent / INDEX_FILENAME, index_document(bundles_on_disk(out_dir)), indent=RECORD_INDENT)
     return bundles
+
+
+def bundles_on_disk(out_dir: Path) -> list[dict]:
+    """Every exported bundle in a folder, in file order.
+
+    Args:
+        out_dir: The bundles' folder.
+
+    Returns:
+        The bundles read back.
+    """
+    return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(out_dir.glob("*.json"))]
 
 
 def read_dialogues(path: Path) -> dict[str, dict]:
@@ -150,7 +173,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     if cohort is Cohort.MAIN:
         count = export_records(bundles, list(read_rubrics(DATA_DIR)), arguments.records_out)
         print(f"wrote {count} records to {arguments.records_out}")
+    if arguments.records_from:
+        _copy_records(arguments, [bundle["patient_id"] for bundle in bundles])
     return 0
+
+
+def _copy_records(arguments: argparse.Namespace, patient_ids: list[str]) -> None:
+    """Bring in the pipeline's records and say what was left out."""
+    result = copy_pipeline_records(arguments.records_from, patient_ids, arguments.records_out)
+    print(f"copied {result.copied} pipeline records to {arguments.records_out}")
+    for note in result.skipped:
+        print(f"note: skipped {note}")
 
 
 def _write_session_records(bundle: dict, dialogues: dict[str, dict], records_out: Path) -> int:

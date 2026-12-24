@@ -158,7 +158,7 @@ export async function listQueue(gateway: Gateway, doctor: Doctor): Promise<Queue
   return rows.map((row) => {
     const patient = patients.find((p) => p.patient_id === row.patient_id);
     const me = assigneesOf(data, row.session_key).find((a) => a.userId === doctor.id);
-    const hidden = doctor.isEngineer ? new Set<string>() : hiddenCriterionIds(row.record);
+    const hidden = doctor.role === "engineer" ? new Set<string>() : hiddenCriterionIds(row.record);
     return {
       sessionKey: row.session_key,
       patientId: row.patient_id,

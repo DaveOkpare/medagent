@@ -1,9 +1,9 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Warm clinical palette driven by CSS variables (see globals.css) so the whole
+ * Calm, clinical palette driven by CSS variables (see globals.css) so the whole
  * app themes light/dark from one place. Reviewers stare at this for hours, so
- * surfaces stay quiet and color is spent on progress and on what to do next.
+ * contrast is kept gentle and accent use is sparing.
  */
 const config: Config = {
   darkMode: "class",

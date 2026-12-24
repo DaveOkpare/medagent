@@ -2,6 +2,7 @@
  * Reads the imported corpus: patients, encounters and conversation records,
  * each with the doctors' edits laid over the stored original.
  */
+import { mergeAddedTurns } from "./added-turns.ts";
 import { citationsOf, type Citation } from "./citations.ts";
 import { applyEdits, fieldEdits, type FieldEdit } from "./edit-overlay.ts";
 import { selectOne, type Gateway } from "./store/gateway.ts";
@@ -157,10 +158,14 @@ export async function getConversation(
 ): Promise<ConversationView | null> {
   const row = await getConversationRow(gateway, key);
   if (!row) return null;
-  const edits = await gateway.select("record_edits", { scope: key }, { orderBy: [["created_at", "asc"]] });
+  const [edits, added] = await Promise.all([
+    gateway.select("record_edits", { scope: key }, { orderBy: [["created_at", "asc"]] }),
+    gateway.select("added_turns", { session_key: key }, { orderBy: [["seq", "asc"]] }),
+  ]);
   const overlaid = overlayRecord(row.record, key, edits);
+  const merged = { ...overlaid.record, turns: mergeAddedTurns(overlaid.record.turns, added) };
   const { record: _record, ...summary } = row;
-  return { ...overlaid, record: isEngineer ? overlaid.record : redactForClinician(overlaid.record), summary };
+  return { ...overlaid, record: isEngineer ? merged : redactForClinician(merged), summary };
 }
 
 /** Every citation the patient's imported conversations make; empty when none are imported. */

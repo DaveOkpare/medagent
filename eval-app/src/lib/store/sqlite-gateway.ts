@@ -44,6 +44,23 @@ function createIndexSql(table: TableName): string[] {
   );
 }
 
+/** Adds the columns an older database file lacks, filled with their documented defaults. */
+function addMissingColumns(db: Sql): void {
+  for (const table of TABLE_NAMES) {
+    const { columns, defaults = {} } = spec(table);
+    const present = new Set((db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((c) => c.name));
+    for (const [name, type] of Object.entries(columns)) {
+      if (present.has(name)) continue;
+      const fallback = defaults[name];
+      if (fallback === undefined) {
+        const msg = `Column ${table}.${name} is missing and has no default to add it with.`;
+        throw new Error(msg);
+      }
+      db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${SQL_TYPE[type]} NOT NULL DEFAULT '${fallback}'`);
+    }
+  }
+}
+
 export function sqliteSchemaSql(): string {
   return TABLE_NAMES.flatMap((table) => [createTableSql(table), ...createIndexSql(table)]).join("\n");
 }
@@ -196,5 +213,6 @@ export function openSqliteGateway(file: string = process.env.EVAL_DB_PATH || DEF
   db.pragma("journal_mode = WAL");
   db.pragma(`busy_timeout = ${BUSY_TIMEOUT_MS}`);
   db.exec(sqliteSchemaSql());
+  addMissingColumns(db);
   return new SqliteGateway(db);
 }

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import { AlertTriangle, BookOpen, Check, ClipboardList, FileText, Gavel, Lock, Loader2, Send, UserRound } from "lucide-react";
 import { ClaimButton } from "@/components/claim-button";
+import { AddMessageForm } from "./add-message";
 import { CriteriaPanel, type CustomForm } from "./criteria-panel";
 import { ContextPanel, JudgePanel, RubricsPanel, ScenarioPanel } from "./side-panels";
 import { SegmentDivider, TurnBubble } from "./transcript";
@@ -13,16 +14,18 @@ import type { ChatWorkspaceProps, RatingMap } from "./types";
 import { Pill, ProgressBar } from "@/components/ui";
 import { formatScore, scoreVerdicts } from "@/lib/scoring";
 import { formatOutcome } from "@/lib/format";
+import { isEngineerOnly } from "@/lib/turn-criteria";
+import { turnLabel } from "@/lib/added-turns";
 import type { TurnCriterion, Verdict } from "@/lib/types";
 
 type Tab = "criteria" | "scenario" | "rubrics" | "context" | "judge";
 
-const TABS: { id: Tab; label: string; icon: typeof ClipboardList }[] = [
-  { id: "criteria", label: "Criteria", icon: ClipboardList },
-  { id: "scenario", label: "Scenario", icon: FileText },
-  { id: "rubrics", label: "Rubrics", icon: BookOpen },
-  { id: "context", label: "Record", icon: UserRound },
-  { id: "judge", label: "Judge", icon: Gavel },
+const TABS: { id: Tab; label: string; hint: string; icon: typeof ClipboardList }[] = [
+  { id: "criteria", label: "Criteria", hint: "Criteria: mark what this message got right or wrong", icon: ClipboardList },
+  { id: "scenario", label: "Scenario", hint: "Scenario: the brief this part of the chat was written from", icon: FileText },
+  { id: "rubrics", label: "Rubrics", hint: "Rubrics: the whole checklist for this part of the chat, and where each item applied", icon: BookOpen },
+  { id: "context", label: "Record", hint: "Record: the patient, and the visits, labs, imaging and prescriptions behind this chat", icon: UserRound },
+  { id: "judge", label: "Judge", hint: "Judge: the automatic score for this message and the drafts it rejected", icon: Gavel },
 ];
 
 const MARK_KEYS: Record<string, Verdict> = { m: "met", n: "not_met", a: "na" };
@@ -43,6 +46,7 @@ export function ChatWorkspace(props: ChatWorkspaceProps) {
   const router = useRouter();
   const [selected, setSelected] = useState(Math.min(Math.max(props.initialTurn, 0), turns.length - 1));
   const [tab, setTab] = useState<Tab>("criteria");
+  const [composeAfter, setComposeAfter] = useState<number | null>(null);
   const [activeCriterion, setActiveCriterion] = useState(0);
   const [ratings, setRatings] = useState<RatingMap>(review.ratings);
   const [commentOpenFor, setCommentOpenFor] = useState<string | null>(null);
@@ -65,11 +69,12 @@ export function ChatWorkspace(props: ChatWorkspaceProps) {
     let all = 0;
     let done = 0;
     for (const [index, list] of Object.entries(review.criteria)) {
-      all += list.length;
-      done += list.filter((c) => ratings[`${index}:${c.id}`]).length;
+      const required = list.filter((c) => !(viewer.toolChecksOptional && isEngineerOnly(c.category)));
+      all += required.length;
+      done += required.filter((c) => ratings[`${index}:${c.id}`]).length;
     }
     return { total: all, rated: done };
-  }, [review.criteria, ratings]);
+  }, [review.criteria, ratings, viewer.toolChecksOptional]);
 
   const sideScores = useMemo(() => {
     const items = { assistant: [] as { weight: number; verdict: Verdict | null }[], patient: [] as { weight: number; verdict: Verdict | null }[] };
@@ -279,7 +284,7 @@ export function ChatWorkspace(props: ChatWorkspaceProps) {
         })}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_460px]">
+      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(340px,40%)] lg:grid-cols-[minmax(0,1fr)_460px]">
         <div ref={transcriptRef} className="min-w-0 space-y-4 pb-24">
           {turns.map((t, position) => {
             const previous = turns[position - 1];
@@ -299,21 +304,24 @@ export function ChatWorkspace(props: ChatWorkspaceProps) {
                   known={known}
                   isEngineer={viewer.isEngineer}
                   canEdit={viewer.canEdit && !submitted}
+                  canChangeAdded={t.added?.authorRaterId === viewer.raterId || viewer.isAdmin}
+                  onAddAfter={() => setComposeAfter(t.index)}
                   editToken={editToken}
                   onSelect={() => select(position, false)}
                 />
+                {composeAfter === t.index && <AddMessageForm sessionKey={sessionKey} afterTurnIndex={t.index} followsRole={t.role} onDone={() => setComposeAfter(null)} />}
               </div>
             );
           })}
           <p className="pt-2 text-center text-xs text-ink-faint">End of conversation · {turns.length} messages · {props.runModels.assistant ? `assistant model ${props.runModels.assistant}` : ""}</p>
         </div>
 
-        <aside className="lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100vh-5.5rem)] lg:self-start">
+        <aside className="md:sticky md:top-[4.5rem] md:max-h-[calc(100vh-5.5rem)] md:self-start">
           <div className="card flex max-h-[inherit] flex-col overflow-hidden">
             <div className="flex shrink-0 border-b border-border" role="tablist">
-              {TABS.map(({ id, label, icon: Icon }) => (
-                <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={clsx("tab flex-1 justify-center px-2", tab === id && "tab-active")}>
-                  <Icon className="h-3.5 w-3.5" /> <span className="hidden xl:inline">{label}</span>
+              {TABS.map(({ id, label, hint, icon: Icon }) => (
+                <button key={id} role="tab" aria-selected={tab === id} aria-label={hint} title={hint} onClick={() => setTab(id)} className={clsx("tab flex-1 justify-center px-2", tab === id && "tab-active")}>
+                  <Icon className="h-3.5 w-3.5" /> <span className={tab === id ? "" : "hidden xl:inline"}>{label}</span>
                   {id === "criteria" && criteria.length > 0 && <span className="rounded-full bg-surface-2 px-1.5 text-[10px] tabular-nums">{criteria.length}</span>}
                 </button>
               ))}
@@ -327,6 +335,11 @@ export function ChatWorkspace(props: ChatWorkspaceProps) {
                   activeIndex={activeCriterion}
                   canRate={canRate}
                   canAdd={canRate}
+                  turnLabel={turnLabel(turn)}
+                  sessionKey={sessionKey}
+                  criterionEdits={props.criterionEdits}
+                  toolChecksOptional={viewer.toolChecksOptional}
+                  toolChecksHidden={!viewer.isEngineer}
                   categories={categories}
                   commentOpenFor={commentOpenFor}
                   adding={adding}
@@ -341,7 +354,7 @@ export function ChatWorkspace(props: ChatWorkspaceProps) {
               )}
               {tab === "scenario" && <ScenarioPanel segment={segment} sessionKey={sessionKey} edit={props.briefEdits[segment.segment_id]} canEdit={viewer.canEdit && !submitted} />}
               {tab === "rubrics" && <RubricsPanel segment={segment} turns={turns} showTools={viewer.isEngineer} onJump={(i) => { select(i); setTab("criteria"); }} />}
-              {tab === "context" && <ContextPanel patient={props.patient} patientId={props.patientId} segment={segment} encounters={props.encounters} />}
+              {tab === "context" && <ContextPanel patient={props.patient} patientId={props.patientId} segment={segment} encounters={props.encounters} turn={turn} turns={turns} known={known} />}
               {tab === "judge" && <JudgePanel turn={turn} models={props.runModels} isFixture={props.isFixture} />}
             </div>
             <div className="flex shrink-0 items-center justify-between border-t border-border bg-surface-2/50 px-3 py-1.5 text-[11px] text-ink-muted">

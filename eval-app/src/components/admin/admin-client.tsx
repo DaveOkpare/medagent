@@ -21,6 +21,7 @@ const EXPORTS = [
   { href: "/api/export?format=csv", label: "All ratings (CSV)" },
   { href: "/api/export?format=scores", label: "Scores per rater (CSV)" },
   { href: "/api/export?format=json", label: "All ratings (JSON)" },
+  { href: "/api/export?format=contributions", label: "Doctors' additions and corrections (CSV)" },
 ];
 
 export function AdminClient({ sessions, raters }: { sessions: AdminSessionRow[]; raters: RaterAccount[] }) {

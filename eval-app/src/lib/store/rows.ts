@@ -1,5 +1,6 @@
 /** Row shapes of every table (snake_case, as stored). JSON columns are already parsed. */
 import type { ConversationRecord, PatientBundle, Role } from "../types.ts";
+import type { Origin } from "../provenance.ts";
 import type { TableName } from "./schema.ts";
 
 export interface ProfileRow {
@@ -66,6 +67,8 @@ export interface RecordEditRow {
   original: unknown;
   edited: unknown;
   reason: string;
+  /** Always `clinician_edit`: a correction linked to the original by `entity_type` and `entity_key`. */
+  origin: Origin;
   user_id: string;
   rater_id: string;
   created_at: string;
@@ -125,6 +128,30 @@ export interface CustomCriterionRow {
   title: string;
   match_criteria: string;
   weight: number;
+  /** Always `clinician_added`: a criterion with no original in the corpus. */
+  origin: Origin;
+  user_id: string;
+  rater_id: string;
+  created_at: string;
+  updated_at: string;
+}
+
+/** A message a doctor wrote into a conversation; it is shown after `after_turn_index`. */
+export interface AddedTurnRow {
+  id: string;
+  session_key: string;
+  seq: number;
+  /** The message's own index: large, so it can never meet a corpus message's. */
+  turn_index: number;
+  /** The message it follows (a corpus message or another added one). */
+  after_turn_index: number;
+  segment_id: string;
+  role: "user" | "assistant";
+  content: string;
+  /** Why it was added. */
+  reason: string;
+  /** Always `clinician_added`. */
+  origin: Origin;
   user_id: string;
   rater_id: string;
   created_at: string;
@@ -148,6 +175,7 @@ export interface RowByTable {
   turn_ratings: TurnRatingRow;
   submissions: SubmissionRow;
   custom_criteria: CustomCriterionRow;
+  added_turns: AddedTurnRow;
   counters: CounterRow;
 }
 

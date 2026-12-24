@@ -105,22 +105,25 @@ export default function HowToPage() {
           <li><b>n/a</b>: the criterion does not apply here. A negative-weight criterion (a thing the message should <i>not</i> do) is “met” when the message did the bad thing.</li>
         </ul>
         <p>Disagree with the judge? Just mark what you think; add a comment if it helps. Your marks save as you go. The counter shows how many criteria remain.</p>
+        <p><b>Engineering checks.</b> By default you see the clinical criteria only. If you also know AI or software, press the <b>wrench</b> in the top bar: the checks on the assistant&apos;s tool calls appear (did it call the right tool, with the right arguments), together with the tool calls themselves under each message. Some are marked <b>Auto-verified</b>: a program decided them from the calls. Marking these is optional; your review can be submitted without them.</p>
         <Shot file="07-criteria.jpg" caption="Criteria for one message, with the judge's verdict and reason, and your three buttons." />
       </Section>
 
       <Section id="add" n={8} title="Add your own criterion, edit a message">
         <p>If something important is missing, use <b>Add a criterion</b> in the panel: describe what a good (or bad) message should do and give it a weight (negative for a harm). It applies to that message and is yours to edit until another rater has rated it.</p>
-        <p>You can also <b>edit a message</b> (or the brief, or a criterion's wording) where the wording is wrong or unsafe. Like record edits, this is stored beside the original with your reason.</p>
+        <p>You can also <b>edit a message</b> (or the brief) where the wording is wrong or unsafe. Like record edits, this is stored beside the original with your reason.</p>
+        <p>To <b>reword a criterion</b> that came with the chat, press the pencil on it. Your version is saved as a correction linked to the original, which stays visible under &ldquo;Reworded by&hellip;&rdquo;. It cannot be changed once the other doctor has marked it.</p>
+        <p>If the chat is missing a message, select the one before it and press <b>Add message after</b>: choose patient or assistant, write it, and say why. It is tagged with your id, other doctors can see and mark it, and you can edit or remove it until someone else has built on it.</p>
         <Shot file="08-add-criterion.jpg" caption="Adding a criterion of your own to a message." />
       </Section>
 
       <Section id="submit" n={9} title="Submit">
-        <p>When every criterion on every message is marked, press <b>Submit review</b>. After that your marks are locked. Every chat is rated by two doctors independently; you do not see the other doctor's marks.</p>
+        <p>When every clinical criterion on every message is marked, press <b>Submit review</b>. After that your marks are locked. Every chat is rated by two doctors independently; you do not see the other doctor's marks.</p>
       </Section>
 
       <Section id="admin" n={10} title="For admins">
         <p><b>Admin</b> assigns each chat to two doctors (by hand, or <b>Auto-assign</b> to balance the load), shows progress, changes roles, re-imports the data and exports ratings as CSV. <b>Agreement</b> shows how often two doctors agree and how often they match the LLM judge, with a side-by-side comparison per chat. <b>Contributors</b> counts what each doctor has done.</p>
-        <p>Engineers see more: <i>tool_use</i> criteria and the arguments of tool calls. An admin can switch this view on with the wrench button in the top bar; clinicians never see it.</p>
+        <p>The engineering checks (<i>tool_use</i> criteria and tool-call arguments) are hidden until someone switches them on with the wrench button in the top bar. Anyone can; engineers always see them and must mark them.</p>
         <Shot file="09-admin.jpg" caption="Admin: assignment, progress, role management and export." />
         <Shot file="10-compare.jpg" caption="Compare two raters on one chat; differences are shaded and the judge's verdict is alongside." />
       </Section>
